@@ -41,8 +41,14 @@ public sealed class ReportAdapterTests
             File.Copy(System.IO.Path.Combine(root, "bridge", "target", "reporting-bridge-1.0.0.jar"), System.IO.Path.Combine(target, "reporting-bridge-1.0.0.jar"));
             foreach (var dependency in Directory.GetFiles(System.IO.Path.Combine(root, "bridge", "target", "lib"))) File.Copy(dependency, System.IO.Path.Combine(target, "lib", System.IO.Path.GetFileName(dependency)));
             File.Copy(System.IO.Path.Combine(root, "library-provenance.json"), System.IO.Path.Combine(portable, "library-provenance.json"));
-            await using var relocated = await JavaReportTransport.StartAsync(portable);
-            Assert.That((await relocated.SendAsync("hello", new { })).GetProperty("protocol").GetInt32(), Is.EqualTo(1), "Repair hint: keep JVM classpath arguments relative to the captured working directory");
+            var previousJavaHome = Environment.GetEnvironmentVariable("JAVA_HOME");
+            try
+            {
+                Environment.SetEnvironmentVariable("JAVA_HOME", " \t ");
+                await using var relocated = await JavaReportTransport.StartAsync(portable);
+                Assert.That((await relocated.SendAsync("hello", new { })).GetProperty("protocol").GetInt32(), Is.EqualTo(1), "Repair hint: keep JVM classpath arguments relative to the captured working directory and treat blank JAVA_HOME as PATH discovery");
+            }
+            finally { Environment.SetEnvironmentVariable("JAVA_HOME", previousJavaHome); }
         }
         finally { Directory.Delete(portable, true); }
         await using (var channel = await JavaReportTransport.StartAsync(RunConfiguration.FindRoot()))

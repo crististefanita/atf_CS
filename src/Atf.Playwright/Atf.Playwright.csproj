@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk"><ItemGroup>
+  <InternalsVisibleTo Include="Atf.Playwright.Checks" />
   <ProjectReference Include="../Atf.Core/Atf.Core.csproj" />
   <ProjectReference Include="../Atf.UI/Atf.UI.csproj" />
   <PackageReference Include="Microsoft.Playwright" />

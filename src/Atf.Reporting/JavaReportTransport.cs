@@ -15,10 +15,11 @@ public sealed class JavaReportTransport : IAsyncDisposable
     private JavaReportTransport(Process process) { this.process = process; stderr = process.StandardError.ReadToEndAsync(); }
     public static async Task<JavaReportTransport> StartAsync(string root)
     {
+        root = Path.GetFullPath(root);
         var jar = Path.Combine(root, "bridge", "target", "reporting-bridge-1.0.0.jar");
         if (!File.Exists(jar)) throw new InvalidOperationException("Java bridge is missing; run ./build.ps1 from the project root");
-        var javaHome = Environment.GetEnvironmentVariable("JAVA_HOME");
-        var java = javaHome == null ? "java" : Path.Combine(javaHome, "bin", OperatingSystem.IsWindows() ? "java.exe" : "java");
+        var javaHome = Environment.GetEnvironmentVariable("JAVA_HOME")?.Trim();
+        var java = string.IsNullOrEmpty(javaHome) ? "java" : Path.Combine(javaHome, "bin", OperatingSystem.IsWindows() ? "java.exe" : "java");
         var start = new ProcessStartInfo(java) { WorkingDirectory = root, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true, UseShellExecute = false, StandardInputEncoding = new UTF8Encoding(false), StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8 };
         var classpath = Path.Combine("bridge", "target", "reporting-bridge-1.0.0.jar") + Path.PathSeparator + Path.Combine("bridge", "target", "lib", "*");
         foreach (var arg in new[] { "-Xmx256m", "-XX:ActiveProcessorCount=2", "-Dfile.encoding=UTF-8", "-cp", classpath, "com.atf.bridge.Bridge" }) start.ArgumentList.Add(arg);

@@ -80,3 +80,7 @@ Read [architecture](docs/Architecture.md), [configuration](docs/Configuration.md
 [testing strategy](docs/Testing.md) and the [reporting contract](docs/Reporting.md).
 The [conversion map](docs/Conversion.md) states equivalence and platform differences;
 [feedback](docs/feedback/README.md) tracks accepted work.
+
+## Failure ownership
+
+Evidence publication and browser release have separate owners. A reporting error cannot prevent cleanup from being attempted. The [Java/.NET comparison](docs/Comparison.md) explains preserved behavior and platform limits.

@@ -22,3 +22,5 @@ Use compatible browser and driver binaries through configuration; application te
 | [Checks](../../tests/Atf.Selenium.Checks/Atf.Selenium.Checks.csproj) | Native contracts owned by the module |
 | [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
+
+Quit closes and disposes WebDriver under the [Selenium contract](https://www.selenium.dev/selenium/docs/api/dotnet/webdriver/OpenQA.Selenium.WebDriver.html). The adapter does not repeat driver Dispose; service release is independently attempted even when Quit fails.

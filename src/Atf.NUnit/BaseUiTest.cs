@@ -10,13 +10,14 @@ namespace Atf.NUnit;
 public abstract class BaseUiTest
 {
     private ReportRun? run;
-    private ReportCase? report;
+    private IReportCase? report;
     private IUiEngine? engine;
     private UiActions? actions;
     protected RunConfiguration Configuration { get; private set; } = null!;
     protected UiActions UI => actions ?? throw new InvalidOperationException("No active UI invocation; execute through NUnit");
     protected Uri BaseUrl => Configuration.BaseUrl;
     protected abstract Task<IUiEngine> OpenEngineAsync(RunConfiguration configuration);
+    protected virtual IReportCase AdaptReportCase(ReportCase candidate) => candidate;
     public static void RequireSequential(Type fixture)
     {
         static bool EnablesParallel(IEnumerable<object> attributes) => attributes.OfType<ParallelizableAttribute>().Any(attribute => attribute.Scope != ParallelScope.None);
@@ -34,7 +35,7 @@ public abstract class BaseUiTest
     {
         var test = TestContext.CurrentContext.Test;
         var title = test.Properties.Get("Description")?.ToString();
-        report = await run!.OpenCaseAsync(GetType().Name, GetType().Namespace ?? "Atf.Tests", string.IsNullOrWhiteSpace(title) ? test.Name : title);
+        report = AdaptReportCase(await run!.OpenCaseAsync(GetType().Name, GetType().Namespace ?? "Atf.Tests", string.IsNullOrWhiteSpace(title) ? test.Name : title));
         try
         {
             engine = await OpenEngineAsync(Configuration); actions = new(engine, report, Configuration.Timeout);
@@ -42,7 +43,8 @@ public abstract class BaseUiTest
         }
         catch (Exception primary)
         {
-            try { await report.FailureAsync("Browser setup failed; test body was not executed", primary); await report.BeginCleanupAsync(Outcome.FAIL); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
+            try { await report.FailureAsync("Browser setup failed; test body was not executed", primary); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
+            try { await report.BeginCleanupAsync(Outcome.FAIL); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
             if (engine != null) try { await engine.DisposeAsync(); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
             try { await report.FinishAsync(Outcome.FAIL); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
             engine = null; actions = null; report = null; throw;
@@ -52,26 +54,50 @@ public abstract class BaseUiTest
     public async Task ReleaseBrowserAsync()
     {
         if (report == null) return;
+        var current = report;
         var native = TestContext.CurrentContext.Result;
         var body = native.Outcome.Status == TestStatus.Failed ? Outcome.FAIL : native.Outcome.Status == TestStatus.Skipped ? Outcome.SKIP : Outcome.PASS;
         Exception? secondary = null;
+        void Preserve(Exception next)
+        {
+            if (secondary == null) secondary = next;
+            else FailurePreservation.Suppress(secondary, next);
+        }
+        async Task Attempt(Func<Task> operation)
+        {
+            try { await operation(); }
+            catch (Exception next) { Preserve(next); }
+        }
         try
         {
-            if (body == Outcome.SKIP) await report.SkippedAsync(native.Message ?? "NUnit skipped the invocation");
+            if (body == Outcome.SKIP) await Attempt(() => current.SkippedAsync(native.Message ?? "NUnit skipped the invocation"));
             if (body == Outcome.FAIL)
             {
-                byte[]? image = null; try { if (engine != null) image = await engine.ScreenshotAsync(); } catch (Exception next) { secondary = next; }
-                await report.FailureAsync("Test failure diagnostic", new InvalidOperationException(native.Message + "\n" + native.StackTrace), image);
+                byte[]? image = null;
+                try { if (engine != null) image = await engine.ScreenshotAsync(); }
+                catch (Exception next) { Preserve(next); }
+                await Attempt(() => current.FailureAsync("Test failure diagnostic", new InvalidOperationException(native.Message + "\n" + native.StackTrace), image));
             }
-            await report.BeginCleanupAsync(body);
-            if (engine != null) try { await engine.DisposeAsync(); } catch (Exception next) { if (secondary == null) secondary = next; else FailurePreservation.Suppress(secondary, next); await report.FailureAsync("Browser cleanup failed", next); }
-            var outcome = await report.FinishAsync(secondary == null ? body : Outcome.FAIL);
-            if (outcome == Outcome.FAIL && body != Outcome.FAIL && secondary == null) secondary = new AssertionException("The report contains a rejected or missing auditable comparison");
+            await Attempt(() => current.BeginCleanupAsync(body));
+            if (engine != null)
+            {
+                try { await engine.DisposeAsync(); }
+                catch (Exception next)
+                {
+                    Preserve(next);
+                    await Attempt(() => current.FailureAsync("Browser cleanup failed", next));
+                }
+            }
+            await Attempt(async () =>
+            {
+                var outcome = await current.FinishAsync(secondary == null ? body : Outcome.FAIL);
+                if (outcome == Outcome.FAIL && body != Outcome.FAIL && secondary == null)
+                    throw new AssertionException("The report contains a rejected or missing auditable comparison");
+            });
         }
-        catch (Exception next) { if (secondary == null) secondary = next; else FailurePreservation.Suppress(secondary, next); }
         finally
         {
-            try { await report.DisposeAsync(); } catch (Exception next) { if (secondary == null) secondary = next; else FailurePreservation.Suppress(secondary, next); }
+            await Attempt(() => current.DisposeAsync().AsTask());
             report = null; engine = null; actions = null;
         }
         if (secondary != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(secondary).Throw();

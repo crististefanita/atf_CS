@@ -22,3 +22,5 @@ These bounded checks complement semantic and visual review; they are not complet
 | [Checks](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) | Native contracts owned by the module |
 | [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
+
+The documented visible test inventory is checked against source and script. Global name qualification and matching external project filenames must not bypass ownership. Every refusal includes a repair direction.

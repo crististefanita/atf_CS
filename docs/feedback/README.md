@@ -11,6 +11,11 @@ additional application E2E flows.
 | F-003 | Preserve native lifecycle failures, skip and cleanup | CLOSED | Actual nested NUnit XML and final real-provider runs |
 | F-004 | Keep English/Romanian documents structurally paired | CLOSED | Actual edition CLI, owner links, diagrams and technology claims |
 | F-005 | Absolute JVM classpath lost Unicode characters | CLOSED | Relative classpath and actual original-JAR startup from a relocated Unicode root |
+| F-006 | Report publication could skip browser release | IN PROGRESS | Native diagnostic/phase fault controls close the recording port exactly once |
+| F-007 | Provider final disposal could replace the first cause or skip an owner | IN PROGRESS | Ordered release helpers and SDK-interface negative controls preserve every cause |
+| F-008 | Blank root/JAVA_HOME overrides prevented portable discovery | IN PROGRESS | Whitespace root discovery and actual relocated-JAR startup through PATH |
+| F-009 | Global qualifiers and matching basenames could bypass ownership rules | IN PROGRESS | Roslyn normalization, canonical project paths, refusals and repaired examples |
+| F-010 | Strategy counts could drift from annotated checks and the runner script | IN PROGRESS | Visible inventory, source annotations and explicit UI admission agree |
 
 Source identity is retained in [conversion provenance](../../conversion-provenance.json).
 Finite native/browser results qualify their stated scope; historical producer

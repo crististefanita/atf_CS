@@ -42,3 +42,5 @@ $env:ATF_UI_DRIVER_BINARY='<matching-driver-path>'
 Leave binaries empty to use provider discovery. Playwright needs its matching
 installed Chromium or an explicitly selected desktop executable. Selenium needs a
 compatible browser/driver pair. [Testing](Testing.md) states the qualified matrix.
+
+ATF_PROJECT_ROOT is trimmed; a blank value enables discovery from the starting directory. Blank or whitespace-only JAVA_HOME selects java from PATH. The transport captures an absolute root before launch while retaining relative classpath arguments.

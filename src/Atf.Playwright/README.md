@@ -22,3 +22,5 @@ A wrong engine is rejected before SDK creation. Browser mechanics remain outside
 | [Checks](../../tests/Atf.Playwright.Checks/Atf.Playwright.Checks.csproj) | Native contracts owned by the module |
 | [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
+
+Context, browser and runtime release are attempted in order even when an earlier step fails. Runtime disposal cannot replace the first cause. SDK-interface controls check order and idempotence without allocating a browser.

@@ -36,3 +36,7 @@ Arrows show execution order. Invalid configuration and parallel overrides fail b
 The bridge is a separate Java build, not a .NET dependency cycle. It contains
 transport and consumer composition only. The original publication owns rendering,
 assets, redaction and artifact contracts. Java source never executes application UI.
+
+## Release independently of publication
+
+Each publication attempt is isolated. A failed diagnostic, phase transition or terminal publication cannot prevent browser release from being attempted. IReportCase defines the invocation publication boundary; its default implementation uses the same Java publication. NUnit preserves body failure and adds teardown issues.

@@ -6,7 +6,7 @@ Component recording ports are deterministic contract controls, not an emulated a
 
 ```mermaid
 flowchart LR
-    Source["Source and declared contracts"] --> Component["38 component / governance checks"]
+    Source["Source and declared contracts"] --> Component["44 component / governance checks"]
     Component --> Native["Native NUnit outcomes"]
     Native --> Shared["One retained catalog scenario"]
     Shared --> PW["Playwright execution"]
@@ -26,11 +26,12 @@ Arrows show admission and evidence flow. Component success is not remote applica
 
 | Lane | Selection | Proof |
 |---|---|---|
-| Core | 7 checks | Admission, root-relative paths, immutable evidence and primary causes |
+| Core | 9 checks | Admission, root-relative paths, immutable evidence and primary causes |
 | UI | 4 checks | One observation, failed mechanics, verdict ownership and provider selection |
-| Providers | 1 per engine | Neutral provider identity without allocation |
+| Playwright | 2 checks | Identity and complete release with original-cause preservation |
+| Selenium | 2 checks | Identity, driver/service release and no repeated disposal |
 | Reporting | 4 checks | Actual original JAR, sticky failures, terminal outcomes and action ownership |
-| NUnit | 6 checks | Actual nested runner outcomes, setup/cleanup/skip and parallel rejection |
+| NUnit | 8 checks | Actual nested runner outcomes, setup/cleanup/skip and parallel rejection |
 | Governance | 15 checks | Source/project ownership, provenance, documentation and negative controls |
 | Application | 1 existing method | Same four catalog expectations on either real provider |
 
@@ -63,3 +64,5 @@ no machine path is tracked. A finite passing matrix does not establish every pla
 See [reporting](Reporting.md), [configuration](Configuration.md) and
 [artifact retention](../artifacts/README.md). The [conversion map](Conversion.md)
 keeps source and target acceptance scopes explicit.
+
+The visible inventory is checked against source annotations and test.ps1 selection. The 44 default checks become 45 only when the existing UI method is selected. Native probes inject publication faults around the actual Java report and independently verify native failure and resource release.

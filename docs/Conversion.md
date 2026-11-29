@@ -24,8 +24,7 @@ exceptions. Async Task replaces synchronous provider calls.
 
 The transport is additional interoperability glue, not a new application flow.
 The nine declared properties use UTF-8 key=value syntax and environment overrides
-instead of JVM system properties. Each original module's component/governance test
-count is retained: 38 default checks plus the same existing UI method.
+instead of JVM system properties. The retained business scenario is unchanged; additional controls target conversion components only. Testing.md contains the current governed inventory.
 
 The publication JAR/POM remain exact. Only consumer adapters and DTOs are Java
 source in the bridge. Java performs no application browser work. No Atlas, API

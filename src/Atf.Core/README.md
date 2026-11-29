@@ -22,3 +22,5 @@ No browser SDK, reporting process or test runner belongs here.
 | [Checks](../../tests/Atf.Core.Checks/Atf.Core.Checks.csproj) | Native contracts owned by the module |
 | [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
+
+ReleaseAsync attempts every release action and preserves the first cause. SuppressReleaseAsync attaches release failures to an existing cause. The same contract covers asynchronous Playwright owners and the synchronous Selenium service.

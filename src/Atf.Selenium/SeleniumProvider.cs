@@ -8,7 +8,7 @@ namespace Atf.Selenium;
 public sealed class SeleniumProvider : IUiEngineProvider
 {
     public Engine Engine => Engine.Selenium;
-    public Task<IUiEngine> OpenAsync(RunConfiguration configuration)
+    public async Task<IUiEngine> OpenAsync(RunConfiguration configuration)
     {
         if (configuration.Engine != Engine) throw new ArgumentException("SeleniumProvider requires ui.engine=selenium");
         var options = new ChromeOptions(); if (configuration.Headless) options.AddArgument("--headless=new");
@@ -22,12 +22,18 @@ public sealed class SeleniumProvider : IUiEngineProvider
             driver.Manage().Window.Size = new(configuration.Width, configuration.Height);
             var outer = driver.Manage().Window.Size; var innerWidth = Convert.ToInt32(driver.ExecuteScript("return window.innerWidth")); var innerHeight = Convert.ToInt32(driver.ExecuteScript("return window.innerHeight"));
             driver.Manage().Window.Size = new(outer.Width + configuration.Width - innerWidth, outer.Height + configuration.Height - innerHeight);
-            return Task.FromResult<IUiEngine>(new SeleniumEngine(driver, service, configuration.Timeout));
+            return new SeleniumEngine(driver, service, configuration.Timeout);
         }
-        catch (Exception primary) { if (driver != null) try { driver.Quit(); } catch (Exception next) { FailurePreservation.Suppress(primary, next); } service.Dispose(); throw; }
+        catch (Exception primary)
+        {
+            await FailurePreservation.SuppressReleaseAsync(primary,
+                () => { driver?.Quit(); return ValueTask.CompletedTask; },
+                () => { service.Dispose(); return ValueTask.CompletedTask; });
+            throw;
+        }
     }
 }
-internal sealed class SeleniumEngine(ChromeDriver driver, ChromeDriverService service, TimeSpan timeout) : IUiEngine
+internal sealed class SeleniumEngine(IWebDriver driver, IDisposable service, TimeSpan timeout) : IUiEngine
 {
     private bool closed;
     private IWebElement Visible(string css, bool clickable = false)
@@ -36,12 +42,19 @@ internal sealed class SeleniumEngine(ChromeDriver driver, ChromeDriverService se
         wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException), typeof(NoSuchElementException));
         return wait.Until(d => { var item = d.FindElements(By.CssSelector(css)).FirstOrDefault(); return item?.Displayed == true && (!clickable || item.Enabled) ? item : null; })!;
     }
-    public string Description => "Chrome " + driver.Capabilities.GetCapability("browserVersion");
+    public string Description => "Chrome " + ((IHasCapabilities)driver).Capabilities.GetCapability("browserVersion");
     public Task NavigateAsync(Uri url) { driver.Navigate().GoToUrl(url); return Task.CompletedTask; }
     public Task ClickAsync(string css) { Visible(css, true).Click(); return Task.CompletedTask; }
     public Task FillAsync(string css, string value) { var item = Visible(css); item.Clear(); item.SendKeys(value); return Task.CompletedTask; }
     public Task<string> TextAsync(string css) => Task.FromResult(Visible(css).Text.Trim());
     public Task<Uri> CurrentUrlAsync() => Task.FromResult(new Uri(driver.Url));
-    public Task<byte[]> ScreenshotAsync() => Task.FromResult(driver.GetScreenshot().AsByteArray);
-    public ValueTask DisposeAsync() { if (closed) return ValueTask.CompletedTask; closed = true; try { driver.Quit(); } finally { driver.Dispose(); service.Dispose(); } return ValueTask.CompletedTask; }
+    public Task<byte[]> ScreenshotAsync() => Task.FromResult(((ITakesScreenshot)driver).GetScreenshot().AsByteArray);
+    public async ValueTask DisposeAsync()
+    {
+        if (closed) return;
+        closed = true;
+        await FailurePreservation.ReleaseAsync(
+            () => { driver.Quit(); return ValueTask.CompletedTask; },
+            () => { service.Dispose(); return ValueTask.CompletedTask; });
+    }
 }
