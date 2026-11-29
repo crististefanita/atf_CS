@@ -12,3 +12,5 @@ un director unic; o rulare ulterioară nu suprascrie rezultatele native original
 [Catalogul rapoartelor](reports/README.md), [strategia de testare](../docs/Testing.md)
 și [semantica raportării](../docs/Reporting.md) explică responsabilitățile. Existența
 unui HTML nu implică acceptanță; rezultatele native și inspecția artefactului trebuie să concorde.
+
+Directorul reports/accepted este versionat: păstrează doar selecția acceptată pentru fiecare motor și dovezile aferente. Directoarele runs, test-results și reports/current rămân ieșiri regenerabile. Capturile acceptate anterioare rămân recuperabile în istoricul Git.

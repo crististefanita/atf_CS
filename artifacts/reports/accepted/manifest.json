@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "scope": "Accepted immutable UI snapshots at the recorded tested revisions; component qualification is retained separately",
+  "reportingCoordinate": "atf.api:atf-reporting:1.0.0-j26",
+  "reportingJarSha256": "a76969fc211fbb9e33d9ccd1547878105f09265668302bf677ed0288bfc1f6bb",
+  "reports": [
+    {
+      "engine": "playwright",
+      "sourceRevision": "b294a35104d6e3a68b5480f1e202bfdc517a157b",
+      "html": "playwright/index.html",
+      "htmlSha256": "f468d3412b5bf1952baf93879f7d5d49edf708e7eb1965304d33b02e0a7bf24f",
+      "native": "playwright/native-results.trx",
+      "nativeSha256": "cb040e464ae8c35634cfb6c26faa73840399e4ce15791975edf3368616f4a833",
+      "render": "playwright/render-acceptance.json",
+      "renderSha256": "02f26fe9e2068b598d073f765b63cfda8eb6641bfd4bb2b812465b1b8d975e4a",
+      "businessScenarios": 1,
+      "businessComparisons": 4
+    },
+    {
+      "engine": "selenium",
+      "sourceRevision": "b294a35104d6e3a68b5480f1e202bfdc517a157b",
+      "html": "selenium/index.html",
+      "htmlSha256": "e5f10c005467f4adfbf650b5f66c8146cf06ed290626f53498013eca50779111",
+      "native": "selenium/native-results.trx",
+      "nativeSha256": "a223f9c254d4bf50b2e267d83257d05d8550f9b88c5d64f71eb3d7037d1a00e3",
+      "render": "selenium/render-acceptance.json",
+      "renderSha256": "377b27bb5d82ac2f1610633c174075a7960b5fac68d7de9c9b163080785a5779",
+      "businessScenarios": 1,
+      "businessComparisons": 4
+    }
+  ]
+}

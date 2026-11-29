@@ -22,3 +22,5 @@ Proiectul depinde doar de Core. Publicația deține CSS și interacțiunea; nu e
 | [Verificări](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) | Contracte native deținute de modul |
 | [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
 | [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |
+
+O sesiune cu EOF, răspuns corupt sau cerere trimisă și anulată nu este reutilizată. Respingerea corelată a unei operații permite în continuare cereri valide. Oprirea și accesul la canal au un singur responsabil; testele de componentă verifică și eliberarea concurentă.

@@ -51,3 +51,11 @@ respinge invocarea nativă. Pașii UI nu inventează dovezi HTTP.
 Argumentele classpath-ului JVM sunt relative la directorul de lucru capturat. Căile complete și valorile Unicode circulă prin JSON UTF-8; controlul de componentă pornește publicația dintr-o rădăcină relocată cu Unicode.
 
 IReportCase este granița de publicare consumată de adaptorul NUnit. Eșecul acesteia este păstrat fără să împiedice eliberarea browserului. Controalele de componentă decorează raportarea Java reală pentru a refuza un diagnostic sau începutul fazei de eliberare; nu introduc un renderer alternativ.
+
+## Integritatea sesiunii între procese
+
+Bugetul implicit de 120 de secunde începe înaintea așteptării pentru canal și acoperă admiterea și I/O. Anularea înaintea trimiterii nu consumă un mesaj. Anularea după trimitere, EOF sau o confirmare incorectă marchează sesiunea ca eșuată; o invocare ulterioară primește cauza inițială și necesită o rulare nouă. O respingere corelată a unei operații rămâne recuperabilă.
+
+Închiderea blochează cererile noi și anulează I/O în curs. Apelurile concurente așteaptă aceeași eliberare. Procesul propriu are 15 secunde pentru oprire, apoi maximum 5 secunde pentru confirmarea opririi forțate. Aceste bugete vizează admiterea și I/O, nu timpul CPU al serializării.
+
+[Contractul ReadLineAsync](https://learn.microsoft.com/en-us/dotnet/api/system.io.streamreader.readlineasync?view=net-10.0) permite pierderea datelor parțiale la anulare; canalul nu este reutilizat după o cerere trimisă și întreruptă. [Oprirea procesului](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.kill?view=net-10.0) este confirmată explicit, deoarece Kill este asincron.

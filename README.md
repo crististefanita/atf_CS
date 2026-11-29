@@ -84,3 +84,7 @@ Citește [arhitectura](docs/Architecture.md), [configurația](docs/Configuration
 ## Responsabilități la eșec
 
 Publicarea dovezilor și eliberarea browserului au responsabilități distincte. O eroare a raportării nu poate împiedica încercarea de cleanup. [Comparația Java/.NET](docs/Comparison.md) explică echivalența și limitele platformei.
+
+## Rapoarte Extent acceptate
+
+Deschide capturile calificate și versionate: [Playwright](artifacts/reports/accepted/playwright/index.html) și [Selenium](artifacts/reports/accepted/selenium/index.html). Fiecare reprezintă revizia testată din manifest, cu dovezi native și de randare alăturate. [Catalogul](artifacts/reports/README.md) explică selecția și actualizarea.

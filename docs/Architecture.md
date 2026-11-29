@@ -40,3 +40,5 @@ randarea, resursele, redactarea și contractele artefactelor. Codul Java nu exec
 ## Eliberarea independentă de publicare
 
 Fiecare încercare de publicare este izolată. Un diagnostic, o fază sau un rezultat de raportare eșuat nu poate împiedica încercarea de eliberare a browserului. IReportCase delimitează publicarea invocării; implementarea implicită folosește aceeași publicație Java. NUnit păstrează eșecul corpului și adaugă problemele din teardown.
+
+Transportul este serializat atât pentru cereri, cât și pentru eliberare. O confirmare coruptă nu devine o nouă observație business; sesiunea păstrează prima eroare terminală. Respingerea unei operații cu identificator corect nu este confundată cu pierderea canalului.
