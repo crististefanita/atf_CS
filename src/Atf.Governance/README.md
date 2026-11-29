@@ -32,13 +32,13 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 
 ```mermaid
 flowchart LR
-    Source["Live source + documents"] --> Rules["Owned governance rules"] --> Findings["Actionable repair hints"] --> Repair["Rejected and repaired controls"]
+    Source["Source + documents"] -->|inspect| Rules["Owned rules"] -->|explain| Findings["Repair hints"] -->|retest| Repair["Restored contract"]
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legend — relationships and limits</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Rules turn source evidence into owned findings and repair directions. Rechecking a restored contract removes the finding; passing a static check does not prove every semantic or visual property.
 
 </details>
 

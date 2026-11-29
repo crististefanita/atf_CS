@@ -1,46 +1,54 @@
 # Offline report component acceptance
 
-This tool renders the existing catalog report; it never executes application UI.
-It uses the selected Playwright .NET SDK with a real desktop Chromium process.
-Its results remain separate from the native NUnit test inventory.
+## At a glance
+
+Inspect saved Extent HTML using the selected Playwright .NET SDK and a real desktop
+Chromium process. This tool audits the artifact, without executing application UI.
+
+## What does the auditor inspect?
 
 ```mermaid
 flowchart LR
-    HTML["Saved Extent report"] --> Browser["Real local browser"]
-    Browser --> Ownership["Phases · actions · comparisons"]
-    Ownership --> Geometry["1440 / 1100 px geometry"]
-    Geometry --> Receipt["Receipt + checkpoint images"]
+    HTML["Saved Extent HTML"] -->|opens offline| Browser["Desktop Chromium"] -->|inspects| Audit["Meaning + geometry"] -->|records| Receipt["Receipt + views"]
 ```
 
 <details>
-<summary>Legend — independent artifact evidence</summary>
+<summary>Legend — independent artifact proof</summary>
 
-Arrows show inspection flow. Native execution supplies the business verdict; this tool checks whether the saved report exposes the same evidence in a readable, interactive form. HTTP requests are blocked and reject acceptance.
+The browser opens saved HTML and blocks external requests. The auditor checks the retained source-authored evidence, disclosures and geometry, then records actual views. Its receipt is separate from the native application result and NUnit inventory.
 
 </details>
 
-| Contract | Required evidence | Repair direction |
+| Contract | Required observation | Repair direction |
 |---|---|---|
-| Ownership | Three mechanics, two action groups, four comparisons, ordered phases | Restore source-authored evidence |
-| Interaction | Actions start collapsed and reopen correctly | Restore the original runtime |
-| Geometry | Visible navigator; no table overflow or clipped cells | Correct the owned compact profile |
-| Portability | Explicit file arguments and relative project commands | Use unique evidence directories |
-| Publication | Full inline PNGs, no page errors or external requests | Restore the original JAR and complete artifact |
+| Ownership | Three mechanics, two groups, four comparisons and ordered phases | Restore source-authored evidence |
+| Interaction | Actions initially collapsed and reopen correctly | Restore original disclosure behavior |
+| Geometry | Visible navigator, no table overflow or clipped cells | Correct the owned compact profile |
+| Portability | Explicit inputs and an empty output directory | Use project-relative commands and unique result paths |
+| Publication | Inline PNGs; no page errors or external requests | Restore the complete original artifact |
+
+The tool consumes [pure semantic rules](../../src/Atf.Governance/ReportEvidenceRules.cs)
+for the existing catalog route, selected identity and ordered actions. Four green
+badges do not replace the actual expected/observed values.
 
 <details>
-<summary>Run after the locked project build</summary>
+<summary>Run after a locked build, with an installed browser</summary>
 
 ```powershell
 dotnet run --project tests/Report.RenderChecks --no-build -c Release -- artifacts/reports/accepted/playwright/extent-report.html artifacts/test-results/render-playwright
 dotnet run --project tests/Report.RenderChecks --no-build -c Release -- artifacts/reports/accepted/selenium/extent-report.html artifacts/test-results/render-selenium
 ```
 
+Set ATF_UI_BROWSER_BINARY to a local installed browser, or install Chromium for
+the selected SDK. Every output directory must be empty before invocation.
+
 </details>
 
-Configure an installed browser with ATF_UI_BROWSER_BINARY, or install Chromium
-for the selected SDK. Each output directory must be empty. A nonzero exit and
-repair hint reject acceptance; acceptance.json and actual checkpoint views retain
-the observed result. See [testing strategy](../../docs/Testing.md) and
-[reporting ownership](../../docs/Reporting.md).
+## Interpret the result
 
-The tool consumes pure REPORT-EVIDENCE rules from the governance module. They check the existing catalog contract, including actual route and identity, rather than treating four green badges as sufficient proof. Overview capture returns to the top before saving; table counts are observed from the rendered DOM.
+- A nonzero exit and repair hint reject artifact acceptance.
+- acceptance.json records observed evidence and actual rendered checkpoint views.
+- An accepted artifact does not create a new application run or expand business coverage.
+
+See [testing](../../docs/Testing.md) and [reporting](../../docs/Reporting.md) for the
+separate execution, observation and publication owners.

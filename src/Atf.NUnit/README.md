@@ -34,13 +34,16 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 
 ```mermaid
 flowchart LR
-    Setup["Acquire invocation"] --> Body["Native NUnit body"] --> Cleanup["Release browser"] --> Verdict["Reconcile evidence verdict"]
+    Setup["Setup"] -->|admits| Body["Test body"]
+    Setup -->|on failure| Cleanup["Cleanup"]
+    Body -->|always| Cleanup
+    Cleanup -->|reconciles| Verdict["Native verdict"]
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legend — relationships and limits</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Only successful setup admits the body. Both normal execution and setup failure attempt cleanup; native outcome and report acceptance remain separate authorities.
 
 </details>
 

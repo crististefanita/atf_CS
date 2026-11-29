@@ -1,45 +1,57 @@
 # Architecture and ownership
 
-Core contains immutable values. UI defines the engine contract; each provider owns
-its browser SDK. Application pages import only neutral UI. NUnit composes an
-invocation, while Reporting transports evidence to the original Java publication.
+One NUnit invocation connects neutral application pages, a selected browser provider
+and auditable evidence. Modules keep mechanics, business verdicts and HTML publication
+under separate owners.
+
+## When can the test body run?
 
 ```mermaid
 flowchart LR
-    Config["Validate captured settings"] --> Report["Start Java evidence session"]
-    Report --> Browser["Acquire selected browser"]
-    Browser --> Body["Run shared NUnit body"]
-    Body --> Cleanup["Release invocation resources"]
-    Cleanup --> Verdict["Reconcile native + evidence outcome"]
-    Verdict --> Inspect["Close and inspect original HTML"]
+    Setup["Setup"] -->|admits| Body["Business body"]
+    Setup -->|on failure| Release["Release resources"]
+    Body -->|always| Release
+    Release -->|reconciles| Outcome["Native + report"]
 ```
 
 <details>
-<summary>Legend — lifecycle, not build dependencies</summary>
+<summary>Legend — admission and release</summary>
 
-Arrows show execution order. Invalid configuration and parallel overrides fail before resource allocation. Setup failure prevents the body; cleanup still releases acquired resources. Report closure inspects a caller-authored inventory.
+Successful setup admits the body. Setup failure follows the release path directly; completed or failed bodies also reach release. Reporting failures cannot prevent browser release from being attempted.
 
 </details>
 
-## Dependency direction
+## Who owns each boundary?
 
-| Owner | Production dependencies | Boundary |
+| Owner | Production dependencies | Responsibility |
 |---|---|---|
-| Core | .NET base library | No browser or test runner |
-| UI | Core | Neutral asynchronous mechanics |
-| Playwright / Selenium | Core, UI and owned SDK | Browser implementations |
-| Reporting | Core | Process boundary; no UI or NUnit dependency |
-| NUnit | Core, UI, Reporting and NUnit | Invocation lifecycle |
-| Tests | UI | Pages; runner/providers belong in checks |
-| Governance | Core and Roslyn | Source and document inspection |
+| [Core](../src/Atf.Core/README.md) | .NET base library | Immutable settings, comparisons and original causes |
+| [UI](../src/Atf.UI/README.md) | Core | Neutral operations and independent comparisons |
+| [Playwright](../src/Atf.Playwright/README.md) / [Selenium](../src/Atf.Selenium/README.md) | Core, UI, owned SDK | Browser acquisition, observation and release |
+| [Reporting](../src/Atf.Reporting/README.md) | Core | Typed evidence and owned process transport |
+| [NUnit](../src/Atf.NUnit/README.md) | Core, UI, Reporting, NUnit | Setup, native outcome and cleanup |
+| [Tests](../src/Atf.Tests/README.md) | UI | Application pages; composition stays in checks |
+| [Governance](../src/Atf.Governance/README.md) | Core, Roslyn | Source, document and evidence contracts |
 
-The bridge is a separate Java build, not a .NET dependency cycle. It contains
-transport and consumer composition only. The original publication owns rendering,
-assets, redaction and artifact contracts. An explicit consumer CSS profile adjusts
-compact geometry without rewriting published evidence. Java source never executes application UI.
+## Failure and publication
 
-## Release independently of publication
+- Invalid settings and parallel overrides fail before resource allocation.
+- Setup failure prevents the business body and attempts release of acquired resources.
+- Body failure stays primary; cleanup and reporting issues remain separately observable.
+- A report rejection can fail native success; completed mechanics cannot create business PASS.
 
-Each publication attempt is isolated. A failed diagnostic, phase transition or terminal publication cannot prevent browser release from being attempted. IReportCase defines the invocation publication boundary; its default implementation uses the same Java publication. NUnit preserves body failure and adds teardown issues.
+The [lifecycle adapter](../src/Atf.NUnit/BaseUiTest.cs) owns orchestration.
+[Reporting](Reporting.md) explains the separate evidence and transport contracts;
+[testing](Testing.md) identifies the checks that exercise these boundaries.
 
-The transport serializes both requests and release. A corrupt acknowledgement cannot become a new business observation; the session retains its first terminal error. An operation refusal with the correct owner ID is distinct from losing the channel.
+<details>
+<summary>Java composition and publication boundary</summary>
+
+The [bridge](../bridge/README.md) is a separate Java build. It transports and composes
+caller evidence; it does not execute application UI. The original publication owns
+rendering, assets, redaction and artifact inspection.
+
+One consumer CSS profile changes compact geometry. Original bytes remain recoverable;
+native execution and offline rendering have separate evidence receipts.
+
+</details>

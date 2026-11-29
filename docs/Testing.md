@@ -1,53 +1,62 @@
 # Test strategy and acceptance boundaries
 
-The default lane protects reusable contracts without contacting the application.
-The explicit UI lane adds the same retained catalog method through either engine.
-Component recording ports are deterministic contract controls, not an emulated application.
+Choose the evidence needed for the change. The default component lane stays separate
+from the opt-in application lane; an offline render audit examines a saved artifact.
+
+## Which lane proves what?
 
 ```mermaid
 flowchart LR
-    Source["Source and declared contracts"] --> Component["58 component / governance checks"]
-    Component --> Native["Native NUnit outcomes"]
-    Native --> Shared["One retained catalog scenario"]
-    Shared --> PW["Playwright execution"]
-    Shared --> SE["Selenium execution"]
-    PW --> Evidence["Original Extent + full PNGs"]
-    SE --> Evidence
-    Evidence --> Render["Offline HTML audit · 1440 / 1100"]
+    Run["Explicit selection"] -->|default| Components["Component checks"]
+    Run -->|UI opt-in| UI["Retained UI case"]
+    Components -->|record| Native["Native outcomes"]
+    UI -->|records| Native
+    UI -->|publishes| HTML["Extent HTML"]
+    HTML -->|inspect offline| Render["Render receipt"]
 ```
 
 <details>
-<summary>Legend — separate proof layers</summary>
+<summary>Legend — selection, not an automatic pipeline</summary>
 
-Arrows show admission and evidence flow. Component success is not remote application acceptance. Each real engine run owns native XML and a separately inspected Extent report.
+Default selection runs component and governance checks. UI is a separate explicit opt-in using the same retained method through Playwright or Selenium. Native XML establishes execution outcomes; Extent and its offline receipt add independently checked evidence.
 
 </details>
 
-## What each lane proves
-
 | Lane | Selection | Proof |
 |---|---|---|
-| Core | 11 checks | Admission, root-relative paths, immutable evidence and primary causes |
-| UI | 5 checks | One observation, failed mechanics, verdict ownership and provider selection |
-| Playwright | 2 checks | Identity and complete release with original-cause preservation |
-| Selenium | 2 checks | Identity, driver/service release and no repeated disposal |
-| Reporting | 11 checks | Actual original JAR, sticky failures, terminal outcomes and action ownership |
-| NUnit | 8 checks | Actual nested runner outcomes, setup/cleanup/skip and parallel rejection |
-| Governance | 19 checks | Source/project ownership, provenance, documentation and negative controls |
-| Application | 1 existing method | Same four catalog expectations on either real provider |
+| Core | 11 checks | Admission, root-relative paths and preserved failures |
+| UI | 5 checks | Single observation and independent comparisons |
+| Playwright | 2 checks | Identity and ordered release without browser allocation |
+| Selenium | 2 checks | Driver/service release without duplicate disposal |
+| Reporting | 11 checks | Original JAR, protocol integrity and terminal evidence |
+| NUnit | 8 checks | Native setup, cleanup, skip and sequential admission |
+| Governance | 22 checks | Source, documents, negative controls and repair hints |
+| Application | 1 existing method | Same four catalog comparisons through either real provider |
 
-NUnit component probes deliberately execute inner success, skip and failure cases.
-Their native XML is inspected by passing outer tests. Expected inner failures must
-never be confused with a failing outer acceptance suite.
+The governed default selection is 61 checks. Explicit UI admission adds the retained
+method, making 62 for that engine; it does not add another business scenario.
 
-## Reproduce the acceptance
+## Keep proof levels distinct
 
-Use .NET SDK from global.json, Java 21 and Maven on PATH. NuGet lock files and the
-original JAR/POM are committed. Build before testing; generated output stays under
-ignored artifacts or build folders. Tests require no credentials.
+- Component checks protect module contracts; they do not prove the remote application.
+- Nested NUnit probes intentionally produce failure/skip XML; passing outer checks inspect it.
+- Local process probes test protocol faults and shutdown, without executing an application.
+- Native UI outcomes and four observed comparisons qualify the retained application selection.
+- Offline inspection checks report meaning, interaction and geometry at 1440/1100 px.
+
+Counts follow source annotations and the explicit [runner selection](../test.ps1).
+[Governance](Governance.md) rejects drift; [reporting](Reporting.md) explains why a
+green badge or a completed click alone cannot prove acceptance.
 
 <details>
-<summary>Default and explicit real-browser lanes</summary>
+<summary>Build prerequisites and reproducible lane commands</summary>
+
+Use the SDK from global.json, Java 21 and Maven on PATH. Restore in locked mode;
+the original JAR/POM and NuGet lock files are versioned.
+
+The concurrent run-close control has a 150-second outer guard covering publication
+and process release. It asserts shared-task identity before waiting; the 15-second
+graceful process budget is not the complete run-close budget.
 
 ```powershell
 ./build.ps1 -Locked
@@ -56,18 +65,21 @@ ignored artifacts or build folders. Tests require no credentials.
 ./test.ps1 -Engine selenium -IncludeUi
 ```
 
+The explicit UI commands need the locally installed, configured browser and driver.
+See [configuration](Configuration.md); tracked files contain no workstation paths.
+
 </details>
 
-The qualification matrix is Windows, .NET 10, Java 21 and the locally selected
-Chrome/ChromeDriver pair. Configure installed binaries through environment overrides;
-no machine path is tracked. A finite passing matrix does not establish every platform.
+## Accept and retain only the executed scope
 
-See [reporting](Reporting.md), [configuration](Configuration.md) and
-[artifact retention](../artifacts/README.md). The [conversion map](Conversion.md)
-keeps source and target acceptance scopes explicit.
+| Evidence | Required interpretation | Owner |
+|---|---|---|
+| Module TRX | Exact selected total, no unexpected fail or skip | Native runner |
+| Inner probe XML | Expected fault observed by a passing outer check | Module component check |
+| Application result | Same named method and observed values | Native UI run |
+| Render receipt | Saved HTML, interactions, comparisons and geometry | [Offline auditor](../tests/Report.RenderChecks/README.md) |
+| Accepted snapshot | Exact bytes and tested revision | [Report catalog](../artifacts/reports/README.md) |
 
-The visible inventory is checked against source annotations and test.ps1 selection. The 58 default checks become 59 only when the existing UI method is selected. Native probes inject publication faults around the actual Java report and independently verify native failure and resource release.
-
-Transport.Probes processes exercise local pipes and failure control only: wrong IDs, invalid JSON, EOF, cancellation, queue admission and shutdown. They execute no application and render no reports. Existing reporting controls separately start the actual original Java JAR.
-
-The separate [Report.RenderChecks component tool](../tests/Report.RenderChecks/README.md) renders saved HTML only; its acceptance is recorded separately from native NUnit totals.
+Retained qualification covers Windows, .NET 10, Java 21 and selected desktop browsers.
+Other platforms and long-run timing need separate evidence. [Artifact retention](../artifacts/README.md)
+and the [conversion map](Conversion.md) keep historical producer proof distinct from a new run.

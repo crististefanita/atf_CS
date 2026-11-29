@@ -1,78 +1,76 @@
 # Documentation best practices
 
-An owner README is a map of a usable contract. Explain its purpose, responsibility,
-boundary and verification before sending the reader to implementation details.
+An owner document explains a usable contract: purpose, responsibility, boundaries and
+verification. Keep orientation visible, and link to one maintained owner for deeper detail.
 
-## First-screen contract
+## Compose the first screen
 
-The root and eight production-module READMEs share this order:
+- Each owner README starts with one title and visible At a glance orientation.
+- Root and production modules add concise Owns, Boundary and Verification facts.
+- Their technology inventory stays in one closed disclosure before the next section.
+- Explain relationships with useful diagrams; follow each immediately with its own closed legend.
+- Keep acceptance criteria visible; collapse commands, version inventories and operational rationale.
 
-1. One title, then visible **At a glance** orientation.
-2. A short purpose and three concise facts: **Owns**, **Boundary**, **Verification**.
-3. One closed **Technology stack — runtime, reporting and verification** disclosure.
-4. A useful horizontal flow, its adjacent legend and routes to deeper owners.
+Stable at-a-glance and technology-stack anchors match between editions.
+The [root README](../README.md) and [Core README](../src/Atf.Core/README.md) are live examples.
 
-Keep the verification criterion visible. Link to the module's actual checks project;
-the root links to the testing strategy. Commands, version tables and exceptions are
-secondary information and stay collapsed. Stable `at-a-glance` and `technology-stack`
-anchors have the same spelling in both editions.
-
-## Claims follow their owners
+## How does a claim stay trustworthy?
 
 ```mermaid
 flowchart LR
-    Source["Live source + declarations"] --> Claim["Scoped README claim"] --> Guard["Negative + repaired controls"] --> Review["Semantic and visual review"]
+    Source["Source + declarations"] -->|supports| Claim["Scoped claim"] -->|protects| Guard["Negative + repair"] -->|calibrates| Review["Reader review"]
 ```
 
 <details>
-<summary>Legend — facts, checks and review</summary>
+<summary>Legend — factual source and bounded verification</summary>
 
-Arrows show the review sequence. Source establishes dependencies and behavior;
-governance rejects bounded drift. Human review checks whether the account is useful,
-truthful and easy to scan. A passing source check does not prove visual quality.
+Source establishes dependencies and behavior; the document states the owned claim. Negative and repaired controls protect its verifiable form. Reader review checks meaning and rendered usability, which a source gate cannot prove completely.
 
 </details>
 
-| Claim | Source of truth | Protection |
+| Claim | Source of truth | Verification |
 |---|---|---|
-| Compiler selection | SDK file | Exact selected version and declaration link |
+| SDK and packages | SDK file, central versions, explicit overrides | Exact selected version and declaration |
 | Module dependencies | Production and checks projects | Runtime versus verification scope |
-| Package selections | Central NuGet model or explicit project override | Exact selection, missing/duplicate/extra rows |
-| Reporting ownership | Original publication POM and bridge | Java reporting separated from .NET transport |
-| Acceptance boundary | Owned checks and testing strategy | Visible verification route; semantic review |
+| Reporting ownership | Original publication POM and bridge | Original rendering separated from .NET transport |
+| Business acceptance | Owned checks and observed values | Explicit proof boundary and native outcome |
 
-The root stack highlights the main technologies. Each module inventories its direct
-production references, verification packages and additional checks-project owners.
-It omits its own checks-to-module reference. Reporting additionally names its original
-Java publication. `source` means a local project reference, not a package version.
-Scopes `build`, `runtime`, `verification`, `reporting` and `documentation` are stable
-technical keys; a shared dependency can have `runtime / verification` scope.
+Module inventories include direct production references, verification packages and
+additional checks-project owners. They omit the checks-to-own-module edge; Reporting
+also names its Java publication.
 
-## Readable shape
+- source denotes a local project reference, without pretending it has a package version.
+- build, runtime, verification, reporting and documentation are stable technical scope keys.
+- A dependency used in production and checks has runtime / verification scope.
 
-- Use bullets for decisions, short tables for comparisons and diagrams for relationships.
-- Give each diagram a clear question and an adjacent legend explaining arrows and limits.
-- Keep purpose and acceptance outside disclosures; collapse operations and deeper detail.
-- Use semantic Markdown, relative owner links and descriptive disclosure summaries.
-- Keep the technology table to four columns: technology, selection, purpose and declaration.
-- Limit each orientation bullet to 240 characters and each inventory cell to 160,
-  including markup. Move deeper explanation to its owner instead of widening the table.
-- Translate narrative and labels into Romanian; preserve paths, code blocks and technical keys.
+## Keep visual detail proportional
 
-The character bounds are conservative source checks. They cannot measure rendered
-column widths, natural-language truth or every MSBuild evaluation. Review both editions
-for clarity and rendered wrapping when changing layout; do not claim browser acceptance
-from a Markdown or governance result.
+| Area | Source guard | Reader review |
+|---|---|---|
+| Prose | At most 3 sentences / 500 characters; no 3 consecutive dense paragraphs | Is the decision easier as bullets or a table? |
+| Flowchart | 3–8 concepts; labels at most 24 characters, 18 in root README | One question, readable at a glance |
+| Relationships | Named arrow labels at most 16 characters | Verb matches the real dependency or flow |
+| Legend | Immediately adjacent, closed by default | Explain arrows, owners and proof limits |
+| Tables | 2–4 columns; cells at most 240 characters | Balanced useful widths and natural wrapping |
+| Owner inventory | Bullets at most 240; cells at most 160 characters | Keep versions secondary and purpose visible |
 
-## Constructive governance
+Use semantic Markdown rather than local fonts or presentation HTML. Source character
+bounds are conservative checks, including markup for inventory cells; they do not
+measure rendered column widths or every Mermaid/MSBuild construct.
 
-[README rules](../src/Atf.Governance/ReadmeRules.cs) protect section order, visible
-facts, stable anchors, one closed inventory, language and compact table shape.
-[Technology rules](../src/Atf.Governance/TechnologyRules.cs) derive selections from
-physical declarations. [Negative and repaired controls](../tests/Atf.Governance.Checks/ReadmeRulesTests.cs)
-cover both languages, hidden/fenced examples and independently changed contracts.
+## Preserve equivalent English and Romanian editions
 
-Fix the owned document or declaration named by the finding. Its hint describes the
-required shape or source. Reconcile the gap in [feedback](feedback/README.md), rerun
-the checks and the [paired-edition audit](Governance.md), then close the criterion.
-The [root README](../README.md) and [Core README](../src/Atf.Core/README.md) are live examples.
+- Translate narrative, headings and disclosure summaries.
+- Preserve paths, code blocks, diagrams, technical keys and link targets.
+- Preserve heading hierarchy and disclosure structure, including tilde and variable-length fences.
+- Review complete meaning in both editions; structural parity does not prove every translated word.
+
+## Repair constructively
+
+[README rules](../src/Atf.Governance/ReadmeRules.cs), [Markdown rules](../src/Atf.Governance/DocumentationRules.cs)
+and [negative/repaired controls](../tests/Atf.Governance.Checks/DocumentationLayoutTests.cs)
+name the bounded contract, source position and repair direction.
+
+Fix the owned document first, reconcile [feedback](feedback/README.md), rerun checks
+and the [paired-edition audit](Governance.md). Close a criterion only after its intended
+negative control and repaired document have both been observed.

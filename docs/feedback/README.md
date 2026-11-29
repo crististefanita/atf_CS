@@ -1,8 +1,14 @@
 # Conversion feedback and acceptance
 
-Work is accepted through concrete evidence, not optimistic status. This ledger
-contains conversion responsibilities and component quality; it does not propose
-additional application E2E flows.
+## At a glance
+
+All recorded criteria have been accepted through owner evidence. Stable rules are promoted to their maintained documentation and checks.
+
+- A new gap needs an owner, impact, repair and observable acceptance.
+- Accepted criteria stay collapsed; dated execution evidence belongs in the qualification dossier.
+
+<details>
+<summary>Accepted conversion criteria</summary>
 
 | ID | Finding and repair | Status | Acceptance |
 |---|---|---|---|
@@ -30,7 +36,12 @@ additional application E2E flows.
 | F-022 | Green badges and nonblank cells were insufficient semantic proof | CLOSED | Independent value/order rules, eight corruptions, actual rendered contradiction control |
 | F-023 | Root and module orientation lacked a shared readable contract | CLOSED | Nine owner READMEs; native negative/repaired fixtures in both languages; actual CLI rejects missing orientation and an untranslated disclosure |
 | F-024 | Module technology claims did not distinguish runtime from verification | CLOSED | Physical dependency/version mutation controls; actual CLI rejects wrong module scope with a repair hint; repaired tree and all paired documents pass |
+| F-025 | Wrapped dense prose and borrowed legends bypassed readable shape | CLOSED | Whole paragraphs, compact named relationships, immediate legends and repaired controls |
+| F-026 | Testing diagram implied automatic UI; protocol limit used wrong units | CLOSED | Distinct selections and source-correlated admission, lifecycle and UTF-16 unit claims |
+| F-027 | Auxiliary guides and edition structure lacked consistent protection | CLOSED | All documents paired; README orientation, alternate fences and hierarchy protected; rendered review |
+| F-028 | Technology detection misclassified legitimate report catalogues | CLOSED | Inventory-shaped duplicates remain rejected; three/four-column report catalogues pass independently |
+| F-029 | Concurrent run-close control used the process-only 15-second budget | CLOSED | Shared-task identity asserted before waiting; bounded 150-second guard covers publication plus release; retain native red and rerun |
 
-Source identity is retained in [conversion provenance](../../conversion-provenance.json).
-Finite native/browser results qualify their stated scope; historical producer
-counts remain provenance rather than new acceptance.
+</details>
+
+Rules live in the [documentation standard](../Documentation.md) and [governance](../Governance.md). Source identity remains in [conversion provenance](../../conversion-provenance.json).

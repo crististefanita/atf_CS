@@ -30,13 +30,13 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 
 ```mermaid
 flowchart LR
-    Input["Declared settings"] --> Admission["Validate all boundaries"] --> Snapshot["Immutable configuration"]
+    Input["Declared settings"] -->|validates| Admission["Admission"] -->|captures| Snapshot["Immutable values"]
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legend — relationships and limits</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Admission validates caller settings before creating immutable values. Resource allocation stays with consumers; Core preserves comparisons and primary causes.
 
 </details>
 
@@ -47,10 +47,10 @@ Arrows show this module’s responsibility and observation order. They do not in
 | [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
 
-ReleaseAsync attempts every release action and preserves the first cause. SuppressReleaseAsync attaches release failures to an existing cause. The same contract covers asynchronous Playwright owners and the synchronous Selenium service.
+## Failure preservation and evidence admission
 
-Null comparison rows are rejected when the audit event is constructed, before publication. This matches immutable-list admission in the Java implementation.
-
-ACTION cannot carry a failure. FAILURE requires its original cause and cannot contain comparison rows. Both runtime boundaries enforce the same admission contract.
+- ReleaseAsync attempts every release and keeps the first cause; SuppressReleaseAsync attaches later failures to an existing cause.
+- Null comparison rows are rejected before publication, when the audit event is constructed.
+- ACTION carries no exception; FAILURE requires the original cause and contains no business comparison rows.
 
 See the [documentation standard](../../docs/Documentation.md).

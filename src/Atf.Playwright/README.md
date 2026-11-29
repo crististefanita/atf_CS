@@ -33,13 +33,13 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 
 ```mermaid
 flowchart LR
-    Config["Captured configuration"] --> Runtime["Playwright runtime"] --> Context["Owned browser context"] --> Page["Neutral page operations"]
+    Config["Captured settings"] -->|starts| Runtime["Playwright runtime"] -->|launches| Browser["Chromium"] -->|creates| Context["Browser context"] -->|exposes| Page["Neutral page"]
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legend — relationships and limits</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+The provider acquires runtime, browser and context before exposing the neutral page. It attempts every release in reverse ownership order and retains the first cause.
 
 </details>
 

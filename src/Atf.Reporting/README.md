@@ -35,13 +35,13 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 
 ```mermaid
 flowchart LR
-    Evidence["C# comparisons + PNG"] --> Protocol["Versioned JSON-lines"] --> Publication["Original Java JAR"] --> HTML["Inspected Extent HTML"]
+    Evidence["Typed observations"] -->|serializes| Protocol["JSON-lines"] -->|calls| Publication["Original Java JAR"] -->|renders| HTML["Extent HTML"]
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legend — relationships and limits</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Serialization transports caller-owned observations. The original Java publication renders HTML; transport acknowledgement alone does not prove a business verdict.
 
 </details>
 
@@ -54,10 +54,11 @@ The publication owns original CSS and interaction. One byte-bound consumer profi
 | [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
 
-An EOF, corrupt reply or cancelled dispatched request prevents session reuse. A correlated operation refusal still allows valid requests. Channel access and shutdown have one owner; component controls also exercise concurrent disposal.
+## Transport and terminal evidence
 
-Report release is shared by concurrent callers. Candidate paths resolve against the captured project root. The published filename is extent-report.html. See the [render audit](../../tests/Report.RenderChecks/README.md).
-
-Interrupted observations retain completed mechanics under failure evidence. A trailing unvalidated action rejects PASS; intentional skip retains its context and remains SKIP. See the [reporting contract](../../docs/Reporting.md).
+- EOF, corrupt replies and cancellation after dispatch make a session unusable; correlated operation refusals remain recoverable.
+- Concurrent release awaits one completion; candidate paths resolve against the captured root.
+- extent-report.html is the published name; [render acceptance](../../tests/Report.RenderChecks/README.md) inspects the saved artifact.
+- Pending mechanics stay with failure or skip; the [reporting contract](../../docs/Reporting.md) rejects PASS without validation.
 
 See the [documentation standard](../../docs/Documentation.md).

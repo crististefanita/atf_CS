@@ -1,34 +1,65 @@
 # Configuration as a captured contract
 
-The flat UTF-8 file [atf.properties](../config/atf.properties) retains the nine
-source keys. Both direct construction and file loading use the same admission.
-Unknown keys, duplicate entries and malformed values are rejected before resources.
+Load the nine declared properties once, before browser or reporting allocation.
+File loading and direct construction share admission in [RunConfiguration](../src/Atf.Core/RunConfiguration.cs).
+
+## How do settings become an invocation?
+
+```mermaid
+flowchart LR
+    Input["File + overrides"] -->|validates| Admission["Admission"] -->|captures| Snapshot["Root + settings"] -->|configures| Resources["Resource setup"]
+```
+
+<details>
+<summary>Legend — admission before allocation</summary>
+
+The properties file and environment overrides form one input. Admission validates values and paths, then captures the root and settings; later working-directory changes do not redirect resources.
+
+</details>
+
+- Unknown keys, duplicates and malformed values fail admission.
+- Relative binaries and output resolve against the captured project root.
+- Optional binaries must name existing files; an explicit absolute output directory is supported.
+
+<details>
+<summary>Exact keys, defaults and admission</summary>
+
+The defaults are in [atf.properties](../config/atf.properties). The file uses UTF-8
+key=value syntax, without Java property escape processing.
 
 | Key | Default | Admission |
 |---|---|---|
 | ui.engine | playwright | playwright or selenium |
 | ui.headless | true | Boolean |
-| ui.timeout.seconds | 20 | Integer 1..300 |
+| ui.timeout.seconds | 20 | Integer 1..300 in the properties file |
 | ui.viewport.width | 1440 | Integer 320..3840 |
 | ui.viewport.height | 900 | Integer 200..2160 |
 | ui.browser.binary | empty | Optional existing file |
 | ui.driver.binary | empty | Optional existing file |
-| app.base.url | https://practicesoftwaretesting.com | HTTP(S), host, no embedded credentials |
-| reports.directory | artifacts/runs | Relative to captured root; no relative escape |
+| app.base.url | https://practicesoftwaretesting.com | HTTP(S) host, no embedded credentials |
+| reports.directory | artifacts/runs | Captured-root relative; no relative escape |
 
-## Portable paths and overrides
+Direct construction accepts a positive timeout up to 300 seconds; the file parser
+requires whole seconds. The [Core checks](../tests/Atf.Core.Checks/Atf.Core.Checks.csproj)
+protect both admission paths.
 
-Root discovery walks from the current directory to global.json and the config
-file. ATF_PROJECT_ROOT pins the root explicitly when running from outside it.
-Relative binaries and output resolve against that captured root, not a later CWD.
-An explicitly absolute output directory remains supported.
+</details>
 
-Environment overrides use ATF_ plus uppercase keys with dots replaced by underscores.
-For example, ui.browser.binary becomes ATF_UI_BROWSER_BINARY. Unknown ATF_UI_ keys
-are rejected. The parser supports the declared key=value format, not Java escape syntax.
+## Root and environment ownership
+
+| Input | Meaning | Failure boundary |
+|---|---|---|
+| ATF_PROJECT_ROOT | Explicit root; blank falls back to discovery | Root needs global.json and config/atf.properties |
+| ATF_UI_* | Uppercase property key with dots replaced by underscores | Unknown UI overrides are rejected |
+| ATF_APP_BASE_URL / ATF_REPORTS_DIRECTORY | Application URL and output overrides | Same admission as file values |
+| JAVA_HOME | Java installation; blank selects java through PATH | The bridge must already be built |
+
+Keep workstation paths outside tracked files. Empty browser/driver properties enable
+provider discovery; Playwright needs its installed Chromium or a selected executable,
+and Selenium needs compatible browser and driver binaries.
 
 <details>
-<summary>Use installed browsers without machine-specific tracked configuration</summary>
+<summary>Use locally installed browser and driver binaries</summary>
 
 ```powershell
 $env:ATF_UI_ENGINE='selenium'
@@ -39,10 +70,9 @@ $env:ATF_UI_DRIVER_BINARY='<matching-driver-path>'
 
 </details>
 
-Leave binaries empty to use provider discovery. Playwright needs its matching
-installed Chromium or an explicitly selected desktop executable. Selenium needs a
-compatible browser/driver pair. [Testing](Testing.md) states the qualified matrix.
+## Reporting settings have a separate owner
 
-ATF_PROJECT_ROOT is trimmed; a blank value enables discovery from the starting directory. Blank or whitespace-only JAVA_HOME selects java from PATH. The transport captures an absolute root before launch while retaining relative classpath arguments.
-
-The report filename is extent-report.html, aligned in the Java bridge, atf.yaml and artifact governance. Candidate inspection resolves relative paths against the captured project root, independently of a later working-directory change.
+[atf.yaml](../atf.yaml) configures the Java publication, including extent-report.html
+and the 240-character assertion preview. It is separate from the nine C# properties.
+Candidate inspection resolves paths against the captured root; see [reporting](Reporting.md)
+and the qualified boundaries in [testing](Testing.md).

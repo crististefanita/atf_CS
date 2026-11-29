@@ -31,13 +31,13 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 
 ```mermaid
 flowchart LR
-    Operation["Neutral operation"] --> Observe["One observed value"] --> Compare["Independent verdict"] --> Sink["Owned evidence sink"]
+    Operation["UI operation"] -->|observes| State["State"] -->|compares| Verdict["Verdict"] -->|publishes| Sink["Evidence sink"]
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legend — relationships and limits</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Labels distinguish observation, comparison and publication. Providers supply mechanics; only the independent comparison decides business acceptance.
 
 </details>
 

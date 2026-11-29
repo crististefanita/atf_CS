@@ -103,8 +103,13 @@ public static class ReadmeRules
             || overview.Where(line => labels.Any(label => line.Text.StartsWith("- **" + label + ":** ", StringComparison.Ordinal))).Any(line => line.Number >= inventory.Start))
             Add("DOC-README-STACK", "Inventory precedes orientation facts or its stable anchor is misplaced", "Place technology-stack immediately before the closed inventory, after ownership, boundary and verification");
         var tableLines = lines.Where(line => line.Number > inventory.Start && line.Number < inventory.End && line.Text.StartsWith('|')).ToArray();
-        if (lines.Any(line => (line.Number <= inventory.Start || line.Number >= inventory.End)
-            && choices.Keys.Any(name => line.Text.StartsWith("| " + name + " |", StringComparison.Ordinal))))
+        bool IsInventoryRow(Line line)
+        {
+            var cells = line.Text.Split('|');
+            return cells.Length == 6 && choices.ContainsKey(cells[1].Trim())
+                && Regex.IsMatch(cells[3].Trim(), @"^`[a-z]+(?: / [a-z]+)?` — ");
+        }
+        if (lines.Any(line => (line.Number <= inventory.Start || line.Number >= inventory.End) && IsInventoryRow(line)))
             Add("DOC-README-TABLE", "Selected technology rows appear outside the owned inventory", "Keep each selection once, inside the named closed technology disclosure");
         if (lines.Any(line => Regex.IsMatch(line.Text, @"\b(?:Allure|AventStack)\b", RegexOptions.IgnoreCase)))
             Add("DOC-TECHNOLOGY", "Unselected reporting implementation", "Describe the selected original Java Extent publication and its .NET transport");

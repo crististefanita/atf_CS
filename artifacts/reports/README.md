@@ -1,20 +1,26 @@
 # Report catalog
 
-Each real provider publishes the original Java Extent extent-report.html after report
-closure and artifact inspection. Selected current exports are ignored generated
-files, not source documents.
+## At a glance
 
-| Selection | Evidence owner | Required acceptance |
+The retained catalog method has one qualified HTML snapshot per engine. Each selection
+keeps its native outcome, rendered evidence and tested revision together.
+
+| Engine | Versioned HTML | Adjacent proof |
 |---|---|---|
-| current/playwright | Same catalog scenario through Playwright .NET | Native PASS and four reported comparisons |
-| current/selenium | Same catalog scenario through Selenium .NET | Native PASS and four reported comparisons |
+| Playwright | [Extent report](accepted/playwright/extent-report.html) | Native TRX and render receipt |
+| Selenium | [Extent report](accepted/selenium/extent-report.html) | Native TRX and render receipt |
 
-The adjacent execution receipt identifies the source revision, engine, physical
-publication hash and original report. [Testing](../../docs/Testing.md) explains
-the run selection; [reporting](../../docs/Reporting.md) explains business evidence.
+The [manifest](accepted/manifest.json) binds the tested revision, original publication,
+presentation profile and exact HTML/native/render hashes. Both editions retain identical
+snapshots; a later source change is not automatically covered by an older receipt.
 
-## Git-versioned snapshots
+## Refresh a selection
 
-[Playwright](accepted/playwright/extent-report.html) and [Selenium](accepted/selenium/extent-report.html) are complete HTML files from the original JAR. The [manifest](accepted/manifest.json) binds the tested revision and hashes of HTML, TRX and rendering receipt. Both editions retain identical snapshots; they do not automatically claim to cover later source changes. Refresh only after qualification.
+1. Qualify the retained method's native result and four observed comparisons.
+2. Close and inspect original Extent evidence, then run offline interaction/geometry acceptance.
+3. Retain original bytes and the profile recovery hash beside the new receipts.
+4. Update the manifest only for the selected passing scope; preserve the previous selection.
 
-Each snapshot records the native UI source revision and the consumer presentation hash separately. Removing the single inline profile recovers the original rendered bytes and their recorded hash. Refresh snapshots only after native and offline rendering acceptance.
+Generated current exports remain under ignored current/playwright or current/selenium.
+They become versioned evidence only through qualification. [Testing](../../docs/Testing.md)
+and [reporting](../../docs/Reporting.md) explain the independent acceptance layers.

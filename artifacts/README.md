@@ -1,19 +1,37 @@
 # Artifact ownership and retention
 
-Generated evidence stays outside production source. Each execution receives a
-unique directory; a later run does not overwrite original native results.
+## At a glance
 
-| Directory | Evidence | Retention |
+Evidence has a producing run, a tested source revision and an acceptance boundary.
+Generated output and selected versioned snapshots have different lifecycles.
+
+## When does generated output become accepted?
+
+```mermaid
+flowchart LR
+    Run["Execution"] -->|produces| Evidence["Run evidence"] -->|qualifies| Review["Acceptance gate"] -->|selects| Snapshot["Accepted snapshot"]
+```
+
+<details>
+<summary>Legend — execution is not automatic acceptance</summary>
+
+A run produces native and report evidence. Qualification compares outcomes, artifact meaning and rendering; only the selected passing scope becomes an accepted snapshot. An HTML file alone is not acceptance.
+
+</details>
+
+| Directory | Contents | Retention |
 |---|---|---|
-| test-results | Original per-module TRX, inner NUnit XML and process logs | Preserve selected acceptance; disposable build controls are ignored |
-| runs | Original Java Extent HTML with inline screenshots | One directory per run |
-| reports/current | Selected accepted report per engine | Replace only after qualification; preserve the previous selection externally |
+| test-results | Module TRX, nested NUnit XML and process controls | Generated; preserve selected qualification externally |
+| runs | Per-run Extent HTML with inline screenshots | Generated; unique run directory |
+| reports/current | Optional selected exports per engine | Generated; refresh only after qualification |
+| reports/accepted | Two governed snapshots and adjacent receipts | Versioned; older selections recoverable from Git |
 
-[Report catalog](reports/README.md), [testing strategy](../docs/Testing.md) and
-[reporting semantics](../docs/Reporting.md) explain ownership. No generated HTML is
-claimed accepted solely because it exists; native outcomes and artifact inspection
-must agree.
+## Preserve useful proof
 
-The reports/accepted directory is versioned: it retains only the qualified selection for each engine and its adjacent evidence. The runs, test-results and reports/current directories remain regenerable output. Prior accepted snapshots remain recoverable in Git history.
+- Each run receives a unique directory, preserving its original native results.
+- Keep rendered checkpoint views and receipts beside the selected qualification dossier.
+- Commit only qualified extent-report.html files and their governed native/render receipts.
+- Preserve source revision and exact hashes when refreshing a selected snapshot.
 
-Offline rendering receipts and checkpoint views belong to their selected acceptance dossier. They prove report behavior separately from the application verdict. Commit only the accepted extent-report.html and its governed native/render receipts.
+The [report catalog](reports/README.md), [test strategy](../docs/Testing.md) and
+[reporting semantics](../docs/Reporting.md) identify the producing and accepting owners.

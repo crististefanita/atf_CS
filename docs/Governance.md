@@ -1,36 +1,71 @@
 # Constructive governance
 
-Every finding names its owner and a repair hint. Negative controls must fail for
-the intended defect; a repaired example must pass. Source checks use Roslyn syntax,
-so SDK names inside localized product literals are not treated as imports.
+A finding names the source owner, line or artifact contract, and a repair direction.
+Independent negative controls must fail for their intended defect; a restored example
+must pass without weakening the rule.
+
+## How do we treat a finding?
+
+```mermaid
+flowchart LR
+    Source["Owned source"] -->|supports| Contract["Declared contract"] -->|rejects drift| Finding["Repair hint"] -->|recheck| Repair["Restored example"]
+```
+
+<details>
+<summary>Legend — source, contract and repair</summary>
+
+Live declarations support the documented contract. A bounded check rejects drift and gives an owned repair hint. Rechecking the repaired example closes that specific gap; it does not prove every semantic or visual property.
+
+</details>
+
+- Fix the document, declaration or evidence named by the finding.
+- Preserve the original failed control and demonstrate the repaired case.
+- Reconcile the criterion in feedback after native and paired-edition checks.
+
+The [documentation standard](Documentation.md) owns readable composition.
+[README rules](../src/Atf.Governance/ReadmeRules.cs) protect selected inventories;
+[Markdown rules](../src/Atf.Governance/DocumentationRules.cs) govern all maintained documents.
+
+<details>
+<summary>Rule catalogue and constructive remediation</summary>
 
 | Rule | Rejected condition | Repair direction |
 |---|---|---|
 | SDK-OWNER / PROJECT-EDGE | Provider SDK or dependency in the wrong owner | Use the neutral UI contract |
-| NAMESPACE-PATH / TEST-SCOPE | Namespace drift or executable tests in production | Restore module/source ownership |
-| CODE-ENGLISH | Localized identifiers or comments | English code; localized literals remain data |
-| LIBRARY-ORIGIN | Physical or loaded publication differs | Restore the original published pair |
-| DOC-TECHNOLOGY | Missing/stale version or wrong owner | Follow the actual SDK, central versions and POM |
-| DOC-README-ORIENTATION / FACTS | Missing, hidden, duplicated or late orientation | First visible At a glance; concise ownership, boundary and verification |
-| DOC-README-STACK / ANCHOR / TABLE | Open, misplaced or malformed technology inventory | One closed named disclosure, stable anchors and compact four-column table |
-| DOC-DIRECTION / DOC-LEGEND | Vertical flow or borrowed legend | Horizontal useful flow and its own legend |
-| DOC-DIAGRAM-SIZE | One/two-node understanding diagram | Use three useful nodes or concise prose/table |
-| DOC-COMMAND / DOC-FENCE | Visible recipe or unclosed code fence | Closed operational disclosure and valid fences |
-| DOC-LINK / DOC-PROSE | Missing/absolute link or dense prose | Relative owner links and readable structure |
-| EDITION-LANGUAGE / EDITION-CODE | Untranslated narrative or executable drift | Translate Markdown, preserve shared bytes |
+| NAMESPACE-PATH / TEST-SCOPE | Namespace drift or tests in production | Restore module/source ownership |
+| CODE-ENGLISH / GENERIC-NAME | Localized code or numbered framework identity | English identifiers/comments; reusable names |
+| LIBRARY-ORIGIN | Physical or loaded publication differs | Restore the original pair |
+| DOC-README-SHAPE / ORIENTATION / FACTS | Missing, hidden or misplaced orientation | Visible purpose, boundary and verification |
+| DOC-README-STACK / ANCHOR / TABLE | Open or malformed selected inventory | Closed disclosure and stable owner anchors |
+| DOC-TECHNOLOGY | Missing/stale selection or wrong scope | Follow physical declarations |
+| DOC-DIRECTION / DIAGRAM-SIZE / LABEL / EDGE | Oversized or unexplained flow | Compact horizontal concepts with named relationships |
+| DOC-LEGEND | Legend borrowed from a later section | Immediate closed legend for that diagram |
+| DOC-PROSE / PROSE-RUN | Wrapped dense prose or repeated paragraphs | Bullets, compact tables or explained diagrams |
+| DOC-TABLE / STYLE | Malformed table or injected presentation | Semantic Markdown and bounded cells |
+| DOC-COMMAND / FENCE / DISCLOSURE | Visible recipes or malformed blocks | Closed operational details and typed fences |
+| DOC-LINK | Missing or machine-specific route | Relative maintained owner link |
+| EDITION-STRUCTURE / LANGUAGE / CODE | Missing sections, changed code or untranslated prose | Paired hierarchy, disclosures, links and shared bytes |
+| TEST-INVENTORY | Source, script and visible counts disagree | Reconcile the actual selected lane |
+| ARTIFACT-SNAPSHOT / RENDER-READABILITY | Changed snapshot or invalid render receipt | Requalify exact bytes and geometry |
+| REPORT-EVIDENCE | Passing badges contradict observed values/actions | Restore actual comparison and ordering meaning |
 
-These controls are bounded source inspections, not full proof of natural language,
-Mermaid meaning or all MSBuild evaluations. Visual report inspection and semantic
-review remain distinct acceptance steps.
+</details>
 
-The [documentation standard](Documentation.md) owns first-screen composition for the
-root and eight production-module READMEs. Physical production/checks projects determine
-each module's selected technologies and scopes. Both native governance and the actual
-edition CLI inspect these owner documents; language-specific labels cannot be replaced
-by an English disclosure in the Romanian edition.
+## What the gates establish
+
+| Gate | Establishes | Remains separate |
+|---|---|---|
+| Source/component checks | Declared ownership, controlled refusals and repaired behavior | Complete MSBuild/language proof |
+| Paired-edition CLI | Same paths/bytes, code blocks, links and document hierarchy | Full natural-language translation quality |
+| Artifact admission | Exact native/render receipts and retained source semantics | A new application run |
+| Reader inspection | Observed layout, wrapping and useful diagrams | A universal browser or business guarantee |
+
+Roslyn distinguishes actual SDK references from string data. Markdown checks inspect
+whole paragraphs and both fence styles; a later legend cannot satisfy another diagram.
+Source thresholds complement rendered review rather than replacing it.
 
 <details>
-<summary>Audit the actual paired editions</summary>
+<summary>Audit both actual editions after the locked build</summary>
 
 ```powershell
 dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-editions <english-root> <romanian-root>
@@ -38,14 +73,9 @@ dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-edition
 
 </details>
 
-## Verifiable inventory and ownership
+## Evidence is owned, not inferred
 
-TEST-INVENTORY binds the visible Testing.md table, test annotations and explicit test.ps1 selection. Dynamic TestCaseSource requires an explicit native inventory and is not assigned an inferred count. Global qualifiers cannot bypass SDK or test ownership; ProjectReference uses the canonical owner path rather than a matching filename alone.
-
-ARTIFACT-SNAPSHOT checks both versioned HTML files, publication identity/hash, tested revisions, the retained native method and rendering receipts. Changing HTML without new qualification is rejected by its hash. DOC-LINK refuses project escapes, and TEST-INVENTORY returns repair hints for duplicated selections.
-
-## Rendering and publication contracts
-
-ARTIFACT-SNAPSHOT binds the original publication, explicit report name, native verdict, exact HTML and geometry profile. RENDER-READABILITY requires distinct 1440/1100 px receipts, a visible navigator, four comparisons, functioning disclosures and zero table overflow or clipped cells. Negative controls independently corrupt each dimension and require constructive hints.
-
-REPORT-EVIDENCE independently inspects comparison meaning and ordered action cells. Negative controls keep passing badges while corrupting expectations, routes, identity, completion, sequence, target or duration. Each contradiction must produce an owned repair hint. The browser auditor and snapshot admission use the same pure semantic rules.
+- Test selection follows annotations, the runner script and the visible testing table.
+- Artifact admission binds exact HTML, original publication, tested revision and receipts.
+- Semantic rules compare actual route, identity, action completion and ordering.
+- Disclosure interaction and 1440/1100 px geometry belong to a separate render receipt.

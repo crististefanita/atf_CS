@@ -34,13 +34,13 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 
 ```mermaid
 flowchart LR
-    Test["Same NUnit test"] --> UI["Neutral UI contract"]
-    UI --> Engine{"ui.engine"}
-    Engine --> PW["Playwright .NET"]
-    Engine --> SE["Selenium .NET"]
-    UI --> Evidence["Owned comparisons + full PNG"]
-    Evidence --> Bridge["JSON-lines → Java"]
-    Bridge --> Report["Original Reporting JAR → Extent"]
+    Test["NUnit case"] -->|calls| UI["Neutral UI"]
+    UI -->|selects| Engine{"Engine"}
+    Engine -->|runs| PW["Playwright"]
+    Engine -->|runs| SE["Selenium"]
+    UI -->|records| Evidence["Comparisons + PNG"]
+    Evidence -->|sends| Bridge["Java bridge"]
+    Bridge -->|publishes| Report["Extent HTML"]
 ```
 
 <details>
@@ -92,10 +92,14 @@ Evidence publication and browser release have separate owners. A reporting error
 
 ## Accepted Extent reports
 
-Open the qualified versioned snapshots: [Playwright](artifacts/reports/accepted/playwright/extent-report.html) and [Selenium](artifacts/reports/accepted/selenium/extent-report.html). Each represents the tested revision recorded in its manifest, with adjacent native and rendering evidence. The [catalog](artifacts/reports/README.md) explains selection and refresh.
+Snapshots retain their tested revision and adjacent native/rendering evidence.
+A qualified selection does not automatically cover later source changes.
 
-At 1100 px the report keeps a compact navigator and a wider evidence pane. The [offline rendering checks](tests/Report.RenderChecks/README.md) govern readable tables, owned steps and functional disclosures.
+| Engine | Qualified report | Details |
+|---|---|---|
+| Playwright | [Extent HTML](artifacts/reports/accepted/playwright/extent-report.html) | [Catalog and refresh](artifacts/reports/README.md) |
+| Selenium | [Extent HTML](artifacts/reports/accepted/selenium/extent-report.html) | Same evidence contract |
 
-Auditable steps preserve completed mechanics when an observation fails or an invocation is skipped. [Reporting ownership](docs/Reporting.md) and [semantic governance](docs/Governance.md) explain why completion alone cannot prove business acceptance.
-
-The [documentation standard](docs/Documentation.md) explains visible orientation, closed inventories and verifiable claims.
+- At 1100 px the compact navigator leaves space for evidence; [offline checks](tests/Report.RenderChecks/README.md) inspect tables and interaction.
+- [Reporting](docs/Reporting.md) and [semantic governance](docs/Governance.md) retain failure/skip context without invented business success.
+- The [documentation standard](docs/Documentation.md) owns visible orientation, closed inventories and verifiable claims.

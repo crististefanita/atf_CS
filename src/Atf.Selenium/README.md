@@ -34,13 +34,13 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 
 ```mermaid
 flowchart LR
-    Config["Admitted browser / driver"] --> Service["Owned driver service"] --> Wait["Bounded explicit wait"] --> Evidence["Full viewport observation"]
+    Config["Browser settings"] -->|starts| Service["Driver service"] -->|creates| Driver["WebDriver"] -->|observes| Viewport["Configured viewport"]
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legend — relationships and limits</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Configured binaries start an owned service and driver. Bounded explicit waits precede observations; release still attempts the service if driver shutdown fails.
 
 </details>
 

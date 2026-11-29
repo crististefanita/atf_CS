@@ -73,6 +73,8 @@ public sealed class ReadmeRulesTests
             }
             Assert.That(ReadmeRules.Inspect(path, valid + "\n````markdown\n" + valid + "\n```text\nexample\n```\n````\n~~~markdown\n" + valid + "\n~~~\n<!--\n" + valid + "\n-->", Choices, Verification, language), Is.Empty, "Literal examples cannot duplicate real sections");
             Assert.That(ReadmeRules.Inspect(path, valid, Choices, Verification, language == "en" ? "ro" : "en"), Is.Not.Empty, "Edition headings and disclosures must follow the declared language");
+            var catalogue = "\n| Tool | Report | Evidence |\n|---|---|---|\n| .NET SDK | [Result](../../global.json) | Native receipt |\n\n| Tool | Report | Revision | Evidence |\n|---|---|---|---|\n| .NET SDK | [Result](../../global.json) | selected | Native receipt |\n";
+            Assert.That(ReadmeRules.Inspect(path, valid + catalogue, Choices, Verification, language), Is.Empty, "A report catalogue owns different columns from a selected technology inventory");
         }
     }
 

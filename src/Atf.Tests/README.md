@@ -34,13 +34,13 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 
 ```mermaid
 flowchart LR
-    Catalog["Observe first named product"] --> Detail["Open selected product"] --> Identity["Check route and name"] --> Action["Check purchase-action text"]
+    Catalog["Named product"] -->|selects| Detail["Product detail"] -->|compares| Identity["Route + name"] -->|checks| Action["Purchase action"]
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legend — relationships and limits</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Arrows follow the one read-only catalog selection. Route, selected identity and purchase-action text are observed comparisons, not a product change or purchase.
 
 </details>
 
