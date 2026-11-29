@@ -1,7 +1,7 @@
 {
   "status": "PASSED",
-  "html": "C:\\work\\atf\\validation\\ATF CSharp readable \u03A9\\artifacts\\runs\\playwright-20261129-105706448-150312a3\\extent-report.html",
-  "htmlSha256": "7f5f366d73e13c9d8488178d2c68a9d564a73a97ad7398801161241a83b773d2",
+  "html": "C:\\work\\atf\\validation\\ATF CSharp auditable \u03A9\\artifacts\\runs\\playwright-20261129-113323734-f92913f9\\extent-report.html",
+  "htmlSha256": "7136a6c4568280392813d1b219a4c33e04059b4f38fd21e8ce8d347194ebe07a",
   "comparisons": [
     [
       "Catalog product has a name",
@@ -12,7 +12,7 @@
     [
       "Product detail route",
       "path starts with /product/",
-      "/product/01M8KBZB2J77MZWWPAZ7D25G6K",
+      "/product/01M8KFD38AXK7BKAF9CAFP0Z44",
       "\u2705"
     ],
     [
@@ -35,7 +35,7 @@
         "https://practicesoftwaretesting.com/",
         "operation completes",
         "completed",
-        "494 ms",
+        "4424 ms",
         "\u2705"
       ],
       [
@@ -43,7 +43,7 @@
         "a[data-test^=\u0027product-\u0027] [data-test=\u0027product-name\u0027]",
         "operation completes",
         "completed",
-        "552 ms",
+        "1470 ms",
         "\u2705"
       ]
     ],
@@ -53,7 +53,7 @@
         "a[data-test^=\u0027product-\u0027]",
         "operation completes",
         "completed",
-        "109 ms",
+        "437 ms",
         "\u2705"
       ]
     ]
