@@ -113,6 +113,6 @@ public sealed class ProjectGovernanceTests
     [Test]
     public void PublicTechnologySummaryFollowsSelectedModels()
     {
-        var findings = TechnologyRules.Inspect(File.ReadAllText(Path.Combine(Root, "README.md")), TechnologyRules.Selected(Root)); Assert.That(findings, Is.Empty, string.Join("\n", findings));
+        var findings = ReadmeRules.Inspect(Root); Assert.That(findings, Is.Empty, string.Join("\n", findings));
     }
 }

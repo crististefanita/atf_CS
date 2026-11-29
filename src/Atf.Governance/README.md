@@ -1,6 +1,34 @@
 # Atf.Governance
 
-Roslyn inspectează namespace-uri, zone de cod și referințe reale către SDK fără a trata datele text ca importuri. Declarațiile proiectelor, octeții publicației, tehnologiile și documentele au reguli proprii. Respingerile includ recomandări, controale negative și exemple reparate. CLI-ul edițiilor auditează ambii arbori reali.
+<a id="at-a-glance"></a>
+
+## Pe scurt
+
+Inspectează sursa live, declarațiile proiectelor, documentația și dovezile publicației. Constatările indică responsabilul contractului și direcția de remediere.
+
+- **Responsabilitate:** Analiza granițelor prin Roslyn, contractele documentelor, inventarele și auditul edițiilor pereche.
+- **Graniță:** Verificările statice limitate completează revizia semantică și inspecția vizuală a rapoartelor.
+- **Verificare:** [Verificările native](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) resping defecte independente cu indicații de remediere și acceptă exemplele reparate.
+
+<a id="technology-stack"></a>
+
+<details>
+<summary><strong>Tehnologii — execuție, raportare și verificare</strong></summary>
+
+Selecțiile urmează declarațiile proiectului; `source` indică o referință locală. Domeniile separă execuția, raportarea și verificarea.
+
+| Tehnologie | Selecție | Rol | Declarație |
+|---|---|---|---|
+| .NET SDK | 10.0.404 | `build` — Compilează C# și găzduiește verificările native | [Declarație](../../global.json) |
+| Atf.Core | source | `runtime` — Configurație, comparații și păstrarea cauzelor | [Declarație](../Atf.Core/Atf.Core.csproj) |
+| Microsoft.CodeAnalysis.CSharp | 4.13.0 | `runtime` — Parsează declarațiile C# pentru verificarea granițelor | [Declarație](Atf.Governance.csproj) |
+| NUnit | 4.3.2 | `verification` — Ciclul invocării și verdicte native | [Declarație](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) |
+| NUnit3TestAdapter | 6.3.1 | `verification` — Descoperă verificările NUnit în runnerul nativ | [Declarație](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) |
+| Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Găzduiește execuția nativă și rezultatele TRX | [Declarație](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) |
+
+</details>
+
+## Flux și responsabilitate
 
 ```mermaid
 flowchart LR
@@ -24,3 +52,5 @@ Aceste verificări limitate completează revizia semantică și vizuală; nu dem
 | [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |
 
 Inventarul testelor vizibil în documentație este verificat față de sursă și script. Calificarea globală a numelor și numele identice de proiecte externe nu trebuie să poată ocoli responsabilitățile. Fiecare refuz include o direcție de remediere.
+
+Vezi [standardul documentației](../../docs/Documentation.md).

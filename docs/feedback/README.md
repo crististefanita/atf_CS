@@ -24,11 +24,12 @@ fluxuri E2E suplimentare pentru aplicație.
 | F-016 | Eliberarea concurentă putea reveni înaintea finalizării proprietarului | ÎNCHIS | Finalizare comună și control de componentă cu JAR-ul real |
 | F-017 | Inspecția relativă urma directorul curent schimbat | ÎNCHIS | Rezolvare față de rădăcina capturată și control cu director relocat |
 | F-018 | Numele generice și confirmările slabe ascundeau raportul acceptat | ÎNCHIS | extent-report.html explicit, octeți exacți guvernați și respingeri constructive |
-
 | F-019 | Mecanicile finalizate își pierdeau proprietarul la eroare sau cleanup | ÎNCHIS | Controale cu JAR-ul real păstrează mecanicile, resping PASS incomplet și păstrează SKIP intenționat |
 | F-020 | Observația URL eșuată omitea contextul auditabil | ÎNCHIS | Un singur eveniment de eroare, cauza originală și ținta URL a paginii |
 | F-021 | Tipurile de audit admiteau câmpuri contradictorii | ÎNCHIS | Admitere C#/Java aliniată și respingere de protocol recuperabilă |
 | F-022 | Insignele verzi și celulele completate nu demonstrau sensul dovezii | ÎNCHIS | Reguli independente de valoare/ordine, opt coruperi și control real al contradicției randate |
+| F-023 | Orientarea principală și a modulelor nu avea un contract lizibil comun | ÎNCHIS | Nouă README-uri responsabile; controale native negative/reparate în ambele limbi; CLI-ul real respinge orientarea lipsă și secțiunea netradusă |
+| F-024 | Afirmațiile tehnologice ale modulelor nu separau execuția de verificare | ÎNCHIS | Mutații fizice de dependență/versiune; CLI-ul real respinge domeniul greșit cu indicație de remediere; arborele reparat și documentele pereche trec |
 
 Identitatea sursei este păstrată în [proveniența conversiei](../../conversion-provenance.json).
 Rezultatele finite califică domeniul declarat; numerele istorice ale producătorului

@@ -1,11 +1,34 @@
 # ATF — automatizare C#, dovezi Java originale
 
-ATF separă așteptările de business de mecanica browserului. Același scenariu NUnit
-rulează prin Playwright sau Selenium, selectat înaintea configurării browserului.
-Fiecare invocare deține resursele și înregistrează comparații explicite între așteptări și observații.
+<a id="at-a-glance"></a>
 
-JAR-ul Java Reporting publicat inițial generează HTML Extent. O punte locală între
-procese transportă observațiile; aceasta nu reproduce rendererul în C#.
+## Pe scurt
+
+ATF rulează același scenariu NUnit de business printr-un furnizor Playwright sau Selenium configurat. Comparațiile dintre așteptări și observații rămân independente de mecanica browserului și produc dovezi Extent auditabile.
+
+- **Responsabilitate:** Modulele .NET dețin configurația, UI-ul neutru și ciclul de viață; JAR-ul Java Reporting original deține HTML-ul.
+- **Graniță:** Un singur scenariu de catalog păstrat; furnizorii sunt interschimbabili, iar raportarea traversează o graniță de proces.
+- **Verificare:** [Strategia de testare](docs/Testing.md) separă contractele de componentă, cazul de browser păstrat și auditul offline al rapoartelor.
+
+<a id="technology-stack"></a>
+
+<details>
+<summary><strong>Tehnologii — execuție, raportare și verificare</strong></summary>
+
+Selecțiile urmează declarațiile proiectului; `source` indică o referință locală. Domeniile separă execuția, raportarea și verificarea.
+
+| Tehnologie | Selecție | Rol | Declarație |
+|---|---|---|---|
+| .NET SDK | 10.0.404 | `build` — Compilează C# și găzduiește verificările native | [Declarație](global.json) |
+| NUnit | 4.3.2 | `runtime / verification` — Ciclul invocării și verdicte native | [Declarație](Directory.Packages.props) |
+| Playwright | 1.53.0 | `runtime` — Furnizor Chromium asincron | [Declarație](Directory.Packages.props) |
+| Selenium | 4.54.0 | `runtime` — Furnizor Chromium WebDriver | [Declarație](Directory.Packages.props) |
+| Java | 21 | `reporting` — Găzduiește procesul original de raportare | [Declarație](bridge/pom.xml) |
+| Reporting | 1.0.0-j26 | `reporting` — API publicat pentru dovezi și inspecția HTML | [Declarație](lib/atf-reporting-1.0.0-j26.pom) |
+| ExtentReports | 5.1.2 | `reporting` — HTML în publicația Java originală | [Declarație](lib/atf-reporting-1.0.0-j26.pom) |
+| Mermaid | Markdown | `documentation` — Diagrame de arhitectură și dovezi | [Declarație](docs/Architecture.md) |
+
+</details>
 
 ## De la așteptare la dovadă
 
@@ -26,24 +49,6 @@ flowchart LR
 Săgețile arată apeluri sau transportul dovezilor. Furnizorii execută mecanica; comparațiile decid acceptanța. Publicația Java deține HTML-ul și inspecția artefactului. Un click finalizat nu demonstrează singur o cerință de business.
 
 </details>
-
-<a id="technology-stack"></a>
-
-## Tehnologii folosite
-
-Selecțiile urmează fișierul SDK, versiunile NuGet centrale și POM-ul original.
-Java 21 și Maven sunt cerințe de compilare pentru puntea de raportare.
-
-| Tehnologie | Selecție implicită | Rol | Responsabil |
-|---|---|---|---|
-| .NET SDK | 10.0.404 | Compilare C# și găzduirea testelor native | [SDK](global.json) |
-| NUnit | 4.3.2 | Ciclul invocării și verdictele native | [Ciclu de viață](src/Atf.NUnit/README.md) |
-| Playwright | 1.53.0 | Furnizor Chromium asincron | [Furnizor](src/Atf.Playwright/README.md) |
-| Selenium | 4.54.0 | Furnizor Chromium prin WebDriver | [Furnizor](src/Atf.Selenium/README.md) |
-| Java | 21 | Procesul care găzduiește rendererul original | [Punte](bridge/README.md) |
-| Reporting | 1.0.0-j26 | API publicat de dovezi și inspecție HTML | [Adaptor](src/Atf.Reporting/README.md) |
-| ExtentReports | 5.1.2 | HTML în publicația Java selectată | [POM publicat](lib/atf-reporting-1.0.0-j26.pom) |
-| Mermaid | Markdown | Diagrame de arhitectură și dovezi | [Arhitectură](docs/Architecture.md) |
 
 ## Responsabilitatea modulelor
 
@@ -92,3 +97,5 @@ Deschide capturile calificate și versionate: [Playwright](artifacts/reports/acc
 La 1100 px, raportul păstrează un navigator compact și un panou mai lat pentru dovezi. [Verificările de randare offline](tests/Report.RenderChecks/README.md) guvernează tabelele lizibile, pașii proprii și extinderile funcționale.
 
 Pașii auditabili păstrează mecanicile finalizate când o observație eșuează sau o invocare este sărită. [Responsabilitatea raportării](docs/Reporting.md) și [guvernanța semantică](docs/Governance.md) explică de ce simpla finalizare nu demonstrează acceptanța business.
+
+[Standardul documentației](docs/Documentation.md) explică orientarea vizibilă, inventarele colapsate și verificarea afirmațiilor.

@@ -10,6 +10,8 @@ Verificările folosesc sintaxa Roslyn; numele SDK din date localizate nu devin i
 | NAMESPACE-PATH / TEST-SCOPE | Namespace divergent sau teste executabile în producție | Restabilește responsabilitatea modulului și sursei |
 | CODE-ENGLISH | Identificatori sau comentarii localizate | Cod în engleză; literalele localizate rămân date |
 | LIBRARY-ORIGIN | Publicația fizică sau încărcată diferă | Restaurează perechea publicată originală |
+| DOC-README-ORIENTATION / FACTS | Orientare lipsă, ascunsă, duplicată sau întârziată | Pe scurt vizibil prima; responsabilitate, graniță și verificare concise |
+| DOC-README-STACK / ANCHOR / TABLE | Inventar deschis, deplasat sau incorect | O secțiune numită închisă, ancore stabile și tabel compact cu patru coloane |
 | DOC-TECHNOLOGY | Versiune absentă/veche sau responsabil greșit | Urmează SDK-ul, versiunile centrale și POM-ul real |
 | DOC-DIRECTION / DOC-LEGEND | Flux vertical sau legendă împrumutată | Flux orizontal util și legendă proprie |
 | DOC-DIAGRAM-SIZE | Diagramă de înțelegere cu unul/două noduri | Trei noduri utile sau explicație/tabel concis |
@@ -20,6 +22,12 @@ Verificările folosesc sintaxa Roslyn; numele SDK din date localizate nu devin i
 Aceste controale inspectează un domeniu limitat; nu demonstrează complet limba,
 sensul Mermaid sau toate evaluările MSBuild. Inspecția vizuală a raportului și
 revizia semantică rămân pași de acceptanță separați.
+
+[Standardul documentației](Documentation.md) deține structura primului ecran pentru
+README-ul principal și cele opt module de producție. Proiectele fizice de producție
+și verificări determină tehnologiile și domeniile fiecărui modul. Atât guvernanța nativă,
+cât și CLI-ul edițiilor inspectează aceste documente; etichetele în română nu pot fi
+înlocuite de o secțiune tehnologică în engleză în ediția română.
 
 <details>
 <summary>Auditează edițiile reale pereche</summary>

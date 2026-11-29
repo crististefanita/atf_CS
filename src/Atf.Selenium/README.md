@@ -1,6 +1,36 @@
 # Atf.Selenium
 
-Furnizorul deține ChromeDriverService și ChromeDriver. Așteptarea implicită este dezactivată; o singură așteptare explicită limitată observă vizibilitatea sau posibilitatea de click. Localizarea și scala sunt explicite. Ajustarea ferestrei păstrează viewportul interior cerut, fără a-l confunda cu dimensiunea exterioară.
+<a id="at-a-glance"></a>
+
+## Pe scurt
+
+Adaptează contractul UI neutru la operații WebDriver. Așteptările explicite limitate și ajustarea viewport-ului păstrează granița configurată a observației.
+
+- **Responsabilitate:** ChromeDriverService, ChromeDriver, așteptările de vizibilitate și observațiile viewport-ului.
+- **Graniță:** Compatibilitatea browser/driver se configurează; testele aplicației nu importă WebDriver.
+- **Verificare:** [Verificările native](../../tests/Atf.Selenium.Checks/Atf.Selenium.Checks.csproj) verifică motorul admis și eliberarea driverului/serviciului fără dublare.
+
+<a id="technology-stack"></a>
+
+<details>
+<summary><strong>Tehnologii — execuție, raportare și verificare</strong></summary>
+
+Selecțiile urmează declarațiile proiectului; `source` indică o referință locală. Domeniile separă execuția, raportarea și verificarea.
+
+| Tehnologie | Selecție | Rol | Declarație |
+|---|---|---|---|
+| .NET SDK | 10.0.404 | `build` — Compilează C# și găzduiește verificările native | [Declarație](../../global.json) |
+| Atf.Core | source | `runtime` — Configurație, comparații și păstrarea cauzelor | [Declarație](../Atf.Core/Atf.Core.csproj) |
+| Atf.UI | source | `runtime` — Contracte neutre pentru browser și așteptări | [Declarație](../Atf.UI/Atf.UI.csproj) |
+| Selenium.WebDriver | 4.54.0 | `runtime` — Responsabilitatea ChromeDriver și a serviciului | [Declarație](Atf.Selenium.csproj) |
+| Selenium.Support | 4.54.0 | `runtime` — Așteptări limitate pentru vizibilitate și clic | [Declarație](Atf.Selenium.csproj) |
+| NUnit | 4.3.2 | `verification` — Ciclul invocării și verdicte native | [Declarație](../../tests/Atf.Selenium.Checks/Atf.Selenium.Checks.csproj) |
+| NUnit3TestAdapter | 6.3.1 | `verification` — Descoperă verificările NUnit în runnerul nativ | [Declarație](../../tests/Atf.Selenium.Checks/Atf.Selenium.Checks.csproj) |
+| Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Găzduiește execuția nativă și rezultatele TRX | [Declarație](../../tests/Atf.Selenium.Checks/Atf.Selenium.Checks.csproj) |
+
+</details>
+
+## Flux și responsabilitate
 
 ```mermaid
 flowchart LR
@@ -14,8 +44,6 @@ Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. El
 
 </details>
 
-Folosește binare compatibile prin configurație; testele aplicației nu importă WebDriver.
-
 | Intrare | Scop |
 |---|---|
 | [Proiect](Atf.Selenium.csproj) | Dependențe de producție declarate |
@@ -24,3 +52,5 @@ Folosește binare compatibile prin configurație; testele aplicației nu import�
 | [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |
 
 Quit închide și eliberează WebDriver conform [contractului Selenium](https://www.selenium.dev/selenium/docs/api/dotnet/webdriver/OpenQA.Selenium.WebDriver.html). Adaptorul nu repetă Dispose pe driver; eliberarea serviciului este încercată separat chiar când Quit eșuează.
+
+Vezi [standardul documentației](../../docs/Documentation.md).

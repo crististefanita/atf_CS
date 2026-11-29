@@ -4,7 +4,7 @@ namespace Atf.Governance.Checks;
 
 public sealed class TechnologyRulesTests
 {
-    private static string Catalog(IReadOnlyDictionary<string, (string Version, string Owner)> selected) => "<a id=\"technology-stack\"></a>\n" + string.Join("\n", selected.Select(row => "| " + row.Key + " | " + row.Value.Version + " | Explicit role | [Owner](" + row.Value.Owner + ") |"));
+    private static string Catalog(IReadOnlyDictionary<string, TechnologySelection> selected) => "| Technology | Selection | Purpose | Declaration |\n|---|---|---|---|\n" + string.Join("\n", selected.Select(row => "| " + row.Key + " | " + row.Value.Version + " | `" + row.Value.Scope + "` — Explicit owned responsibility | [Owner](" + row.Value.Owner + ") |"));
     [Test]
     public void SelectedTechnologiesFollowPhysicalModelsInsteadOfMemorizedValues()
     {
@@ -15,6 +15,6 @@ public sealed class TechnologyRulesTests
     public void MissingStaleDuplicatedAndWrongOwnerClaimsAreRejectedWithHints()
     {
         var selected = TechnologyRules.Selected(RunConfiguration.FindRoot()); var valid = Catalog(selected); Assert.That(TechnologyRules.Inspect(valid, selected), Is.Empty);
-        foreach (var invalid in new[] { valid.Replace("technology-stack", "missing", StringComparison.Ordinal), valid.Replace("| Playwright | 1.53.0 |", "| Playwright | 0.0.0 |", StringComparison.Ordinal), valid + "\n| NUnit | duplicate | role | owner |", valid.Replace("(src/Atf.Playwright/README.md)", "(src/Atf.Core/README.md)", StringComparison.Ordinal), valid + "\nAllure" }) { var wrong = TechnologyRules.Inspect(invalid, selected); Assert.That(wrong, Is.Not.Empty); Assert.That(wrong.All(f => f.Rule == "DOC-TECHNOLOGY" && f.Hint.Length > 0), Is.True); }
+        foreach (var invalid in new[] { valid.Replace("| Playwright |", "| Missing |", StringComparison.Ordinal), valid.Replace("| Playwright | 1.53.0 |", "| Playwright | 0.0.0 |", StringComparison.Ordinal), valid + "\n| NUnit | duplicate | role | owner |", valid.Replace("(Directory.Packages.props)", "(global.json)", StringComparison.Ordinal), valid.Replace("`runtime`", "`verification`", StringComparison.Ordinal), valid + "\nAllure", valid + "\n| Invented | 1 | Unsupported selection | [Owner](global.json) |" }) { var wrong = TechnologyRules.Inspect(invalid, selected); Assert.That(wrong, Is.Not.Empty); Assert.That(wrong.All(f => f.Rule == "DOC-TECHNOLOGY" && f.Hint.Length > 0), Is.True); }
     }
 }
