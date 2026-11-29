@@ -1,6 +1,35 @@
 # Atf.Playwright
 
-The provider owns the SDK runtime, Chromium browser, context and page. It applies en-US locale, explicit timeouts and the configured viewport. Locator operations target the first match; screenshots retain the full viewport. Setup rejection releases acquired browser resources.
+<a id="at-a-glance"></a>
+
+## At a glance
+
+Adapt the neutral UI contract to asynchronous Playwright operations. One invocation owns its Chromium runtime, browser, context and page.
+
+- **Owns:** Browser acquisition, explicit timeouts, locale, viewport and ordered release.
+- **Boundary:** Application pages use neutral operations and never reference the Playwright SDK.
+- **Verification:** [Native checks](../../tests/Atf.Playwright.Checks/Atf.Playwright.Checks.csproj) reject an incompatible engine and verify release order without opening a browser.
+
+<a id="technology-stack"></a>
+
+<details>
+<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
+
+Selections follow project declarations; `source` denotes a local reference. Scopes distinguish runtime, reporting and verification.
+
+| Technology | Selection | Purpose | Declaration |
+|---|---|---|---|
+| .NET SDK | 10.0.404 | `build` — Compile C# and host native checks | [Declaration](../../global.json) |
+| Atf.Core | source | `runtime` — Configuration, comparisons and failure ownership | [Declaration](../Atf.Core/Atf.Core.csproj) |
+| Atf.UI | source | `runtime` — Neutral browser and expectation contracts | [Declaration](../Atf.UI/Atf.UI.csproj) |
+| Microsoft.Playwright | 1.53.0 | `runtime` — Chromium runtime and page operations | [Declaration](Atf.Playwright.csproj) |
+| NUnit | 4.3.2 | `verification` — Invocation lifecycle and native verdicts | [Declaration](../../tests/Atf.Playwright.Checks/Atf.Playwright.Checks.csproj) |
+| NUnit3TestAdapter | 6.3.1 | `verification` — Discover NUnit checks in the native runner | [Declaration](../../tests/Atf.Playwright.Checks/Atf.Playwright.Checks.csproj) |
+| Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Host native execution and TRX results | [Declaration](../../tests/Atf.Playwright.Checks/Atf.Playwright.Checks.csproj) |
+
+</details>
+
+## Flow and ownership
 
 ```mermaid
 flowchart LR
@@ -14,8 +43,6 @@ Arrows show this module’s responsibility and observation order. They do not in
 
 </details>
 
-A wrong engine is rejected before SDK creation. Browser mechanics remain outside application pages.
-
 | Entry | Purpose |
 |---|---|
 | [Project](Atf.Playwright.csproj) | Declared production dependencies |
@@ -24,3 +51,5 @@ A wrong engine is rejected before SDK creation. Browser mechanics remain outside
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
 
 Context, browser and runtime release are attempted in order even when an earlier step fails. Runtime disposal cannot replace the first cause. SDK-interface controls check order and idempotence without allocating a browser.
+
+See the [documentation standard](../../docs/Documentation.md).

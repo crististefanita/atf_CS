@@ -11,6 +11,8 @@ so SDK names inside localized product literals are not treated as imports.
 | CODE-ENGLISH | Localized identifiers or comments | English code; localized literals remain data |
 | LIBRARY-ORIGIN | Physical or loaded publication differs | Restore the original published pair |
 | DOC-TECHNOLOGY | Missing/stale version or wrong owner | Follow the actual SDK, central versions and POM |
+| DOC-README-ORIENTATION / FACTS | Missing, hidden, duplicated or late orientation | First visible At a glance; concise ownership, boundary and verification |
+| DOC-README-STACK / ANCHOR / TABLE | Open, misplaced or malformed technology inventory | One closed named disclosure, stable anchors and compact four-column table |
 | DOC-DIRECTION / DOC-LEGEND | Vertical flow or borrowed legend | Horizontal useful flow and its own legend |
 | DOC-DIAGRAM-SIZE | One/two-node understanding diagram | Use three useful nodes or concise prose/table |
 | DOC-COMMAND / DOC-FENCE | Visible recipe or unclosed code fence | Closed operational disclosure and valid fences |
@@ -20,6 +22,12 @@ so SDK names inside localized product literals are not treated as imports.
 These controls are bounded source inspections, not full proof of natural language,
 Mermaid meaning or all MSBuild evaluations. Visual report inspection and semantic
 review remain distinct acceptance steps.
+
+The [documentation standard](Documentation.md) owns first-screen composition for the
+root and eight production-module READMEs. Physical production/checks projects determine
+each module's selected technologies and scopes. Both native governance and the actual
+edition CLI inspect these owner documents; language-specific labels cannot be replaced
+by an English disclosure in the Romanian edition.
 
 <details>
 <summary>Audit the actual paired editions</summary>

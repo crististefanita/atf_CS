@@ -17,8 +17,8 @@ public static class EditionAudit
             findings.AddRange(DocumentationRules.Inspect(enRoot, file, english)); findings.AddRange(DocumentationRules.Inspect(roRoot, file, romanian));
             findings.AddRange(InspectTranslation(file, english, romanian));
         }
-        findings.AddRange(TechnologyRules.Inspect(File.ReadAllText(Path.Combine(enRoot, "README.md")), TechnologyRules.Selected(enRoot)));
-        findings.AddRange(TechnologyRules.Inspect(File.ReadAllText(Path.Combine(roRoot, "README.md")), TechnologyRules.Selected(roRoot)));
+        findings.AddRange(ReadmeRules.Inspect(enRoot, "en"));
+        findings.AddRange(ReadmeRules.Inspect(roRoot, "ro"));
         findings.AddRange(TestInventoryRules.Inspect(enRoot));
         findings.AddRange(TestInventoryRules.Inspect(roRoot));
         findings.AddRange(ArtifactRules.Inspect(enRoot));

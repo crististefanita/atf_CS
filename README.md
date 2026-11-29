@@ -1,11 +1,34 @@
 # ATF — C# automation, original Java evidence
 
-ATF keeps business expectations independent of browser mechanics. The same NUnit
-scenario runs through Playwright or Selenium, selected before browser setup.
-Each invocation owns its resources and records explicit expected/actual comparisons.
+<a id="at-a-glance"></a>
 
-The original published Java Reporting JAR renders Extent HTML. A small local
-process bridge transports observations; it does not reproduce the renderer in C#.
+## At a glance
+
+ATF runs the same NUnit business scenario through a configured Playwright or Selenium provider. Expected/actual comparisons stay independent of browser mechanics and produce auditable Extent evidence.
+
+- **Owns:** The .NET modules own configuration, neutral UI and lifecycle; the original Java Reporting JAR owns HTML.
+- **Boundary:** One retained catalog scenario; providers are interchangeable and reporting crosses an explicit process boundary.
+- **Verification:** [Testing strategy](docs/Testing.md) separates component contracts, the retained browser case and offline report audits.
+
+<a id="technology-stack"></a>
+
+<details>
+<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
+
+Selections follow project declarations; `source` denotes a local reference. Scopes distinguish runtime, reporting and verification.
+
+| Technology | Selection | Purpose | Declaration |
+|---|---|---|---|
+| .NET SDK | 10.0.404 | `build` — Compile C# and host native checks | [Declaration](global.json) |
+| NUnit | 4.3.2 | `runtime / verification` — Invocation lifecycle and native verdicts | [Declaration](Directory.Packages.props) |
+| Playwright | 1.53.0 | `runtime` — Asynchronous Chromium provider | [Declaration](Directory.Packages.props) |
+| Selenium | 4.54.0 | `runtime` — WebDriver Chromium provider | [Declaration](Directory.Packages.props) |
+| Java | 21 | `reporting` — Host the original reporting process | [Declaration](bridge/pom.xml) |
+| Reporting | 1.0.0-j26 | `reporting` — Published evidence API and HTML inspection | [Declaration](lib/atf-reporting-1.0.0-j26.pom) |
+| ExtentReports | 5.1.2 | `reporting` — HTML inside the original Java publication | [Declaration](lib/atf-reporting-1.0.0-j26.pom) |
+| Mermaid | Markdown | `documentation` — Architecture and evidence diagrams | [Declaration](docs/Architecture.md) |
+
+</details>
 
 ## From expectation to evidence
 
@@ -26,24 +49,6 @@ flowchart LR
 Arrows show calls or evidence transport. Providers execute mechanics; comparisons decide acceptance. The Java publication owns HTML and its artifact inspection. A completed click alone is not business proof.
 
 </details>
-
-<a id="technology-stack"></a>
-
-## Technology stack
-
-Selections below follow the SDK file, central NuGet versions and original POM.
-Java 21 and Maven are build prerequisites for the reporting bridge.
-
-| Technology | Default selection | Role | Owner |
-|---|---|---|---|
-| .NET SDK | 10.0.404 | C# compilation and native test hosting | [SDK](global.json) |
-| NUnit | 4.3.2 | Invocation lifecycle and native verdicts | [Lifecycle](src/Atf.NUnit/README.md) |
-| Playwright | 1.53.0 | Asynchronous Chromium provider | [Provider](src/Atf.Playwright/README.md) |
-| Selenium | 4.54.0 | WebDriver Chromium provider | [Provider](src/Atf.Selenium/README.md) |
-| Java | 21 | Process hosting the original renderer | [Bridge](bridge/README.md) |
-| Reporting | 1.0.0-j26 | Published evidence API and HTML inspection | [Adapter](src/Atf.Reporting/README.md) |
-| ExtentReports | 5.1.2 | HTML inside the selected Java publication | [Published POM](lib/atf-reporting-1.0.0-j26.pom) |
-| Mermaid | Markdown | Architecture and evidence diagrams | [Architecture](docs/Architecture.md) |
 
 ## Module ownership
 
@@ -92,3 +97,5 @@ Open the qualified versioned snapshots: [Playwright](artifacts/reports/accepted/
 At 1100 px the report keeps a compact navigator and a wider evidence pane. The [offline rendering checks](tests/Report.RenderChecks/README.md) govern readable tables, owned steps and functional disclosures.
 
 Auditable steps preserve completed mechanics when an observation fails or an invocation is skipped. [Reporting ownership](docs/Reporting.md) and [semantic governance](docs/Governance.md) explain why completion alone cannot prove business acceptance.
+
+The [documentation standard](docs/Documentation.md) explains visible orientation, closed inventories and verifiable claims.

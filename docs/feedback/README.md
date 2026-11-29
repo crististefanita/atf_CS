@@ -24,11 +24,12 @@ additional application E2E flows.
 | F-016 | Concurrent report disposal could return before its owner completed | CLOSED | Shared release task and actual-JAR component control |
 | F-017 | Relative candidate inspection followed a changed working directory | CLOSED | Captured project-root resolution and relocated-directory component control |
 | F-018 | Generic output names and weak render receipts obscured accepted reports | CLOSED | Explicit extent-report.html, governed exact bytes and constructive rendering failures |
-
 | F-019 | Completed mechanics lost their owner on failure or at cleanup | CLOSED | Actual-JAR controls retain mechanics, reject incomplete PASS and preserve intentional SKIP |
 | F-020 | URL observation failure omitted its auditable context | CLOSED | One failure event, original cause and actual page-URL target |
 | F-021 | Audit kinds admitted contradictory completion/failure fields | CLOSED | Matched C#/Java admission and recoverable protocol refusal |
 | F-022 | Green badges and nonblank cells were insufficient semantic proof | CLOSED | Independent value/order rules, eight corruptions, actual rendered contradiction control |
+| F-023 | Root and module orientation lacked a shared readable contract | CLOSED | Nine owner READMEs; native negative/repaired fixtures in both languages; actual CLI rejects missing orientation and an untranslated disclosure |
+| F-024 | Module technology claims did not distinguish runtime from verification | CLOSED | Physical dependency/version mutation controls; actual CLI rejects wrong module scope with a repair hint; repaired tree and all paired documents pass |
 
 Source identity is retained in [conversion provenance](../../conversion-provenance.json).
 Finite native/browser results qualify their stated scope; historical producer

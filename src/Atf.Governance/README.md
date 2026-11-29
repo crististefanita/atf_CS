@@ -1,6 +1,34 @@
 # Atf.Governance
 
-Roslyn inspects namespaces, source scopes and actual SDK references without treating string data as imports. Project declarations, physical publication bytes, technologies and documentation have owned rules. Refusals include repair hints, negative controls and repaired examples. The edition CLI audits both real trees.
+<a id="at-a-glance"></a>
+
+## At a glance
+
+Inspect live source, project declarations, documentation and publication evidence. Findings name the responsible contract and a repair direction.
+
+- **Owns:** Roslyn boundary analysis, document contracts, selected inventories and paired-edition audit.
+- **Boundary:** Bounded static checks complement semantic review and visual report inspection.
+- **Verification:** [Native checks](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) reject independent defects with repair hints and accept restored examples.
+
+<a id="technology-stack"></a>
+
+<details>
+<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
+
+Selections follow project declarations; `source` denotes a local reference. Scopes distinguish runtime, reporting and verification.
+
+| Technology | Selection | Purpose | Declaration |
+|---|---|---|---|
+| .NET SDK | 10.0.404 | `build` — Compile C# and host native checks | [Declaration](../../global.json) |
+| Atf.Core | source | `runtime` — Configuration, comparisons and failure ownership | [Declaration](../Atf.Core/Atf.Core.csproj) |
+| Microsoft.CodeAnalysis.CSharp | 4.13.0 | `runtime` — Parse C# declarations for ownership checks | [Declaration](Atf.Governance.csproj) |
+| NUnit | 4.3.2 | `verification` — Invocation lifecycle and native verdicts | [Declaration](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) |
+| NUnit3TestAdapter | 6.3.1 | `verification` — Discover NUnit checks in the native runner | [Declaration](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) |
+| Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Host native execution and TRX results | [Declaration](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) |
+
+</details>
+
+## Flow and ownership
 
 ```mermaid
 flowchart LR
@@ -24,3 +52,5 @@ These bounded checks complement semantic and visual review; they are not complet
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
 
 The documented visible test inventory is checked against source and script. Global name qualification and matching external project filenames must not bypass ownership. Every refusal includes a repair direction.
+
+See the [documentation standard](../../docs/Documentation.md).

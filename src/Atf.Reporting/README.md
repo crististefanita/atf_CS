@@ -1,6 +1,37 @@
 # Atf.Reporting
 
-The .NET adapter sends typed observations over one serialized Java process channel. Startup verifies the actually loaded original JAR. The Java consumer adapter authors phase and comparison inventories; the publication renders and inspects Extent. Candidate audits can reject a changed HTML verdict against the closed source inventory.
+<a id="at-a-glance"></a>
+
+## At a glance
+
+Transport typed .NET observations to the original Java Reporting publication. The publication renders and inspects Extent HTML.
+
+- **Owns:** Serialized protocol, loaded-JAR identity, report sessions and candidate audit.
+- **Boundary:** Core is the only production project reference; Java owns rendering and artifact inspection.
+- **Verification:** [Native checks](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) exercise the real JAR, protocol refusals and preserved terminal evidence.
+
+<a id="technology-stack"></a>
+
+<details>
+<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
+
+Selections follow project declarations; `source` denotes a local reference. Scopes distinguish runtime, reporting and verification.
+
+| Technology | Selection | Purpose | Declaration |
+|---|---|---|---|
+| .NET SDK | 10.0.404 | `build` — Compile C# and host native checks | [Declaration](../../global.json) |
+| Atf.Core | source | `runtime` — Configuration, comparisons and failure ownership | [Declaration](../Atf.Core/Atf.Core.csproj) |
+| Transport.Probes | source | `verification` — Local process-protocol fault controls | [Declaration](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) |
+| NUnit | 4.3.2 | `verification` — Invocation lifecycle and native verdicts | [Declaration](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) |
+| NUnit3TestAdapter | 6.3.1 | `verification` — Discover NUnit checks in the native runner | [Declaration](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) |
+| Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Host native execution and TRX results | [Declaration](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) |
+| Java | 21 | `reporting` — Host the original reporting process | [Declaration](../../bridge/pom.xml) |
+| Reporting | 1.0.0-j26 | `reporting` — Published evidence API and HTML inspection | [Declaration](../../lib/atf-reporting-1.0.0-j26.pom) |
+| ExtentReports | 5.1.2 | `reporting` — HTML inside the original Java publication | [Declaration](../../lib/atf-reporting-1.0.0-j26.pom) |
+
+</details>
+
+## Flow and ownership
 
 ```mermaid
 flowchart LR
@@ -14,7 +45,7 @@ Arrows show this module’s responsibility and observation order. They do not in
 
 </details>
 
-This project depends on Core only. The publication owns original CSS and interaction. One byte-bound consumer profile adjusts compact geometry; no .NET renderer is selected.
+The publication owns original CSS and interaction. One byte-bound consumer profile adjusts compact geometry; no .NET renderer is selected.
 
 | Entry | Purpose |
 |---|---|
@@ -28,3 +59,5 @@ An EOF, corrupt reply or cancelled dispatched request prevents session reuse. A 
 Report release is shared by concurrent callers. Candidate paths resolve against the captured project root. The published filename is extent-report.html. See the [render audit](../../tests/Report.RenderChecks/README.md).
 
 Interrupted observations retain completed mechanics under failure evidence. A trailing unvalidated action rejects PASS; intentional skip retains its context and remains SKIP. See the [reporting contract](../../docs/Reporting.md).
+
+See the [documentation standard](../../docs/Documentation.md).
