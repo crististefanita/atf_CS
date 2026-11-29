@@ -1,36 +1,36 @@
 {
-  "viewport" : "1440 x 900",
-  "metrics" : [ {
-    "nativeDisclosureToggles" : 2,
-    "horizontalOverflow" : false,
-    "comparisonTables" : 4,
-    "width" : 1440
-  }, {
-    "nativeDisclosureToggles" : 2,
-    "horizontalOverflow" : false,
-    "comparisonTables" : 4,
-    "width" : 1100
-  } ],
-  "status" : "PASSED",
-  "externalRequests" : [ ],
   "pageErrors" : [ ],
   "distinctViewportPngs" : 4,
-  "html" : "C:\\work\\atf\\validation\\ATF CSharp stability Ω\\artifacts\\runs\\selenium-20261129-094627286-c1b9d684\\index.html",
+  "html" : "C:\\work\\atf\\validation\\ATF CSharp transport Ω\\artifacts\\runs\\selenium-20261129-102103818-0e27ac87\\index.html",
   "comparisons" : [ {
+    "name" : "Catalog product has a name",
     "actual" : "Combination Pliers",
-    "expected" : "nonblank text",
-    "name" : "Catalog product has a name"
+    "expected" : "nonblank text"
   }, {
-    "actual" : "/product/01M8K8HCX4MG48DZ8KVQ842AG5",
-    "expected" : "path starts with /product/",
-    "name" : "Product detail route"
+    "name" : "Product detail route",
+    "actual" : "/product/01M8KBZB2J77MZWWPAZ7D25G6K",
+    "expected" : "path starts with /product/"
   }, {
+    "name" : "Selected product name is preserved",
     "actual" : "Combination Pliers",
-    "expected" : "Combination Pliers",
-    "name" : "Selected product name is preserved"
+    "expected" : "Combination Pliers"
   }, {
+    "name" : "Product detail offers its purchase action",
     "actual" : "Add to cart",
-    "expected" : "Add to cart",
-    "name" : "Product detail offers its purchase action"
-  } ]
+    "expected" : "Add to cart"
+  } ],
+  "viewport" : "1440 x 900",
+  "metrics" : [ {
+    "width" : 1440,
+    "nativeDisclosureToggles" : 2,
+    "horizontalOverflow" : false,
+    "comparisonTables" : 4
+  }, {
+    "width" : 1100,
+    "nativeDisclosureToggles" : 2,
+    "horizontalOverflow" : false,
+    "comparisonTables" : 4
+  } ],
+  "status" : "PASSED",
+  "externalRequests" : [ ]
 }

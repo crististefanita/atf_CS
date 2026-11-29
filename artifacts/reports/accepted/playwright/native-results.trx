@@ -1,20 +1,20 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<TestRun id="e28436df-5d76-49fd-b9d2-ea2eff72c478" name="Cristi@DESKTOP-BLFSO18 2026-11-29 11:45:10" runUser="DESKTOP-BLFSO18\Cristi" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
-  <Times creation="2026-11-29T11:45:10.0670544+02:00" queuing="2026-11-29T11:45:10.0670553+02:00" start="2026-11-29T11:44:50.0160032+02:00" finish="2026-11-29T11:45:12.1221094+02:00" />
-  <TestSettings name="default" id="56a51b34-04c4-4084-9f3d-addcc767aef2">
-    <Deployment runDeploymentRoot="Cristi_DESKTOP-BLFSO18_2026-11-29_11_45_10" />
+<TestRun id="706ee7b0-04e1-4e45-91cf-b239fea74286" name="Cristi@DESKTOP-BLFSO18 2026-11-29 12:19:22" runUser="DESKTOP-BLFSO18\Cristi" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-29T12:19:23.0113634+02:00" queuing="2026-11-29T12:19:23.0113642+02:00" start="2026-11-29T12:18:30.7589033+02:00" finish="2026-11-29T12:19:25.3286862+02:00" />
+  <TestSettings name="default" id="77e418d4-07df-4f0a-a0d5-403cda07833a">
+    <Deployment runDeploymentRoot="Cristi_DESKTOP-BLFSO18_2026-11-29_12_19_22" />
   </TestSettings>
   <Results>
-    <UnitTestResult executionId="e6ce0663-bc1b-454b-a041-1e85359f1452" testId="486b5e5c-235e-a614-4071-5da5cc382a16" testName="SelectedProductKeepsItsIdentityOnTheDetailPage" computerName="DESKTOP-BLFSO18" duration="00:00:14.0421280" startTime="2026-11-29T11:44:53.6821937+02:00" endTime="2026-11-29T11:45:08.8188559+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6ce0663-bc1b-454b-a041-1e85359f1452" />
+    <UnitTestResult executionId="aa26247a-11c9-4cbd-b997-d4999aff020e" testId="486b5e5c-235e-a614-4071-5da5cc382a16" testName="SelectedProductKeepsItsIdentityOnTheDetailPage" computerName="DESKTOP-BLFSO18" duration="00:00:40.3183020" startTime="2026-11-29T12:18:37.8993193+02:00" endTime="2026-11-29T12:19:21.7765672+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa26247a-11c9-4cbd-b997-d4999aff020e" />
   </Results>
   <TestDefinitions>
-    <UnitTest name="SelectedProductKeepsItsIdentityOnTheDetailPage" storage="c:\work\atf\validation\atf csharp stability ω\tests\atf.tests.checks\bin\release\net10.0\atf.tests.checks.dll" id="486b5e5c-235e-a614-4071-5da5cc382a16">
-      <Execution id="e6ce0663-bc1b-454b-a041-1e85359f1452" />
-      <TestMethod codeBase="C:\work\atf\validation\ATF CSharp stability Ω\tests\Atf.Tests.Checks\bin\Release\net10.0\Atf.Tests.Checks.dll" adapterTypeName="executor://nunit3testexecutor/" className="Atf.Tests.Checks.UI.CatalogUiTests" name="SelectedProductKeepsItsIdentityOnTheDetailPage" />
+    <UnitTest name="SelectedProductKeepsItsIdentityOnTheDetailPage" storage="c:\work\atf\validation\atf csharp transport ω\tests\atf.tests.checks\bin\release\net10.0\atf.tests.checks.dll" id="486b5e5c-235e-a614-4071-5da5cc382a16">
+      <Execution id="aa26247a-11c9-4cbd-b997-d4999aff020e" />
+      <TestMethod codeBase="C:\work\atf\validation\ATF CSharp transport Ω\tests\Atf.Tests.Checks\bin\Release\net10.0\Atf.Tests.Checks.dll" adapterTypeName="executor://nunit3testexecutor/" className="Atf.Tests.Checks.UI.CatalogUiTests" name="SelectedProductKeepsItsIdentityOnTheDetailPage" />
     </UnitTest>
   </TestDefinitions>
   <TestEntries>
-    <TestEntry testId="486b5e5c-235e-a614-4071-5da5cc382a16" executionId="e6ce0663-bc1b-454b-a041-1e85359f1452" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="486b5e5c-235e-a614-4071-5da5cc382a16" executionId="aa26247a-11c9-4cbd-b997-d4999aff020e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
   </TestEntries>
   <TestLists>
     <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
@@ -24,7 +24,7 @@
     <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
     <Output>
       <StdOut>NUnit Adapter 6.3.1.0: Test execution started&#xD;
-Running all tests in C:\work\atf\validation\ATF CSharp stability Ω\tests\Atf.Tests.Checks\bin\Release\net10.0\Atf.Tests.Checks.dll&#xD;
+Running all tests in C:\work\atf\validation\ATF CSharp transport Ω\tests\Atf.Tests.Checks\bin\Release\net10.0\Atf.Tests.Checks.dll&#xD;
    NUnit3TestExecutor discovered 1 of 1 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
 </StdOut>
     </Output>
