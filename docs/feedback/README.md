@@ -16,10 +16,11 @@ additional application E2E flows.
 | F-008 | Blank root/JAVA_HOME overrides prevented portable discovery | CLOSED | Whitespace root discovery and actual relocated-JAR startup through PATH |
 | F-009 | Global qualifiers and matching basenames could bypass ownership rules | CLOSED | Roslyn normalization, canonical project paths, refusals and repaired examples |
 | F-010 | Strategy counts could drift from annotated checks and the runner script | CLOSED | Visible inventory, source annotations and explicit UI admission agree |
-| F-011 | Faulted or cancelled transport could be reused or outlive shutdown | IN PROGRESS | Correlated acknowledgements, sticky terminal causes, admission deadlines and owned-process controls |
-| F-012 | Null audit rows reached publication instead of failing admission | IN PROGRESS | Immediate comparison admission and original failure preserved |
-| F-013 | Duplicate selections and escaping local links lacked constructive refusal | IN PROGRESS | Owned hints, rejected controls and repaired visible source contracts |
-| F-014 | Accepted Extent HTML needed versioned branch evidence | IN PROGRESS | Two self-contained HTML snapshots, native TRX, rendering receipts and governed hashes |
+| F-011 | Faulted or cancelled transport could be reused or outlive shutdown | CLOSED | Correlated acknowledgements, sticky terminal causes, admission deadlines and owned-process controls |
+| F-012 | Null audit rows reached publication instead of failing admission | CLOSED | Immediate comparison admission and original failure preserved |
+| F-013 | Duplicate selections and escaping local links lacked constructive refusal | CLOSED | Owned hints, rejected controls and repaired visible source contracts |
+| F-014 | Accepted Extent HTML needed versioned branch evidence | CLOSED | Two self-contained HTML snapshots, native TRX, rendering receipts and governed hashes |
+| F-015 | Original report action tables are crowded at 1100 px | KNOWN LIMIT | Prefer a 1440 px desktop view; native disclosure and overflow checks pass, while inherited typography remains unchanged in the pinned Java publication |
 
 Source identity is retained in [conversion provenance](../../conversion-provenance.json).
 Finite native/browser results qualify their stated scope; historical producer
