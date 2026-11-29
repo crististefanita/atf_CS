@@ -1,34 +1,65 @@
 # Configurația ca un contract capturat
 
-Fișierul simplu UTF-8 [atf.properties](../config/atf.properties) păstrează cele nouă
-chei din sursă. Construcția directă și încărcarea fișierului folosesc aceeași validare.
-Cheile necunoscute, intrările duplicate și valorile incorecte sunt respinse înaintea alocării.
+Încarcă o singură dată cele nouă proprietăți, înaintea alocării browserului sau raportării.
+Încărcarea fișierului și construcția directă folosesc aceeași validare în [RunConfiguration](../src/Atf.Core/RunConfiguration.cs).
 
-| Cheie | Implicit | Validare |
+## Cum devin setările o invocare?
+
+```mermaid
+flowchart LR
+    Input["File + overrides"] -->|validates| Admission["Admission"] -->|captures| Snapshot["Root + settings"] -->|configures| Resources["Resource setup"]
+```
+
+<details>
+<summary>Legendă — validare înaintea alocării</summary>
+
+Fișierul și suprascrierile de mediu formează o singură intrare. Validarea verifică valorile și căile, apoi capturează rădăcina și setările; schimbările ulterioare ale directorului curent nu redirecționează resursele.
+
+</details>
+
+- Cheile necunoscute, duplicatele și valorile incorecte sunt respinse la admitere.
+- Binarele și ieșirile relative se rezolvă față de rădăcina capturată a proiectului.
+- Binarele opționale trebuie să existe; ieșirea poate fi și un director absolut explicit.
+
+<details>
+<summary>Cheile exacte, valorile implicite și validarea</summary>
+
+Valorile implicite sunt în [atf.properties](../config/atf.properties). Fișierul folosește
+sintaxa UTF-8 key=value, fără procesarea secvențelor de escape Java.
+
+| Cheie | Valoare implicită | Validare |
 |---|---|---|
 | ui.engine | playwright | playwright sau selenium |
-| ui.headless | true | Valoare booleană |
-| ui.timeout.seconds | 20 | Întreg 1..300 |
+| ui.headless | true | Boolean |
+| ui.timeout.seconds | 20 | Întreg 1..300 în fișierul de proprietăți |
 | ui.viewport.width | 1440 | Întreg 320..3840 |
 | ui.viewport.height | 900 | Întreg 200..2160 |
 | ui.browser.binary | gol | Fișier existent opțional |
 | ui.driver.binary | gol | Fișier existent opțional |
-| app.base.url | https://practicesoftwaretesting.com | HTTP(S), gazdă, fără acreditări în URL |
+| app.base.url | https://practicesoftwaretesting.com | Gazdă HTTP(S), fără acreditări în URL |
 | reports.directory | artifacts/runs | Relativ la rădăcina capturată; fără ieșire relativă |
 
-## Căi portabile și suprascrieri
+Construcția directă acceptă o durată pozitivă până la 300 de secunde; parserul fișierului
+cere secunde întregi. [Verificările Core](../tests/Atf.Core.Checks/Atf.Core.Checks.csproj)
+protejează ambele căi de validare.
 
-Descoperirea rădăcinii urcă din directorul curent până la global.json și fișierul
-de configurare. ATF_PROJECT_ROOT fixează explicit rădăcina pentru rulări din afară.
-Binarele și rezultatele relative se rezolvă față de această rădăcină, nu față de un
-CWD ulterior. Un director de rezultate explicit absolut rămâne acceptat.
+</details>
 
-Suprascrierile din mediu folosesc ATF_ și cheia cu majuscule, cu punctele înlocuite
-prin underscore. De exemplu, ui.browser.binary devine ATF_UI_BROWSER_BINARY. Cheile
-ATF_UI_ necunoscute sunt respinse. Parserul acceptă formatul declarat key=value, nu escape-uri Java.
+## Responsabilitatea rădăcinii și mediului
+
+| Intrare | Semnificație | Granița eșecului |
+|---|---|---|
+| ATF_PROJECT_ROOT | Rădăcină explicită; gol activează descoperirea | Rădăcina necesită global.json și config/atf.properties |
+| ATF_UI_* | Cheia cu majuscule și punctele înlocuite prin underscore | Suprascrierile UI necunoscute sunt respinse |
+| ATF_APP_BASE_URL / ATF_REPORTS_DIRECTORY | Suprascrieri pentru URL și ieșire | Aceeași validare ca pentru fișier |
+| JAVA_HOME | Instalarea Java; gol selectează java din PATH | Puntea trebuie deja compilată |
+
+Păstrează căile stației în afara fișierelor versionate. Valorile goale activează
+descoperirea furnizorului; Playwright necesită Chromium instalat sau un executabil
+selectat, iar Selenium necesită binare browser și driver compatibile.
 
 <details>
-<summary>Folosește browsere instalate fără configurație locală în cod</summary>
+<summary>Folosește binarele browser și driver instalate local</summary>
 
 ```powershell
 $env:ATF_UI_ENGINE='selenium'
@@ -39,10 +70,9 @@ $env:ATF_UI_DRIVER_BINARY='<matching-driver-path>'
 
 </details>
 
-Lasă binarele goale pentru descoperirea furnizorului. Playwright necesită Chromium
-instalat corespunzător sau un executabil desktop selectat explicit. Selenium necesită
-un browser și driver compatibile. [Testarea](Testing.md) precizează matricea calificată.
+## Setările raportării au alt responsabil
 
-Suprascrierea ATF_PROJECT_ROOT este curățată de spații; o valoare goală activează descoperirea din directorul de pornire. JAVA_HOME gol sau format doar din spații selectează java din PATH. Rădăcina transportului este capturată ca o cale absolută înaintea pornirii, iar argumentele classpath rămân relative.
-
-Numele raportului este extent-report.html, aliniat în puntea Java, atf.yaml și guvernanța artefactelor. Inspecția rezolvă căile relative față de rădăcina proiectului capturată, independent de schimbarea ulterioară a directorului curent.
+[atf.yaml](../atf.yaml) configurează publicația Java, inclusiv extent-report.html și
+previzualizarea de 240 de caractere pentru comparații. Este separat de cele nouă
+proprietăți C#. Inspecția candidaților folosește rădăcina capturată; vezi [raportarea](Reporting.md)
+și granițele calificate în [testare](Testing.md).

@@ -34,13 +34,13 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 
 ```mermaid
 flowchart LR
-    Config["Admitted browser / driver"] --> Service["Owned driver service"] --> Wait["Bounded explicit wait"] --> Evidence["Full viewport observation"]
+    Config["Browser settings"] -->|starts| Service["Driver service"] -->|creates| Driver["WebDriver"] -->|observes| Viewport["Configured viewport"]
 ```
 
 <details>
-<summary>Legendă — responsabilitate și sensul săgeților</summary>
+<summary>Legendă — relații și limite</summary>
 
-Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
+Binarele configurate pornesc un serviciu și un driver proprii. Așteptările explicite limitate preced observațiile; serviciul este eliberat și când oprirea driverului eșuează.
 
 </details>
 

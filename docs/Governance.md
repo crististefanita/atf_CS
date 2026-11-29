@@ -1,36 +1,71 @@
 # Guvernanță constructivă
 
-Fiecare constatare indică responsabilul și o recomandare de remediere. Controalele
-negative trebuie să eșueze pentru defectul urmărit, iar exemplul reparat să treacă.
-Verificările folosesc sintaxa Roslyn; numele SDK din date localizate nu devin importuri.
+O constatare indică responsabilul sursei, linia sau contractul artefactului și remedierea.
+Controalele negative independente trebuie să eșueze pentru defectul urmărit; exemplul
+reparat trebuie să treacă fără slăbirea regulii.
+
+## Cum tratăm o constatare?
+
+```mermaid
+flowchart LR
+    Source["Owned source"] -->|supports| Contract["Declared contract"] -->|rejects drift| Finding["Repair hint"] -->|recheck| Repair["Restored example"]
+```
+
+<details>
+<summary>Legendă — sursă, contract și remediere</summary>
+
+Declarațiile live susțin contractul documentat. Verificarea limitată respinge abaterea și oferă o indicație de remediere cu responsabil. Reverificarea exemplului reparat închide abaterea concretă, fără a demonstra toate proprietățile semantice sau vizuale.
+
+</details>
+
+- Repară documentul, declarația sau dovada indicată de constatare.
+- Păstrează controlul eșuat original și demonstrează cazul reparat.
+- Reconciliază criteriul în feedback după verificările native și ale edițiilor.
+
+[Standardul documentației](Documentation.md) deține compoziția lizibilă.
+[Regulile README](../src/Atf.Governance/ReadmeRules.cs) protejează inventarele selectate;
+[regulile Markdown](../src/Atf.Governance/DocumentationRules.cs) guvernează toate documentele menținute.
+
+<details>
+<summary>Catalogul regulilor și remedierea constructivă</summary>
 
 | Regulă | Situație respinsă | Direcție de remediere |
 |---|---|---|
-| SDK-OWNER / PROJECT-EDGE | SDK sau dependență în modulul greșit | Folosește contractul UI neutru |
-| NAMESPACE-PATH / TEST-SCOPE | Namespace divergent sau teste executabile în producție | Restabilește responsabilitatea modulului și sursei |
-| CODE-ENGLISH | Identificatori sau comentarii localizate | Cod în engleză; literalele localizate rămân date |
-| LIBRARY-ORIGIN | Publicația fizică sau încărcată diferă | Restaurează perechea publicată originală |
-| DOC-README-ORIENTATION / FACTS | Orientare lipsă, ascunsă, duplicată sau întârziată | Pe scurt vizibil prima; responsabilitate, graniță și verificare concise |
-| DOC-README-STACK / ANCHOR / TABLE | Inventar deschis, deplasat sau incorect | O secțiune numită închisă, ancore stabile și tabel compact cu patru coloane |
-| DOC-TECHNOLOGY | Versiune absentă/veche sau responsabil greșit | Urmează SDK-ul, versiunile centrale și POM-ul real |
-| DOC-DIRECTION / DOC-LEGEND | Flux vertical sau legendă împrumutată | Flux orizontal util și legendă proprie |
-| DOC-DIAGRAM-SIZE | Diagramă de înțelegere cu unul/două noduri | Trei noduri utile sau explicație/tabel concis |
-| DOC-COMMAND / DOC-FENCE | Comenzi vizibile sau bloc neînchis | Secțiune operațională colapsată și delimitatori corecți |
-| DOC-LINK / DOC-PROSE | Legătură absentă/absolută sau text dens | Legături relative și structură lizibilă |
-| EDITION-LANGUAGE / EDITION-CODE | Text netradus sau diferențe executabile | Tradu Markdown, păstrează octeții comuni |
+| SDK-OWNER / PROJECT-EDGE | SDK sau dependență în responsabilul greșit | Folosește contractul UI neutru |
+| NAMESPACE-PATH / TEST-SCOPE | Namespace divergent sau teste în producție | Restabilește responsabilitatea modulului/sursei |
+| CODE-ENGLISH / GENERIC-NAME | Cod localizat sau identitate numerotată | Identificatori/comentarii în engleză; nume reutilizabile |
+| LIBRARY-ORIGIN | Publicație fizică sau încărcată diferită | Restaurează perechea originală |
+| DOC-README-SHAPE / ORIENTATION / FACTS | Orientare lipsă, ascunsă sau deplasată | Scop, graniță și verificare vizibile |
+| DOC-README-STACK / ANCHOR / TABLE | Inventar deschis sau incorect | Secțiune închisă și ancore stabile |
+| DOC-TECHNOLOGY | Selecție absentă/veche sau domeniu greșit | Urmează declarațiile fizice |
+| DOC-DIRECTION / DIAGRAM-SIZE / LABEL / EDGE | Flux prea mare sau neexplicat | Concepte orizontale compacte și relații numite |
+| DOC-LEGEND | Legendă împrumutată din altă secțiune | Legendă imediată închisă pentru diagrama respectivă |
+| DOC-PROSE / PROSE-RUN | Text dens împărțit pe linii sau paragrafe repetate | Liste, tabele compacte sau diagrame explicate |
+| DOC-TABLE / STYLE | Tabel incorect sau prezentare injectată | Markdown semantic și celule limitate |
+| DOC-COMMAND / FENCE / DISCLOSURE | Comenzi vizibile sau blocuri incorecte | Detalii operaționale închise și blocuri tipizate |
+| DOC-LINK | Trimitere absentă sau specifică stației | Legătură relativă către responsabil |
+| EDITION-STRUCTURE / LANGUAGE / CODE | Secțiuni lipsă, cod diferit sau narațiune netradusă | Ierarhie, secțiuni, legături și octeți pereche |
+| TEST-INVENTORY | Sursa, scriptul și numerele vizibile diferă | Reconciliază selecția executabilă |
+| ARTIFACT-SNAPSHOT / RENDER-READABILITY | Snapshot schimbat sau confirmare de randare invalidă | Recalifică octeții și geometria |
+| REPORT-EVIDENCE | Insignele verzi contrazic valori/acțiuni | Restabilește sensul comparațiilor și ordinea |
 
-Aceste controale inspectează un domeniu limitat; nu demonstrează complet limba,
-sensul Mermaid sau toate evaluările MSBuild. Inspecția vizuală a raportului și
-revizia semantică rămân pași de acceptanță separați.
+</details>
 
-[Standardul documentației](Documentation.md) deține structura primului ecran pentru
-README-ul principal și cele opt module de producție. Proiectele fizice de producție
-și verificări determină tehnologiile și domeniile fiecărui modul. Atât guvernanța nativă,
-cât și CLI-ul edițiilor inspectează aceste documente; etichetele în română nu pot fi
-înlocuite de o secțiune tehnologică în engleză în ediția română.
+## Ce stabilesc verificările
+
+| Verificare | Stabilește | Rămâne separat |
+|---|---|---|
+| Verificări de sursă/componentă | Responsabilități declarate, refuzuri controlate și comportament reparat | Dovada completă MSBuild/a limbajului |
+| CLI pentru ediții pereche | Aceleași căi/octeți, blocuri, legături și ierarhie | Calitatea completă a traducerii naturale |
+| Admiterea artefactului | Confirmări native/de randare exacte și semantica sursei păstrate | Rularea nouă a aplicației |
+| Inspecția cititorului | Aranjare observată, încadrare și diagrame utile | Garanția universală de browser sau business |
+
+Roslyn distinge referințele SDK reale de datele textuale. Verificările Markdown inspectează
+paragrafe complete și ambele tipuri de delimitatori; legenda ulterioară nu validează
+altă diagramă. Pragurile sursei completează revizia randării, fără a o înlocui.
 
 <details>
-<summary>Auditează edițiile reale pereche</summary>
+<summary>Auditează edițiile reale după build-ul blocat</summary>
 
 ```powershell
 dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-editions <english-root> <romanian-root>
@@ -38,14 +73,9 @@ dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-edition
 
 </details>
 
-## Inventar și responsabilități verificabile
+## Dovezile au responsabil, nu sunt presupuse
 
-TEST-INVENTORY corelează tabelul vizibil din Testing.md, adnotările testelor și selecția explicită din test.ps1. Sursele dinamice TestCaseSource necesită un inventar nativ explicit și nu primesc un număr dedus. Calificatorii global:: nu ocolesc responsabilitatea SDK sau zona de test; ProjectReference folosește calea canonică către modul, nu doar un nume de fișier identic.
-
-ARTIFACT-SNAPSHOT verifică cele două HTML-uri versionate, coordonata și hash-ul publicației, reviziile testate, rezultatul nativ al metodei existente și confirmările de randare. Modificarea unui HTML fără o nouă calificare este respinsă prin hash. DOC-LINK respinge ieșirea din proiect, iar TEST-INVENTORY refuză duplicatele prin recomandări de remediere.
-
-## Contractele randării și publicării
-
-ARTIFACT-SNAPSHOT leagă publicația originală, numele explicit, verdictul nativ, HTML-ul exact și profilul geometric. RENDER-READABILITY cere confirmări distincte la 1440/1100 px, navigator vizibil, patru comparații, extinderi funcționale și zero depășiri sau celule tăiate. Controalele negative corup separat fiecare dimensiune și cer recomandări constructive.
-
-REPORT-EVIDENCE inspectează independent sensul comparațiilor și celulele ordonate ale acțiunilor. Controalele negative păstrează insignele reușite, dar corup așteptarea, ruta, identitatea, finalizarea, secvența, ținta sau durata. Fiecare contradicție produce o recomandare proprie. Auditorul browserului și admiterea instantaneelor folosesc aceleași reguli semantice pure.
+- Selecția testelor urmează adnotările, scriptul de rulare și tabelul vizibil de testare.
+- Admiterea artefactului leagă HTML-ul exact, publicația originală, revizia și confirmările.
+- Regulile semantice compară ruta, identitatea, finalizarea acțiunilor și ordinea reale.
+- Interacțiunea secțiunilor și geometria 1440/1100 px aparțin unei confirmări separate.

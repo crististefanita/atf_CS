@@ -1,46 +1,54 @@
-# Acceptanța offline a componentei raportului
+# Acceptanța de componentă offline a raportului
 
-Instrumentul randează raportul de catalog existent; nu execută interfața aplicației.
-Folosește SDK-ul Playwright .NET selectat și un proces Chromium desktop real.
-Rezultatele sale rămân separate de inventarul testelor NUnit native.
+## Pe scurt
+
+Inspectează HTML Extent salvat folosind SDK-ul Playwright .NET selectat și un proces
+Chromium desktop real. Instrumentul auditează artefactul, fără execuție UI a aplicației.
+
+## Ce inspectează auditorul?
 
 ```mermaid
 flowchart LR
-    HTML["Saved Extent report"] --> Browser["Real local browser"]
-    Browser --> Ownership["Phases · actions · comparisons"]
-    Ownership --> Geometry["1440 / 1100 px geometry"]
-    Geometry --> Receipt["Receipt + checkpoint images"]
+    HTML["Saved Extent HTML"] -->|opens offline| Browser["Desktop Chromium"] -->|inspects| Audit["Meaning + geometry"] -->|records| Receipt["Receipt + views"]
 ```
 
 <details>
 <summary>Legendă — dovadă independentă a artefactului</summary>
 
-Săgețile arată fluxul inspecției. Execuția nativă furnizează verdictul business; instrumentul verifică dacă raportul salvat expune aceleași dovezi lizibil și interactiv. Cererile HTTP sunt blocate și resping acceptanța.
+Browserul deschide HTML salvat și blochează cererile externe. Auditorul verifică dovezile autorului sursei, secțiunile colapsate și geometria, apoi salvează vederile reale. Confirmarea sa este separată de rezultatul aplicației native și inventarul NUnit.
 
 </details>
 
-| Contract | Dovadă necesară | Direcție de remediere |
+| Contract | Observație necesară | Direcție de remediere |
 |---|---|---|
-| Responsabilitate | Trei acțiuni, două grupuri, patru comparații, faze ordonate | Restaurăm dovezile definite de sursă |
-| Interacțiune | Acțiunile încep închise și se redeschid corect | Restaurăm funcționarea originală |
-| Geometrie | Navigator vizibil; fără depășiri sau celule tăiate | Corectăm profilul compact propriu |
-| Portabilitate | Argumente de fișier explicite și comenzi relative | Folosim directoare unice pentru dovezi |
-| Publicare | PNG-uri inline complete, fără erori de pagină sau cereri externe | Restaurăm JAR-ul original și artefactul complet |
+| Responsabilitate | Trei mecanici, două grupuri, patru comparații și faze ordonate | Restabilește dovezile autorului sursei |
+| Interacțiune | Acțiuni inițial colapsate, cu redeschidere corectă | Restabilește comportamentul original al secțiunilor |
+| Geometrie | Navigator vizibil, fără tabele depășite sau celule tăiate | Corectează profilul compact propriu |
+| Portabilitate | Intrări explicite și director de ieșire gol | Folosește comenzi relative la proiect și căi unice |
+| Publicare | PNG-uri inline; fără erori de pagină sau cereri externe | Restabilește artefactul original complet |
+
+Instrumentul consumă [reguli semantice pure](../../src/Atf.Governance/ReportEvidenceRules.cs)
+pentru ruta, identitatea și acțiunile ordonate ale catalogului existent. Patru insigne
+verzi nu înlocuiesc valorile așteptate/observate reale.
 
 <details>
-<summary>Rulare după buildul cu dependențe fixate</summary>
+<summary>Rulează după un build blocat, cu browser instalat</summary>
 
 ```powershell
 dotnet run --project tests/Report.RenderChecks --no-build -c Release -- artifacts/reports/accepted/playwright/extent-report.html artifacts/test-results/render-playwright
 dotnet run --project tests/Report.RenderChecks --no-build -c Release -- artifacts/reports/accepted/selenium/extent-report.html artifacts/test-results/render-selenium
 ```
 
+Setează ATF_UI_BROWSER_BINARY către un browser instalat local sau instalează Chromium
+pentru SDK-ul selectat. Fiecare director de ieșire trebuie să fie gol înaintea invocării.
+
 </details>
 
-Configurăm browserul instalat prin ATF_UI_BROWSER_BINARY sau instalăm Chromium
-pentru SDK-ul selectat. Fiecare director rezultat trebuie să fie gol. Un cod nenul
-și recomandarea de remediere resping acceptanța; acceptance.json și imaginile reale
-ale comparațiilor păstrează rezultatul observat. Vezi [strategia de testare](../../docs/Testing.md) și
-[responsabilitatea raportării](../../docs/Reporting.md).
+## Interpretează rezultatul
 
-Instrumentul consumă regulile pure REPORT-EVIDENCE din modulul de guvernanță. Verifică exemplul de catalog existent, inclusiv ruta și identitatea observate; patru insigne verzi nu sunt suficiente. Captura prezentării generale revine la începutul paginii; numerele tabelelor sunt observate din DOM-ul randat.
+- Codul de ieșire nenul și indicația de remediere resping acceptanța artefactului.
+- acceptance.json păstrează dovezile observate și imaginile verificărilor randate real.
+- Artefactul acceptat nu creează o rulare nouă de aplicație și nu extinde acoperirea de business.
+
+Vezi [testarea](../../docs/Testing.md) și [raportarea](../../docs/Reporting.md) pentru
+responsabilii separați ai execuției, observației și publicării.

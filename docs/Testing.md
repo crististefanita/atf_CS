@@ -1,53 +1,62 @@
 # Strategia de testare și granițele acceptanței
 
-Rularea implicită protejează contractele reutilizabile fără să contacteze aplicația.
-Rularea UI explicită adaugă aceeași metodă de catalog păstrată, prin fiecare motor.
-Porturile de înregistrare sunt controale deterministe de contract, nu o aplicație emulată.
+Alege dovada necesară schimbării. Rularea implicită de componentă este separată de
+rularea explicită a aplicației; auditul offline inspectează un artefact salvat.
+
+## Ce demonstrează fiecare nivel?
 
 ```mermaid
 flowchart LR
-    Source["Source and declared contracts"] --> Component["58 component / governance checks"]
-    Component --> Native["Native NUnit outcomes"]
-    Native --> Shared["One retained catalog scenario"]
-    Shared --> PW["Playwright execution"]
-    Shared --> SE["Selenium execution"]
-    PW --> Evidence["Original Extent + full PNGs"]
-    SE --> Evidence
-    Evidence --> Render["Offline HTML audit · 1440 / 1100"]
+    Run["Explicit selection"] -->|default| Components["Component checks"]
+    Run -->|UI opt-in| UI["Retained UI case"]
+    Components -->|record| Native["Native outcomes"]
+    UI -->|records| Native
+    UI -->|publishes| HTML["Extent HTML"]
+    HTML -->|inspect offline| Render["Render receipt"]
 ```
 
 <details>
-<summary>Legendă — niveluri de dovadă separate</summary>
+<summary>Legendă — selecție, nu un lanț automat</summary>
 
-Săgețile arată validarea și circulația dovezilor. Succesul componentelor nu demonstrează acceptanța aplicației externe. Fiecare motor real deține XML nativ și un raport Extent inspectat separat.
+Selecția implicită rulează verificări de componentă și guvernanță. UI se activează separat, explicit, cu aceeași metodă păstrată prin Playwright sau Selenium. XML-ul nativ stabilește rezultatul execuției; Extent și confirmarea offline adaugă dovezi verificate independent.
 
 </details>
 
-## Ce demonstrează fiecare nivel
-
 | Nivel | Selecție | Dovadă |
 |---|---|---|
-| Core | 11 verificări | Validare, căi relative, dovezi imuabile și cauze primare |
-| UI | 5 verificări | O singură observație, mecanică eșuată, verdict și selectarea furnizorului |
-| Playwright | 2 verificări | Identitate și eliberarea tuturor responsabililor cu păstrarea cauzei |
-| Selenium | 2 verificări | Identitate, eliberarea driverului și serviciului fără dublare |
-| Reporting | 11 verificări | JAR original real, eșec persistent, rezultate terminale și acțiuni |
-| NUnit | 8 verificări | Runner intern real, configurare/eliberare/skip și respingerea paralelismului |
-| Governance | 19 verificări | Responsabilitatea codului/proiectelor, proveniență, documente și controale negative |
-| Aplicație | 1 metodă existentă | Aceleași patru așteptări de catalog pe fiecare furnizor real |
+| Core | 11 verificări | Validare, căi relative și păstrarea cauzelor |
+| UI | 5 verificări | Observație unică și comparații independente |
+| Playwright | 2 verificări | Identitate și eliberare ordonată fără alocarea browserului |
+| Selenium | 2 verificări | Eliberarea driverului/serviciului fără dublare |
+| Reporting | 11 verificări | JAR original, integritatea protocolului și dovezi terminale |
+| NUnit | 8 verificări | Configurare nativă, eliberare, omitere și admitere secvențială |
+| Governance | 22 verificări | Sursă, documente, controale negative și indicații de remediere |
+| Aplicație | 1 metodă existentă | Aceleași patru comparații de catalog prin oricare furnizor real |
 
-Probele NUnit de componentă execută intenționat cazuri interne reușite, omise și eșuate.
-XML-ul lor nativ este inspectat de teste exterioare care trebuie să treacă. Eșecurile
-interne așteptate nu se confundă cu eșecul suitei exterioare de acceptanță.
+Selecția implicită guvernată are 61 de verificări. Admiterea UI explicită adaugă metoda
+păstrată, rezultând 62 pentru motorul respectiv; nu adaugă alt scenariu de business.
 
-## Reproducerea acceptanței
+## Separă nivelurile de dovadă
 
-Folosește SDK-ul .NET din global.json, Java 21 și Maven în PATH. Fișierele NuGet lock
-și perechea JAR/POM originală sunt versionate. Compilează înaintea testării; rezultatele
-generate rămân în directoare ignorate. Testele nu necesită acreditări.
+- Verificările de componentă protejează contractele modulelor, fără a demonstra aplicația externă.
+- Probele NUnit interne produc intenționat XML eșuat/omis; verificările exterioare trecute îl inspectează.
+- Probele locale de proces verifică erorile protocolului și oprirea, fără execuție de aplicație.
+- Rezultatul UI nativ și patru comparații observate califică selecția de aplicație păstrată.
+- Inspecția offline verifică sensul, interacțiunea și geometria raportului la 1440/1100 px.
+
+Numerele urmează adnotările sursei și [selecția explicită a runnerului](../test.ps1).
+[Guvernanța](Governance.md) respinge abaterea; [raportarea](Reporting.md) explică de ce
+o insignă verde sau un clic finalizat nu demonstrează singure acceptanța.
 
 <details>
-<summary>Rulare implicită și rulări explicite cu browsere reale</summary>
+<summary>Prerechizite de build și comenzi reproductibile pentru selecții</summary>
+
+Folosește SDK-ul din global.json, Java 21 și Maven în PATH. Restaurează în mod blocat;
+JAR-ul/POM-ul original și fișierele NuGet lock sunt versionate.
+
+Controlul închiderii concurente are o limită exterioară de 150 de secunde pentru publicare
+și eliberarea procesului. Verifică identitatea operației comune înaintea așteptării;
+bugetul de 15 secunde al opririi normale nu este bugetul întregii închideri.
 
 ```powershell
 ./build.ps1 -Locked
@@ -56,18 +65,21 @@ generate rămân în directoare ignorate. Testele nu necesită acreditări.
 ./test.ps1 -Engine selenium -IncludeUi
 ```
 
+Comenzile UI explicite necesită browserul și driverul instalate și configurate local.
+Vezi [configurația](Configuration.md); fișierele versionate nu conțin căi ale stației.
+
 </details>
 
-Matricea de calificare include Windows, .NET 10, Java 21 și perechea Chrome/ChromeDriver
-selectată local. Configurează binarele instalate prin variabile de mediu; căile locale
-nu sunt versionate. O matrice finită trecută nu demonstrează toate platformele.
+## Acceptă și păstrează doar domeniul executat
 
-Vezi [raportarea](Reporting.md), [configurația](Configuration.md) și
-[păstrarea artefactelor](../artifacts/README.md). [Harta conversiei](Conversion.md)
-păstrează explicite granițele acceptanței sursei și țintei.
+| Dovadă | Interpretare necesară | Responsabil |
+|---|---|---|
+| TRX de modul | Total selectat exact, fără eșec sau omitere neașteptată | Runnerul nativ |
+| XML al probei interne | Eroare așteptată observată de verificarea exterioară trecută | Verificarea de componentă |
+| Rezultatul aplicației | Aceeași metodă numită și valori observate | Rularea UI nativă |
+| Confirmarea randării | HTML salvat, interacțiuni, comparații și geometrie | [Auditorul offline](../tests/Report.RenderChecks/README.md) |
+| Snapshot acceptat | Octeți exacți și revizie testată | [Catalogul rapoartelor](../artifacts/reports/README.md) |
 
-Inventarul vizibil este verificat față de adnotările sursei și selecția din test.ps1. Cele 58 de verificări implicite devin 59 doar prin adăugarea metodei UI existente. Probele native injectează erori în publicare peste raportarea Java reală și verifică separat rezultatul nativ și eliberarea resursei.
-
-Procesele Transport.Probes verifică exclusiv conductele locale și controlul erorilor: identificator greșit, JSON invalid, EOF, anulare, așteptare la coadă și închidere. Nu execută o aplicație și nu produc rapoarte. Controalele existente de raportare pornesc separat JAR-ul Java original.
-
-[Instrumentul de componentă Report.RenderChecks](../tests/Report.RenderChecks/README.md) randează numai HTML salvat; acceptanța sa este înregistrată separat de totalurile NUnit native.
+Calificarea păstrată acoperă Windows, .NET 10, Java 21 și browsere desktop selectate.
+Alte platforme și stabilitatea de durată necesită dovezi separate. [Păstrarea artefactelor](../artifacts/README.md)
+și [harta conversiei](Conversion.md) separă dovada istorică a producătorului de o rulare nouă.

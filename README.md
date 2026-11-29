@@ -34,13 +34,13 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 
 ```mermaid
 flowchart LR
-    Test["Same NUnit test"] --> UI["Neutral UI contract"]
-    UI --> Engine{"ui.engine"}
-    Engine --> PW["Playwright .NET"]
-    Engine --> SE["Selenium .NET"]
-    UI --> Evidence["Owned comparisons + full PNG"]
-    Evidence --> Bridge["JSON-lines → Java"]
-    Bridge --> Report["Original Reporting JAR → Extent"]
+    Test["NUnit case"] -->|calls| UI["Neutral UI"]
+    UI -->|selects| Engine{"Engine"}
+    Engine -->|runs| PW["Playwright"]
+    Engine -->|runs| SE["Selenium"]
+    UI -->|records| Evidence["Comparisons + PNG"]
+    Evidence -->|sends| Bridge["Java bridge"]
+    Bridge -->|publishes| Report["Extent HTML"]
 ```
 
 <details>
@@ -92,10 +92,14 @@ Publicarea dovezilor și eliberarea browserului au responsabilități distincte.
 
 ## Rapoarte Extent acceptate
 
-Deschide capturile calificate și versionate: [Playwright](artifacts/reports/accepted/playwright/extent-report.html) și [Selenium](artifacts/reports/accepted/selenium/extent-report.html). Fiecare reprezintă revizia testată din manifest, cu dovezi native și de randare alăturate. [Catalogul](artifacts/reports/README.md) explică selecția și actualizarea.
+Snapshot-urile păstrează revizia testată și dovezile native/de randare alăturate.
+Selecția calificată nu acoperă automat modificările ulterioare ale sursei.
 
-La 1100 px, raportul păstrează un navigator compact și un panou mai lat pentru dovezi. [Verificările de randare offline](tests/Report.RenderChecks/README.md) guvernează tabelele lizibile, pașii proprii și extinderile funcționale.
+| Motor | Raport calificat | Detalii |
+|---|---|---|
+| Playwright | [Extent HTML](artifacts/reports/accepted/playwright/extent-report.html) | [Catalog și actualizare](artifacts/reports/README.md) |
+| Selenium | [Extent HTML](artifacts/reports/accepted/selenium/extent-report.html) | Același contract de dovezi |
 
-Pașii auditabili păstrează mecanicile finalizate când o observație eșuează sau o invocare este sărită. [Responsabilitatea raportării](docs/Reporting.md) și [guvernanța semantică](docs/Governance.md) explică de ce simpla finalizare nu demonstrează acceptanța business.
-
-[Standardul documentației](docs/Documentation.md) explică orientarea vizibilă, inventarele colapsate și verificarea afirmațiilor.
+- La 1100 px, navigatorul compact lasă spațiu dovezilor; [verificările offline](tests/Report.RenderChecks/README.md) inspectează tabelele și interacțiunea.
+- [Raportarea](docs/Reporting.md) și [guvernanța semantică](docs/Governance.md) păstrează contextul erorilor/omiterii fără succes de business inventat.
+- [Standardul documentației](docs/Documentation.md) deține orientarea vizibilă, inventarele închise și afirmațiile verificabile.

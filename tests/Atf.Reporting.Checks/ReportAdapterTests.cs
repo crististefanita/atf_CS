@@ -39,8 +39,9 @@ public sealed class ReportAdapterTests
             await item.FinishAsync(Outcome.PASS);
             var first = run.DisposeAsync().AsTask();
             var second = run.DisposeAsync().AsTask();
-            await Task.WhenAll(first, second).WaitAsync(TimeSpan.FromSeconds(15));
             Assert.That(second, Is.SameAs(first), "REPORT-RELEASE: Repair hint: concurrent callers must await the same complete report and process release");
+            // Closing includes a 120-second publication request, then 15 + 5 seconds of process release.
+            await Task.WhenAll(first, second).WaitAsync(TimeSpan.FromSeconds(150));
             Assert.That(run.DisposeAsync().AsTask(), Is.SameAs(first));
         }
         finally { await run.DisposeAsync(); }

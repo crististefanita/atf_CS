@@ -35,13 +35,13 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 
 ```mermaid
 flowchart LR
-    Evidence["C# comparisons + PNG"] --> Protocol["Versioned JSON-lines"] --> Publication["Original Java JAR"] --> HTML["Inspected Extent HTML"]
+    Evidence["Typed observations"] -->|serializes| Protocol["JSON-lines"] -->|calls| Publication["Original Java JAR"] -->|renders| HTML["Extent HTML"]
 ```
 
 <details>
-<summary>Legendă — responsabilitate și sensul săgeților</summary>
+<summary>Legendă — relații și limite</summary>
 
-Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
+Serializarea transportă observații deținute de apelant. Publicația Java originală generează HTML; confirmarea transportului nu demonstrează un verdict de business.
 
 </details>
 
@@ -54,10 +54,11 @@ Publicația deține CSS-ul original și interacțiunea. Un profil al consumatoru
 | [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
 | [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |
 
-O sesiune cu EOF, răspuns corupt sau cerere trimisă și anulată nu este reutilizată. Respingerea corelată a unei operații permite în continuare cereri valide. Oprirea și accesul la canal au un singur responsabil; testele de componentă verifică și eliberarea concurentă.
+## Transport și dovezi terminale
 
-Eliberarea raportului este comună apelanților concurenți. Căile candidaților sunt rezolvate față de rădăcina proiectului capturată. Fișierul publicat este extent-report.html. Vezi [auditul de randare](../../tests/Report.RenderChecks/README.md).
-
-Observațiile întrerupte păstrează mecanicile finalizate sub dovada erorii. O acțiune finală nevalidată respinge PASS; saltul intenționat își păstrează contextul și rămâne SKIP. Vezi [contractul raportării](../../docs/Reporting.md).
+- EOF, răspunsul corupt sau anularea după trimitere fac sesiunea inutilizabilă; refuzul corelat al operației rămâne recuperabil.
+- Eliberarea concurentă așteaptă aceeași operație; candidații se rezolvă față de rădăcina capturată.
+- extent-report.html este numele publicat; [auditul randării](../../tests/Report.RenderChecks/README.md) verifică artefactul salvat.
+- Mecanicile în așteptare rămân cu eroarea sau omiterea; [contractul raportării](../../docs/Reporting.md) respinge PASS fără validare.
 
 Vezi [standardul documentației](../../docs/Documentation.md).

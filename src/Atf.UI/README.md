@@ -31,13 +31,13 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 
 ```mermaid
 flowchart LR
-    Operation["Neutral operation"] --> Observe["One observed value"] --> Compare["Independent verdict"] --> Sink["Owned evidence sink"]
+    Operation["UI operation"] -->|observes| State["State"] -->|compares| Verdict["Verdict"] -->|publishes| Sink["Evidence sink"]
 ```
 
 <details>
-<summary>Legendă — responsabilitate și sensul săgeților</summary>
+<summary>Legendă — relații și limite</summary>
 
-Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
+Etichetele separă observarea, comparația și publicarea. Furnizorii execută mecanica; doar comparația independentă decide acceptanța de business.
 
 </details>
 

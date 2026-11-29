@@ -1,14 +1,24 @@
 # Biblioteca publicată originală
 
-JAR-ul și POM-ul sunt copiate octet cu octet din framework-ul Java selectat.
-[Proveniența bibliotecii](../library-provenance.json) păstrează identitatea producătorului
-și valorile SHA-256. [Proveniența conversiei](../conversion-provenance.json) fixează
-snapshotul sursei. Numerele istorice ale producătorului nu reprezintă o execuție .NET nouă.
+## Pe scurt
 
-| Artefact | Coordonată | Utilizare |
+JAR-ul și POM-ul Java originale se păstrează octet cu octet. Identitatea producătorului
+selectat și valorile SHA-256 sunt în [proveniența bibliotecii](../library-provenance.json).
+
+- Publicația deține API-ul dovezilor, rendererul și inspectorul artefactelor.
+- [Proveniența conversiei](../conversion-provenance.json) leagă snapshot-ul sursei selectate.
+- Verificările perechii fizice și JAR-ului încărcat validează octeții, nu doar eticheta versiunii.
+
+| Artefact | Coordonată | Rol |
 |---|---|---|
-| [JAR Reporting](atf-reporting-1.0.0-j26.jar) | atf.api:atf-reporting:1.0.0-j26 | Renderer original și API public de dovezi |
-| [POM Reporting](atf-reporting-1.0.0-j26.pom) | Aceeași publicație | Declarația exactă a dependențelor |
+| [Reporting JAR](atf-reporting-1.0.0-j26.jar) | atf.api:atf-reporting:1.0.0-j26 | Renderer și API public originale |
+| [Reporting POM](atf-reporting-1.0.0-j26.pom) | Aceeași publicație | Versiuni de dependențe declarate |
 
-Nu copia sursa rendererului și nu schimba hash-ul unui binar neexplicat. Validarea
-runtime-ului verifică JAR-ul încărcat fizic, nu doar o versiune declarată.
+## Verifică granița producătorului
+
+Folosește [guvernanța sursei](../tests/Atf.Governance.Checks/ProjectGovernanceTests.cs) pentru
+perechea fizică și [verificările raportării](../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj)
+pentru publicația încărcată. Numerele istorice ale producătorului nu demonstrează o rulare nouă.
+
+Înlocuiește perechea doar prin selectarea explicită și explicată a unei publicații.
+Sursa rendererului aparține publicației Java, în afara punții consumatorului.

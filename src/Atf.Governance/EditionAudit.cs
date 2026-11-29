@@ -30,10 +30,14 @@ public static class EditionAudit
         var findings = new List<Finding>();
         void Add(string rule, string message) => findings.Add(new(rule, file, message, "Translate the narrative; preserve code, diagrams, command recipes and local link targets"));
         if (english == romanian || !Regex.IsMatch(romanian, "[ăâîșțĂÂÎȘȚ]")) Add("EDITION-LANGUAGE", "Romanian narrative is absent");
-        string[] Blocks(string text) => Regex.Matches(text, @"(?ms)^```[^\n]*\n(.*?)^```").Select(m => m.Value).ToArray();
+        string[] Blocks(string text) => MarkdownContent.Parse(text).Blocks.Select(block => block.Source).ToArray();
         string[] Targets(string text) => Regex.Matches(text, @"\[[^\]]*\]\(([^)]+)\)").Select(m => m.Groups[1].Value).ToArray();
         if (!Blocks(english).SequenceEqual(Blocks(romanian)) || !Targets(english).SequenceEqual(Targets(romanian))) Add("EDITION-STRUCTURE", "Executable blocks or link targets differ");
-        var stripped = Regex.Replace(english, @"(?ms)^```.*?^```[^\n]*", "");
+        string[] Shape(string text) => MarkdownContent.Parse(text).Lines.Select(line => line.Text.Trim())
+            .Where(line => Regex.IsMatch(line, @"^#{1,6}\s|^<details\b|^</details>|^<summary>"))
+            .Select(line => line.StartsWith('#') ? new string('#', line.TakeWhile(c => c == '#').Count()) : Regex.Replace(line, @">.*<", "><")).ToArray();
+        if (!Shape(english).SequenceEqual(Shape(romanian))) Add("EDITION-STRUCTURE", "Heading hierarchy or disclosure structure differs");
+        var stripped = string.Join("\n", MarkdownContent.Parse(english).Lines.Select(line => line.Text));
         foreach (var line in stripped.Split('\n').Select(l => l.Trim()).Where(l => l.Length >= 90 && !l.StartsWith('|') && !l.StartsWith('<') && !l.StartsWith('#'))) if (romanian.Contains(line, StringComparison.Ordinal)) { Add("EDITION-LANGUAGE", "Long English narrative remains untranslated"); break; }
         return findings;
     }

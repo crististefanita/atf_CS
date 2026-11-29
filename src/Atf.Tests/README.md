@@ -34,13 +34,13 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 
 ```mermaid
 flowchart LR
-    Catalog["Observe first named product"] --> Detail["Open selected product"] --> Identity["Check route and name"] --> Action["Check purchase-action text"]
+    Catalog["Named product"] -->|selects| Detail["Product detail"] -->|compares| Identity["Route + name"] -->|checks| Action["Purchase action"]
 ```
 
 <details>
-<summary>Legendă — responsabilitate și sensul săgeților</summary>
+<summary>Legendă — relații și limite</summary>
 
-Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
+Săgețile urmăresc selecția unică de catalog, doar pentru citire. Ruta, identitatea și textul acțiunii sunt comparații observate, nu modificări de produs sau cumpărări.
 
 </details>
 

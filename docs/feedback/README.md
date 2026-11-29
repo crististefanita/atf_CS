@@ -1,10 +1,16 @@
-# Feedback-ul conversiei și acceptanța
+# Feedback și acceptanța conversiei
 
-Lucrarea este acceptată prin dovezi concrete, nu prin status optimist. Registrul
-conține responsabilitățile conversiei și calitatea componentelor; nu propune
-fluxuri E2E suplimentare pentru aplicație.
+## Pe scurt
 
-| ID | Constatare și remediere | Status | Acceptanță |
+Toate criteriile înregistrate au fost acceptate prin dovezile responsabilului. Regulile stabile sunt promovate în documentație și în verificările lor.
+
+- O abatere nouă necesită responsabil, impact, remediere și criteriu observabil.
+- Criteriile acceptate rămân colapsate; dovezile datate aparțin dosarului calificării.
+
+<details>
+<summary>Criterii de conversie acceptate</summary>
+
+| ID | Constatare și remediere | Stare | Acceptanță |
 |---|---|---|---|
 | F-001 | Păstrează opt responsabili și pagini neutre în .NET | ÎNCHIS | Guvernanța codului/proiectelor și aceeași selecție business |
 | F-002 | Refolosește publicația Java fizică printr-o graniță strictă | ÎNCHIS | Hash runtime, inspector original și controale negative de protocol |
@@ -30,7 +36,12 @@ fluxuri E2E suplimentare pentru aplicație.
 | F-022 | Insignele verzi și celulele completate nu demonstrau sensul dovezii | ÎNCHIS | Reguli independente de valoare/ordine, opt coruperi și control real al contradicției randate |
 | F-023 | Orientarea principală și a modulelor nu avea un contract lizibil comun | ÎNCHIS | Nouă README-uri responsabile; controale native negative/reparate în ambele limbi; CLI-ul real respinge orientarea lipsă și secțiunea netradusă |
 | F-024 | Afirmațiile tehnologice ale modulelor nu separau execuția de verificare | ÎNCHIS | Mutații fizice de dependență/versiune; CLI-ul real respinge domeniul greșit cu indicație de remediere; arborele reparat și documentele pereche trec |
+| F-025 | Proză densă împărțită pe linii și legende împrumutate | ÎNCHIS | Paragrafe complete, diagrame compacte cu relații numite, legende imediate și controale reparate |
+| F-026 | Schema de testare sugera UI automat; limita protocolului avea unități greșite | ÎNCHIS | Selecții distincte și afirmații corelate cu sursa pentru admitere, ciclu de viață și unități UTF-16 |
+| F-027 | Ghiduri auxiliare neuniforme și paritate structurală incompletă | ÎNCHIS | Toate documentele pereche, README-uri cu orientare, delimitatori alternativi și ierarhie protejate; revizie randată |
+| F-028 | Detectarea tehnologiilor clasifica greșit cataloage legitime de rapoarte | ÎNCHIS | Duplicatele cu formă de inventar rămân respinse; cataloagele de trei/patru coloane trec independent |
+| F-029 | Controlul închiderii concurente folosea doar bugetul de proces de 15 secunde | ÎNCHIS | Identitate comună verificată înaintea așteptării; limită de 150 de secunde pentru publicare și eliberare; rezultat eșuat păstrat și rerulare |
 
-Identitatea sursei este păstrată în [proveniența conversiei](../../conversion-provenance.json).
-Rezultatele finite califică domeniul declarat; numerele istorice ale producătorului
-rămân proveniență, nu acceptanță nouă.
+</details>
+
+Regulile sunt în [standardul documentației](../Documentation.md) și [guvernanță](../Governance.md). Identitatea sursei rămâne în [proveniența conversiei](../../conversion-provenance.json).

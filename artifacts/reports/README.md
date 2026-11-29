@@ -1,20 +1,26 @@
 # Catalogul rapoartelor
 
-Fiecare furnizor real publică extent-report.html Extent Java original după închiderea și
-inspecția raportului. Exporturile curente selectate sunt fișiere generate ignorate,
-nu documente sursă.
+## Pe scurt
 
-| Selecție | Responsabilul dovezii | Acceptanță necesară |
+Metoda de catalog păstrată are un snapshot HTML calificat per motor. Fiecare selecție
+păstrează împreună rezultatul nativ, dovezile randate și revizia testată.
+
+| Motor | HTML versionat | Dovezi alăturate |
 |---|---|---|
-| current/playwright | Același scenariu de catalog prin Playwright .NET | PASS nativ și patru comparații raportate |
-| current/selenium | Același scenariu de catalog prin Selenium .NET | PASS nativ și patru comparații raportate |
+| Playwright | [Raport Extent](accepted/playwright/extent-report.html) | TRX nativ și confirmarea randării |
+| Selenium | [Raport Extent](accepted/selenium/extent-report.html) | TRX nativ și confirmarea randării |
 
-Confirmarea de execuție alăturată identifică revizia sursei, motorul, hash-ul
-publicației fizice și raportul original. [Testarea](../../docs/Testing.md) explică
-selecția rulării; [raportarea](../../docs/Reporting.md) explică dovezile de business.
+[Manifestul](accepted/manifest.json) leagă revizia testată, publicația originală, profilul
+de prezentare și hash-urile exacte HTML/nativ/randare. Edițiile păstrează snapshot-uri
+identice; schimbarea ulterioară a sursei nu este acoperită automat de confirmarea veche.
 
-## Capturi versionate în Git
+## Actualizează o selecție
 
-[Playwright](accepted/playwright/extent-report.html) și [Selenium](accepted/selenium/extent-report.html) sunt HTML-uri complete generate de JAR-ul original. [Manifestul](accepted/manifest.json) fixează revizia testată și hash-urile HTML, TRX și confirmării de randare. Aceste capturi sunt păstrate identic în ambele ediții; ele nu pretind că reprezintă automat orice modificare ulterioară a codului. Se actualizează doar după calificare.
+1. Califică rezultatul nativ și cele patru comparații observate ale metodei păstrate.
+2. Închide și inspectează dovezile Extent originale, apoi verifică interacțiunea/geometria offline.
+3. Păstrează octeții originali și hash-ul recuperării profilului lângă confirmările noi.
+4. Actualizează manifestul doar pentru domeniul selectat trecut; păstrează selecția anterioară.
 
-Fiecare instantaneu înregistrează separat revizia sursei UI native și hash-ul prezentării consumatorului. Eliminarea profilului inline unic recuperează octeții originali randați și hash-ul lor înregistrat. Reîmprospătăm instantaneele doar după acceptanța nativă și de randare offline.
+Exporturile curente generate rămân în current/playwright sau current/selenium, ignorate.
+Devin dovezi versionate doar prin calificare. [Testarea](../../docs/Testing.md) și
+[raportarea](../../docs/Reporting.md) explică nivelurile independente ale acceptanței.

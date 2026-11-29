@@ -32,13 +32,13 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 
 ```mermaid
 flowchart LR
-    Source["Live source + documents"] --> Rules["Owned governance rules"] --> Findings["Actionable repair hints"] --> Repair["Rejected and repaired controls"]
+    Source["Source + documents"] -->|inspect| Rules["Owned rules"] -->|explain| Findings["Repair hints"] -->|retest| Repair["Restored contract"]
 ```
 
 <details>
-<summary>Legendă — responsabilitate și sensul săgeților</summary>
+<summary>Legendă — relații și limite</summary>
 
-Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
+Regulile transformă sursa în constatări și direcții de remediere. Reverificarea contractului reparat elimină constatarea; succesul static nu demonstrează toate proprietățile semantice sau vizuale.
 
 </details>
 

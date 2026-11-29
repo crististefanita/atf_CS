@@ -30,13 +30,13 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 
 ```mermaid
 flowchart LR
-    Input["Declared settings"] --> Admission["Validate all boundaries"] --> Snapshot["Immutable configuration"]
+    Input["Declared settings"] -->|validates| Admission["Admission"] -->|captures| Snapshot["Immutable values"]
 ```
 
 <details>
-<summary>Legendă — responsabilitate și sensul săgeților</summary>
+<summary>Legendă — relații și limite</summary>
 
-Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
+Admiterea validează setările înaintea construirii valorilor imuabile. Consumatorii alocă resursele; Core păstrează comparațiile și cauzele primare.
 
 </details>
 
@@ -47,10 +47,10 @@ Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. El
 | [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
 | [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |
 
-ReleaseAsync încearcă toate acțiunile de eliberare și păstrează prima cauză. SuppressReleaseAsync atașează erorile eliberării unei cauze deja existente. Același contract se aplică proprietarilor asincroni Playwright și serviciului sincron Selenium.
+## Păstrarea cauzelor și validarea dovezii
 
-Rândurile nule din comparații sunt respinse la construirea evenimentului, înaintea publicării. Comportamentul urmează validarea listei imuabile din varianta Java.
-
-ACTION nu poate conține o eroare. FAILURE cere cauza originală și nu poate conține rânduri de comparație. Ambele granițe runtime impun același contract de admitere.
+- ReleaseAsync încearcă toate eliberările și păstrează prima cauză; SuppressReleaseAsync atașează erorile la cauza existentă.
+- Rândurile nule de comparație sunt respinse înaintea publicării, la construirea evenimentului de audit.
+- ACTION nu transportă o excepție; FAILURE cere cauza originală și nu conține rânduri de comparație de business.
 
 Vezi [standardul documentației](../../docs/Documentation.md).

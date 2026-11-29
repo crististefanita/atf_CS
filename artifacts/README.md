@@ -1,18 +1,37 @@
 # Responsabilitatea și păstrarea artefactelor
 
-Dovezile generate rămân în afara codului de producție. Fiecare execuție primește
-un director unic; o rulare ulterioară nu suprascrie rezultatele native originale.
+## Pe scurt
 
-| Director | Dovezi | Păstrare |
+Dovada are o rulare producătoare, o revizie de sursă testată și o graniță de acceptanță.
+Ieșirile generate și snapshot-urile versionate selectate au cicluri de viață diferite.
+
+## Când devine ieșirea generată acceptată?
+
+```mermaid
+flowchart LR
+    Run["Execution"] -->|produces| Evidence["Run evidence"] -->|qualifies| Review["Acceptance gate"] -->|selects| Snapshot["Accepted snapshot"]
+```
+
+<details>
+<summary>Legendă — execuția nu înseamnă acceptanță automată</summary>
+
+Rularea produce rezultate native și dovezi în raport. Calificarea compară rezultatele, sensul artefactului și randarea; doar domeniul selectat trecut devine snapshot acceptat. Un fișier HTML singur nu reprezintă acceptanță.
+
+</details>
+
+| Director | Conținut | Păstrare |
 |---|---|---|
-| test-results | TRX original per modul, XML NUnit intern și jurnale de proces | Păstrează acceptanța selectată; controalele temporare sunt ignorate |
-| runs | HTML Extent Java original cu capturi inline | Un director per rulare |
-| reports/current | Raport acceptat selectat pentru fiecare motor | Înlocuiește doar după calificare; păstrează selecția anterioară extern |
+| test-results | TRX de modul, XML NUnit intern și controale de proces | Generat; păstrează calificarea selectată separat |
+| runs | HTML Extent per rulare, cu capturi inline | Generat; director unic per rulare |
+| reports/current | Exporturi selectate opțional per motor | Generat; actualizează doar după calificare |
+| reports/accepted | Două snapshot-uri guvernate și confirmări alăturate | Versionat; selecțiile vechi se recuperează din Git |
 
-[Catalogul rapoartelor](reports/README.md), [strategia de testare](../docs/Testing.md)
-și [semantica raportării](../docs/Reporting.md) explică responsabilitățile. Existența
-unui HTML nu implică acceptanță; rezultatele native și inspecția artefactului trebuie să concorde.
+## Păstrează dovezi utile
 
-Directorul reports/accepted este versionat: păstrează doar selecția acceptată pentru fiecare motor și dovezile aferente. Directoarele runs, test-results și reports/current rămân ieșiri regenerabile. Capturile acceptate anterioare rămân recuperabile în istoricul Git.
+- Fiecare rulare primește un director unic, păstrând rezultatele native originale.
+- Păstrează imaginile verificărilor și confirmările lângă dosarul calificării selectate.
+- Comite doar fișiere extent-report.html calificate și confirmările native/de randare guvernate.
+- Păstrează revizia sursei și hash-urile exacte când actualizezi snapshot-ul selectat.
 
-Confirmările de randare offline și imaginile comparațiilor aparțin dosarului acceptanței selectate. Demonstrează comportamentul raportului separat de verdictul aplicației. Versionăm doar extent-report.html acceptat și dovezile native/de randare guvernate.
+[Catalogul rapoartelor](reports/README.md), [strategia de testare](../docs/Testing.md) și
+[semantica raportării](../docs/Reporting.md) identifică responsabilii producerii și acceptării.

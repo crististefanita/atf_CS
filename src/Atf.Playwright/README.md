@@ -33,13 +33,13 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 
 ```mermaid
 flowchart LR
-    Config["Captured configuration"] --> Runtime["Playwright runtime"] --> Context["Owned browser context"] --> Page["Neutral page operations"]
+    Config["Captured settings"] -->|starts| Runtime["Playwright runtime"] -->|launches| Browser["Chromium"] -->|creates| Context["Browser context"] -->|exposes| Page["Neutral page"]
 ```
 
 <details>
-<summary>Legendă — responsabilitate și sensul săgeților</summary>
+<summary>Legendă — relații și limite</summary>
 
-Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
+Furnizorul achiziționează runtime-ul, browserul și contextul înaintea paginii neutre. Încearcă fiecare eliberare în ordinea inversă a responsabilității și păstrează prima cauză.
 
 </details>
 

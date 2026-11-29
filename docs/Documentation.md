@@ -1,79 +1,77 @@
 # Bune practici pentru documentație
 
-README-ul unui responsabil este harta unui contract utilizabil. Explică scopul,
-responsabilitatea, granița și verificarea înaintea detaliilor de implementare.
+Documentul unui responsabil explică un contract utilizabil: scop, responsabilitate,
+granițe și verificare. Păstrează orientarea vizibilă și trimite la un responsabil
+menținut pentru detalii.
 
-## Contractul primului ecran
+## Compune primul ecran
 
-README-ul principal și cele opt README-uri ale modulelor de producție păstrează ordinea:
+- Fiecare README începe cu un singur titlu și orientarea vizibilă Pe scurt.
+- Documentul principal și modulele de producție adaugă Responsabilitate, Graniță și Verificare.
+- Inventarul tehnologic rămâne într-o secțiune închisă înaintea secțiunii următoare.
+- Explică relațiile prin diagrame utile; imediat după fiecare apare legenda proprie închisă.
+- Păstrează vizibile criteriile; colapsează comenzile, inventarele și justificările operaționale.
 
-1. Un singur titlu, apoi orientarea vizibilă **Pe scurt**.
-2. Un scop concis și trei informații: **Responsabilitate**, **Graniță**, **Verificare**.
-3. O singură secțiune închisă **Tehnologii — execuție, raportare și verificare**.
-4. Un flux orizontal util, legenda imediată și trimiteri către responsabilii detaliilor.
+Ancorele stabile at-a-glance și technology-stack corespund între ediții.
+[README-ul principal](../README.md) și [README-ul Core](../src/Atf.Core/README.md) sunt exemple live.
 
-Păstrează vizibil criteriul de verificare. Leagă proiectul real de verificări al modulului;
-documentul principal trimite la strategia de testare. Comenzile, tabelele de versiuni și
-excepțiile sunt informații secundare și rămân colapsate. Ancorele `at-a-glance` și
-`technology-stack` au aceeași scriere în ambele ediții.
-
-## Afirmațiile urmează responsabilul
+## Cum rămâne o afirmație de încredere?
 
 ```mermaid
 flowchart LR
-    Source["Live source + declarations"] --> Claim["Scoped README claim"] --> Guard["Negative + repaired controls"] --> Review["Semantic and visual review"]
+    Source["Source + declarations"] -->|supports| Claim["Scoped claim"] -->|protects| Guard["Negative + repair"] -->|calibrates| Review["Reader review"]
 ```
 
 <details>
-<summary>Legendă — fapte, verificări și revizie</summary>
+<summary>Legendă — sursă factuală și verificare limitată</summary>
 
-Săgețile arată succesiunea reviziei. Sursa stabilește dependențele și comportamentul;
-guvernanța respinge abateri delimitate. Revizia umană verifică utilitatea, corectitudinea
-și lizibilitatea explicațiilor. Succesul verificării sursei nu demonstrează calitatea vizuală.
+Sursa stabilește dependențele și comportamentul; documentul formulează afirmația cu responsabil. Controalele negative și reparate protejează forma verificabilă. Revizia cititorului verifică sensul și utilizarea randată, pe care sursa nu le demonstrează complet.
 
 </details>
 
-| Afirmație | Sursa adevărului | Protecție |
+| Afirmație | Sursa adevărului | Verificare |
 |---|---|---|
-| Selecția compilatorului | Fișierul SDK | Versiunea selectată exactă și legătura declarației |
-| Dependențele modulului | Proiectele de producție și verificări | Execuție separată de verificare |
-| Selecția pachetelor | Modelul NuGet central sau suprascrierea explicită | Selecție exactă, rânduri lipsă/duplicate/suplimentare |
-| Responsabilitatea raportării | POM-ul publicației originale și puntea | Raportarea Java separată de transportul .NET |
-| Granița acceptanței | Verificările responsabile și strategia | Trimitere vizibilă către verificări; revizie semantică |
+| SDK și pachete | Fișier SDK, versiuni centrale, suprascrieri explicite | Versiune selectată exactă și declarație |
+| Dependențe de modul | Proiecte de producție și verificări | Execuție separată de verificare |
+| Responsabilitatea raportării | POM original și punte | Randare originală separată de transportul .NET |
+| Acceptanță de business | Verificări responsabile și valori observate | Graniță explicită și rezultat nativ |
 
-Inventarul principal evidențiază tehnologiile esențiale. Fiecare modul inventariază
-referințele directe de producție, pachetele de verificare și responsabilii suplimentari
-din proiectul de verificări. Omite referința verificărilor către propriul modul.
-Reporting numește suplimentar publicația Java originală. `source` indică o referință
-locală de proiect, nu o versiune de pachet. Domeniile `build`, `runtime`, `verification`,
-`reporting` și `documentation` sunt chei tehnice stabile; o dependență comună poate
-avea domeniul `runtime / verification`.
+Inventarele modulelor includ referințele directe de producție, pachetele de verificare
+și responsabilii suplimentari din verificări. Omit referința către propriul modul;
+Reporting numește suplimentar publicația Java.
 
-## Structură lizibilă
+- source indică o referință locală, fără a-i atribui o versiune fictivă de pachet.
+- build, runtime, verification, reporting și documentation sunt chei tehnice stabile.
+- Dependența comună producției și verificărilor are domeniul runtime / verification.
 
-- Folosește liste pentru decizii, tabele scurte pentru comparații și diagrame pentru relații.
-- Fiecare diagramă răspunde unei întrebări și are imediat o legendă cu săgeți și limite.
-- Scopul și acceptanța rămân vizibile; operațiile și detaliile sunt colapsate.
-- Folosește Markdown semantic, legături relative și rezumate descriptive pentru secțiuni.
-- Tabelul tehnologic are patru coloane: tehnologie, selecție, rol și declarație.
-- Limitează fiecare element de orientare la 240 de caractere și fiecare celulă la 160,
-  inclusiv marcajele. Mută explicația profundă la responsabil, fără lărgirea tabelului.
-- Tradu narațiunea și etichetele în română; păstrează căile, blocurile de cod și cheile tehnice.
+## Păstrează proporția detaliilor vizuale
 
-Limitele de caractere sunt verificări conservatoare ale sursei. Nu măsoară lățimile
-randate, adevărul narațiunii sau toate evaluările MSBuild. Revizuiește claritatea și
-încadrarea textului în ambele ediții când schimbi aranjarea; succesul Markdown sau al
-guvernanței nu reprezintă acceptanță în browser.
+| Zonă | Verificare de sursă | Revizia cititorului |
+|---|---|---|
+| Proză | Cel mult 3 propoziții / 500 de caractere; fără 3 paragrafe dense consecutive | Decizia este mai clară prin liste sau tabel? |
+| Flux | 3–8 concepte; etichete de cel mult 24 de caractere, 18 în README-ul principal | O întrebare, lizibilă dintr-o privire |
+| Relații | Săgeți numite cu cel mult 16 caractere | Verbul corespunde dependenței sau fluxului real |
+| Legendă | Imediat alăturată, implicit închisă | Explică săgeți, responsabili și limitele dovezii |
+| Tabele | 2–4 coloane; celule de cel mult 240 de caractere | Lățimi utile echilibrate și încadrare naturală |
+| Inventar responsabil | Elemente de cel mult 240; celule de cel mult 160 de caractere | Versiunile sunt secundare, scopul rămâne vizibil |
 
-## Guvernanță constructivă
+Folosește Markdown semantic în locul fonturilor locale sau HTML-ului de prezentare.
+Limitele de caractere sunt conservatoare, cu marcaje incluse pentru celulele inventarului;
+nu măsoară coloanele randate sau toate construcțiile Mermaid/MSBuild.
 
-[Regulile README](../src/Atf.Governance/ReadmeRules.cs) protejează ordinea secțiunilor,
-informațiile vizibile, ancorele stabile, inventarul unic închis, limba și tabelul compact.
-[Regulile tehnologiilor](../src/Atf.Governance/TechnologyRules.cs) derivă selecțiile din
-declarațiile fizice. [Controalele negative și reparate](../tests/Atf.Governance.Checks/ReadmeRulesTests.cs)
-acoperă ambele limbi, exemplele ascunse/în blocuri și contracte modificate independent.
+## Păstrează ediții engleză și română echivalente
 
-Repară documentul sau declarația indicată de constatare. Indicația descrie structura
-sau sursa necesară. Reconciliază abaterea în [feedback](feedback/README.md), rerulează
-verificările și [auditul edițiilor pereche](Governance.md), apoi închide criteriul.
-[README-ul principal](../README.md) și [README-ul Core](../src/Atf.Core/README.md) sunt exemple live.
+- Tradu narațiunea, titlurile și rezumatele secțiunilor colapsate.
+- Păstrează căile, blocurile de cod, diagramele, cheile tehnice și țintele legăturilor.
+- Păstrează ierarhia și secțiunile, inclusiv delimitatorii tilde și cei de lungime variabilă.
+- Revizuiește sensul complet în ambele ediții; paritatea structurală nu demonstrează fiecare cuvânt tradus.
+
+## Remediază constructiv
+
+[Regulile README](../src/Atf.Governance/ReadmeRules.cs), [regulile Markdown](../src/Atf.Governance/DocumentationRules.cs)
+și [controalele negative/reparate](../tests/Atf.Governance.Checks/DocumentationLayoutTests.cs)
+indică domeniul contractului, poziția sursei și direcția de remediere.
+
+Repară documentul responsabil, reconciliază [feedback-ul](feedback/README.md), rerulează
+verificările și [auditul edițiilor](Governance.md). Închide criteriul doar după observarea
+controlului negativ urmărit și a documentului reparat.

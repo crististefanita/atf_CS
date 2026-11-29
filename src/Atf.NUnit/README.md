@@ -34,13 +34,16 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 
 ```mermaid
 flowchart LR
-    Setup["Acquire invocation"] --> Body["Native NUnit body"] --> Cleanup["Release browser"] --> Verdict["Reconcile evidence verdict"]
+    Setup["Setup"] -->|admits| Body["Test body"]
+    Setup -->|on failure| Cleanup["Cleanup"]
+    Body -->|always| Cleanup
+    Cleanup -->|reconciles| Verdict["Native verdict"]
 ```
 
 <details>
-<summary>Legendă — responsabilitate și sensul săgeților</summary>
+<summary>Legendă — relații și limite</summary>
 
-Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
+Doar configurarea reușită admite corpul testului. Execuția normală și configurarea eșuată încearcă eliberarea; rezultatul nativ și acceptanța raportului rămân autorități distincte.
 
 </details>
 
