@@ -35,7 +35,8 @@ Săgețile arată ordinea execuției. Configurația invalidă și paralelismul s
 
 Puntea se compilează separat în Java și nu creează un ciclu de dependențe .NET.
 Conține doar transport și compoziția consumatorului. Publicația originală deține
-randarea, resursele, redactarea și contractele artefactelor. Codul Java nu execută UI-ul aplicației.
+randarea, resursele, redactarea și contractele artefactelor. Un profil CSS explicit
+al consumatorului ajustează geometria compactă fără să rescrie dovezile publicate. Codul Java nu execută UI-ul aplicației.
 
 ## Eliberarea independentă de publicare
 

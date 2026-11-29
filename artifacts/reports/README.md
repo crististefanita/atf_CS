@@ -1,6 +1,6 @@
 # Catalogul rapoartelor
 
-Fiecare furnizor real publică index.html Extent Java original după închiderea și
+Fiecare furnizor real publică extent-report.html Extent Java original după închiderea și
 inspecția raportului. Exporturile curente selectate sunt fișiere generate ignorate,
 nu documente sursă.
 
@@ -15,4 +15,6 @@ selecția rulării; [raportarea](../../docs/Reporting.md) explică dovezile de b
 
 ## Capturi versionate în Git
 
-[Playwright](accepted/playwright/index.html) și [Selenium](accepted/selenium/index.html) sunt HTML-uri complete generate de JAR-ul original. [Manifestul](accepted/manifest.json) fixează revizia testată și hash-urile HTML, TRX și confirmării de randare. Aceste capturi sunt păstrate identic în ambele ediții; ele nu pretind că reprezintă automat orice modificare ulterioară a codului. Se actualizează doar după calificare.
+[Playwright](accepted/playwright/extent-report.html) și [Selenium](accepted/selenium/extent-report.html) sunt HTML-uri complete generate de JAR-ul original. [Manifestul](accepted/manifest.json) fixează revizia testată și hash-urile HTML, TRX și confirmării de randare. Aceste capturi sunt păstrate identic în ambele ediții; ele nu pretind că reprezintă automat orice modificare ulterioară a codului. Se actualizează doar după calificare.
+
+Fiecare instantaneu înregistrează separat revizia sursei UI native și hash-ul prezentării consumatorului. Eliminarea profilului inline unic recuperează octeții originali randați și hash-ul lor înregistrat. Reîmprospătăm instantaneele doar după acceptanța nativă și de randare offline.

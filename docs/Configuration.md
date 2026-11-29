@@ -44,3 +44,5 @@ instalat corespunzător sau un executabil desktop selectat explicit. Selenium ne
 un browser și driver compatibile. [Testarea](Testing.md) precizează matricea calificată.
 
 Suprascrierea ATF_PROJECT_ROOT este curățată de spații; o valoare goală activează descoperirea din directorul de pornire. JAVA_HOME gol sau format doar din spații selectează java din PATH. Rădăcina transportului este capturată ca o cale absolută înaintea pornirii, iar argumentele classpath rămân relative.
+
+Numele raportului este extent-report.html, aliniat în puntea Java, atf.yaml și guvernanța artefactelor. Inspecția rezolvă căile relative față de rădăcina proiectului capturată, independent de schimbarea ulterioară a directorului curent.

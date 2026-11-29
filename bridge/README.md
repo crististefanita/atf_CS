@@ -17,3 +17,5 @@ diagnosticele bibliotecii sunt trimise în stderr.
 Versiunea protocolului este 1. Cererile au identificatori crescători și limită de
 16 MiB per mesaj. Puntea deleagă întreaga randare publicației și nu poate executa UI.
 Vezi [raportarea](../docs/Reporting.md) și [declarația compilării](pom.xml).
+
+JAR-ul original rămâne neschimbat. ReportPresentation adaugă un profil CSS geometric împachetat, păstrează hash-ul HTML-ului original recuperabil și publică atomic unde sistemul permite. Inspecția originală și cea a profilului preced acceptanța. Nu rescriem observații, verdicte, scripturi sau stiluri originale.

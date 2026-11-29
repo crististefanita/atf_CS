@@ -14,3 +14,5 @@ un director unic; o rulare ulterioară nu suprascrie rezultatele native original
 unui HTML nu implică acceptanță; rezultatele native și inspecția artefactului trebuie să concorde.
 
 Directorul reports/accepted este versionat: păstrează doar selecția acceptată pentru fiecare motor și dovezile aferente. Directoarele runs, test-results și reports/current rămân ieșiri regenerabile. Capturile acceptate anterioare rămân recuperabile în istoricul Git.
+
+Confirmările de randare offline și imaginile comparațiilor aparțin dosarului acceptanței selectate. Demonstrează comportamentul raportului separat de verdictul aplicației. Versionăm doar extent-report.html acceptat și dovezile native/de randare guvernate.

@@ -35,3 +35,7 @@ dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-edition
 TEST-INVENTORY corelează tabelul vizibil din Testing.md, adnotările testelor și selecția explicită din test.ps1. Sursele dinamice TestCaseSource necesită un inventar nativ explicit și nu primesc un număr dedus. Calificatorii global:: nu ocolesc responsabilitatea SDK sau zona de test; ProjectReference folosește calea canonică către modul, nu doar un nume de fișier identic.
 
 ARTIFACT-SNAPSHOT verifică cele două HTML-uri versionate, coordonata și hash-ul publicației, reviziile testate, rezultatul nativ al metodei existente și confirmările de randare. Modificarea unui HTML fără o nouă calificare este respinsă prin hash. DOC-LINK respinge ieșirea din proiect, iar TEST-INVENTORY refuză duplicatele prin recomandări de remediere.
+
+## Contractele randării și publicării
+
+ARTIFACT-SNAPSHOT leagă publicația originală, numele explicit, verdictul nativ, HTML-ul exact și profilul geometric. RENDER-READABILITY cere confirmări distincte la 1440/1100 px, navigator vizibil, patru comparații, extinderi funcționale și zero depășiri sau celule tăiate. Controalele negative corup separat fiecare dimensiune și cer recomandări constructive.

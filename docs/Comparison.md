@@ -54,3 +54,5 @@ stabilitatea temporală de lungă durată nu sunt demonstrate.
 
 Comparația sursei Java și dovezile Java păstrate sunt identificate separat de
 execuția .NET nouă. Numerele istorice ale producătorului nu reprezintă o rulare nouă.
+
+Profilul compact al consumatorului este o diferență explicită a livrării .NET: blocurile originale de stil Java rămân identice, cu un profil geometric suplimentar. Un raport E2E al aplicației din referința Java calibrează ierarhia fazelor și responsabilitatea dovezilor; este dovadă istorică, nu o rulare Java nouă.

@@ -17,6 +17,22 @@ public sealed class ProjectGovernanceTests
         var rejected = ArtifactRules.Inspect(Root, manifest.ToJsonString());
         Assert.That(rejected, Is.Not.Empty);
         Assert.That(rejected.All(finding => finding.Rule == "ARTIFACT-SNAPSHOT" && finding.Hint.Length > 0), Is.True);
+        var receipt = File.ReadAllText(Path.Combine(Root, "artifacts/reports/accepted/playwright/render-acceptance.json"));
+        Assert.That(ArtifactRules.InspectRendering(receipt), Is.Empty);
+        foreach (var defect in new[] { "overflow", "clipping", "navigation", "missing-width" })
+        {
+            var broken = System.Text.Json.Nodes.JsonNode.Parse(receipt)!;
+            var row = broken["metrics"]![1]!;
+            if (defect == "overflow") row["tableOverflows"] = 1;
+            else if (defect == "clipping") row["clippedCells"] = 1;
+            else if (defect == "navigation") row["navigatorVisible"] = false;
+            else row["width"] = 1440;
+            var findings = ArtifactRules.InspectRendering(broken.ToJsonString());
+            Assert.That(findings, Is.Not.Empty, "RENDER-READABILITY: Repair hint: reject each invalid rendering dimension independently");
+            Assert.That(findings.All(finding => finding.Rule == "RENDER-READABILITY" && finding.Hint.Length > 0), Is.True);
+        }
+        manifest["reports"]![0]!["html"] = "playwright/index.html";
+        Assert.That(ArtifactRules.Inspect(Root, manifest.ToJsonString()), Is.Not.Empty, "REPORT-NAME: Repair hint: keep report filenames explicit and canonical");
     }
     [Test]
     public void OwnedSourcesRespectNamespaceDirectoryAndSdkBoundaries()

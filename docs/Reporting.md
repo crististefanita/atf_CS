@@ -1,8 +1,8 @@
 # Raportare Java originală, observații .NET auditabile
 
 Consumatorul calculează comparațiile de business și păstrează valorile complete
-așteptate și observate. JAR-ul Java publicat exact deține HTML, CSS, interacțiunea
-și redactarea. C# nu are un renderer Extent paralel. [Proveniența](../lib/README.md) fixează octeții.
+așteptate și observate. JAR-ul Java fixat deține HTML-ul dovezilor, stilurile originale,
+interacțiunea și redactarea. Un profil CSS explicit al consumatorului ajustează geometria compactă; C# nu are un renderer Extent paralel. [Proveniența](../lib/README.md) fixează octeții.
 
 ```mermaid
 flowchart LR
@@ -59,3 +59,23 @@ Bugetul implicit de 120 de secunde începe înaintea așteptării pentru canal �
 Închiderea blochează cererile noi și anulează I/O în curs. Apelurile concurente așteaptă aceeași eliberare. Procesul propriu are 15 secunde pentru oprire, apoi maximum 5 secunde pentru confirmarea opririi forțate. Aceste bugete vizează admiterea și I/O, nu timpul CPU al serializării.
 
 [Contractul ReadLineAsync](https://learn.microsoft.com/en-us/dotnet/api/system.io.streamreader.readlineasync?view=net-10.0) permite pierderea datelor parțiale la anulare; canalul nu este reutilizat după o cerere trimisă și întreruptă. [Oprirea procesului](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.kill?view=net-10.0) este confirmată explicit, deoarece Kill este asincron.
+
+## Rapoarte compacte și inspecție
+
+Fișierul rezultat se numește extent-report.html. La 993–1200 px, profilul
+consumatorului rezervă 220 px navigatorului și oferă restul spațiului dovezilor.
+Fonturile, culorile, scripturile, observațiile și verdictele originale rămân neschimbate.
+La 1440 px se păstrează aspectul publicației. Profilul este inclus o singură dată înaintea inspecției artefactului.
+
+| Graniță | Dovadă | Răspuns la eroare |
+|---|---|---|
+| HTML publicat | Octeții originali se recuperează eliminând profilul unic; SHA-256 păstrat | Respingem orice altă modificare |
+| Geometrie compactă | Navigator vizibil, fără depășiri de tabele sau celule tăiate | RENDER-READABILITY cu recomandare de remediere |
+| Responsabilitate business | Trei acțiuni, doi proprietari ai etapelor, patru comparații explicite | Respingem dovezi lipsă, reordonate sau promovate |
+| Căi de inspecție | Relative la rădăcina proiectului capturată | Schimbarea directorului curent nu redirecționează auditul |
+| Eliberare concurentă | Toți apelanții așteaptă aceeași finalizare | Păstrăm eroarea originală de închidere |
+
+[Verificările de randare offline](../tests/Report.RenderChecks/README.md) deschid
+HTML-ul real la 1440 și 1100 px, verifică extinderile și salvează fiecare comparație.
+Nu navighează la aplicația testată. Capturile susțin revizia; rezultatele native și
+valorile așteptate/observate independente rămân decisive.

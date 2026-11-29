@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="tests/Report.RenderChecks/Report.RenderChecks.csproj" />
   <Project Path="src/Atf.Core/Atf.Core.csproj" />
   <Project Path="tests/Atf.Core.Checks/Atf.Core.Checks.csproj" />
   <Project Path="src/Atf.UI/Atf.UI.csproj" />

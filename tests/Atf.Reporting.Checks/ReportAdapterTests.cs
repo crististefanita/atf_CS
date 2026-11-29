@@ -13,8 +13,59 @@ public sealed class ReportAdapterTests
     public async Task OriginalPublicationRetainsFullComparisonAndViewportEvidence()
     {
         await using var run = await ReportRun.OpenAsync(Configuration(), "Report contract"); var item = await run.OpenCaseAsync("ComparisonProbe", "Atf.Component", "Full comparison"); await item.ReadyAsync("Recording component port"); var value = string.Concat(Enumerable.Repeat("detail ", 100)); await item.AcceptAsync(Validation("Caller comparison", value, value)); await item.BeginCleanupAsync(Outcome.PASS); Assert.That(await item.FinishAsync(Outcome.PASS), Is.EqualTo(Outcome.PASS)); await run.FlushAsync(); var html = await File.ReadAllTextAsync(run.Path); Assert.That(html, Does.Contain("Caller comparison")); Assert.That(html, Does.Contain("base64")); Assert.That(html, Does.Contain("ASSERTION"));
+        Assert.That(System.IO.Path.GetFileName(run.Path), Is.EqualTo("extent-report.html"), "REPORT-NAME: Repair hint: publish an explicit report filename in the bridge and configuration");
+        var css = await File.ReadAllTextAsync(System.IO.Path.Combine(RunConfiguration.FindRoot(), "bridge/src/main/resources/com/atf/bridge/extent-responsive.css"));
+        Assert.That(html, Does.Contain(css));
+        Assert.That(Regex.Matches(html, "id=\"atf-consumer-responsive\""), Has.Count.EqualTo(1), "REPORT-PRESENTATION: Repair hint: append exactly one owned geometry profile");
         var inspection = await run.InspectCandidateAsync(run.Path); var row = inspection.GetProperty("comparisons")[0]; Assert.That(row[1].GetString()!.Length, Is.EqualTo(240)); Assert.That(row[2].GetString(), Is.EqualTo(row[1].GetString())); Assert.That(row[1].GetString(), Does.EndWith("…"));
         var altered = html.Replace("✅", "❌", StringComparison.Ordinal).Replace("&#9989;", "&#10060;", StringComparison.Ordinal); Assert.That(altered, Is.Not.EqualTo(html)); var candidate = run.Path + ".altered.html"; await File.WriteAllTextAsync(candidate, altered); Assert.ThrowsAsync<InvalidOperationException>(async () => await run.InspectCandidateAsync(candidate)); Assert.That((await run.InspectCandidateAsync(run.Path)).GetProperty("inspected").GetBoolean(), Is.True);
+        var changedPresentation = html.Replace("width: 220px", "width: 222px", StringComparison.Ordinal);
+        Assert.That(changedPresentation, Is.Not.EqualTo(html));
+        var presentationCandidate = run.Path + ".presentation.html";
+        await File.WriteAllTextAsync(presentationCandidate, changedPresentation);
+        Assert.ThrowsAsync<InvalidOperationException>(async () => await run.InspectCandidateAsync(presentationCandidate));
+        Assert.That((await run.InspectCandidateAsync(run.Path)).GetProperty("inspected").GetBoolean(), Is.True);
+    }
+    [Test]
+    public async Task ConcurrentRunDisposalWaitsForTheSameOwnedRelease()
+    {
+        var run = await ReportRun.OpenAsync(Configuration(), "Shared release");
+        try
+        {
+            var item = await run.OpenCaseAsync("ReleaseProbe", "Atf.Component", "One release owner");
+            await item.ReadyAsync("Recording component port");
+            await item.AcceptAsync(Validation("Recorded comparison", "one", "one"));
+            await item.BeginCleanupAsync(Outcome.PASS);
+            await item.FinishAsync(Outcome.PASS);
+            var first = run.DisposeAsync().AsTask();
+            var second = run.DisposeAsync().AsTask();
+            await Task.WhenAll(first, second).WaitAsync(TimeSpan.FromSeconds(15));
+            Assert.That(second, Is.SameAs(first), "REPORT-RELEASE: Repair hint: concurrent callers must await the same complete report and process release");
+            Assert.That(run.DisposeAsync().AsTask(), Is.SameAs(first));
+        }
+        finally { await run.DisposeAsync(); }
+    }
+    [Test]
+    public async Task CandidateInspectionUsesTheCapturedRootAfterWorkingDirectoryChanges()
+    {
+        var configuration = Configuration();
+        await using var run = await ReportRun.OpenAsync(configuration, "Portable inspection");
+        var item = await run.OpenCaseAsync("PathProbe", "Atf.Component", "Captured report root");
+        await item.ReadyAsync("Recording component port");
+        await item.AcceptAsync(Validation("Recorded comparison", "one", "one"));
+        await item.BeginCleanupAsync(Outcome.PASS);
+        await item.FinishAsync(Outcome.PASS);
+        await run.FlushAsync();
+        var relative = System.IO.Path.GetRelativePath(configuration.ProjectRoot, run.Path);
+        var previous = Environment.CurrentDirectory;
+        var unrelated = Directory.CreateTempSubdirectory("atf-inspection Ω-").FullName;
+        try
+        {
+            Environment.CurrentDirectory = unrelated;
+            var result = await run.InspectCandidateAsync(relative);
+            Assert.That(result.GetProperty("inspected").GetBoolean(), Is.True, "REPORT-PATH: Repair hint: resolve candidate paths against the captured project root");
+        }
+        finally { Environment.CurrentDirectory = previous; Directory.Delete(unrelated); }
     }
     [Test]
     public async Task FailedComparisonsAndCleanupCannotBePromotedToPass()

@@ -87,4 +87,6 @@ Publicarea dovezilor și eliberarea browserului au responsabilități distincte.
 
 ## Rapoarte Extent acceptate
 
-Deschide capturile calificate și versionate: [Playwright](artifacts/reports/accepted/playwright/index.html) și [Selenium](artifacts/reports/accepted/selenium/index.html). Fiecare reprezintă revizia testată din manifest, cu dovezi native și de randare alăturate. [Catalogul](artifacts/reports/README.md) explică selecția și actualizarea.
+Deschide capturile calificate și versionate: [Playwright](artifacts/reports/accepted/playwright/extent-report.html) și [Selenium](artifacts/reports/accepted/selenium/extent-report.html). Fiecare reprezintă revizia testată din manifest, cu dovezi native și de randare alăturate. [Catalogul](artifacts/reports/README.md) explică selecția și actualizarea.
+
+La 1100 px, raportul păstrează un navigator compact și un panou mai lat pentru dovezi. [Verificările de randare offline](tests/Report.RenderChecks/README.md) guvernează tabelele lizibile, pașii proprii și extinderile funcționale.
