@@ -56,3 +56,5 @@ Java source comparison and retained Java evidence are identified separately from
 fresh .NET execution. Historical producer counts are not a new producer run.
 
 The compact consumer profile is an explicit .NET delivery difference: the original Java style blocks remain byte-identical, with one additional geometry profile. A retained application E2E report from the Java reference calibrates phase hierarchy and evidence ownership; it is historical evidence, not a fresh Java run.
+
+Comparison separates reusable architecture, evidence meaning, report readability and the breadth of retained examples. A larger application suite is not inferred from the single catalog example. Fresh .NET native/rendering acceptance is distinguished from read-only Java source review and historical readers. Reference identities, selected file hashes and assessment limits belong to the dated acceptance dossier.

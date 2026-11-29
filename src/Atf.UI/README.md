@@ -22,3 +22,5 @@ Exactly one provider must match the requested engine before any browser opens.
 | [Checks](../../tests/Atf.UI.Checks/Atf.UI.Checks.csproj) | Native contracts owned by the module |
 | [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
+
+Failed URL observations publish exactly once through the same failure boundary as text observations. Original causes survive capture and publication issues.

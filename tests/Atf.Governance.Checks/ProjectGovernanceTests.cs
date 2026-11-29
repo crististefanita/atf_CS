@@ -9,6 +9,27 @@ public sealed class ProjectGovernanceTests
 {
     private static string Root => RunConfiguration.FindRoot();
     [Test]
+    public void RenderingReceiptsRejectSemanticContradictionsWithRepairHints()
+    {
+        var receipt = File.ReadAllText(Path.Combine(Root, "artifacts/reports/accepted/playwright/render-acceptance.json"));
+        Assert.That(ArtifactRules.InspectRendering(receipt), Is.Empty);
+        foreach (var defect in new[] { "expected", "route", "identity", "action-result", "action-observed", "sequence", "target", "duration" })
+        {
+            var broken = System.Text.Json.Nodes.JsonNode.Parse(receipt)!;
+            if (defect == "expected") broken["comparisons"]![3]![1] = "invented expectation";
+            else if (defect == "route") broken["comparisons"]![1]![2] = "/incorrect/";
+            else if (defect == "identity") broken["comparisons"]![2]![2] = "a different product";
+            else if (defect == "action-result") broken["actions"]![0]![0]![5] = "FAIL";
+            else if (defect == "action-observed") broken["actions"]![0]![0]![3] = "not completed";
+            else if (defect == "sequence") broken["actions"]![0]![1]![0] = "Observe first catalog product\n#1";
+            else if (defect == "target") broken["actions"]![1]![0]![1] = "#unrelated";
+            else broken["actions"]![0]![0]![4] = "-1 ms";
+            var findings = ArtifactRules.InspectRendering(broken.ToJsonString());
+            Assert.That(findings, Is.Not.Empty, "REPORT-EVIDENCE: Repair hint: compare values and ordered mechanic fields against the retained source contract");
+            Assert.That(findings.All(finding => finding.Hint.Length > 0), Is.True);
+        }
+    }
+    [Test]
     public void CommittedExtentSnapshotsKeepTheirRecordedNativeAndRenderingEvidence()
     {
         Assert.That(ArtifactRules.Inspect(Root), Is.Empty, "ARTIFACT-SNAPSHOT: Repair hint: preserve both qualified reports and their recorded bytes");
@@ -17,6 +38,9 @@ public sealed class ProjectGovernanceTests
         var rejected = ArtifactRules.Inspect(Root, manifest.ToJsonString());
         Assert.That(rejected, Is.Not.Empty);
         Assert.That(rejected.All(finding => finding.Rule == "ARTIFACT-SNAPSHOT" && finding.Hint.Length > 0), Is.True);
+        var wrongOriginal = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(Root, "artifacts/reports/accepted/manifest.json")))!;
+        wrongOriginal["reports"]![0]!["originalHtmlSha256"] = new string('0', 64);
+        Assert.That(ArtifactRules.Inspect(Root, wrongOriginal.ToJsonString()), Is.Not.Empty, "ARTIFACT-SNAPSHOT: Repair hint: bind the manifest to the recoverable original, not only to the presented HTML");
         var receipt = File.ReadAllText(Path.Combine(Root, "artifacts/reports/accepted/playwright/render-acceptance.json"));
         Assert.That(ArtifactRules.InspectRendering(receipt), Is.Empty);
         foreach (var defect in new[] { "overflow", "clipping", "navigation", "missing-width" })

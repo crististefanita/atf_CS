@@ -39,3 +39,5 @@ ARTIFACT-SNAPSHOT checks both versioned HTML files, publication identity/hash, t
 ## Rendering and publication contracts
 
 ARTIFACT-SNAPSHOT binds the original publication, explicit report name, native verdict, exact HTML and geometry profile. RENDER-READABILITY requires distinct 1440/1100 px receipts, a visible navigator, four comparisons, functioning disclosures and zero table overflow or clipped cells. Negative controls independently corrupt each dimension and require constructive hints.
+
+REPORT-EVIDENCE independently inspects comparison meaning and ordered action cells. Negative controls keep passing badges while corrupting expectations, routes, identity, completion, sequence, target or duration. Each contradiction must produce an owned repair hint. The browser auditor and snapshot admission use the same pure semantic rules.

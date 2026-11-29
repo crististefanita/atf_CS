@@ -25,6 +25,11 @@ additional application E2E flows.
 | F-017 | Relative candidate inspection followed a changed working directory | CLOSED | Captured project-root resolution and relocated-directory component control |
 | F-018 | Generic output names and weak render receipts obscured accepted reports | CLOSED | Explicit extent-report.html, governed exact bytes and constructive rendering failures |
 
+| F-019 | Completed mechanics lost their owner on failure or at cleanup | IN PROGRESS | Actual-JAR controls retain mechanics, reject incomplete PASS and preserve intentional SKIP |
+| F-020 | URL observation failure omitted its auditable context | IN PROGRESS | One failure event, original cause and actual page-URL target |
+| F-021 | Audit kinds admitted contradictory completion/failure fields | IN PROGRESS | Matched C#/Java admission and recoverable protocol refusal |
+| F-022 | Green badges and nonblank cells were insufficient semantic proof | IN PROGRESS | Independent value/order rules, eight corruptions, actual rendered contradiction control |
+
 Source identity is retained in [conversion provenance](../../conversion-provenance.json).
 Finite native/browser results qualify their stated scope; historical producer
 counts remain provenance rather than new acceptance.

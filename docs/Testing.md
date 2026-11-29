@@ -6,7 +6,7 @@ Component recording ports are deterministic contract controls, not an emulated a
 
 ```mermaid
 flowchart LR
-    Source["Source and declared contracts"] --> Component["52 component / governance checks"]
+    Source["Source and declared contracts"] --> Component["56 component / governance checks"]
     Component --> Native["Native NUnit outcomes"]
     Native --> Shared["One retained catalog scenario"]
     Shared --> PW["Playwright execution"]
@@ -27,13 +27,13 @@ Arrows show admission and evidence flow. Component success is not remote applica
 
 | Lane | Selection | Proof |
 |---|---|---|
-| Core | 10 checks | Admission, root-relative paths, immutable evidence and primary causes |
-| UI | 4 checks | One observation, failed mechanics, verdict ownership and provider selection |
+| Core | 11 checks | Admission, root-relative paths, immutable evidence and primary causes |
+| UI | 5 checks | One observation, failed mechanics, verdict ownership and provider selection |
 | Playwright | 2 checks | Identity and complete release with original-cause preservation |
 | Selenium | 2 checks | Identity, driver/service release and no repeated disposal |
-| Reporting | 10 checks | Actual original JAR, sticky failures, terminal outcomes and action ownership |
+| Reporting | 11 checks | Actual original JAR, sticky failures, terminal outcomes and action ownership |
 | NUnit | 8 checks | Actual nested runner outcomes, setup/cleanup/skip and parallel rejection |
-| Governance | 16 checks | Source/project ownership, provenance, documentation and negative controls |
+| Governance | 17 checks | Source/project ownership, provenance, documentation and negative controls |
 | Application | 1 existing method | Same four catalog expectations on either real provider |
 
 NUnit component probes deliberately execute inner success, skip and failure cases.
@@ -66,7 +66,7 @@ See [reporting](Reporting.md), [configuration](Configuration.md) and
 [artifact retention](../artifacts/README.md). The [conversion map](Conversion.md)
 keeps source and target acceptance scopes explicit.
 
-The visible inventory is checked against source annotations and test.ps1 selection. The 52 default checks become 53 only when the existing UI method is selected. Native probes inject publication faults around the actual Java report and independently verify native failure and resource release.
+The visible inventory is checked against source annotations and test.ps1 selection. The 56 default checks become 57 only when the existing UI method is selected. Native probes inject publication faults around the actual Java report and independently verify native failure and resource release.
 
 Transport.Probes processes exercise local pipes and failure control only: wrong IDs, invalid JSON, EOF, cancellation, queue admission and shutdown. They execute no application and render no reports. Existing reporting controls separately start the actual original Java JAR.
 

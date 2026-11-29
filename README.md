@@ -90,3 +90,5 @@ Evidence publication and browser release have separate owners. A reporting error
 Open the qualified versioned snapshots: [Playwright](artifacts/reports/accepted/playwright/extent-report.html) and [Selenium](artifacts/reports/accepted/selenium/extent-report.html). Each represents the tested revision recorded in its manifest, with adjacent native and rendering evidence. The [catalog](artifacts/reports/README.md) explains selection and refresh.
 
 At 1100 px the report keeps a compact navigator and a wider evidence pane. The [offline rendering checks](tests/Report.RenderChecks/README.md) govern readable tables, owned steps and functional disclosures.
+
+Auditable steps preserve completed mechanics when an observation fails or an invocation is skipped. [Reporting ownership](docs/Reporting.md) and [semantic governance](docs/Governance.md) explain why completion alone cannot prove business acceptance.

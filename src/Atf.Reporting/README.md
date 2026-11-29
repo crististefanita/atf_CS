@@ -26,3 +26,5 @@ This project depends on Core only. The publication owns original CSS and interac
 An EOF, corrupt reply or cancelled dispatched request prevents session reuse. A correlated operation refusal still allows valid requests. Channel access and shutdown have one owner; component controls also exercise concurrent disposal.
 
 Report release is shared by concurrent callers. Candidate paths resolve against the captured project root. The published filename is extent-report.html. See the [render audit](../../tests/Report.RenderChecks/README.md).
+
+Interrupted observations retain completed mechanics under failure evidence. A trailing unvalidated action rejects PASS; intentional skip retains its context and remains SKIP. See the [reporting contract](../../docs/Reporting.md).

@@ -1,4 +1,5 @@
 using Microsoft.Playwright;
+using Atf.Governance;
 using System.Security.Cryptography;
 using System.Text.Json;
 
@@ -33,6 +34,7 @@ try
         page.PageError += (_, error) => pageErrors.Add(error);
         await page.GotoAsync(new Uri(input).AbsoluteUri);
         await page.Locator("#nav-overview").ClickAsync();
+        await page.Keyboard.PressAsync("Control+Home");
         await page.ScreenshotAsync(new() { Path = Path.Combine(output, width + "-overview.png") });
         await page.Locator("#nav-test").ClickAsync();
         await page.Locator("#test-view .test-list-item").First.ClickAsync();
@@ -69,11 +71,13 @@ try
         {
             Require(png.StartsWith("data:image/png;base64,", StringComparison.Ordinal), "REPORT-SCREENSHOT", "embed each original PNG in the report");
             var bytes = Convert.FromBase64String(png["data:image/png;base64,".Length..]);
-            Require(bytes.Length >= 24 && System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(16, 4)) == 1440 && System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(20, 4)) == 900, "REPORT-SCREENSHOT", "preserve the full configured 1440 by 900 viewport");
+            Require(bytes.Length >= 24 && bytes.AsSpan(0, 8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }) && System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(16, 4)) == 1440 && System.Buffers.Binary.BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(20, 4)) == 900, "REPORT-SCREENSHOT", "preserve a valid PNG with the full configured 1440 by 900 viewport");
         }
         actions = await actionOwners.EvaluateAllAsync<JsonElement>("owners=>owners.map(o=>Array.from(o.querySelectorAll('tbody > tr'),r=>Array.from(r.cells,c=>c.innerText.trim())))");
         Require(actions[0].GetArrayLength() == 2 && actions[1].GetArrayLength() == 1, "REPORT-OWNER", "attach the three completed mechanics once to their next checkpoint");
         Require(actions[0][0][0].GetString()!.StartsWith("Open page", StringComparison.Ordinal) && actions[0][1][0].GetString()!.StartsWith("Observe first catalog product", StringComparison.Ordinal) && actions[1][0][0].GetString()!.StartsWith("Open the selected product", StringComparison.Ordinal), "REPORT-ORDER", "preserve the existing source-authored mechanic order");
+        var semantics = ReportEvidenceRules.Inspect(comparisons, actions);
+        Require(semantics.Count == 0, "REPORT-EVIDENCE", string.Join("; ", semantics.Select(finding => finding.Message + ". " + finding.Hint)));
         foreach (var owner in await actionOwners.AllAsync())
         {
             await owner.Locator("summary").ClickAsync();
@@ -96,7 +100,7 @@ try
                 if(Array.from(range.getClientRects()).some(r=>r.left<box.left-1||r.right>box.right+1))clipped.push(cell.innerText);
               }
               const scrolls=tables.filter(t=>t.getBoundingClientRect().width>t.parentElement.clientWidth+1||t.parentElement.scrollWidth>t.parentElement.clientWidth+1);
-              return {width:innerWidth,horizontalOverflow:document.documentElement.scrollWidth>innerWidth+1,comparisonTables:4,nativeDisclosureToggles:2,
+              return {width:innerWidth,horizontalOverflow:document.documentElement.scrollWidth>innerWidth+1,comparisonTables:detail.querySelectorAll('table.helm-validation-table').length,nativeDisclosureToggles:detail.querySelectorAll('details.atf-ui-action-sequence').length,
                 navigatorVisible:list.left>=69&&list.right<=pane.left+1,navigatorWidth:list.width,navigatorLeft:list.left,detailLeft:pane.left,detailWidth:pane.width,
                 tableOverflows:scrolls.length,clippedCells:clipped.length,clippedText:clipped};
             })()

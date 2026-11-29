@@ -10,6 +10,8 @@ import atf.reporting.artifact.ReportArtifactProfile;
 import atf.reporting.ui.UiExtentReportSession;
 import atf.reporting.ui.model.AtfUiActionRecord;
 import atf.reporting.ui.timing.UiPhaseExecution;
+import atf.reporting.model.ReportObservation;
+import atf.reporting.model.ReportField;
 import java.util.Base64;
 import java.util.ArrayList;
 import java.util.List;
@@ -67,7 +69,8 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
             pendingActions.clear();
         } else if (event.kind() == UiAuditEvent.Kind.FAILURE) {
             recordFailure(event.title());
-            phase.failureEvidence(event.title(), event.target(), List.of(), event.failure(), png);
+            phase.failureEvidence(event.title(), event.target(), List.copyOf(pendingActions), event.failure(), png);
+            pendingActions.clear();
         } else {
             recordStep("WHEN " + event.title(), List.of(), AtfReportStatus.INFO);
             var action = new AtfUiActionRecord(++sequence, event.title(), event.target(), "operation completes",
@@ -82,10 +85,32 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
         phaseRejected = true;
         String png = screenshot == null || screenshot.length == 0 ? "" : Base64.getEncoder().encodeToString(screenshot);
         recordFailure(title);
-        phase.failureEvidence(title, "test lifecycle", List.of(), cause, png);
+        phase.failureEvidence(title, "test lifecycle", List.copyOf(pendingActions), cause, png);
+        pendingActions.clear();
     }
 
-    public void beginCleanup(Outcome bodyOutcome) { endPhase(rejected ? AtfReportStatus.FAIL : AtfReportStatus.valueOf(bodyOutcome.name())); startPhase("TEARDOWN"); }
+    public void beginCleanup(Outcome bodyOutcome) {
+        if (!pendingActions.isEmpty()) {
+            if (bodyOutcome == Outcome.SKIP) retainSkippedActions();
+            else failure("Unvalidated completed actions",
+                    new IllegalStateException("Completed actions have no following business comparison"), null);
+        }
+        endPhase(rejected ? AtfReportStatus.FAIL : AtfReportStatus.valueOf(bodyOutcome.name()));
+        startPhase("TEARDOWN");
+    }
+    private void retainSkippedActions() {
+        var names = List.of("Sequence", "Operation", "Target", "Expected completion", "Observed completion", "Elapsed", "Business verdict");
+        for (var action : pendingActions) {
+            String label = "Skipped completed mechanic #" + action.sequence();
+            var fields = List.of(new ReportField(names.get(0), Integer.toString(action.sequence())),
+                    new ReportField(names.get(1), action.operation()), new ReportField(names.get(2), action.target()),
+                    new ReportField(names.get(3), action.expected()), new ReportField(names.get(4), action.observed()),
+                    new ReportField(names.get(5), action.durationText()), new ReportField(names.get(6), "Not evaluated: invocation skipped"));
+            evidence.add(new ReportArtifactProfile.Observation(label, names, List.of()));
+            phase.observation(new ReportObservation(label, fields, List.of(), List.of()));
+        }
+        pendingActions.clear();
+    }
 
     public void skipped(String reason) {
         recordStep("BUT Invocation skipped", List.of(), AtfReportStatus.SKIP);

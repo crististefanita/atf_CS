@@ -42,3 +42,5 @@ for the selected SDK. Each output directory must be empty. A nonzero exit and
 repair hint reject acceptance; acceptance.json and actual checkpoint views retain
 the observed result. See [testing strategy](../../docs/Testing.md) and
 [reporting ownership](../../docs/Reporting.md).
+
+The tool consumes pure REPORT-EVIDENCE rules from the governance module. They check the existing catalog contract, including actual route and identity, rather than treating four green badges as sufficient proof. Overview capture returns to the top before saving; table counts are observed from the rendered DOM.

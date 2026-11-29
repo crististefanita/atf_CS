@@ -79,3 +79,38 @@ The [offline rendering checks](../tests/Report.RenderChecks/README.md) open actu
 HTML at 1440 and 1100 px, exercise disclosures and save each comparison view.
 They never navigate to the tested application. Screenshots support review;
 native outcomes and independently observed expected/actual values remain decisive.
+
+## Interrupted steps retain their evidence
+
+Completed mechanics attach once to the following comparison. If observation fails,
+the same mechanics accompany its original cause. If cleanup starts before a later
+comparison, the invocation cannot report PASS. An intentional SKIP retains the
+mechanics without inventing a business verdict.
+Skipped mechanics use the original renderer's non-verdict observation surface;
+they are not represented as business assertions.
+
+```mermaid
+flowchart LR
+    Mechanics["Completed mechanics"] --> Next{"Next evidence owner"}
+    Next -->|comparison| Check["Expected / actual + PNG"]
+    Next -->|failure| Cause["Original cause + mechanics"]
+    Next -->|intentional skip| Skip["Mechanics retained · no business PASS"]
+```
+
+<details>
+<summary>Legend — completion is separate from acceptance</summary>
+
+Arrows assign the next evidence owner. Completed mechanics remain technical observations; only an independent expected/actual comparison supplies business acceptance. Failure and skip retain context without manufacturing a successful comparison.
+
+</details>
+
+| Evidence | Required meaning | Refusal |
+|---|---|---|
+| ACTION | Completed mechanism, no exception or comparison rows | Reject contradictory admission |
+| VALIDATION | Independent expected/actual rows | A badge cannot replace the observed value |
+| FAILURE | Original cause, no business comparison rows | Retain pending mechanics and the actual target |
+| URL observation | Same failure boundary as text observation | Publish once and preserve the primary cause |
+
+REPORT-EVIDENCE checks the retained catalog's actual values, route, selected identity,
+purchase-action text and ordered mechanic fields. It complements geometry checks;
+it is a source-specific example contract, not a universal product oracle.
