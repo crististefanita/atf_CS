@@ -1,8 +1,8 @@
-# Architecture and ownership
+# Arhitectură și responsabilități
 
-Core contains immutable values. UI defines the engine contract; each provider owns
-its browser SDK. Application pages import only neutral UI. NUnit composes an
-invocation, while Reporting transports evidence to the original Java publication.
+Core conține valori imuabile. UI definește contractul motorului; fiecare furnizor
+deține SDK-ul browserului. Paginile aplicației importă doar UI neutru. NUnit compune
+invocarea, iar Reporting transportă dovezile către publicația Java originală.
 
 ```mermaid
 flowchart LR
@@ -15,24 +15,24 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — lifecycle, not build dependencies</summary>
+<summary>Legendă — ciclu de viață, nu dependențe de compilare</summary>
 
-Arrows show execution order. Invalid configuration and parallel overrides fail before resource allocation. Setup failure prevents the body; cleanup still releases acquired resources. Report closure inspects a caller-authored inventory.
+Săgețile arată ordinea execuției. Configurația invalidă și paralelismul suprascris sunt respinse înaintea alocării. Eșecul configurării împiedică executarea corpului; resursele deja alocate sunt eliberate. Închiderea raportului inspectează inventarul definit de consumator.
 
 </details>
 
-## Dependency direction
+## Direcția dependențelor
 
-| Owner | Production dependencies | Boundary |
+| Responsabil | Dependențe de producție | Graniță |
 |---|---|---|
-| Core | .NET base library | No browser or test runner |
-| UI | Core | Neutral asynchronous mechanics |
-| Playwright / Selenium | Core, UI and owned SDK | Browser implementations |
-| Reporting | Core | Process boundary; no UI or NUnit dependency |
-| NUnit | Core, UI, Reporting and NUnit | Invocation lifecycle |
-| Tests | UI | Pages; runner/providers belong in checks |
-| Governance | Core and Roslyn | Source and document inspection |
+| Core | Biblioteca de bază .NET | Fără browser sau runner de teste |
+| UI | Core | Mecanică asincronă neutră |
+| Playwright / Selenium | Core, UI și SDK propriu | Implementările browserului |
+| Reporting | Core | Graniță între procese; fără UI sau NUnit |
+| NUnit | Core, UI, Reporting și NUnit | Ciclul invocării |
+| Tests | UI | Pagini; runnerul și furnizorii aparțin verificărilor |
+| Governance | Core și Roslyn | Inspecția codului și documentelor |
 
-The bridge is a separate Java build, not a .NET dependency cycle. It contains
-transport and consumer composition only. The original publication owns rendering,
-assets, redaction and artifact contracts. Java source never executes application UI.
+Puntea se compilează separat în Java și nu creează un ciclu de dependențe .NET.
+Conține doar transport și compoziția consumatorului. Publicația originală deține
+randarea, resursele, redactarea și contractele artefactelor. Codul Java nu execută UI-ul aplicației.

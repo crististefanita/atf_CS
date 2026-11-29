@@ -1,19 +1,19 @@
-# Java reporting bridge
+# Puntea Java de raportare
 
-Java 21 hosts the original Reporting publication. Maven resolves the exact local
-JAR/POM and its declared dependencies. The C# client uses argument-list process
-launching, not shell-built commands. stdout is reserved for protocol acknowledgements;
-library diagnostics go to stderr.
+Java 21 găzduiește publicația Reporting originală. Maven rezolvă perechea locală
+JAR/POM exactă și dependențele declarate. Clientul C# pornește procesul cu o listă
+de argumente, fără comenzi construite pentru shell. stdout este rezervat confirmărilor;
+diagnosticele bibliotecii sunt trimise în stderr.
 
-| Command group | Owner | Rule |
+| Grup de comenzi | Responsabilitate | Regulă |
 |---|---|---|
-| hello / open | Runtime identity and report run | Loaded JAR hash must match provenance |
-| case / ready | One invocation | Finish the previous case first |
-| event / failure / skip | Caller observations | Preserve comparisons and original diagnostics |
-| cleanup / finish | Terminal evidence | Cleanup precedes the reconciled outcome |
-| flush / audit | Closed inventory and HTML candidates | Reject changed verdicts against the source inventory |
-| close | Session and artifact inspector | No active unfinished invocation |
+| hello / open | Identitatea runtime-ului și rularea | Hash-ul JAR-ului încărcat trebuie să corespundă provenienței |
+| case / ready | O invocare | Încheie întâi cazul precedent |
+| event / failure / skip | Observațiile consumatorului | Păstrează comparațiile și diagnosticele originale |
+| cleanup / finish | Dovezi terminale | Eliberarea precedă rezultatul reconciliat |
+| flush / audit | Inventarul închis și candidații HTML | Respinge verdictele alterate față de inventarul sursă |
+| close | Sesiune și inspectorul artefactului | Nicio invocare activă neîncheiată |
 
-Protocol version is 1. Requests have increasing IDs and a 16 MiB frame limit.
-The bridge delegates all rendering to the publication and cannot execute UI.
-See [reporting](../docs/Reporting.md) and [build declaration](pom.xml).
+Versiunea protocolului este 1. Cererile au identificatori crescători și limită de
+16 MiB per mesaj. Puntea deleagă întreaga randare publicației și nu poate executa UI.
+Vezi [raportarea](../docs/Reporting.md) și [declarația compilării](pom.xml).

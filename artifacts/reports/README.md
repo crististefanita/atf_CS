@@ -1,14 +1,14 @@
-# Report catalog
+# Catalogul rapoartelor
 
-Each real provider publishes the original Java Extent index.html after report
-closure and artifact inspection. Selected current exports are ignored generated
-files, not source documents.
+Fiecare furnizor real publică index.html Extent Java original după închiderea și
+inspecția raportului. Exporturile curente selectate sunt fișiere generate ignorate,
+nu documente sursă.
 
-| Selection | Evidence owner | Required acceptance |
+| Selecție | Responsabilul dovezii | Acceptanță necesară |
 |---|---|---|
-| current/playwright | Same catalog scenario through Playwright .NET | Native PASS and four reported comparisons |
-| current/selenium | Same catalog scenario through Selenium .NET | Native PASS and four reported comparisons |
+| current/playwright | Același scenariu de catalog prin Playwright .NET | PASS nativ și patru comparații raportate |
+| current/selenium | Același scenariu de catalog prin Selenium .NET | PASS nativ și patru comparații raportate |
 
-The adjacent execution receipt identifies the source revision, engine, physical
-publication hash and original report. [Testing](../../docs/Testing.md) explains
-the run selection; [reporting](../../docs/Reporting.md) explains business evidence.
+Confirmarea de execuție alăturată identifică revizia sursei, motorul, hash-ul
+publicației fizice și raportul original. [Testarea](../../docs/Testing.md) explică
+selecția rulării; [raportarea](../../docs/Reporting.md) explică dovezile de business.

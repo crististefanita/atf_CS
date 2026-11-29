@@ -1,13 +1,13 @@
-# ATF — C# automation, original Java evidence
+# ATF — automatizare C#, dovezi Java originale
 
-ATF keeps business expectations independent of browser mechanics. The same NUnit
-scenario runs through Playwright or Selenium, selected before browser setup.
-Each invocation owns its resources and records explicit expected/actual comparisons.
+ATF separă așteptările de business de mecanica browserului. Același scenariu NUnit
+rulează prin Playwright sau Selenium, selectat înaintea configurării browserului.
+Fiecare invocare deține resursele și înregistrează comparații explicite între așteptări și observații.
 
-The original published Java Reporting JAR renders Extent HTML. A small local
-process bridge transports observations; it does not reproduce the renderer in C#.
+JAR-ul Java Reporting publicat inițial generează HTML Extent. O punte locală între
+procese transportă observațiile; aceasta nu reproduce rendererul în C#.
 
-## From expectation to evidence
+## De la așteptare la dovadă
 
 ```mermaid
 flowchart LR
@@ -21,51 +21,51 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — execution and evidence ownership</summary>
+<summary>Legendă — execuție și responsabilitatea dovezilor</summary>
 
-Arrows show calls or evidence transport. Providers execute mechanics; comparisons decide acceptance. The Java publication owns HTML and its artifact inspection. A completed click alone is not business proof.
+Săgețile arată apeluri sau transportul dovezilor. Furnizorii execută mecanica; comparațiile decid acceptanța. Publicația Java deține HTML-ul și inspecția artefactului. Un click finalizat nu demonstrează singur o cerință de business.
 
 </details>
 
 <a id="technology-stack"></a>
 
-## Technology stack
+## Tehnologii folosite
 
-Selections below follow the SDK file, central NuGet versions and original POM.
-Java 21 and Maven are build prerequisites for the reporting bridge.
+Selecțiile urmează fișierul SDK, versiunile NuGet centrale și POM-ul original.
+Java 21 și Maven sunt cerințe de compilare pentru puntea de raportare.
 
-| Technology | Default selection | Role | Owner |
+| Tehnologie | Selecție implicită | Rol | Responsabil |
 |---|---|---|---|
-| .NET SDK | 10.0.404 | C# compilation and native test hosting | [SDK](global.json) |
-| NUnit | 4.3.2 | Invocation lifecycle and native verdicts | [Lifecycle](src/Atf.NUnit/README.md) |
-| Playwright | 1.53.0 | Asynchronous Chromium provider | [Provider](src/Atf.Playwright/README.md) |
-| Selenium | 4.54.0 | WebDriver Chromium provider | [Provider](src/Atf.Selenium/README.md) |
-| Java | 21 | Process hosting the original renderer | [Bridge](bridge/README.md) |
-| Reporting | 1.0.0-j26 | Published evidence API and HTML inspection | [Adapter](src/Atf.Reporting/README.md) |
-| ExtentReports | 5.1.2 | HTML inside the selected Java publication | [Published POM](lib/atf-reporting-1.0.0-j26.pom) |
-| Mermaid | Markdown | Architecture and evidence diagrams | [Architecture](docs/Architecture.md) |
+| .NET SDK | 10.0.404 | Compilare C# și găzduirea testelor native | [SDK](global.json) |
+| NUnit | 4.3.2 | Ciclul invocării și verdictele native | [Ciclu de viață](src/Atf.NUnit/README.md) |
+| Playwright | 1.53.0 | Furnizor Chromium asincron | [Furnizor](src/Atf.Playwright/README.md) |
+| Selenium | 4.54.0 | Furnizor Chromium prin WebDriver | [Furnizor](src/Atf.Selenium/README.md) |
+| Java | 21 | Procesul care găzduiește rendererul original | [Punte](bridge/README.md) |
+| Reporting | 1.0.0-j26 | API publicat de dovezi și inspecție HTML | [Adaptor](src/Atf.Reporting/README.md) |
+| ExtentReports | 5.1.2 | HTML în publicația Java selectată | [POM publicat](lib/atf-reporting-1.0.0-j26.pom) |
+| Mermaid | Markdown | Diagrame de arhitectură și dovezi | [Arhitectură](docs/Architecture.md) |
 
-## Module ownership
+## Responsabilitatea modulelor
 
-| Module | Responsibility | Details |
+| Modul | Responsabilitate | Detalii |
 |---|---|---|
-| Atf.Core | Immutable configuration, comparisons and preserved failures | [Core](src/Atf.Core/README.md) |
-| Atf.UI | Neutral engine contract and audited operations | [UI](src/Atf.UI/README.md) |
-| Atf.Playwright | Playwright browser acquisition and release | [Playwright](src/Atf.Playwright/README.md) |
-| Atf.Selenium | WebDriver browser acquisition and release | [Selenium](src/Atf.Selenium/README.md) |
-| Atf.Reporting | C# evidence transport to the original Java renderer | [Reporting](src/Atf.Reporting/README.md) |
-| Atf.NUnit | Native invocation outcomes and cleanup ownership | [NUnit](src/Atf.NUnit/README.md) |
-| Atf.Tests | Application pages and the shared catalog scenario | [Tests](src/Atf.Tests/README.md) |
-| Atf.Governance | Source, document and publication contracts | [Governance](src/Atf.Governance/README.md) |
+| Atf.Core | Configurație imuabilă, comparații și păstrarea cauzelor | [Core](src/Atf.Core/README.md) |
+| Atf.UI | Contract neutru pentru motoare și operații auditabile | [UI](src/Atf.UI/README.md) |
+| Atf.Playwright | Alocarea și eliberarea browserului Playwright | [Playwright](src/Atf.Playwright/README.md) |
+| Atf.Selenium | Alocarea și eliberarea browserului WebDriver | [Selenium](src/Atf.Selenium/README.md) |
+| Atf.Reporting | Transportul dovezilor C# către rendererul Java original | [Reporting](src/Atf.Reporting/README.md) |
+| Atf.NUnit | Rezultate native ale invocărilor și responsabilitatea eliberării | [NUnit](src/Atf.NUnit/README.md) |
+| Atf.Tests | Pagini ale aplicației și scenariul comun de catalog | [Tests](src/Atf.Tests/README.md) |
+| Atf.Governance | Contracte pentru cod, documente și publicație | [Governance](src/Atf.Governance/README.md) |
 
-## Run and understand
+## Rulare și înțelegere
 
-The retained catalog example observes the first product, opens its detail page
-and checks identity, route and purchase-action text. It reads the configured public
-demo without creating accounts or changing products.
+Exemplul de catalog păstrat observă primul produs, deschide detaliile și verifică
+identitatea, ruta și textul acțiunii de cumpărare. Citește demonstrația publică
+configurată fără să creeze conturi sau să modifice produse.
 
 <details>
-<summary>Build, default checks and the same scenario on either engine</summary>
+<summary>Compilare, verificări implicite și același scenariu pe fiecare motor</summary>
 
 ```powershell
 ./build.ps1 -Locked
@@ -76,7 +76,7 @@ demo without creating accounts or changing products.
 
 </details>
 
-Read [architecture](docs/Architecture.md), [configuration](docs/Configuration.md),
-[testing strategy](docs/Testing.md) and the [reporting contract](docs/Reporting.md).
-The [conversion map](docs/Conversion.md) states equivalence and platform differences;
-[feedback](docs/feedback/README.md) tracks accepted work.
+Citește [arhitectura](docs/Architecture.md), [configurația](docs/Configuration.md),
+[strategia de testare](docs/Testing.md) și [contractul de raportare](docs/Reporting.md).
+[Harta conversiei](docs/Conversion.md) precizează echivalența și diferențele platformei;
+[feedback-ul](docs/feedback/README.md) urmărește lucrările acceptate.

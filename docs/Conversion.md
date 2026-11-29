@@ -1,39 +1,39 @@
-# Functional conversion map
+# Harta conversiei funcționale
 
-The source snapshot is bound by [conversion provenance](../conversion-provenance.json).
-One-to-one means preserved responsibilities, configuration keys, business selection
-and evidence semantics. It does not mean identical language syntax or wall-clock timings.
+Snapshotul sursei este fixat prin [proveniența conversiei](../conversion-provenance.json).
+Echivalența 1:1 păstrează responsabilitățile, cheile de configurare, selecția business
+și semantica dovezilor. Nu presupune sintaxă sau durate identice între limbaje.
 
-| Source owner | .NET owner | Preserved contract |
+| Responsabil în sursă | Responsabil .NET | Contract păstrat |
 |---|---|---|
-| atf-core | Atf.Core | Immutable settings, comparisons and original causes |
-| atf-ui | Atf.UI | Neutral mechanics and one observation per comparison |
-| atf-playwright | Atf.Playwright | Owned Chromium lifecycle and full viewport captures |
-| atf-selenium | Atf.Selenium | WebDriver lifecycle and explicit waits |
-| atf-reporting | Atf.Reporting + Java bridge | Original published API, renderer and inspected inventory |
-| atf-testng | Atf.NUnit | Setup/body/cleanup, native success/failure/skip and sequential admission |
-| atf-tests | Atf.Tests + its checks | Same catalog pages, single scenario and four expectations |
-| atf-governance | Atf.Governance | Owner checks, document contracts, publication hashes and repair hints |
+| atf-core | Atf.Core | Setări imuabile, comparații și cauze originale |
+| atf-ui | Atf.UI | Mecanică neutră și o observație per comparație |
+| atf-playwright | Atf.Playwright | Ciclu Chromium propriu și capturi complete de viewport |
+| atf-selenium | Atf.Selenium | Ciclu WebDriver și așteptări explicite |
+| atf-reporting | Atf.Reporting + punte Java | API publicat original, renderer și inventar inspectat |
+| atf-testng | Atf.NUnit | Configurare/corp/eliberare, rezultate native distincte și execuție secvențială |
+| atf-tests | Atf.Tests + verificările sale | Aceleași pagini de catalog, scenariu unic și patru așteptări |
+| atf-governance | Atf.Governance | Responsabilități, documente, hash-uri ale publicației și remedieri |
 
-## Necessary platform mappings
+## Adaptările necesare platformei
 
-NUnit replaces TestNG; its native XML remains the .NET authority. NUnit retains
-the original body failure and appends teardown issues. C# operation failures retain
-secondary causes in Exception.Data under Atf.Suppressed rather than Java suppressed
-exceptions. Async Task replaces synchronous provider calls.
+NUnit înlocuiește TestNG; XML-ul său nativ rămâne autoritatea .NET. NUnit păstrează
+eșecul original al corpului și adaugă problemele din teardown. Erorile operațiilor C#
+păstrează cauzele secundare în Exception.Data, sub Atf.Suppressed, în locul mecanismului
+Java pentru excepții suprimate. Async Task înlocuiește apelurile sincrone ale furnizorilor.
 
-The transport is additional interoperability glue, not a new application flow.
-The nine declared properties use UTF-8 key=value syntax and environment overrides
-instead of JVM system properties. Each original module's component/governance test
-count is retained: 38 default checks plus the same existing UI method.
+Transportul adaugă interoperabilitate, nu un flux nou al aplicației. Cele nouă
+proprietăți declarate folosesc UTF-8 key=value și suprascrieri din mediu în locul
+proprietăților JVM. Numărul de teste de componentă/guvernanță per modul este păstrat:
+38 de verificări implicite plus aceeași metodă UI existentă.
 
-The publication JAR/POM remain exact. Only consumer adapters and DTOs are Java
-source in the bridge. Java performs no application browser work. No Atlas, API
-flow expansion or additional application E2E scenario belongs to this conversion.
+JAR-ul și POM-ul publicației rămân exacte. Doar adaptoarele consumatorului și DTO-urile
+sunt cod Java în punte. Java nu execută browserul aplicației. Atlas, extinderea API
+sau scenarii E2E suplimentare nu fac parte din această conversie.
 
-## Primary platform references
+## Referințe primare ale platformelor
 
-- [Microsoft .NET installation](https://learn.microsoft.com/en-us/dotnet/core/install/windows)
-- [NUnit context and outcomes](https://docs.nunit.org/articles/nunit/writing-tests/TestContext.html)
-- [NUnit setup and teardown](https://docs.nunit.org/articles/nunit/writing-tests/setup-and-teardown.html)
-- [Playwright .NET browser selection](https://playwright.dev/dotnet/docs/browsers)
+- [Instalarea Microsoft .NET](https://learn.microsoft.com/en-us/dotnet/core/install/windows)
+- [Contextul și rezultatele NUnit](https://docs.nunit.org/articles/nunit/writing-tests/TestContext.html)
+- [Configurarea și eliberarea NUnit](https://docs.nunit.org/articles/nunit/writing-tests/setup-and-teardown.html)
+- [Selectarea browserelor Playwright .NET](https://playwright.dev/dotnet/docs/browsers)

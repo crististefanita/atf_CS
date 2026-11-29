@@ -1,8 +1,8 @@
-# Test strategy and acceptance boundaries
+# Strategia de testare și granițele acceptanței
 
-The default lane protects reusable contracts without contacting the application.
-The explicit UI lane adds the same retained catalog method through either engine.
-Component recording ports are deterministic contract controls, not an emulated application.
+Rularea implicită protejează contractele reutilizabile fără să contacteze aplicația.
+Rularea UI explicită adaugă aceeași metodă de catalog păstrată, prin fiecare motor.
+Porturile de înregistrare sunt controale deterministe de contract, nu o aplicație emulată.
 
 ```mermaid
 flowchart LR
@@ -16,36 +16,36 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — separate proof layers</summary>
+<summary>Legendă — niveluri de dovadă separate</summary>
 
-Arrows show admission and evidence flow. Component success is not remote application acceptance. Each real engine run owns native XML and a separately inspected Extent report.
+Săgețile arată validarea și circulația dovezilor. Succesul componentelor nu demonstrează acceptanța aplicației externe. Fiecare motor real deține XML nativ și un raport Extent inspectat separat.
 
 </details>
 
-## What each lane proves
+## Ce demonstrează fiecare nivel
 
-| Lane | Selection | Proof |
+| Nivel | Selecție | Dovadă |
 |---|---|---|
-| Core | 7 checks | Admission, root-relative paths, immutable evidence and primary causes |
-| UI | 4 checks | One observation, failed mechanics, verdict ownership and provider selection |
-| Providers | 1 per engine | Neutral provider identity without allocation |
-| Reporting | 4 checks | Actual original JAR, sticky failures, terminal outcomes and action ownership |
-| NUnit | 6 checks | Actual nested runner outcomes, setup/cleanup/skip and parallel rejection |
-| Governance | 15 checks | Source/project ownership, provenance, documentation and negative controls |
-| Application | 1 existing method | Same four catalog expectations on either real provider |
+| Core | 7 verificări | Validare, căi relative, dovezi imuabile și cauze primare |
+| UI | 4 verificări | O singură observație, mecanică eșuată, verdict și selectarea furnizorului |
+| Furnizori | 1 pentru fiecare motor | Identitatea furnizorului neutru fără alocare |
+| Reporting | 4 verificări | JAR original real, eșec persistent, rezultate terminale și acțiuni |
+| NUnit | 6 verificări | Runner intern real, configurare/eliberare/skip și respingerea paralelismului |
+| Governance | 15 verificări | Responsabilitatea codului/proiectelor, proveniență, documente și controale negative |
+| Aplicație | 1 metodă existentă | Aceleași patru așteptări de catalog pe fiecare furnizor real |
 
-NUnit component probes deliberately execute inner success, skip and failure cases.
-Their native XML is inspected by passing outer tests. Expected inner failures must
-never be confused with a failing outer acceptance suite.
+Probele NUnit de componentă execută intenționat cazuri interne reușite, omise și eșuate.
+XML-ul lor nativ este inspectat de teste exterioare care trebuie să treacă. Eșecurile
+interne așteptate nu se confundă cu eșecul suitei exterioare de acceptanță.
 
-## Reproduce the acceptance
+## Reproducerea acceptanței
 
-Use .NET SDK from global.json, Java 21 and Maven on PATH. NuGet lock files and the
-original JAR/POM are committed. Build before testing; generated output stays under
-ignored artifacts or build folders. Tests require no credentials.
+Folosește SDK-ul .NET din global.json, Java 21 și Maven în PATH. Fișierele NuGet lock
+și perechea JAR/POM originală sunt versionate. Compilează înaintea testării; rezultatele
+generate rămân în directoare ignorate. Testele nu necesită acreditări.
 
 <details>
-<summary>Default and explicit real-browser lanes</summary>
+<summary>Rulare implicită și rulări explicite cu browsere reale</summary>
 
 ```powershell
 ./build.ps1 -Locked
@@ -56,10 +56,10 @@ ignored artifacts or build folders. Tests require no credentials.
 
 </details>
 
-The qualification matrix is Windows, .NET 10, Java 21 and the locally selected
-Chrome/ChromeDriver pair. Configure installed binaries through environment overrides;
-no machine path is tracked. A finite passing matrix does not establish every platform.
+Matricea de calificare include Windows, .NET 10, Java 21 și perechea Chrome/ChromeDriver
+selectată local. Configurează binarele instalate prin variabile de mediu; căile locale
+nu sunt versionate. O matrice finită trecută nu demonstrează toate platformele.
 
-See [reporting](Reporting.md), [configuration](Configuration.md) and
-[artifact retention](../artifacts/README.md). The [conversion map](Conversion.md)
-keeps source and target acceptance scopes explicit.
+Vezi [raportarea](Reporting.md), [configurația](Configuration.md) și
+[păstrarea artefactelor](../artifacts/README.md). [Harta conversiei](Conversion.md)
+păstrează explicite granițele acceptanței sursei și țintei.

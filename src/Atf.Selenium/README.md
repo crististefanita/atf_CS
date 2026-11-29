@@ -1,6 +1,6 @@
 # Atf.Selenium
 
-The provider owns ChromeDriverService and ChromeDriver. Implicit waiting is disabled; one bounded explicit wait observes visibility or clickability. Locale and device scale are explicit. Window adjustment preserves the requested inner viewport rather than confusing outer window size with captured page size.
+Furnizorul deține ChromeDriverService și ChromeDriver. Așteptarea implicită este dezactivată; o singură așteptare explicită limitată observă vizibilitatea sau posibilitatea de click. Localizarea și scala sunt explicite. Ajustarea ferestrei păstrează viewportul interior cerut, fără a-l confunda cu dimensiunea exterioară.
 
 ```mermaid
 flowchart LR
@@ -8,17 +8,17 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legendă — responsabilitate și sensul săgeților</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
 
 </details>
 
-Use compatible browser and driver binaries through configuration; application tests never import WebDriver.
+Folosește binare compatibile prin configurație; testele aplicației nu importă WebDriver.
 
-| Entry | Purpose |
+| Intrare | Scop |
 |---|---|
-| [Project](Atf.Selenium.csproj) | Declared production dependencies |
-| [Checks](../../tests/Atf.Selenium.Checks/Atf.Selenium.Checks.csproj) | Native contracts owned by the module |
-| [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
-| [Testing](../../docs/Testing.md) | Selection and proof limits |
+| [Proiect](Atf.Selenium.csproj) | Dependențe de producție declarate |
+| [Verificări](../../tests/Atf.Selenium.Checks/Atf.Selenium.Checks.csproj) | Contracte native deținute de modul |
+| [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
+| [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |

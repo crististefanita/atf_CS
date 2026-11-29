@@ -1,28 +1,28 @@
-# Constructive governance
+# Guvernanță constructivă
 
-Every finding names its owner and a repair hint. Negative controls must fail for
-the intended defect; a repaired example must pass. Source checks use Roslyn syntax,
-so SDK names inside localized product literals are not treated as imports.
+Fiecare constatare indică responsabilul și o recomandare de remediere. Controalele
+negative trebuie să eșueze pentru defectul urmărit, iar exemplul reparat să treacă.
+Verificările folosesc sintaxa Roslyn; numele SDK din date localizate nu devin importuri.
 
-| Rule | Rejected condition | Repair direction |
+| Regulă | Situație respinsă | Direcție de remediere |
 |---|---|---|
-| SDK-OWNER / PROJECT-EDGE | Provider SDK or dependency in the wrong owner | Use the neutral UI contract |
-| NAMESPACE-PATH / TEST-SCOPE | Namespace drift or executable tests in production | Restore module/source ownership |
-| CODE-ENGLISH | Localized identifiers or comments | English code; localized literals remain data |
-| LIBRARY-ORIGIN | Physical or loaded publication differs | Restore the original published pair |
-| DOC-TECHNOLOGY | Missing/stale version or wrong owner | Follow the actual SDK, central versions and POM |
-| DOC-DIRECTION / DOC-LEGEND | Vertical flow or borrowed legend | Horizontal useful flow and its own legend |
-| DOC-DIAGRAM-SIZE | One/two-node understanding diagram | Use three useful nodes or concise prose/table |
-| DOC-COMMAND / DOC-FENCE | Visible recipe or unclosed code fence | Closed operational disclosure and valid fences |
-| DOC-LINK / DOC-PROSE | Missing/absolute link or dense prose | Relative owner links and readable structure |
-| EDITION-LANGUAGE / EDITION-CODE | Untranslated narrative or executable drift | Translate Markdown, preserve shared bytes |
+| SDK-OWNER / PROJECT-EDGE | SDK sau dependență în modulul greșit | Folosește contractul UI neutru |
+| NAMESPACE-PATH / TEST-SCOPE | Namespace divergent sau teste executabile în producție | Restabilește responsabilitatea modulului și sursei |
+| CODE-ENGLISH | Identificatori sau comentarii localizate | Cod în engleză; literalele localizate rămân date |
+| LIBRARY-ORIGIN | Publicația fizică sau încărcată diferă | Restaurează perechea publicată originală |
+| DOC-TECHNOLOGY | Versiune absentă/veche sau responsabil greșit | Urmează SDK-ul, versiunile centrale și POM-ul real |
+| DOC-DIRECTION / DOC-LEGEND | Flux vertical sau legendă împrumutată | Flux orizontal util și legendă proprie |
+| DOC-DIAGRAM-SIZE | Diagramă de înțelegere cu unul/două noduri | Trei noduri utile sau explicație/tabel concis |
+| DOC-COMMAND / DOC-FENCE | Comenzi vizibile sau bloc neînchis | Secțiune operațională colapsată și delimitatori corecți |
+| DOC-LINK / DOC-PROSE | Legătură absentă/absolută sau text dens | Legături relative și structură lizibilă |
+| EDITION-LANGUAGE / EDITION-CODE | Text netradus sau diferențe executabile | Tradu Markdown, păstrează octeții comuni |
 
-These controls are bounded source inspections, not full proof of natural language,
-Mermaid meaning or all MSBuild evaluations. Visual report inspection and semantic
-review remain distinct acceptance steps.
+Aceste controale inspectează un domeniu limitat; nu demonstrează complet limba,
+sensul Mermaid sau toate evaluările MSBuild. Inspecția vizuală a raportului și
+revizia semantică rămân pași de acceptanță separați.
 
 <details>
-<summary>Audit the actual paired editions</summary>
+<summary>Auditează edițiile reale pereche</summary>
 
 ```powershell
 dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-editions <english-root> <romanian-root>

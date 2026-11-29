@@ -1,6 +1,6 @@
 # Atf.Core
 
-Capture configuration before allocating resources. Direct construction and file loading share URL, timeout, viewport and path admission. Comparisons keep full caller values; failure preservation closes every resource and retains the first cause.
+Capturează configurația înaintea alocării resurselor. Construcția directă și încărcarea fișierului împart validarea URL-ului, duratei, viewportului și căilor. Comparațiile păstrează valorile complete; eliberarea închide fiecare resursă și reține cauza inițială.
 
 ```mermaid
 flowchart LR
@@ -8,17 +8,17 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legendă — responsabilitate și sensul săgeților</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
 
 </details>
 
-No browser SDK, reporting process or test runner belongs here.
+Aici nu apar SDK-uri de browser, procese de raportare sau runnere de teste.
 
-| Entry | Purpose |
+| Intrare | Scop |
 |---|---|
-| [Project](Atf.Core.csproj) | Declared production dependencies |
-| [Checks](../../tests/Atf.Core.Checks/Atf.Core.Checks.csproj) | Native contracts owned by the module |
-| [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
-| [Testing](../../docs/Testing.md) | Selection and proof limits |
+| [Proiect](Atf.Core.csproj) | Dependențe de producție declarate |
+| [Verificări](../../tests/Atf.Core.Checks/Atf.Core.Checks.csproj) | Contracte native deținute de modul |
+| [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
+| [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |

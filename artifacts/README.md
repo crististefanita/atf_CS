@@ -1,15 +1,14 @@
-# Artifact ownership and retention
+# Responsabilitatea și păstrarea artefactelor
 
-Generated evidence stays outside production source. Each execution receives a
-unique directory; a later run does not overwrite original native results.
+Dovezile generate rămân în afara codului de producție. Fiecare execuție primește
+un director unic; o rulare ulterioară nu suprascrie rezultatele native originale.
 
-| Directory | Evidence | Retention |
+| Director | Dovezi | Păstrare |
 |---|---|---|
-| test-results | Original per-module TRX, inner NUnit XML and process logs | Preserve selected acceptance; disposable build controls are ignored |
-| runs | Original Java Extent HTML with inline screenshots | One directory per run |
-| reports/current | Selected accepted report per engine | Replace only after qualification; preserve the previous selection externally |
+| test-results | TRX original per modul, XML NUnit intern și jurnale de proces | Păstrează acceptanța selectată; controalele temporare sunt ignorate |
+| runs | HTML Extent Java original cu capturi inline | Un director per rulare |
+| reports/current | Raport acceptat selectat pentru fiecare motor | Înlocuiește doar după calificare; păstrează selecția anterioară extern |
 
-[Report catalog](reports/README.md), [testing strategy](../docs/Testing.md) and
-[reporting semantics](../docs/Reporting.md) explain ownership. No generated HTML is
-claimed accepted solely because it exists; native outcomes and artifact inspection
-must agree.
+[Catalogul rapoartelor](reports/README.md), [strategia de testare](../docs/Testing.md)
+și [semantica raportării](../docs/Reporting.md) explică responsabilitățile. Existența
+unui HTML nu implică acceptanță; rezultatele native și inspecția artefactului trebuie să concorde.

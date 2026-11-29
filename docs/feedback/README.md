@@ -1,16 +1,16 @@
-# Conversion feedback and acceptance
+# Feedback-ul conversiei și acceptanța
 
-Work is accepted through concrete evidence, not optimistic status. This ledger
-contains conversion responsibilities and component quality; it does not propose
-additional application E2E flows.
+Lucrarea este acceptată prin dovezi concrete, nu prin status optimist. Registrul
+conține responsabilitățile conversiei și calitatea componentelor; nu propune
+fluxuri E2E suplimentare pentru aplicație.
 
-| ID | Finding and repair | Status | Acceptance |
+| ID | Constatare și remediere | Status | Acceptanță |
 |---|---|---|---|
-| F-001 | Preserve eight owners and neutral application pages in .NET | IN PROGRESS | Source/project governance and one unchanged business selection |
-| F-002 | Reuse the physical Java publication through a strict boundary | IN PROGRESS | Runtime hash, original artifact inspector and protocol negative controls |
-| F-003 | Preserve native lifecycle failures, skip and cleanup | IN PROGRESS | Actual nested NUnit XML and final real-provider runs |
-| F-004 | Keep English/Romanian documents structurally paired | IN PROGRESS | Actual edition CLI, owner links, diagrams and technology claims |
+| F-001 | Păstrează opt responsabili și pagini neutre în .NET | ÎN LUCRU | Guvernanța codului/proiectelor și aceeași selecție business |
+| F-002 | Refolosește publicația Java fizică printr-o graniță strictă | ÎN LUCRU | Hash runtime, inspector original și controale negative de protocol |
+| F-003 | Păstrează erorile native, skip și eliberarea | ÎN LUCRU | XML NUnit intern real și rulări finale pe furnizori reali |
+| F-004 | Păstrează documentele engleze/române structural pereche | ÎN LUCRU | CLI pe edițiile reale, legături, diagrame și tehnologii |
 
-Source identity is retained in [conversion provenance](../../conversion-provenance.json).
-Finite native/browser results qualify their stated scope; historical producer
-counts remain provenance rather than new acceptance.
+Identitatea sursei este păstrată în [proveniența conversiei](../../conversion-provenance.json).
+Rezultatele finite califică domeniul declarat; numerele istorice ale producătorului
+rămân proveniență, nu acceptanță nouă.

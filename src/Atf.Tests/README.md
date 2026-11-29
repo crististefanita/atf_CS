@@ -1,6 +1,6 @@
 # Atf.Tests
 
-Production contains CatalogPage and ProductPage only. The checks project composes NUnit and the two providers, then runs one existing neutral catalog method. The same selectors and four business expectations are retained from the source framework. No provider branch is allowed in the business body.
+Producția conține doar CatalogPage și ProductPage. Proiectul de verificări compune NUnit și cei doi furnizori, apoi rulează metoda neutră de catalog existentă. Sunt păstrați aceiași selectori și patru așteptări de business din sursă. Corpul business nu conține ramificări după furnizor.
 
 ```mermaid
 flowchart LR
@@ -8,17 +8,17 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legendă — responsabilitate și sensul săgeților</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
 
 </details>
 
-The scenario reads the configured public demo. Helpers and component checks belong to their responsible modules.
+Scenariul citește demonstrația publică configurată. Helperele și verificările componentelor aparțin modulelor responsabile.
 
-| Entry | Purpose |
+| Intrare | Scop |
 |---|---|
-| [Project](Atf.Tests.csproj) | Declared production dependencies |
-| [Checks](../../tests/Atf.Tests.Checks/Atf.Tests.Checks.csproj) | Native contracts owned by the module |
-| [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
-| [Testing](../../docs/Testing.md) | Selection and proof limits |
+| [Proiect](Atf.Tests.csproj) | Dependențe de producție declarate |
+| [Verificări](../../tests/Atf.Tests.Checks/Atf.Tests.Checks.csproj) | Contracte native deținute de modul |
+| [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
+| [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |

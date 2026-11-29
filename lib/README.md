@@ -1,14 +1,14 @@
-# Original published library
+# Biblioteca publicată originală
 
-The JAR and POM are copied byte-for-byte from the selected Java framework.
-[Library provenance](../library-provenance.json) preserves producer identity and
-SHA-256 values. [Conversion provenance](../conversion-provenance.json) binds the
-source snapshot. Historical producer counts are not a new .NET execution.
+JAR-ul și POM-ul sunt copiate octet cu octet din framework-ul Java selectat.
+[Proveniența bibliotecii](../library-provenance.json) păstrează identitatea producătorului
+și valorile SHA-256. [Proveniența conversiei](../conversion-provenance.json) fixează
+snapshotul sursei. Numerele istorice ale producătorului nu reprezintă o execuție .NET nouă.
 
-| Artifact | Coordinate | Use |
+| Artefact | Coordonată | Utilizare |
 |---|---|---|
-| [Reporting JAR](atf-reporting-1.0.0-j26.jar) | atf.api:atf-reporting:1.0.0-j26 | Original renderer and public evidence API |
-| [Reporting POM](atf-reporting-1.0.0-j26.pom) | Same publication | Exact dependency declaration |
+| [JAR Reporting](atf-reporting-1.0.0-j26.jar) | atf.api:atf-reporting:1.0.0-j26 | Renderer original și API public de dovezi |
+| [POM Reporting](atf-reporting-1.0.0-j26.pom) | Aceeași publicație | Declarația exactă a dependențelor |
 
-Do not copy renderer source or repin an unexplained binary. Runtime admission
-checks the physical loaded JAR, not only a declared version string.
+Nu copia sursa rendererului și nu schimba hash-ul unui binar neexplicat. Validarea
+runtime-ului verifică JAR-ul încărcat fizic, nu doar o versiune declarată.

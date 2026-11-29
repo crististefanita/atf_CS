@@ -1,6 +1,6 @@
 # Atf.Reporting
 
-The .NET adapter sends typed observations over one serialized Java process channel. Startup verifies the actually loaded original JAR. The Java consumer adapter authors phase and comparison inventories; the publication renders and inspects Extent. Candidate audits can reject a changed HTML verdict against the closed source inventory.
+Adaptorul .NET trimite observații tipizate printr-un canal Java serializat. Pornirea verifică JAR-ul original încărcat efectiv. Adaptorul Java definește inventarul fazelor și comparațiilor; publicația generează și inspectează Extent. Auditul candidaților poate respinge un verdict HTML modificat față de inventarul închis.
 
 ```mermaid
 flowchart LR
@@ -8,17 +8,17 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legendă — responsabilitate și sensul săgeților</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
 
 </details>
 
-This project depends on Core only. The publication owns CSS and interaction; no .NET renderer is selected.
+Proiectul depinde doar de Core. Publicația deține CSS și interacțiunea; nu este selectat un renderer .NET.
 
-| Entry | Purpose |
+| Intrare | Scop |
 |---|---|
-| [Project](Atf.Reporting.csproj) | Declared production dependencies |
-| [Checks](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) | Native contracts owned by the module |
-| [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
-| [Testing](../../docs/Testing.md) | Selection and proof limits |
+| [Proiect](Atf.Reporting.csproj) | Dependențe de producție declarate |
+| [Verificări](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) | Contracte native deținute de modul |
+| [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
+| [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |

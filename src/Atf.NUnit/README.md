@@ -1,6 +1,6 @@
 # Atf.NUnit
 
-One fixture owns its report run; each invocation receives a fresh browser and report case. Sequential admission rejects assembly, fixture and method overrides before allocation. Setup failure prevents the body. Cleanup and evidence rejection can fail native success; intentional skip remains distinct.
+Un fixture deține rularea de raportare; fiecare invocare primește browser și caz de raportare proprii. Validarea secvențială respinge suprascrierile din assembly, fixture și metode înaintea alocării. Eșecul configurării împiedică executarea corpului. Eliberarea și respingerea dovezilor pot invalida succesul nativ; skip-ul intenționat rămâne distinct.
 
 ```mermaid
 flowchart LR
@@ -8,17 +8,17 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legendă — responsabilitate și sensul săgeților</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
 
 </details>
 
-Native NUnit preserves body and teardown issues. Inner component probes are separately executed and their original XML is inspected.
+NUnit păstrează problemele corpului și teardown-ului. Probele interne sunt executate separat, iar XML-ul lor original este inspectat.
 
-| Entry | Purpose |
+| Intrare | Scop |
 |---|---|
-| [Project](Atf.NUnit.csproj) | Declared production dependencies |
-| [Checks](../../tests/Atf.NUnit.Checks/Atf.NUnit.Checks.csproj) | Native contracts owned by the module |
-| [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
-| [Testing](../../docs/Testing.md) | Selection and proof limits |
+| [Proiect](Atf.NUnit.csproj) | Dependențe de producție declarate |
+| [Verificări](../../tests/Atf.NUnit.Checks/Atf.NUnit.Checks.csproj) | Contracte native deținute de modul |
+| [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
+| [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |

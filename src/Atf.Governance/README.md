@@ -1,6 +1,6 @@
 # Atf.Governance
 
-Roslyn inspects namespaces, source scopes and actual SDK references without treating string data as imports. Project declarations, physical publication bytes, technologies and documentation have owned rules. Refusals include repair hints, negative controls and repaired examples. The edition CLI audits both real trees.
+Roslyn inspectează namespace-uri, zone de cod și referințe reale către SDK fără a trata datele text ca importuri. Declarațiile proiectelor, octeții publicației, tehnologiile și documentele au reguli proprii. Respingerile includ recomandări, controale negative și exemple reparate. CLI-ul edițiilor auditează ambii arbori reali.
 
 ```mermaid
 flowchart LR
@@ -8,17 +8,17 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legendă — responsabilitate și sensul săgeților</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
 
 </details>
 
-These bounded checks complement semantic and visual review; they are not complete language or diagram proofs.
+Aceste verificări limitate completează revizia semantică și vizuală; nu demonstrează complet limba sau sensul diagramelor.
 
-| Entry | Purpose |
+| Intrare | Scop |
 |---|---|
-| [Project](Atf.Governance.csproj) | Declared production dependencies |
-| [Checks](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) | Native contracts owned by the module |
-| [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
-| [Testing](../../docs/Testing.md) | Selection and proof limits |
+| [Proiect](Atf.Governance.csproj) | Dependențe de producție declarate |
+| [Verificări](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) | Contracte native deținute de modul |
+| [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
+| [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |

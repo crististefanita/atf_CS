@@ -1,6 +1,6 @@
 # Atf.UI
 
-Pages call the asynchronous neutral contract. Each expectation observes state once, computes its own verdict and captures context. Completed mechanics emit ACTION; they do not create business assertions. Capture and publication failures cannot replace an existing business rejection.
+Paginile apelează contractul neutru asincron. Fiecare așteptare observă starea o singură dată, calculează verdictul propriu și capturează contextul. Mecanica finalizată emite ACTION și nu creează aserțiuni business. Erorile capturii și publicării nu înlocuiesc respingerea existentă.
 
 ```mermaid
 flowchart LR
@@ -8,17 +8,17 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and arrow meaning</summary>
+<summary>Legendă — responsabilitate și sensul săgeților</summary>
 
-Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+Săgețile arată responsabilitatea și ordinea observațiilor acestui modul. Ele nu demonstrează singure acceptanța aplicației.
 
 </details>
 
-Exactly one provider must match the requested engine before any browser opens.
+Exact un furnizor trebuie să corespundă motorului cerut înainte de deschiderea browserului.
 
-| Entry | Purpose |
+| Intrare | Scop |
 |---|---|
-| [Project](Atf.UI.csproj) | Declared production dependencies |
-| [Checks](../../tests/Atf.UI.Checks/Atf.UI.Checks.csproj) | Native contracts owned by the module |
-| [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
-| [Testing](../../docs/Testing.md) | Selection and proof limits |
+| [Proiect](Atf.UI.csproj) | Dependențe de producție declarate |
+| [Verificări](../../tests/Atf.UI.Checks/Atf.UI.Checks.csproj) | Contracte native deținute de modul |
+| [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
+| [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |

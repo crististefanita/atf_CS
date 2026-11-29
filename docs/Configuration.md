@@ -1,34 +1,34 @@
-# Configuration as a captured contract
+# Configurația ca un contract capturat
 
-The flat UTF-8 file [atf.properties](../config/atf.properties) retains the nine
-source keys. Both direct construction and file loading use the same admission.
-Unknown keys, duplicate entries and malformed values are rejected before resources.
+Fișierul simplu UTF-8 [atf.properties](../config/atf.properties) păstrează cele nouă
+chei din sursă. Construcția directă și încărcarea fișierului folosesc aceeași validare.
+Cheile necunoscute, intrările duplicate și valorile incorecte sunt respinse înaintea alocării.
 
-| Key | Default | Admission |
+| Cheie | Implicit | Validare |
 |---|---|---|
-| ui.engine | playwright | playwright or selenium |
-| ui.headless | true | Boolean |
-| ui.timeout.seconds | 20 | Integer 1..300 |
-| ui.viewport.width | 1440 | Integer 320..3840 |
-| ui.viewport.height | 900 | Integer 200..2160 |
-| ui.browser.binary | empty | Optional existing file |
-| ui.driver.binary | empty | Optional existing file |
-| app.base.url | https://practicesoftwaretesting.com | HTTP(S), host, no embedded credentials |
-| reports.directory | artifacts/runs | Relative to captured root; no relative escape |
+| ui.engine | playwright | playwright sau selenium |
+| ui.headless | true | Valoare booleană |
+| ui.timeout.seconds | 20 | Întreg 1..300 |
+| ui.viewport.width | 1440 | Întreg 320..3840 |
+| ui.viewport.height | 900 | Întreg 200..2160 |
+| ui.browser.binary | gol | Fișier existent opțional |
+| ui.driver.binary | gol | Fișier existent opțional |
+| app.base.url | https://practicesoftwaretesting.com | HTTP(S), gazdă, fără acreditări în URL |
+| reports.directory | artifacts/runs | Relativ la rădăcina capturată; fără ieșire relativă |
 
-## Portable paths and overrides
+## Căi portabile și suprascrieri
 
-Root discovery walks from the current directory to global.json and the config
-file. ATF_PROJECT_ROOT pins the root explicitly when running from outside it.
-Relative binaries and output resolve against that captured root, not a later CWD.
-An explicitly absolute output directory remains supported.
+Descoperirea rădăcinii urcă din directorul curent până la global.json și fișierul
+de configurare. ATF_PROJECT_ROOT fixează explicit rădăcina pentru rulări din afară.
+Binarele și rezultatele relative se rezolvă față de această rădăcină, nu față de un
+CWD ulterior. Un director de rezultate explicit absolut rămâne acceptat.
 
-Environment overrides use ATF_ plus uppercase keys with dots replaced by underscores.
-For example, ui.browser.binary becomes ATF_UI_BROWSER_BINARY. Unknown ATF_UI_ keys
-are rejected. The parser supports the declared key=value format, not Java escape syntax.
+Suprascrierile din mediu folosesc ATF_ și cheia cu majuscule, cu punctele înlocuite
+prin underscore. De exemplu, ui.browser.binary devine ATF_UI_BROWSER_BINARY. Cheile
+ATF_UI_ necunoscute sunt respinse. Parserul acceptă formatul declarat key=value, nu escape-uri Java.
 
 <details>
-<summary>Use installed browsers without machine-specific tracked configuration</summary>
+<summary>Folosește browsere instalate fără configurație locală în cod</summary>
 
 ```powershell
 $env:ATF_UI_ENGINE='selenium'
@@ -39,6 +39,6 @@ $env:ATF_UI_DRIVER_BINARY='<matching-driver-path>'
 
 </details>
 
-Leave binaries empty to use provider discovery. Playwright needs its matching
-installed Chromium or an explicitly selected desktop executable. Selenium needs a
-compatible browser/driver pair. [Testing](Testing.md) states the qualified matrix.
+Lasă binarele goale pentru descoperirea furnizorului. Playwright necesită Chromium
+instalat corespunzător sau un executabil desktop selectat explicit. Selenium necesită
+un browser și driver compatibile. [Testarea](Testing.md) precizează matricea calificată.

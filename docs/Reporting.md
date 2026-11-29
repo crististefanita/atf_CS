@@ -1,8 +1,8 @@
-# Original Java reporting, auditable .NET observations
+# Raportare Java originală, observații .NET auditabile
 
-The consumer computes business comparisons and retains complete expected/actual
-values. The exact published Java JAR owns HTML, CSS, interaction and redaction.
-C# has no parallel Extent renderer. [Provenance](../lib/README.md) binds the bytes.
+Consumatorul calculează comparațiile de business și păstrează valorile complete
+așteptate și observate. JAR-ul Java publicat exact deține HTML, CSS, interacțiunea
+și redactarea. C# nu are un renderer Extent paralel. [Proveniența](../lib/README.md) fixează octeții.
 
 ```mermaid
 flowchart LR
@@ -15,35 +15,35 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — comparison and presentation owners</summary>
+<summary>Legendă — responsabilitatea comparației și prezentării</summary>
 
-Mechanics attach once to the next validation and are cleared. Comparison verdicts come from C# observations. The Java adapter maps them to published API values and authors the phase inventory used by the original artifact inspector.
+Mecanica se atașează o singură dată următoarei validări și apoi se golește. Verdictele comparațiilor provin din observațiile C#. Adaptorul Java le transformă în valori ale API-ului publicat și definește inventarul fazelor folosit de inspectorul original.
 
 </details>
 
-## Read the report
+## Citirea raportului
 
-| Surface | Meaning | Acceptance boundary |
+| Suprafață | Semnificație | Graniță de acceptanță |
 |---|---|---|
-| SETUP | Browser acquisition | Failure prevents the body |
-| TEST BODY | Operations and business checkpoints | Four independent comparisons in the retained example |
-| Actions | Completed mechanics preceding this checkpoint | Collapsed; attached once |
-| Assert | Name, expected, actual and result | A failed comparison cannot become PASS |
-| Screenshot | Complete configured viewport PNG | Context, not an independent verdict |
-| TEARDOWN | Resource release | Failure cannot hide the body result |
+| SETUP | Alocarea browserului | Eșecul împiedică executarea corpului |
+| TEST BODY | Operații și puncte de control business | Patru comparații independente în exemplul păstrat |
+| Actions | Mecanică finalizată înaintea acestui punct | Colapsată; atașată o singură dată |
+| Assert | Nume, așteptat, observat și rezultat | O comparație eșuată nu devine PASS |
+| Screenshot | PNG complet al viewportului configurat | Context, nu verdict independent |
+| TEARDOWN | Eliberarea resurselor | Eșecul nu poate ascunde rezultatul corpului |
 
-The published 240-character preview remains unchanged. Neutral C# values and
-transport retain complete text. Java phase timing includes process publication;
-per-action elapsed time is observed in C#. Cross-runtime wall-clock timings are
-not claimed identical to the Java source framework.
+Previzualizarea publicată de 240 de caractere rămâne neschimbată. Valorile neutre
+C# și transportul păstrează textul complet. Cronometrarea fazelor Java include
+publicarea între procese; durata fiecărei acțiuni este observată în C#. Nu pretindem
+timpi identici între versiunea C# și framework-ul Java sursă.
 
-## Transport and failure ownership
+## Transport și responsabilitatea erorilor
 
-One owned Java process serves one report run. Versioned request IDs, serialized
-operations and acknowledgements protect ordering. Startup checks the actually
-loaded publication hash against the original manifest. Each request has a 120-second
-deadline; disposal closes stdin and bounds process release.
+Un proces Java propriu deservește o rulare de raportare. Identificatorii versionați,
+operațiile serializate și confirmările protejează ordinea. Pornirea verifică hash-ul
+publicației încărcate efectiv față de manifestul original. Fiecare cerere are termen
+de 120 de secunde; eliberarea închide stdin și limitează așteptarea procesului.
 
-Malformed operations and out-of-order calls are rejected. Missing comparisons,
-unfinished invocations and cleanup-only failures reject success. A transport failure
-fails the native invocation. UI steps never manufacture HTTP evidence.
+Operațiile incorecte și apelurile în ordine greșită sunt respinse. Lipsa comparațiilor,
+invocările neîncheiate și eșecul exclusiv de cleanup resping succesul. Eșecul transportului
+respinge invocarea nativă. Pașii UI nu inventează dovezi HTTP.
