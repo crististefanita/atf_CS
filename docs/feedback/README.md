@@ -20,10 +20,10 @@ additional application E2E flows.
 | F-012 | Null audit rows reached publication instead of failing admission | CLOSED | Immediate comparison admission and original failure preserved |
 | F-013 | Duplicate selections and escaping local links lacked constructive refusal | CLOSED | Owned hints, rejected controls and repaired visible source contracts |
 | F-014 | Accepted Extent HTML needed versioned branch evidence | CLOSED | Two self-contained HTML snapshots, native TRX, rendering receipts and governed hashes |
-| F-015 | Compact action tables needed real internal-overflow and navigation checks | IN PROGRESS | Byte-bound geometry profile and offline 1440/1100 px acceptance; each checkpoint remains auditable |
-| F-016 | Concurrent report disposal could return before its owner completed | IN PROGRESS | Shared release task and actual-JAR component control |
-| F-017 | Relative candidate inspection followed a changed working directory | IN PROGRESS | Captured project-root resolution and relocated-directory component control |
-| F-018 | Generic output names and weak render receipts obscured accepted reports | IN PROGRESS | Explicit extent-report.html, governed exact bytes and constructive rendering failures |
+| F-015 | Compact action tables needed real internal-overflow and navigation checks | CLOSED | Byte-bound geometry profile and offline 1440/1100 px acceptance; each checkpoint remains auditable |
+| F-016 | Concurrent report disposal could return before its owner completed | CLOSED | Shared release task and actual-JAR component control |
+| F-017 | Relative candidate inspection followed a changed working directory | CLOSED | Captured project-root resolution and relocated-directory component control |
+| F-018 | Generic output names and weak render receipts obscured accepted reports | CLOSED | Explicit extent-report.html, governed exact bytes and constructive rendering failures |
 
 Source identity is retained in [conversion provenance](../../conversion-provenance.json).
 Finite native/browser results qualify their stated scope; historical producer

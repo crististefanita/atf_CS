@@ -1,7 +1,7 @@
 {
   "status": "PASSED",
-  "html": "C:\\work\\atf\\reviews\\csharp-readable-reports-20261129\\migration-input-v2\\selenium\\extent-report.html",
-  "htmlSha256": "95552c348203c468f16dcdbc298c0dcb1d2d8da57639f380a1385339cd14fb66",
+  "html": "C:\\work\\atf\\validation\\ATF CSharp readable \u03A9\\artifacts\\runs\\selenium-20261129-105905992-d835e698\\extent-report.html",
+  "htmlSha256": "c4375333791a806638606b7774997ad435327621480b3a7adce4cfed775e9b7d",
   "comparisons": [
     [
       "Catalog product has a name",
@@ -35,7 +35,7 @@
         "https://practicesoftwaretesting.com/",
         "operation completes",
         "completed",
-        "798 ms",
+        "684 ms",
         "\u2705"
       ],
       [
@@ -43,7 +43,7 @@
         "a[data-test^=\u0027product-\u0027] [data-test=\u0027product-name\u0027]",
         "operation completes",
         "completed",
-        "998 ms",
+        "709 ms",
         "\u2705"
       ]
     ],
@@ -53,7 +53,7 @@
         "a[data-test^=\u0027product-\u0027]",
         "operation completes",
         "completed",
-        "331 ms",
+        "190 ms",
         "\u2705"
       ]
     ]
@@ -69,6 +69,8 @@
       "nativeDisclosureToggles": 2,
       "navigatorVisible": true,
       "navigatorWidth": 438.390625,
+      "navigatorLeft": 70,
+      "detailLeft": 508.390625,
       "detailWidth": 931.59375,
       "tableOverflows": 0,
       "clippedCells": 0,
@@ -82,6 +84,8 @@
       "nativeDisclosureToggles": 2,
       "navigatorVisible": true,
       "navigatorWidth": 220,
+      "navigatorLeft": 70,
+      "detailLeft": 290,
       "detailWidth": 810,
       "tableOverflows": 0,
       "clippedCells": 0,
