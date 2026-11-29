@@ -20,7 +20,8 @@ public sealed class JavaReportTransport : IAsyncDisposable
         var javaHome = Environment.GetEnvironmentVariable("JAVA_HOME");
         var java = javaHome == null ? "java" : Path.Combine(javaHome, "bin", OperatingSystem.IsWindows() ? "java.exe" : "java");
         var start = new ProcessStartInfo(java) { WorkingDirectory = root, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true, UseShellExecute = false, StandardInputEncoding = new UTF8Encoding(false), StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8 };
-        foreach (var arg in new[] { "-Xmx256m", "-XX:ActiveProcessorCount=2", "-Dfile.encoding=UTF-8", "-cp", jar + Path.PathSeparator + Path.Combine(root, "bridge", "target", "lib", "*"), "com.atf.bridge.Bridge" }) start.ArgumentList.Add(arg);
+        var classpath = Path.Combine("bridge", "target", "reporting-bridge-1.0.0.jar") + Path.PathSeparator + Path.Combine("bridge", "target", "lib", "*");
+        foreach (var arg in new[] { "-Xmx256m", "-XX:ActiveProcessorCount=2", "-Dfile.encoding=UTF-8", "-cp", classpath, "com.atf.bridge.Bridge" }) start.ArgumentList.Add(arg);
         var process = Process.Start(start) ?? throw new InvalidOperationException("Cannot start the Java reporting process");
         var transport = new JavaReportTransport(process);
         try
@@ -43,7 +44,12 @@ public sealed class JavaReportTransport : IAsyncDisposable
             if (frame.Length > 16 * 1024 * 1024) throw new ArgumentException("Reporting frame exceeds 16 MiB");
             using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(120));
             await process.StandardInput.WriteLineAsync(frame.AsMemory(), deadline.Token); await process.StandardInput.FlushAsync(deadline.Token);
-            var response = await process.StandardOutput.ReadLineAsync(deadline.Token) ?? throw new IOException("Java reporting process ended before acknowledging " + operation);
+            var response = await process.StandardOutput.ReadLineAsync(deadline.Token);
+            if (response == null)
+            {
+                await process.WaitForExitAsync(deadline.Token);
+                throw new IOException("Java reporting process ended before acknowledging " + operation + ": " + await stderr);
+            }
             using var parsed = JsonDocument.Parse(response); var row = parsed.RootElement;
             if (row.GetProperty("version").GetInt32() != 1 || row.GetProperty("id").GetInt64() != id) throw new IOException("Reporting response does not own this request");
             if (!row.GetProperty("ok").GetBoolean()) throw new InvalidOperationException("REPORT-BRIDGE " + operation + ": " + row.GetProperty("error").GetString());

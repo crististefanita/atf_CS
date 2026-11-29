@@ -47,3 +47,5 @@ deadline; disposal closes stdin and bounds process release.
 Malformed operations and out-of-order calls are rejected. Missing comparisons,
 unfinished invocations and cleanup-only failures reject success. A transport failure
 fails the native invocation. UI steps never manufacture HTTP evidence.
+
+JVM classpath arguments are relative to the captured working directory. Full paths and Unicode values travel through UTF-8 JSON; the component control starts the publication from a relocated Unicode root.
