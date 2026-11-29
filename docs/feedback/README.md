@@ -20,10 +20,10 @@ fluxuri E2E suplimentare pentru aplicație.
 | F-012 | Rândurile nule ajungeau în publicare în loc să fie respinse | ÎNCHIS | Validarea imediată a comparațiilor și păstrarea cauzei originale |
 | F-013 | Selecțiile duplicate și legăturile în afara proiectului necesitau respingere clară | ÎNCHIS | Recomandări proprii, controale respinse și contracte vizibile reparate |
 | F-014 | HTML-ul Extent acceptat trebuia păstrat în ramuri | ÎNCHIS | Două HTML-uri complete, TRX nativ, confirmări de randare și hash-uri guvernate |
-| F-015 | Tabelele compacte necesitau verificarea depășirilor interne și a navigării | ÎN LUCRU | Profil geometric legat prin hash și acceptanță offline la 1440/1100 px; fiecare comparație rămâne auditabilă |
-| F-016 | Eliberarea concurentă putea reveni înaintea finalizării proprietarului | ÎN LUCRU | Finalizare comună și control de componentă cu JAR-ul real |
-| F-017 | Inspecția relativă urma directorul curent schimbat | ÎN LUCRU | Rezolvare față de rădăcina capturată și control cu director relocat |
-| F-018 | Numele generice și confirmările slabe ascundeau raportul acceptat | ÎN LUCRU | extent-report.html explicit, octeți exacți guvernați și respingeri constructive |
+| F-015 | Tabelele compacte necesitau verificarea depășirilor interne și a navigării | ÎNCHIS | Profil geometric legat prin hash și acceptanță offline la 1440/1100 px; fiecare comparație rămâne auditabilă |
+| F-016 | Eliberarea concurentă putea reveni înaintea finalizării proprietarului | ÎNCHIS | Finalizare comună și control de componentă cu JAR-ul real |
+| F-017 | Inspecția relativă urma directorul curent schimbat | ÎNCHIS | Rezolvare față de rădăcina capturată și control cu director relocat |
+| F-018 | Numele generice și confirmările slabe ascundeau raportul acceptat | ÎNCHIS | extent-report.html explicit, octeți exacți guvernați și respingeri constructive |
 
 Identitatea sursei este păstrată în [proveniența conversiei](../../conversion-provenance.json).
 Rezultatele finite califică domeniul declarat; numerele istorice ale producătorului
