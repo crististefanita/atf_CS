@@ -1,7 +1,7 @@
 {
   "status": "PASSED",
-  "html": "C:\\work\\atf\\validation\\ATF CSharp readable \u03A9\\artifacts\\runs\\selenium-20261129-105905992-d835e698\\extent-report.html",
-  "htmlSha256": "c4375333791a806638606b7774997ad435327621480b3a7adce4cfed775e9b7d",
+  "html": "C:\\work\\atf\\validation\\ATF CSharp auditable \u03A9\\artifacts\\runs\\selenium-20261129-114235833-b0a39d40\\extent-report.html",
+  "htmlSha256": "b722444a83cd9ca8b028532f3be91e7a4e699c54404ccc6ec6c4331d7d482cbe",
   "comparisons": [
     [
       "Catalog product has a name",
@@ -12,7 +12,7 @@
     [
       "Product detail route",
       "path starts with /product/",
-      "/product/01M8KBZB2J77MZWWPAZ7D25G6K",
+      "/product/01M8KFD38AXK7BKAF9CAFP0Z44",
       "\u2705"
     ],
     [
@@ -35,7 +35,7 @@
         "https://practicesoftwaretesting.com/",
         "operation completes",
         "completed",
-        "684 ms",
+        "1139 ms",
         "\u2705"
       ],
       [
@@ -43,7 +43,7 @@
         "a[data-test^=\u0027product-\u0027] [data-test=\u0027product-name\u0027]",
         "operation completes",
         "completed",
-        "709 ms",
+        "1337 ms",
         "\u2705"
       ]
     ],
@@ -53,7 +53,7 @@
         "a[data-test^=\u0027product-\u0027]",
         "operation completes",
         "completed",
-        "190 ms",
+        "3034 ms",
         "\u2705"
       ]
     ]
