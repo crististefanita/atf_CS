@@ -19,8 +19,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/** Consumer composition only: the published Reporting library owns every renderer and asset. */
+/** Consumer composition: the publication owns evidence/rendering; the explicit profile owns narrow geometry. */
 public final class ReportRun implements AutoCloseable {
+    public static final String FILE_NAME = "extent-report.html";
     private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmssSSS").withZone(ZoneOffset.UTC);
     private final RunConfiguration configuration;
     private final UiExtentReportSession session;
@@ -43,7 +44,7 @@ public final class ReportRun implements AutoCloseable {
                 .put(ReportEnvironmentField.UI_TIMEOUT, configuration.timeout().toString())
                 .put(ReportEnvironmentField.REPORTING, "Extent HTML").build();
         session = UiExtentReportSession.openConfigured(UiExtentReportOptions.builder(directory)
-                .fileName("index.html").timestampEnabled(false).console(AtfConsoleSink.noOp())
+                .fileName(FILE_NAME).timestampEnabled(false).console(AtfConsoleSink.noOp())
                 .evidenceProfile(profile).environment(environment).build());
     }
 
@@ -65,6 +66,7 @@ public final class ReportRun implements AutoCloseable {
         var resources = new ArrayList<AutoCloseable>(cases);
         resources.add(session);
         Closeables.closeAll(resources.toArray(AutoCloseable[]::new));
+        ReportPresentation.apply(path());
         inspectCandidate(path());
     }
 
@@ -75,5 +77,6 @@ public final class ReportRun implements AutoCloseable {
         var inspection = ReportArtifactInspector.inspectFresh(candidate, started, profile).artifact();
         if (!inspection.isCompliant()) throw new IllegalStateException("Published report contract failed: " + inspection.violations()
                 + "; Repair hint: compare the source-authored UI inventory with the original HTML. Check phase, step and comparison ownership, then verify the pinned library pair.");
+        ReportPresentation.inspect(candidate);
     }
 }

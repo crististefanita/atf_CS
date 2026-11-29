@@ -2,4 +2,4 @@
 lib/*.jar binary
 lib/*.pom -text whitespace=cr-at-eol
 /artifacts/reports/accepted/** -text whitespace=cr-at-eol
-/artifacts/reports/accepted/*/index.html -text -whitespace
+/artifacts/reports/accepted/*/extent-report.html -text -whitespace

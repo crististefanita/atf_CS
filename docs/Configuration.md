@@ -44,3 +44,5 @@ installed Chromium or an explicitly selected desktop executable. Selenium needs 
 compatible browser/driver pair. [Testing](Testing.md) states the qualified matrix.
 
 ATF_PROJECT_ROOT is trimmed; a blank value enables discovery from the starting directory. Blank or whitespace-only JAVA_HOME selects java from PATH. The transport captures an absolute root before launch while retaining relative classpath arguments.
+
+The report filename is extent-report.html, aligned in the Java bridge, atf.yaml and artifact governance. Candidate inspection resolves relative paths against the captured project root, independently of a later working-directory change.

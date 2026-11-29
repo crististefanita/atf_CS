@@ -1,8 +1,8 @@
 # Original Java reporting, auditable .NET observations
 
 The consumer computes business comparisons and retains complete expected/actual
-values. The exact published Java JAR owns HTML, CSS, interaction and redaction.
-C# has no parallel Extent renderer. [Provenance](../lib/README.md) binds the bytes.
+values. The pinned Java JAR owns evidence HTML, original styles, interaction and redaction.
+One explicit consumer CSS profile adjusts compact geometry; C# has no parallel Extent renderer. [Provenance](../lib/README.md) binds the bytes.
 
 ```mermaid
 flowchart LR
@@ -59,3 +59,23 @@ The default 120-second budget starts before waiting for channel ownership and co
 Disposal blocks new requests and cancels in-flight I/O. Concurrent disposal callers await the same release. The owned process has 15 seconds for graceful release, followed by at most 5 seconds to confirm forced termination. These budgets cover admission and I/O, not serialization CPU time.
 
 The [ReadLineAsync contract](https://learn.microsoft.com/en-us/dotnet/api/system.io.streamreader.readlineasync?view=net-10.0) allows partial buffered data to be lost on cancellation; an interrupted dispatched request therefore makes the channel unusable. [Process termination](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.kill?view=net-10.0) is explicitly awaited because Kill is asynchronous.
+
+## Compact reports and inspection
+
+The output is named extent-report.html. At 993–1200 px the consumer profile
+reserves a 220 px navigator and gives the remaining space to evidence. Original
+fonts, colors, scripts, observations and verdicts remain unchanged. At 1440 px the
+published layout is preserved. The profile is embedded once before artifact inspection.
+
+| Boundary | Evidence | Failure response |
+|---|---|---|
+| Published HTML | Original bytes recoverable by removing the single profile; SHA-256 retained | Reject any additional mutation |
+| Compact geometry | Visible navigator, no table overflow or clipped cells | RENDER-READABILITY with a repair hint |
+| Business ownership | Three mechanics, two checkpoint owners, four explicit comparisons | Reject missing, reordered or promoted evidence |
+| Inspection paths | Relative to the captured project root | Working-directory changes cannot redirect an audit |
+| Concurrent release | Every caller awaits the same completion | Preserve the original close failure |
+
+The [offline rendering checks](../tests/Report.RenderChecks/README.md) open actual
+HTML at 1440 and 1100 px, exercise disclosures and save each comparison view.
+They never navigate to the tested application. Screenshots support review;
+native outcomes and independently observed expected/actual values remain decisive.

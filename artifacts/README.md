@@ -15,3 +15,5 @@ claimed accepted solely because it exists; native outcomes and artifact inspecti
 must agree.
 
 The reports/accepted directory is versioned: it retains only the qualified selection for each engine and its adjacent evidence. The runs, test-results and reports/current directories remain regenerable output. Prior accepted snapshots remain recoverable in Git history.
+
+Offline rendering receipts and checkpoint views belong to their selected acceptance dossier. They prove report behavior separately from the application verdict. Commit only the accepted extent-report.html and its governed native/render receipts.

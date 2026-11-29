@@ -54,3 +54,5 @@ other operating systems and long-run timing stability are not established.
 
 Java source comparison and retained Java evidence are identified separately from
 fresh .NET execution. Historical producer counts are not a new producer run.
+
+The compact consumer profile is an explicit .NET delivery difference: the original Java style blocks remain byte-identical, with one additional geometry profile. A retained application E2E report from the Java reference calibrates phase hierarchy and evidence ownership; it is historical evidence, not a fresh Java run.

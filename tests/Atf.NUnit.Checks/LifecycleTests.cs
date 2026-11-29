@@ -44,7 +44,7 @@ public sealed class LifecycleTests
         using var process = Process.Start(start)!; var stdout = process.StandardOutput.ReadToEndAsync(); var stderr = process.StandardError.ReadToEndAsync(); using var deadline = new CancellationTokenSource(TimeSpan.FromMinutes(3));
         try { await process.WaitForExitAsync(deadline.Token); } catch { process.Kill(true); throw; }
         await File.WriteAllTextAsync(Path.Combine(directory, "stdout.log"), await stdout); await File.WriteAllTextAsync(Path.Combine(directory, "stderr.log"), await stderr);
-        Assert.That(File.Exists(output), Is.True, "The actual NUnit runner must execute and publish its native XML"); var xml = await File.ReadAllTextAsync(output); var parsed = XDocument.Parse(xml); var cases = parsed.Descendants("test-case").ToArray(); Assert.That(cases, Has.Length.EqualTo(1)); Assert.That(Directory.GetFiles(directory, "index.html", SearchOption.AllDirectories), Has.Length.EqualTo(1));
+        Assert.That(File.Exists(output), Is.True, "The actual NUnit runner must execute and publish its native XML"); var xml = await File.ReadAllTextAsync(output); var parsed = XDocument.Parse(xml); var cases = parsed.Descendants("test-case").ToArray(); Assert.That(cases, Has.Length.EqualTo(1)); Assert.That(Directory.GetFiles(directory, Atf.Reporting.ReportRun.FileName, SearchOption.AllDirectories), Has.Length.EqualTo(1));
         return new(process.ExitCode, (string)cases[0].Attribute("result")!, xml, File.Exists(Path.Combine(directory, "closed.txt")) ? File.ReadAllLines(Path.Combine(directory, "closed.txt")).Length : 0);
     }
     [Parallelizable] private sealed class ParallelFixture;

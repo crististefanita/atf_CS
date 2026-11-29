@@ -35,7 +35,8 @@ Arrows show execution order. Invalid configuration and parallel overrides fail b
 
 The bridge is a separate Java build, not a .NET dependency cycle. It contains
 transport and consumer composition only. The original publication owns rendering,
-assets, redaction and artifact contracts. Java source never executes application UI.
+assets, redaction and artifact contracts. An explicit consumer CSS profile adjusts
+compact geometry without rewriting published evidence. Java source never executes application UI.
 
 ## Release independently of publication
 

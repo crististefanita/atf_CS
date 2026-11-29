@@ -14,7 +14,7 @@ Arrows show this module’s responsibility and observation order. They do not in
 
 </details>
 
-This project depends on Core only. The publication owns CSS and interaction; no .NET renderer is selected.
+This project depends on Core only. The publication owns original CSS and interaction. One byte-bound consumer profile adjusts compact geometry; no .NET renderer is selected.
 
 | Entry | Purpose |
 |---|---|
@@ -24,3 +24,5 @@ This project depends on Core only. The publication owns CSS and interaction; no 
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
 
 An EOF, corrupt reply or cancelled dispatched request prevents session reuse. A correlated operation refusal still allows valid requests. Channel access and shutdown have one owner; component controls also exercise concurrent disposal.
+
+Report release is shared by concurrent callers. Candidate paths resolve against the captured project root. The published filename is extent-report.html. See the [render audit](../../tests/Report.RenderChecks/README.md).

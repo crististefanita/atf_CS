@@ -1,36 +1,94 @@
 {
-  "pageErrors" : [ ],
-  "distinctViewportPngs" : 4,
-  "html" : "C:\\work\\atf\\validation\\ATF CSharp transport Ω\\artifacts\\runs\\selenium-20261129-102103818-0e27ac87\\index.html",
-  "comparisons" : [ {
-    "name" : "Catalog product has a name",
-    "actual" : "Combination Pliers",
-    "expected" : "nonblank text"
-  }, {
-    "name" : "Product detail route",
-    "actual" : "/product/01M8KBZB2J77MZWWPAZ7D25G6K",
-    "expected" : "path starts with /product/"
-  }, {
-    "name" : "Selected product name is preserved",
-    "actual" : "Combination Pliers",
-    "expected" : "Combination Pliers"
-  }, {
-    "name" : "Product detail offers its purchase action",
-    "actual" : "Add to cart",
-    "expected" : "Add to cart"
-  } ],
-  "viewport" : "1440 x 900",
-  "metrics" : [ {
-    "width" : 1440,
-    "nativeDisclosureToggles" : 2,
-    "horizontalOverflow" : false,
-    "comparisonTables" : 4
-  }, {
-    "width" : 1100,
-    "nativeDisclosureToggles" : 2,
-    "horizontalOverflow" : false,
-    "comparisonTables" : 4
-  } ],
-  "status" : "PASSED",
-  "externalRequests" : [ ]
+  "status": "PASSED",
+  "html": "C:\\work\\atf\\reviews\\csharp-readable-reports-20261129\\migration-input-v2\\selenium\\extent-report.html",
+  "htmlSha256": "95552c348203c468f16dcdbc298c0dcb1d2d8da57639f380a1385339cd14fb66",
+  "comparisons": [
+    [
+      "Catalog product has a name",
+      "nonblank text",
+      "Combination Pliers",
+      "\u2705"
+    ],
+    [
+      "Product detail route",
+      "path starts with /product/",
+      "/product/01M8KBZB2J77MZWWPAZ7D25G6K",
+      "\u2705"
+    ],
+    [
+      "Selected product name is preserved",
+      "Combination Pliers",
+      "Combination Pliers",
+      "\u2705"
+    ],
+    [
+      "Product detail offers its purchase action",
+      "Add to cart",
+      "Add to cart",
+      "\u2705"
+    ]
+  ],
+  "actions": [
+    [
+      [
+        "Open page\n#1",
+        "https://practicesoftwaretesting.com/",
+        "operation completes",
+        "completed",
+        "798 ms",
+        "\u2705"
+      ],
+      [
+        "Observe first catalog product\n#2",
+        "a[data-test^=\u0027product-\u0027] [data-test=\u0027product-name\u0027]",
+        "operation completes",
+        "completed",
+        "998 ms",
+        "\u2705"
+      ]
+    ],
+    [
+      [
+        "Open the selected product\n#3",
+        "a[data-test^=\u0027product-\u0027]",
+        "operation completes",
+        "completed",
+        "331 ms",
+        "\u2705"
+      ]
+    ]
+  ],
+  "distinctViewportPngs": 4,
+  "viewport": "1440 x 900",
+  "metrics": [
+    {
+      "$id": "1",
+      "width": 1440,
+      "horizontalOverflow": false,
+      "comparisonTables": 4,
+      "nativeDisclosureToggles": 2,
+      "navigatorVisible": true,
+      "navigatorWidth": 438.390625,
+      "detailWidth": 931.59375,
+      "tableOverflows": 0,
+      "clippedCells": 0,
+      "clippedText": []
+    },
+    {
+      "$id": "1",
+      "width": 1100,
+      "horizontalOverflow": false,
+      "comparisonTables": 4,
+      "nativeDisclosureToggles": 2,
+      "navigatorVisible": true,
+      "navigatorWidth": 220,
+      "detailWidth": 810,
+      "tableOverflows": 0,
+      "clippedCells": 0,
+      "clippedText": []
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "findings": []
 }

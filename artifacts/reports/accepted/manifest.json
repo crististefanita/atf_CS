@@ -1,30 +1,34 @@
 {
   "format": 1,
-  "scope": "Accepted immutable UI snapshots at the recorded tested revisions; component qualification is retained separately",
+  "scope": "Native UI observations at the recorded source revision; consumer presentation is independently bound by its hash and actual rendering receipt",
   "reportingCoordinate": "atf.api:atf-reporting:1.0.0-j26",
   "reportingJarSha256": "a76969fc211fbb9e33d9ccd1547878105f09265668302bf677ed0288bfc1f6bb",
   "reports": [
     {
       "engine": "playwright",
       "sourceRevision": "7335d6198612f094bb7d23688eb53709b45edf32",
-      "html": "playwright/index.html",
-      "htmlSha256": "aa2b53d33e3454fb5834177681c6fb00155138d86e75b57f475e9b97dff9687e",
+      "originalHtmlSha256": "aa2b53d33e3454fb5834177681c6fb00155138d86e75b57f475e9b97dff9687e",
+      "presentationSha256": "30417ae34b2e5c58daf514741631ea8bc056979b214789809fc6fae519d13354",
+      "html": "playwright/extent-report.html",
+      "htmlSha256": "5a9d855b71212b210cce4db983018a65b8b5e89880a290c686aa903c3a8cd64f",
       "native": "playwright/native-results.trx",
       "nativeSha256": "49d8bef51f1fbd3ebcf85e585978a4d6e5fca770c7a367320c83f58f68443856",
       "render": "playwright/render-acceptance.json",
-      "renderSha256": "018da16a9b62c81a9c4eec9c1373762d8ab55e37c2b89b6cfb4a9a270bf3d6f6",
+      "renderSha256": "c607d556d61a25df316808cef25c6ae18cd11ceb487d487fbba3def3fefc6219",
       "businessScenarios": 1,
       "businessComparisons": 4
     },
     {
       "engine": "selenium",
       "sourceRevision": "7335d6198612f094bb7d23688eb53709b45edf32",
-      "html": "selenium/index.html",
-      "htmlSha256": "eea66366a106ad9f1e086da04d42659de803726b612f84e1f8b199158818733d",
+      "originalHtmlSha256": "eea66366a106ad9f1e086da04d42659de803726b612f84e1f8b199158818733d",
+      "presentationSha256": "30417ae34b2e5c58daf514741631ea8bc056979b214789809fc6fae519d13354",
+      "html": "selenium/extent-report.html",
+      "htmlSha256": "95552c348203c468f16dcdbc298c0dcb1d2d8da57639f380a1385339cd14fb66",
       "native": "selenium/native-results.trx",
       "nativeSha256": "78c3a09f7e5c55b6273f21b591331d2bbdef836a983184f2e2d55f1bcf5b535e",
       "render": "selenium/render-acceptance.json",
-      "renderSha256": "91b4a5864ea10da50bf29153ec123c36025e4d5790bd4f35ce3ca8815b83c29f",
+      "renderSha256": "ea1a50162c55313a3d9fe9537a6727f2a46f3a285db716b17fed07f5d1fdc064",
       "businessScenarios": 1,
       "businessComparisons": 4
     }

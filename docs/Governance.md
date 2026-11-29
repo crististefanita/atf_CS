@@ -35,3 +35,7 @@ dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-edition
 TEST-INVENTORY binds the visible Testing.md table, test annotations and explicit test.ps1 selection. Dynamic TestCaseSource requires an explicit native inventory and is not assigned an inferred count. Global qualifiers cannot bypass SDK or test ownership; ProjectReference uses the canonical owner path rather than a matching filename alone.
 
 ARTIFACT-SNAPSHOT checks both versioned HTML files, publication identity/hash, tested revisions, the retained native method and rendering receipts. Changing HTML without new qualification is rejected by its hash. DOC-LINK refuses project escapes, and TEST-INVENTORY returns repair hints for duplicated selections.
+
+## Rendering and publication contracts
+
+ARTIFACT-SNAPSHOT binds the original publication, explicit report name, native verdict, exact HTML and geometry profile. RENDER-READABILITY requires distinct 1440/1100 px receipts, a visible navigator, four comparisons, functioning disclosures and zero table overflow or clipped cells. Negative controls independently corrupt each dimension and require constructive hints.

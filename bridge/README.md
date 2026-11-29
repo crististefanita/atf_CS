@@ -17,3 +17,5 @@ library diagnostics go to stderr.
 Protocol version is 1. Requests have increasing IDs and a 16 MiB frame limit.
 The bridge delegates all rendering to the publication and cannot execute UI.
 See [reporting](../docs/Reporting.md) and [build declaration](pom.xml).
+
+The original JAR remains unchanged. ReportPresentation appends one packaged geometry-only CSS profile, retains the recoverable original HTML hash and publishes the result atomically where supported. Original artifact inspection and consumer-profile inspection both precede acceptance. No observation, verdict, script or original style is rewritten.
