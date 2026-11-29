@@ -16,4 +16,5 @@
   <Project Path="src/Atf.Governance/Atf.Governance.csproj" />
   <Project Path="tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj" />
   <Project Path="tests/Lifecycle.Probes/Lifecycle.Probes.csproj" />
+  <Project Path="tests/Transport.Probes/Transport.Probes.csproj" />
 </Solution>

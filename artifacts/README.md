@@ -13,3 +13,5 @@ unique directory; a later run does not overwrite original native results.
 [reporting semantics](../docs/Reporting.md) explain ownership. No generated HTML is
 claimed accepted solely because it exists; native outcomes and artifact inspection
 must agree.
+
+The reports/accepted directory is versioned: it retains only the qualified selection for each engine and its adjacent evidence. The runs, test-results and reports/current directories remain regenerable output. Prior accepted snapshots remain recoverable in Git history.

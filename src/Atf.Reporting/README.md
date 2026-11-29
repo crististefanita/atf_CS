@@ -22,3 +22,5 @@ This project depends on Core only. The publication owns CSS and interaction; no 
 | [Checks](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) | Native contracts owned by the module |
 | [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
+
+An EOF, corrupt reply or cancelled dispatched request prevents session reuse. A correlated operation refusal still allows valid requests. Channel access and shutdown have one owner; component controls also exercise concurrent disposal.

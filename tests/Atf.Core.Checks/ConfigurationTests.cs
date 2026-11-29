@@ -79,5 +79,11 @@ public sealed class ConfigurationTests
         Assert.That(original.Data["Atf.Suppressed"], Is.EqualTo(new Exception[] { first, second }));
         Assert.That(completed, Is.True);
     }
+    [Test]
+    public void NullComparisonRowsAreRejectedAtTheAuditBoundary()
+    {
+        var failure = Assert.Throws<ArgumentException>(() => new UiAuditEvent(AuditKind.VALIDATION, "State", "#state", new Comparison[] { null! }, null, 0, null));
+        Assert.That(failure!.Message, Does.Contain("comparison").IgnoreCase);
+    }
     private sealed class Resource(Action close) : IAsyncDisposable { public ValueTask DisposeAsync() { close(); return ValueTask.CompletedTask; } }
 }

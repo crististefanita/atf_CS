@@ -9,6 +9,16 @@ public sealed class ProjectGovernanceTests
 {
     private static string Root => RunConfiguration.FindRoot();
     [Test]
+    public void CommittedExtentSnapshotsKeepTheirRecordedNativeAndRenderingEvidence()
+    {
+        Assert.That(ArtifactRules.Inspect(Root), Is.Empty, "ARTIFACT-SNAPSHOT: Repair hint: preserve both qualified reports and their recorded bytes");
+        var manifest = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(Root, "artifacts/reports/accepted/manifest.json")))!;
+        manifest["reports"]![0]!["htmlSha256"] = new string('0', 64);
+        var rejected = ArtifactRules.Inspect(Root, manifest.ToJsonString());
+        Assert.That(rejected, Is.Not.Empty);
+        Assert.That(rejected.All(finding => finding.Rule == "ARTIFACT-SNAPSHOT" && finding.Hint.Length > 0), Is.True);
+    }
+    [Test]
     public void OwnedSourcesRespectNamespaceDirectoryAndSdkBoundaries()
     {
         var findings = new List<Finding>();

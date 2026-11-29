@@ -24,3 +24,5 @@ No browser SDK, reporting process or test runner belongs here.
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
 
 ReleaseAsync attempts every release action and preserves the first cause. SuppressReleaseAsync attaches release failures to an existing cause. The same contract covers asynchronous Playwright owners and the synchronous Selenium service.
+
+Null comparison rows are rejected when the audit event is constructed, before publication. This matches immutable-list admission in the Java implementation.

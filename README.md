@@ -84,3 +84,7 @@ The [conversion map](docs/Conversion.md) states equivalence and platform differe
 ## Failure ownership
 
 Evidence publication and browser release have separate owners. A reporting error cannot prevent cleanup from being attempted. The [Java/.NET comparison](docs/Comparison.md) explains preserved behavior and platform limits.
+
+## Accepted Extent reports
+
+Open the qualified versioned snapshots: [Playwright](artifacts/reports/accepted/playwright/index.html) and [Selenium](artifacts/reports/accepted/selenium/index.html). Each represents the tested revision recorded in its manifest, with adjacent native and rendering evidence. The [catalog](artifacts/reports/README.md) explains selection and refresh.

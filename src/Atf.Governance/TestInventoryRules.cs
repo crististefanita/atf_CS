@@ -37,11 +37,16 @@ public static class TestInventoryRules
         void Add(string message) => findings.Add(new("TEST-INVENTORY", "docs/Testing.md", message,
             "Align the visible per-owner strategy rows and test.ps1 selection with annotated tests; keep the application lane explicit"));
         var declaration = Regex.Match(script, @"\$taskSelection\s*=\s*\[ordered\]@\{([^}]+)\}");
-        var scriptRows = Regex.Matches(declaration.Groups[1].Value, @"(\w+)\s*=\s*(\d+)")
-            .ToDictionary(match => match.Groups[1].Value, match => int.Parse(match.Groups[2].Value));
+        var scriptRows = new Dictionary<string, int>();
+        foreach (Match match in Regex.Matches(declaration.Groups[1].Value, @"(\w+)\s*=\s*(\d+)"))
+        {
+            if (!int.TryParse(match.Groups[2].Value, out var count) || !scriptRows.TryAdd(match.Groups[1].Value, count))
+                Add("Duplicate or invalid script selection for " + match.Groups[1].Value);
+        }
         var application = Regex.Match(script, @"\$taskSelection\['Tests'\]\s*=\s*(\d+)");
         if (!script.Contains("if ($IncludeUi)", StringComparison.Ordinal) || !application.Success) Add("Application lane is not explicitly selected");
-        else scriptRows["Tests"] = int.Parse(application.Groups[1].Value);
+        else if (int.TryParse(application.Groups[1].Value, out var count)) scriptRows["Tests"] = count;
+        else Add("Invalid application selection count");
         foreach (var item in selected)
         {
             if (!scriptRows.TryGetValue(item.Key, out var actual) || actual != item.Value) Add("Script selection differs for " + item.Key);

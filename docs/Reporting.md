@@ -51,3 +51,11 @@ fails the native invocation. UI steps never manufacture HTTP evidence.
 JVM classpath arguments are relative to the captured working directory. Full paths and Unicode values travel through UTF-8 JSON; the component control starts the publication from a relocated Unicode root.
 
 IReportCase is the publication boundary consumed by the NUnit adapter. Its failure is retained without preventing browser release. Component controls decorate the actual Java report to reject a diagnostic or cleanup-phase transition; they do not introduce another renderer.
+
+## Cross-process session integrity
+
+The default 120-second budget starts before waiting for channel ownership and covers admission plus I/O. Cancellation before dispatch consumes no frame. Cancellation after dispatch, EOF or a malformed acknowledgement faults the session; later calls receive the original cause and require a new run. A correlated operation refusal remains recoverable.
+
+Disposal blocks new requests and cancels in-flight I/O. Concurrent disposal callers await the same release. The owned process has 15 seconds for graceful release, followed by at most 5 seconds to confirm forced termination. These budgets cover admission and I/O, not serialization CPU time.
+
+The [ReadLineAsync contract](https://learn.microsoft.com/en-us/dotnet/api/system.io.streamreader.readlineasync?view=net-10.0) allows partial buffered data to be lost on cancellation; an interrupted dispatched request therefore makes the channel unusable. [Process termination](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.kill?view=net-10.0) is explicitly awaited because Kill is asynchronous.

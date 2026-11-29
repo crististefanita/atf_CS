@@ -12,3 +12,7 @@ files, not source documents.
 The adjacent execution receipt identifies the source revision, engine, physical
 publication hash and original report. [Testing](../../docs/Testing.md) explains
 the run selection; [reporting](../../docs/Reporting.md) explains business evidence.
+
+## Git-versioned snapshots
+
+[Playwright](accepted/playwright/index.html) and [Selenium](accepted/selenium/index.html) are complete HTML files from the original JAR. The [manifest](accepted/manifest.json) binds the tested revision and hashes of HTML, TRX and rendering receipt. Both editions retain identical snapshots; they do not automatically claim to cover later source changes. Refresh only after qualification.

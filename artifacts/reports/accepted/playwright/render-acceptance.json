@@ -1,0 +1,36 @@
+{
+  "metrics" : [ {
+    "horizontalOverflow" : false,
+    "comparisonTables" : 4,
+    "width" : 1440,
+    "nativeDisclosureToggles" : 2
+  }, {
+    "horizontalOverflow" : false,
+    "comparisonTables" : 4,
+    "width" : 1100,
+    "nativeDisclosureToggles" : 2
+  } ],
+  "status" : "PASSED",
+  "externalRequests" : [ ],
+  "pageErrors" : [ ],
+  "distinctViewportPngs" : 4,
+  "html" : "C:\\work\\atf\\validation\\ATF CSharp stability Ω\\artifacts\\runs\\playwright-20261129-094453141-06b2904a\\index.html",
+  "comparisons" : [ {
+    "actual" : "Combination Pliers",
+    "expected" : "nonblank text",
+    "name" : "Catalog product has a name"
+  }, {
+    "actual" : "/product/01M8K8HCX4MG48DZ8KVQ842AG5",
+    "expected" : "path starts with /product/",
+    "name" : "Product detail route"
+  }, {
+    "actual" : "Combination Pliers",
+    "expected" : "Combination Pliers",
+    "name" : "Selected product name is preserved"
+  }, {
+    "actual" : "Add to cart",
+    "expected" : "Add to cart",
+    "name" : "Product detail offers its purchase action"
+  } ],
+  "viewport" : "1440 x 900"
+}

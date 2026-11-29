@@ -18,6 +18,7 @@ public sealed class UiAuditEvent
         ArgumentNullException.ThrowIfNull(comparisons);
         if (!Enum.IsDefined(kind)) throw new ArgumentException("Unknown audit kind");
         var rows = comparisons.ToArray();
+        if (rows.Any(row => row == null)) throw new ArgumentException("Audit comparison rows cannot be null", nameof(comparisons));
         if (elapsedNanos < 0 || (kind == AuditKind.ACTION && rows.Length != 0) || (kind == AuditKind.VALIDATION && rows.Length == 0)) throw new ArgumentException("Audit kind requires valid comparison ownership and elapsed time");
         Kind = kind; Title = title; Target = target; Comparisons = Array.AsReadOnly(rows); this.screenshot = screenshot == null ? [] : (byte[])screenshot.Clone(); ElapsedNanos = elapsedNanos; Failure = failure;
     }

@@ -47,6 +47,12 @@ public static partial class DocumentationRules
             var target = link.Groups[1].Value.Split('#')[0]; if (target.Length == 0 || target.StartsWith("https://", StringComparison.Ordinal)) continue;
             if (Uri.TryCreate(target, UriKind.Absolute, out _) || Path.IsPathRooted(target)) { Add("DOC-LINK", "Machine-specific link", "Use a project-relative link"); continue; }
             var file = Path.GetFullPath(target, Path.GetDirectoryName(Path.Combine(root, path))!);
+            var relative = Path.GetRelativePath(Path.GetFullPath(root), file);
+            if (relative == ".." || relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal) || Path.IsPathRooted(relative))
+            {
+                Add("DOC-LINK", "Local link escapes the project", "Keep local owner links inside the project; use an explicit external HTTPS reference for other projects");
+                continue;
+            }
             if (!File.Exists(file) && !Directory.Exists(file)) Add("DOC-LINK", "Missing local target " + target, "Link to the maintained owner document or source");
         }
         return findings;

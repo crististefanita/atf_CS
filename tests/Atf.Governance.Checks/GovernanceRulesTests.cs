@@ -16,6 +16,8 @@ public sealed class GovernanceRulesTests
         Assert.That(TestInventoryRules.Inspect(script, visible, selected), Is.Empty);
         foreach (var invalid in new[] { (script.Replace("Core=9", "Core=8", StringComparison.Ordinal), visible), (script, visible.Replace("9 checks", "8 checks", StringComparison.Ordinal)) })
             Assert.That(TestInventoryRules.Inspect(invalid.Item1, invalid.Item2, selected).All(f => f.Rule == "TEST-INVENTORY" && f.Hint.Length > 0) && TestInventoryRules.Inspect(invalid.Item1, invalid.Item2, selected).Count > 0, Is.True);
+        var duplicated = script.Replace("Core=9", "Core=9;Core=9", StringComparison.Ordinal);
+        Assert.That(TestInventoryRules.Inspect(duplicated, visible, selected).Any(f => f.Rule == "TEST-INVENTORY" && f.Hint.Length > 0), Is.True);
         var wrong = Inspect("dotnet test Atf.slnx"); Assert.That(wrong.Any(f => f.Rule == "DOC-COMMAND"), Is.True); Assert.That(wrong.All(f => f.Hint.Length > 0), Is.True); Assert.That(Inspect("<details>\n<summary>Commands</summary>\ndotnet test Atf.slnx\n</details>"), Is.Empty); Assert.That(Inspect("<details open>\ntext\n</details>").Any(f => f.Rule == "DOC-DISCLOSURE"), Is.True);
     }
     [Test]
@@ -36,6 +38,16 @@ public sealed class GovernanceRulesTests
     [Test]
     public void DenseProseAndMachineSpecificOrMissingLinksHaveRepairHints()
     {
+        var directory = Directory.CreateTempSubdirectory("atf-document-links-").FullName;
+        try
+        {
+            var project = Path.Combine(directory, "project"); Directory.CreateDirectory(project);
+            File.WriteAllText(Path.Combine(directory, "outside.md"), "Owned external fixture");
+            Assert.That(DocumentationRules.Inspect(project, "README.md", "[Outside](../outside.md)").Any(f => f.Rule == "DOC-LINK"), Is.True);
+            File.WriteAllText(Path.Combine(project, "inside.md"), "Owned internal fixture");
+            Assert.That(DocumentationRules.Inspect(project, "README.md", "[Inside](inside.md)"), Is.Empty);
+        }
+        finally { Directory.Delete(directory, true); }
         var leak = BoundaryRules.InspectProject("Core", "<Project><ItemGroup><ProjectReference Include='../Atf.Selenium/Atf.Selenium.csproj' /><PackageReference Include='NUnit' /></ItemGroup></Project>"); Assert.That(leak.Select(f => f.Rule), Does.Contain("PROJECT-EDGE")); Assert.That(leak.Select(f => f.Rule), Does.Contain("PACKAGE-OWNER")); Assert.That(leak.All(f => f.Hint.Length > 0), Is.True); Assert.That(BoundaryRules.InspectProject("Core", "<Project />"), Is.Empty);
         Assert.That(GenericNamingRules.Inspect("Example.cs", "namespace Atf." + "J" + "8" + "; class Example {}"), Is.Not.Empty); Assert.That(GenericNamingRules.Inspect("Example.cs", "namespace Atf.Core; // Published version 1.0.0-j26"), Is.Empty);
         Assert.That(Inspect(new string('x', 501)).Any(f => f.Rule == "DOC-PROSE"), Is.True); Assert.That(Inspect("[Owner](C:/machine/README.md)").Any(f => f.Rule == "DOC-LINK"), Is.True); Assert.That(Inspect("[Owner](missing.md)").Any(f => f.Rule == "DOC-LINK"), Is.True); Assert.That(Inspect("[Owner](docs/Testing.md)"), Is.Empty);

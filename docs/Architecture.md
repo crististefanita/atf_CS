@@ -40,3 +40,5 @@ assets, redaction and artifact contracts. Java source never executes application
 ## Release independently of publication
 
 Each publication attempt is isolated. A failed diagnostic, phase transition or terminal publication cannot prevent browser release from being attempted. IReportCase defines the invocation publication boundary; its default implementation uses the same Java publication. NUnit preserves body failure and adds teardown issues.
+
+The transport serializes both requests and release. A corrupt acknowledgement cannot become a new business observation; the session retains its first terminal error. An operation refusal with the correct owner ID is distinct from losing the channel.
