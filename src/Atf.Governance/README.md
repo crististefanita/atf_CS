@@ -22,3 +22,5 @@ Aceste verificări limitate completează revizia semantică și vizuală; nu dem
 | [Verificări](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) | Contracte native deținute de modul |
 | [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
 | [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |
+
+Inventarul testelor vizibil în documentație este verificat față de sursă și script. Calificarea globală a numelor și numele identice de proiecte externe nu trebuie să poată ocoli responsabilitățile. Fiecare refuz include o direcție de remediere.

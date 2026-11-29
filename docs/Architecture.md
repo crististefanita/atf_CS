@@ -36,3 +36,7 @@ Săgețile arată ordinea execuției. Configurația invalidă și paralelismul s
 Puntea se compilează separat în Java și nu creează un ciclu de dependențe .NET.
 Conține doar transport și compoziția consumatorului. Publicația originală deține
 randarea, resursele, redactarea și contractele artefactelor. Codul Java nu execută UI-ul aplicației.
+
+## Eliberarea independentă de publicare
+
+Fiecare încercare de publicare este izolată. Un diagnostic, o fază sau un rezultat de raportare eșuat nu poate împiedica încercarea de eliberare a browserului. IReportCase delimitează publicarea invocării; implementarea implicită folosește aceeași publicație Java. NUnit păstrează eșecul corpului și adaugă problemele din teardown.

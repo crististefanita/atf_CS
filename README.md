@@ -80,3 +80,7 @@ Citește [arhitectura](docs/Architecture.md), [configurația](docs/Configuration
 [strategia de testare](docs/Testing.md) și [contractul de raportare](docs/Reporting.md).
 [Harta conversiei](docs/Conversion.md) precizează echivalența și diferențele platformei;
 [feedback-ul](docs/feedback/README.md) urmărește lucrările acceptate.
+
+## Responsabilități la eșec
+
+Publicarea dovezilor și eliberarea browserului au responsabilități distincte. O eroare a raportării nu poate împiedica încercarea de cleanup. [Comparația Java/.NET](docs/Comparison.md) explică echivalența și limitele platformei.

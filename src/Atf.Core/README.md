@@ -22,3 +22,5 @@ Aici nu apar SDK-uri de browser, procese de raportare sau runnere de teste.
 | [Verificări](../../tests/Atf.Core.Checks/Atf.Core.Checks.csproj) | Contracte native deținute de modul |
 | [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
 | [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |
+
+ReleaseAsync încearcă toate acțiunile de eliberare și păstrează prima cauză. SuppressReleaseAsync atașează erorile eliberării unei cauze deja existente. Același contract se aplică proprietarilor asincroni Playwright și serviciului sincron Selenium.

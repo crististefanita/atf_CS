@@ -13,6 +13,25 @@ public sealed class LifecycleTests
     [Test] public void MethodParallelOverrideCannotBypassSequentialFixtureAdmission() { Assert.Throws<InvalidOperationException>(() => BaseUiTest.RequireSequential(typeof(ParallelMethodFixture))); Assert.DoesNotThrow(() => BaseUiTest.RequireSequential(typeof(SequentialFixture))); }
     [Test] public async Task CleanupOnlyFailureOrEmptyBodyCannotProduceNativeSuccess() { foreach (var name in new[] { "CleanupProbe", "EmptyProbe" }) { var result = await Execute(name); Assert.That(result.Exit, Is.Not.Zero); Assert.That(result.Result, Is.EqualTo("Failed")); Assert.That(result.Closed, Is.EqualTo(1)); } }
     [Test] public async Task SetupFailureKeepsBodyUnexecutedAndDoesNotPublishSuccess() { var result = await Execute("SetupFailureProbe"); Assert.That(result.Exit, Is.Not.Zero); Assert.That(result.Xml, Does.Contain("Original setup rejection")); Assert.That(result.Xml, Does.Not.Contain("BODY-WAS-EXECUTED")); Assert.That(result.Closed, Is.Zero); }
+    [Test]
+    public async Task DiagnosticPublicationFailureStillReleasesBrowserAndKeepsBodyFailure()
+    {
+        var result = await Execute("DiagnosticPublicationProbe");
+        Assert.That(result.Exit, Is.Not.Zero);
+        Assert.That(result.Result, Is.EqualTo("Failed"));
+        Assert.That(result.Xml, Does.Contain("Original business rejection"));
+        Assert.That(result.Xml, Does.Contain("Injected diagnostic publication failure"));
+        Assert.That(result.Closed, Is.EqualTo(1), "CLEANUP-OWNER: Repair hint: diagnostic publication must not gate browser release");
+    }
+    [Test]
+    public async Task CleanupPublicationFailureStillReleasesBrowserAndRejectsSuccess()
+    {
+        var result = await Execute("CleanupPublicationProbe");
+        Assert.That(result.Exit, Is.Not.Zero);
+        Assert.That(result.Result, Is.EqualTo("Failed"));
+        Assert.That(result.Xml, Does.Contain("Injected cleanup publication failure"));
+        Assert.That(result.Closed, Is.EqualTo(1), "CLEANUP-OWNER: Repair hint: release the browser even when the report phase cannot start");
+    }
     private sealed record ProbeResult(int Exit, string Result, string Xml, int Closed);
     private static async Task<ProbeResult> Execute(string fixture)
     {

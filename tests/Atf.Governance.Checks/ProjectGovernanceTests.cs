@@ -25,6 +25,11 @@ public sealed class ProjectGovernanceTests
         Assert.That(BoundaryRules.Inspect("UI", "src/Atf.UI/Other/Example.cs", "namespace Atf.UI; class Example {}").Any(f => f.Rule == "NAMESPACE-PATH"), Is.True);
         Assert.That(BoundaryRules.Inspect("UI", "src/Atf.UI/Example.cs", "using NUnit.Framework; namespace Atf.UI; class Example { [Test] public void ExampleTest(){} }").Any(f => f.Rule == "TEST-SCOPE"), Is.True);
         Assert.That(BoundaryRules.Inspect("Reporting", "Example.cs", "using AventStack.ExtentReports; namespace Atf.Reporting; class Example {}").Any(f => f.Rule == "LIBRARY-SOURCE"), Is.True);
+        foreach (var source in new[] { "using global::OpenQA.Selenium; namespace Atf.UI; class Example {}", "namespace Atf.UI; class Example { global::OpenQA.Selenium.IWebDriver driver; }" })
+            Assert.That(BoundaryRules.Inspect("UI", "Example.cs", source).Any(f => f.Rule == "SDK-OWNER"), Is.True, "SDK-OWNER: Repair hint: normalize global qualifiers before checking ownership");
+        Assert.That(BoundaryRules.InspectProject("UI", "<Project><ItemGroup><ProjectReference Include='../../foreign/Atf.Core.csproj' /></ItemGroup></Project>").Any(f => f.Rule == "PROJECT-EDGE"), Is.True, "PROJECT-EDGE: Repair hint: check the declared path, not only its basename");
+        Assert.That(BoundaryRules.Inspect("NUnit", "src/Atf.NUnit/Example.cs", "namespace Atf.NUnit; class Example { [global::NUnit.Framework.TestAttribute] public void ExampleTest(){} }").Any(f => f.Rule == "TEST-SCOPE"), Is.True);
+        Assert.That(BoundaryRules.InspectProject("UI", "<Project><ItemGroup><ProjectReference Include='../Atf.Core/Atf.Core.csproj' /></ItemGroup></Project>"), Is.Empty);
     }
     [Test]
     public void PhysicalReportingPairMatchesRecordedProducerProvenance()
@@ -49,6 +54,7 @@ public sealed class ProjectGovernanceTests
     [Test]
     public void DocumentsKeepOwnerRoutesLegendsAndCollapsedRecipes()
     {
+        Assert.That(TestInventoryRules.Inspect(Root), Is.Empty, "TEST-INVENTORY: Repair hint: align native test selection and visible strategy counts");
         foreach (var module in BoundaryRules.Modules) Assert.That(File.Exists(Path.Combine(Root, "src/Atf." + module, "README.md")), Is.True, "Repair hint: document the responsible module");
         var findings = EditionAudit.Files(Root).Where(f => f.EndsWith(".md", StringComparison.Ordinal)).SelectMany(f => DocumentationRules.Inspect(Root, f, File.ReadAllText(Path.Combine(Root, f)))).ToArray(); Assert.That(findings, Is.Empty, string.Join("\n", findings.Select(f => f.ToString())));
         Assert.That(File.Exists(Path.Combine(Root, "AGENTS.md")), Is.False); Assert.That(Directory.Exists(Path.Combine(Root, "atf-atlas")), Is.False);

@@ -22,3 +22,5 @@ Motorul greșit este respins înaintea creării SDK-ului. Mecanica browserului r
 | [Verificări](../../tests/Atf.Playwright.Checks/Atf.Playwright.Checks.csproj) | Contracte native deținute de modul |
 | [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
 | [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |
+
+Contextul, browserul și runtime-ul sunt eliberate în ordine, chiar dacă o etapă eșuează. Eșecul runtime-ului nu înlocuiește prima cauză. Controalele interfețelor SDK verifică ordinea și idempotenta fără alocarea unui browser.

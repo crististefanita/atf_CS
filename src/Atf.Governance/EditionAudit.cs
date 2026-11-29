@@ -19,6 +19,8 @@ public static class EditionAudit
         }
         findings.AddRange(TechnologyRules.Inspect(File.ReadAllText(Path.Combine(enRoot, "README.md")), TechnologyRules.Selected(enRoot)));
         findings.AddRange(TechnologyRules.Inspect(File.ReadAllText(Path.Combine(roRoot, "README.md")), TechnologyRules.Selected(roRoot)));
+        findings.AddRange(TestInventoryRules.Inspect(enRoot));
+        findings.AddRange(TestInventoryRules.Inspect(roRoot));
         return findings;
     }
     public static IReadOnlyList<Finding> InspectTranslation(string file, string english, string romanian)

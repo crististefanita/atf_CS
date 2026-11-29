@@ -1,6 +1,7 @@
 using Atf.Core;
 namespace Atf.Core.Checks;
 
+[NonParallelizable]
 public sealed class ConfigurationTests
 {
     private static Dictionary<string, string> Settings() => new() { ["ui.engine"] = "playwright", ["ui.headless"] = "true", ["ui.timeout.seconds"] = "20", ["ui.viewport.width"] = "1440", ["ui.viewport.height"] = "900", ["app.base.url"] = "https://example.invalid", ["reports.directory"] = "artifacts/runs" };
@@ -48,6 +49,35 @@ public sealed class ConfigurationTests
     {
         var rows = new List<Comparison> { Comparison.Text("Name", "a", "a") }; byte[] image = [1, 2, 3]; var observation = new UiAuditEvent(AuditKind.VALIDATION, "Name", "target", rows, image, 1, null); rows.Clear(); image[0] = 9; var copy = observation.Screenshot; copy[0] = 8;
         Assert.That(observation.Comparisons, Has.Count.EqualTo(1)); Assert.That(observation.Screenshot[0], Is.EqualTo(1)); Assert.Throws<ArgumentException>(() => new UiAuditEvent(AuditKind.ACTION, "Action", "target", observation.Comparisons, null, 0, null));
+    }
+    [Test]
+    public void BlankRootOverridesUseDiscoveryAndPaddedExplicitRootsAreCaptured()
+    {
+        var root = RunConfiguration.FindRoot();
+        var previous = Environment.GetEnvironmentVariable("ATF_PROJECT_ROOT");
+        try
+        {
+            Environment.SetEnvironmentVariable("ATF_PROJECT_ROOT", " \t ");
+            Assert.That(RunConfiguration.FindRoot(Path.Combine(root, "src", "Atf.Core")), Is.EqualTo(root));
+            Environment.SetEnvironmentVariable("ATF_PROJECT_ROOT", "  " + root + "  ");
+            Assert.That(RunConfiguration.FindRoot(), Is.EqualTo(root));
+        }
+        finally { Environment.SetEnvironmentVariable("ATF_PROJECT_ROOT", previous); }
+    }
+    [Test]
+    public async Task ExistingFailureRetainsAllSynchronousAndAsynchronousReleaseCauses()
+    {
+        var original = new InvalidOperationException("existing operation failure");
+        var first = new ArgumentException("synchronous release failure");
+        var second = new IOException("asynchronous release failure");
+        var completed = false;
+        await FailurePreservation.SuppressReleaseAsync(original,
+            () => throw first,
+            () => new ValueTask(Task.FromException(second)),
+            () => { completed = true; return ValueTask.CompletedTask; });
+        Assert.That(original.Message, Is.EqualTo("existing operation failure"));
+        Assert.That(original.Data["Atf.Suppressed"], Is.EqualTo(new Exception[] { first, second }));
+        Assert.That(completed, Is.True);
     }
     private sealed class Resource(Action close) : IAsyncDisposable { public ValueTask DisposeAsync() { close(); return ValueTask.CompletedTask; } }
 }

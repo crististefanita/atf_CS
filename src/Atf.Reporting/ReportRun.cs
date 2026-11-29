@@ -35,7 +35,7 @@ public sealed class ReportRun : IAsyncDisposable
         if (primary != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(primary).Throw();
     }
 }
-public sealed class ReportCase : IUiAuditSink, IAsyncDisposable
+public sealed class ReportCase : IReportCase
 {
     private readonly JavaReportTransport transport;
     private bool cleanup;

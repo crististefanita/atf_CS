@@ -29,3 +29,7 @@ dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-edition
 ```
 
 </details>
+
+## Inventar și responsabilități verificabile
+
+TEST-INVENTORY corelează tabelul vizibil din Testing.md, adnotările testelor și selecția explicită din test.ps1. Sursele dinamice TestCaseSource necesită un inventar nativ explicit și nu primesc un număr dedus. Calificatorii global:: nu ocolesc responsabilitatea SDK sau zona de test; ProjectReference folosește calea canonică către modul, nu doar un nume de fișier identic.

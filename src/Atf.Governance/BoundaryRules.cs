@@ -21,11 +21,11 @@ public static class BoundaryRules
             var expected = "Atf." + module + (prefix.StartsWith("tests/", StringComparison.Ordinal) ? ".Checks" : "") + (string.IsNullOrEmpty(parent) ? "" : "." + parent);
             if (ns != expected) Add("NAMESPACE-PATH", "Namespace and source directory diverge", "Use " + expected + " for this path");
         }
-        var names = syntax.DescendantNodes().OfType<UsingDirectiveSyntax>().Select(u => u.Name?.ToString() ?? "").Concat(syntax.DescendantNodes().OfType<QualifiedNameSyntax>().Select(n => n.ToString())).ToArray();
+        var names = syntax.DescendantNodes().OfType<UsingDirectiveSyntax>().Select(u => u.Name?.ToString() ?? "").Concat(syntax.DescendantNodes().OfType<QualifiedNameSyntax>().Select(n => n.ToString())).Select(name => name.Replace("global::", "", StringComparison.Ordinal)).ToArray();
         bool Uses(string name) => names.Any(n => n == name || n.StartsWith(name + ".", StringComparison.Ordinal));
         if ((Uses("Microsoft.Playwright") && module != "Playwright") || (Uses("OpenQA.Selenium") && module != "Selenium")) Add("SDK-OWNER", "Browser SDK escaped its provider", "Depend on Atf.UI; keep the browser SDK in its own module");
         if (path.StartsWith("src/", StringComparison.Ordinal) && module != "NUnit" && Uses("NUnit.Framework")) Add("TEST-SCOPE", "Test runner escaped the lifecycle adapter", "Keep test attributes in checks and lifecycle integration in Atf.NUnit");
-        if (path.StartsWith("src/", StringComparison.Ordinal) && syntax.DescendantNodes().OfType<AttributeSyntax>().Any(a => new[] { "Test", "TestCase", "TestCaseSource" }.Contains(a.Name.ToString()))) Add("TEST-SCOPE", "Executable test is in production source", "Move the annotated test to the corresponding checks project");
+        if (path.StartsWith("src/", StringComparison.Ordinal) && syntax.DescendantNodes().OfType<AttributeSyntax>().Any(a => new[] { "Test", "TestCase", "TestCaseSource" }.Contains(a.Name.ToString().Replace("global::", "", StringComparison.Ordinal).Split('.').Last().Replace("Attribute", "", StringComparison.Ordinal)))) Add("TEST-SCOPE", "Executable test is in production source", "Move the annotated test to the corresponding checks project");
         if (Uses("AventStack.ExtentReports")) Add("LIBRARY-SOURCE", "A second renderer was introduced", "Consume the original Java publication through Atf.Reporting");
         foreach (var token in syntax.DescendantTokens()) if (token.IsKind(SyntaxKind.IdentifierToken) && token.ValueText.Any(c => c > 127)) Add("CODE-ENGLISH", "Non-English identifier", "Write identifiers and comments in English; localized product data belongs in literals");
         foreach (var trivia in syntax.DescendantTrivia().Where(t => t.IsKind(SyntaxKind.SingleLineCommentTrivia) || t.IsKind(SyntaxKind.MultiLineCommentTrivia) || t.IsKind(SyntaxKind.SingleLineDocumentationCommentTrivia))) if (trivia.ToString().Any(c => c > 127 && char.IsLetter(c))) Add("CODE-ENGLISH", "Localized code comment", "Write code comments in English; translate documentation separately");
@@ -37,8 +37,9 @@ public static class BoundaryRules
         var edges = new Dictionary<string, string[]> { ["Core"] = [], ["UI"] = ["Core"], ["Playwright"] = ["Core", "UI"], ["Selenium"] = ["Core", "UI"], ["Reporting"] = ["Core"], ["NUnit"] = ["Core", "UI", "Reporting"], ["Tests"] = ["UI"], ["Governance"] = ["Core"] };
         foreach (var edge in model.Descendants("ProjectReference"))
         {
-            var name = Path.GetFileNameWithoutExtension((string)edge.Attribute("Include")!).Replace("Atf.", "");
-            if (!edges[module].Contains(name)) findings.Add(new("PROJECT-EDGE", module, "Unexpected production dependency " + name, "Use the neutral owner contract; check docs/Architecture.md"));
+            var include = ((string?)edge.Attribute("Include") ?? "").Replace('\\', '/');
+            var name = Path.GetFileNameWithoutExtension(include).Replace("Atf.", "");
+            if (!edges[module].Contains(name) || include != "../Atf." + name + "/Atf." + name + ".csproj") findings.Add(new("PROJECT-EDGE", module, "Unexpected production dependency " + name, "Use the neutral owner contract and canonical ../Atf.Owner/Atf.Owner.csproj path; check docs/Architecture.md"));
         }
         foreach (var package in model.Descendants("PackageReference").Select(n => (string)n.Attribute("Include")!))
         {

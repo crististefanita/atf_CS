@@ -10,6 +10,12 @@ public sealed class GovernanceRulesTests
     [Test]
     public void OperationalRecipesRequireAClosedDisclosureAndRepair()
     {
+        var selected = new Dictionary<string, int> { ["Core"] = 9, ["Tests"] = 1 };
+        var script = "$taskSelection = [ordered]@{Core=9}\nif ($IncludeUi) { $taskSelection['Tests'] = 1 }";
+        var visible = "| Core | 9 checks | admission |\n| Application | 1 method | existing flow |";
+        Assert.That(TestInventoryRules.Inspect(script, visible, selected), Is.Empty);
+        foreach (var invalid in new[] { (script.Replace("Core=9", "Core=8", StringComparison.Ordinal), visible), (script, visible.Replace("9 checks", "8 checks", StringComparison.Ordinal)) })
+            Assert.That(TestInventoryRules.Inspect(invalid.Item1, invalid.Item2, selected).All(f => f.Rule == "TEST-INVENTORY" && f.Hint.Length > 0) && TestInventoryRules.Inspect(invalid.Item1, invalid.Item2, selected).Count > 0, Is.True);
         var wrong = Inspect("dotnet test Atf.slnx"); Assert.That(wrong.Any(f => f.Rule == "DOC-COMMAND"), Is.True); Assert.That(wrong.All(f => f.Hint.Length > 0), Is.True); Assert.That(Inspect("<details>\n<summary>Commands</summary>\ndotnet test Atf.slnx\n</details>"), Is.Empty); Assert.That(Inspect("<details open>\ntext\n</details>").Any(f => f.Rule == "DOC-DISCLOSURE"), Is.True);
     }
     [Test]

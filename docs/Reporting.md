@@ -49,3 +49,5 @@ invocările neîncheiate și eșecul exclusiv de cleanup resping succesul. Eșec
 respinge invocarea nativă. Pașii UI nu inventează dovezi HTTP.
 
 Argumentele classpath-ului JVM sunt relative la directorul de lucru capturat. Căile complete și valorile Unicode circulă prin JSON UTF-8; controlul de componentă pornește publicația dintr-o rădăcină relocată cu Unicode.
+
+IReportCase este granița de publicare consumată de adaptorul NUnit. Eșecul acesteia este păstrat fără să împiedice eliberarea browserului. Controalele de componentă decorează raportarea Java reală pentru a refuza un diagnostic sau începutul fazei de eliberare; nu introduc un renderer alternativ.

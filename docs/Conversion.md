@@ -24,8 +24,7 @@ Java pentru excepții suprimate. Async Task înlocuiește apelurile sincrone ale
 
 Transportul adaugă interoperabilitate, nu un flux nou al aplicației. Cele nouă
 proprietăți declarate folosesc UTF-8 key=value și suprascrieri din mediu în locul
-proprietăților JVM. Numărul de teste de componentă/guvernanță per modul este păstrat:
-38 de verificări implicite plus aceeași metodă UI existentă.
+proprietăților JVM. Scenariul business păstrat este același; controalele noi vizează exclusiv componentele conversiei. Inventarul curent verificat se află în Testing.md.
 
 JAR-ul și POM-ul publicației rămân exacte. Doar adaptoarele consumatorului și DTO-urile
 sunt cod Java în punte. Java nu execută browserul aplicației. Atlas, extinderea API

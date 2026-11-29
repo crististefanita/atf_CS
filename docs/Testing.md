@@ -6,7 +6,7 @@ Porturile de înregistrare sunt controale deterministe de contract, nu o aplica�
 
 ```mermaid
 flowchart LR
-    Source["Source and declared contracts"] --> Component["38 component / governance checks"]
+    Source["Source and declared contracts"] --> Component["44 component / governance checks"]
     Component --> Native["Native NUnit outcomes"]
     Native --> Shared["One retained catalog scenario"]
     Shared --> PW["Playwright execution"]
@@ -26,11 +26,12 @@ Săgețile arată validarea și circulația dovezilor. Succesul componentelor nu
 
 | Nivel | Selecție | Dovadă |
 |---|---|---|
-| Core | 7 verificări | Validare, căi relative, dovezi imuabile și cauze primare |
+| Core | 9 verificări | Validare, căi relative, dovezi imuabile și cauze primare |
 | UI | 4 verificări | O singură observație, mecanică eșuată, verdict și selectarea furnizorului |
-| Furnizori | 1 pentru fiecare motor | Identitatea furnizorului neutru fără alocare |
+| Playwright | 2 verificări | Identitate și eliberarea tuturor responsabililor cu păstrarea cauzei |
+| Selenium | 2 verificări | Identitate, eliberarea driverului și serviciului fără dublare |
 | Reporting | 4 verificări | JAR original real, eșec persistent, rezultate terminale și acțiuni |
-| NUnit | 6 verificări | Runner intern real, configurare/eliberare/skip și respingerea paralelismului |
+| NUnit | 8 verificări | Runner intern real, configurare/eliberare/skip și respingerea paralelismului |
 | Governance | 15 verificări | Responsabilitatea codului/proiectelor, proveniență, documente și controale negative |
 | Aplicație | 1 metodă existentă | Aceleași patru așteptări de catalog pe fiecare furnizor real |
 
@@ -63,3 +64,5 @@ nu sunt versionate. O matrice finită trecută nu demonstrează toate platformel
 Vezi [raportarea](Reporting.md), [configurația](Configuration.md) și
 [păstrarea artefactelor](../artifacts/README.md). [Harta conversiei](Conversion.md)
 păstrează explicite granițele acceptanței sursei și țintei.
+
+Inventarul vizibil este verificat față de adnotările sursei și selecția din test.ps1. Cele 44 de verificări implicite devin 45 doar prin adăugarea metodei UI existente. Probele native injectează erori în publicare peste raportarea Java reală și verifică separat rezultatul nativ și eliberarea resursei.
