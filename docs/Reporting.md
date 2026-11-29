@@ -47,3 +47,5 @@ de 120 de secunde; eliberarea închide stdin și limitează așteptarea procesul
 Operațiile incorecte și apelurile în ordine greșită sunt respinse. Lipsa comparațiilor,
 invocările neîncheiate și eșecul exclusiv de cleanup resping succesul. Eșecul transportului
 respinge invocarea nativă. Pașii UI nu inventează dovezi HTTP.
+
+Argumentele classpath-ului JVM sunt relative la directorul de lucru capturat. Căile complete și valorile Unicode circulă prin JSON UTF-8; controlul de componentă pornește publicația dintr-o rădăcină relocată cu Unicode.
