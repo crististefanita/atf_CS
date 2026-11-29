@@ -39,3 +39,5 @@ ARTIFACT-SNAPSHOT verifică cele două HTML-uri versionate, coordonata și hash-
 ## Contractele randării și publicării
 
 ARTIFACT-SNAPSHOT leagă publicația originală, numele explicit, verdictul nativ, HTML-ul exact și profilul geometric. RENDER-READABILITY cere confirmări distincte la 1440/1100 px, navigator vizibil, patru comparații, extinderi funcționale și zero depășiri sau celule tăiate. Controalele negative corup separat fiecare dimensiune și cer recomandări constructive.
+
+REPORT-EVIDENCE inspectează independent sensul comparațiilor și celulele ordonate ale acțiunilor. Controalele negative păstrează insignele reușite, dar corup așteptarea, ruta, identitatea, finalizarea, secvența, ținta sau durata. Fiecare contradicție produce o recomandare proprie. Auditorul browserului și admiterea instantaneelor folosesc aceleași reguli semantice pure.

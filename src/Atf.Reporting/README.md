@@ -26,3 +26,5 @@ Proiectul depinde doar de Core. Publicația deține CSS-ul original și interac�
 O sesiune cu EOF, răspuns corupt sau cerere trimisă și anulată nu este reutilizată. Respingerea corelată a unei operații permite în continuare cereri valide. Oprirea și accesul la canal au un singur responsabil; testele de componentă verifică și eliberarea concurentă.
 
 Eliberarea raportului este comună apelanților concurenți. Căile candidaților sunt rezolvate față de rădăcina proiectului capturată. Fișierul publicat este extent-report.html. Vezi [auditul de randare](../../tests/Report.RenderChecks/README.md).
+
+Observațiile întrerupte păstrează mecanicile finalizate sub dovada erorii. O acțiune finală nevalidată respinge PASS; saltul intenționat își păstrează contextul și rămâne SKIP. Vezi [contractul raportării](../../docs/Reporting.md).

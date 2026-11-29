@@ -31,7 +31,11 @@ public sealed class UiActions
     {
         if (timeout <= TimeSpan.Zero) throw new ArgumentException("UI timeout must be positive");
         var started = Stopwatch.GetTimestamp(); string actual;
-        do { actual = (await engine.CurrentUrlAsync()).AbsolutePath; if (actual.StartsWith(prefix, StringComparison.Ordinal) || Stopwatch.GetElapsedTime(started) >= timeout) break; await Task.Delay(TimeSpan.FromMilliseconds(Math.Min(50, Math.Max(1, (timeout - Stopwatch.GetElapsedTime(started)).TotalMilliseconds)))); } while (true);
+        try
+        {
+            do { actual = (await engine.CurrentUrlAsync()).AbsolutePath; if (actual.StartsWith(prefix, StringComparison.Ordinal) || Stopwatch.GetElapsedTime(started) >= timeout) break; await Task.Delay(TimeSpan.FromMilliseconds(Math.Min(50, Math.Max(1, (timeout - Stopwatch.GetElapsedTime(started)).TotalMilliseconds)))); } while (true);
+        }
+        catch (Exception failure) { await FailureAsync(title, "page URL", started, failure); throw; }
         await ValidateAsync(new(title, "path starts with " + prefix, actual, actual.StartsWith(prefix, StringComparison.Ordinal)), "page URL", started);
     }
     private async Task<T> ActionAsync<T>(string title, string target, Func<Task<T>> operation)

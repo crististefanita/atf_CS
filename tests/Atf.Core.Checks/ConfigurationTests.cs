@@ -85,5 +85,15 @@ public sealed class ConfigurationTests
         var failure = Assert.Throws<ArgumentException>(() => new UiAuditEvent(AuditKind.VALIDATION, "State", "#state", new Comparison[] { null! }, null, 0, null));
         Assert.That(failure!.Message, Does.Contain("comparison").IgnoreCase);
     }
+    [Test]
+    public void CompletedMechanicsAndFailureEventsCannotCarryContradictoryEvidence()
+    {
+        var cause = new InvalidOperationException("operation failed");
+        Assert.Throws<ArgumentException>(() => new UiAuditEvent(AuditKind.ACTION, "Click", "#button", [], null, 0, cause), "AUDIT-KIND: Repair hint: a completed action cannot carry a failure");
+        Assert.Throws<ArgumentException>(() => new UiAuditEvent(AuditKind.FAILURE, "Click", "#button", [], null, 0, null));
+        Assert.Throws<ArgumentException>(() => new UiAuditEvent(AuditKind.FAILURE, "Click", "#button", [Comparison.Text("State", "one", "one")], null, 0, cause));
+        Assert.DoesNotThrow(() => new UiAuditEvent(AuditKind.ACTION, "Click", "#button", [], null, 0, null));
+        Assert.DoesNotThrow(() => new UiAuditEvent(AuditKind.FAILURE, "Click", "#button", [], null, 0, cause));
+    }
     private sealed class Resource(Action close) : IAsyncDisposable { public ValueTask DisposeAsync() { close(); return ValueTask.CompletedTask; } }
 }

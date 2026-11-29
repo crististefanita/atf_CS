@@ -12,7 +12,7 @@ try {
     $taskStamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmssfff') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
     $taskResultRoot = Join-Path $PSScriptRoot ('artifacts/test-results/' + $Engine + '-' + $taskStamp)
     New-Item -ItemType Directory -Path $taskResultRoot | Out-Null
-    $taskSelection = [ordered]@{Core=10; UI=4; Playwright=2; Selenium=2; Reporting=10; NUnit=8; Governance=16}
+    $taskSelection = [ordered]@{Core=11; UI=5; Playwright=2; Selenium=2; Reporting=11; NUnit=8; Governance=17}
     if ($IncludeUi) { $taskSelection['Tests'] = 1 }
     $taskResults = [Collections.Generic.List[object]]::new()
     foreach ($taskModule in $taskSelection.Keys) {

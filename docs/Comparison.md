@@ -56,3 +56,5 @@ Comparația sursei Java și dovezile Java păstrate sunt identificate separat de
 execuția .NET nouă. Numerele istorice ale producătorului nu reprezintă o rulare nouă.
 
 Profilul compact al consumatorului este o diferență explicită a livrării .NET: blocurile originale de stil Java rămân identice, cu un profil geometric suplimentar. Un raport E2E al aplicației din referința Java calibrează ierarhia fazelor și responsabilitatea dovezilor; este dovadă istorică, nu o rulare Java nouă.
+
+Comparația separă arhitectura reutilizabilă, sensul dovezilor, lizibilitatea raportului și amploarea exemplelor păstrate. Exemplul unic de catalog nu implică o suită mai mare. Acceptanța .NET nouă, nativă și vizuală, este separată de revizia Java fără modificări și de rapoartele istorice. Identitățile referințelor, hash-urile fișierelor și limitele evaluării aparțin dosarului datat.

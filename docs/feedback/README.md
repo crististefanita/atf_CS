@@ -25,6 +25,11 @@ fluxuri E2E suplimentare pentru aplicație.
 | F-017 | Inspecția relativă urma directorul curent schimbat | ÎNCHIS | Rezolvare față de rădăcina capturată și control cu director relocat |
 | F-018 | Numele generice și confirmările slabe ascundeau raportul acceptat | ÎNCHIS | extent-report.html explicit, octeți exacți guvernați și respingeri constructive |
 
+| F-019 | Mecanicile finalizate își pierdeau proprietarul la eroare sau cleanup | ÎN LUCRU | Controale cu JAR-ul real păstrează mecanicile, resping PASS incomplet și păstrează SKIP intenționat |
+| F-020 | Observația URL eșuată omitea contextul auditabil | ÎN LUCRU | Un singur eveniment de eroare, cauza originală și ținta URL a paginii |
+| F-021 | Tipurile de audit admiteau câmpuri contradictorii | ÎN LUCRU | Admitere C#/Java aliniată și respingere de protocol recuperabilă |
+| F-022 | Insignele verzi și celulele completate nu demonstrau sensul dovezii | ÎN LUCRU | Reguli independente de valoare/ordine, opt coruperi și control real al contradicției randate |
+
 Identitatea sursei este păstrată în [proveniența conversiei](../../conversion-provenance.json).
 Rezultatele finite califică domeniul declarat; numerele istorice ale producătorului
 rămân proveniență, nu acceptanță nouă.

@@ -73,6 +73,35 @@ public sealed class ReportAdapterTests
         await using var run = await ReportRun.OpenAsync(Configuration(), "Sticky failure"); var item = await run.OpenCaseAsync("RejectedProbe", "Atf.Component", "Independent rejection"); await item.ReadyAsync("Recording component port"); await item.AcceptAsync(Validation("Rejected comparison", "required", "observed")); await item.BeginCleanupAsync(Outcome.FAIL); await item.FailureAsync("Cleanup diagnostic", new InvalidOperationException("cleanup cause")); Assert.That(await item.FinishAsync(Outcome.PASS), Is.EqualTo(Outcome.FAIL));
     }
     [Test]
+    public async Task PendingMechanicsRemainOwnedWhenFailureOrCleanupPreventsTheirCheckpoint()
+    {
+        foreach (var mode in new[] { "cleanup", "failure", "skip" })
+        {
+            await using var run = await ReportRun.OpenAsync(Configuration(), "Unconsumed mechanics");
+            var item = await run.OpenCaseAsync("PendingProbe", "Atf.Component", "Every completed mechanic has an evidence owner");
+            await item.ReadyAsync("Recording component port");
+            await item.AcceptAsync(Validation("Earlier comparison", "one", "one"));
+            await item.AcceptAsync(new(AuditKind.ACTION, "Open unvalidated detail", "#detail", [], null, 1, null));
+            if (mode == "failure") await item.AcceptAsync(new(AuditKind.FAILURE, "Read detail failed", "#name", [], Png(), 1, new InvalidOperationException("Original observation failure")));
+            var requested = mode == "skip" ? Outcome.SKIP : Outcome.PASS;
+            if (mode == "skip") await item.SkippedAsync("The existing invocation was intentionally skipped");
+            await item.BeginCleanupAsync(requested);
+            Assert.That(await item.FinishAsync(requested), Is.EqualTo(mode == "skip" ? Outcome.SKIP : Outcome.FAIL), "ACTION-OWNER: Repair hint: retain completed mechanics without promoting partial execution or replacing intentional skip");
+            await run.FlushAsync();
+            var inspection = await run.InspectCandidateAsync(run.Path);
+            var groups = inspection.GetProperty("actions");
+            Assert.That(groups.GetArrayLength(), Is.EqualTo(mode == "skip" ? 0 : 1));
+            if (mode != "skip")
+            {
+                Assert.That(groups[0].GetProperty("rows").GetArrayLength(), Is.EqualTo(1));
+                Assert.That(groups[0].GetProperty("rows")[0].GetString(), Does.Contain("Open unvalidated detail"));
+            }
+            var html = await File.ReadAllTextAsync(run.Path);
+            Assert.That(html, Does.Contain(mode == "failure" ? "Original observation failure" : mode == "skip" ? "Skipped completed mechanic #1" : "Completed actions have no following business comparison"));
+            if (mode == "skip") { Assert.That(html, Does.Contain("Not evaluated: invocation skipped")); Assert.That(html, Does.Contain("Open unvalidated detail")); }
+        }
+    }
+    [Test]
     public async Task MissingValidationAndUnfinishedInvocationFailWhileSkipStaysDistinct()
     {
         await using var run = await ReportRun.OpenAsync(Configuration(), "Terminal outcomes");
@@ -105,6 +134,15 @@ public sealed class ReportAdapterTests
         await using (var channel = await JavaReportTransport.StartAsync(RunConfiguration.FindRoot()))
         {
             Assert.ThrowsAsync<InvalidOperationException>(async () => await channel.SendAsync("unknown", new { })); Assert.ThrowsAsync<InvalidOperationException>(async () => await channel.SendAsync("ready", new { browser = "not acquired" })); Assert.That((await channel.SendAsync("hello", new { })).GetProperty("protocol").GetInt32(), Is.EqualTo(1));
+            var configuration = Configuration();
+            await channel.SendAsync("open", new { root = configuration.ProjectRoot, engine = "playwright", headless = true, timeoutNanos = configuration.Timeout.Ticks * 100, width = configuration.Width, height = configuration.Height, baseUrl = configuration.BaseUrl.ToString(), directory = configuration.ReportDirectory, suite = "Bridge audit admission" });
+            await channel.SendAsync("case", new { testClass = "AdmissionProbe", testPackage = "Atf.Component", title = "Reject contradictory mechanics" });
+            await channel.SendAsync("ready", new { browser = "Recording component port" });
+            Assert.ThrowsAsync<InvalidOperationException>(async () => await channel.SendAsync("event", new { kind = "ACTION", title = "Rejected action", target = "#button", comparisons = Array.Empty<object>(), screenshot = "", elapsedNanos = 0, failure = "A completed action cannot carry this failure" }));
+            Assert.That((await channel.SendAsync("hello", new { })).GetProperty("protocol").GetInt32(), Is.EqualTo(1));
+            await channel.SendAsync("cleanup", new { outcome = "SKIP" });
+            await channel.SendAsync("finish", new { outcome = "SKIP" });
+            await channel.SendAsync("close", new { });
         }
         var run = await ReportRun.OpenAsync(Configuration(), "Action ownership"); var item = await run.OpenCaseAsync("ActionProbe", "Atf.Component", "Checkpoint ownership"); await item.ReadyAsync("Recording component port");
         await item.AcceptAsync(new(AuditKind.ACTION, "Open page", "https://example.invalid", [], null, 1, null)); await item.AcceptAsync(new(AuditKind.ACTION, "Observe value", "#value", [], null, 1, null)); await item.AcceptAsync(Validation("First checkpoint", "one", "one")); await item.AcceptAsync(new(AuditKind.ACTION, "Open detail", "#detail", [], null, 1, null)); await item.AcceptAsync(Validation("Second checkpoint", "two", "two")); await item.BeginCleanupAsync(Outcome.PASS); await item.FinishAsync(Outcome.PASS); await run.FlushAsync(); var inspection = await run.InspectCandidateAsync(run.Path); var actions = inspection.GetProperty("actions"); Assert.That(actions.GetArrayLength(), Is.EqualTo(2)); Assert.That(actions[0].GetProperty("rows").GetArrayLength(), Is.EqualTo(2)); Assert.That(actions[1].GetProperty("rows").GetArrayLength(), Is.EqualTo(1)); Assert.That(actions.EnumerateArray().All(a => a.GetProperty("collapsed").GetBoolean()), Is.True); Assert.That(inspection.GetProperty("comparisons").GetArrayLength(), Is.EqualTo(2)); await run.DisposeAsync();

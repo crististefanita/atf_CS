@@ -57,6 +57,7 @@ public static class ArtifactRules
                 {
                     var original = html.Remove(presentation.Index, presentation.Length);
                     if (Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(original))) != presentation.Groups[1].Value) Add("Published HTML changed outside the consumer profile");
+                    if (report.GetProperty("originalHtmlSha256").GetString() != presentation.Groups[1].Value) Add("The manifest does not own the recoverable original HTML");
                     if (report.GetProperty("presentationSha256").GetString() != Convert.ToHexStringLower(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(css)))) Add("Presentation hash differs");
                 }
             }
@@ -77,6 +78,7 @@ public static class ArtifactRules
         {
             using var document = JsonDocument.Parse(receipt);
             var result = document.RootElement;
+            findings.AddRange(ReportEvidenceRules.Inspect(result.GetProperty("comparisons"), result.GetProperty("actions")));
             var metrics = result.GetProperty("metrics").EnumerateArray().ToArray();
             if (result.GetProperty("status").GetString() != "PASSED" || result.GetProperty("findings").GetArrayLength() != 0
                 || result.GetProperty("pageErrors").GetArrayLength() != 0 || result.GetProperty("externalRequests").GetArrayLength() != 0) Add("Rendering is not accepted");

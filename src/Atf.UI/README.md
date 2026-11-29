@@ -22,3 +22,5 @@ Exact un furnizor trebuie să corespundă motorului cerut înainte de deschidere
 | [Verificări](../../tests/Atf.UI.Checks/Atf.UI.Checks.csproj) | Contracte native deținute de modul |
 | [Arhitectură](../../docs/Architecture.md) | Granițe și ciclu de viață |
 | [Testare](../../docs/Testing.md) | Selecție și limitele dovezilor |
+
+Observațiile URL eșuate sunt publicate o singură dată prin aceeași graniță de eroare ca observațiile text. Cauzele originale supraviețuiesc problemelor de captură și publicare.

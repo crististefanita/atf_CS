@@ -42,3 +42,5 @@ pentru SDK-ul selectat. Fiecare director rezultat trebuie să fie gol. Un cod ne
 și recomandarea de remediere resping acceptanța; acceptance.json și imaginile reale
 ale comparațiilor păstrează rezultatul observat. Vezi [strategia de testare](../../docs/Testing.md) și
 [responsabilitatea raportării](../../docs/Reporting.md).
+
+Instrumentul consumă regulile pure REPORT-EVIDENCE din modulul de guvernanță. Verifică exemplul de catalog existent, inclusiv ruta și identitatea observate; patru insigne verzi nu sunt suficiente. Captura prezentării generale revine la începutul paginii; numerele tabelelor sunt observate din DOM-ul randat.

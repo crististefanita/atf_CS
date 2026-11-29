@@ -79,3 +79,38 @@ La 1440 px se păstrează aspectul publicației. Profilul este inclus o singură
 HTML-ul real la 1440 și 1100 px, verifică extinderile și salvează fiecare comparație.
 Nu navighează la aplicația testată. Capturile susțin revizia; rezultatele native și
 valorile așteptate/observate independente rămân decisive.
+
+## Pașii întrerupți își păstrează dovezile
+
+Mecanicile finalizate se atașează o singură dată comparației următoare. Dacă observația
+eșuează, aceleași mecanici însoțesc cauza originală. Dacă începe cleanup-ul înaintea
+unei comparații ulterioare, invocarea nu poate raporta PASS. Un SKIP intenționat
+păstrează mecanicile fără să inventeze un verdict business.
+Mecanicile sărite folosesc observațiile fără verdict ale rendererului original;
+nu sunt reprezentate drept aserțiuni business.
+
+```mermaid
+flowchart LR
+    Mechanics["Completed mechanics"] --> Next{"Next evidence owner"}
+    Next -->|comparison| Check["Expected / actual + PNG"]
+    Next -->|failure| Cause["Original cause + mechanics"]
+    Next -->|intentional skip| Skip["Mechanics retained · no business PASS"]
+```
+
+<details>
+<summary>Legendă — finalizarea este separată de acceptanță</summary>
+
+Săgețile atribuie următorul proprietar al dovezii. Mecanicile finalizate rămân observații tehnice; numai o comparație independentă între așteptări și observații oferă acceptanță business. Eroarea și saltul păstrează contextul fără să fabrice o comparație reușită.
+
+</details>
+
+| Dovadă | Semnificație necesară | Respingere |
+|---|---|---|
+| ACTION | Mecanism finalizat, fără excepție sau rânduri de comparație | Respingem admiterea contradictorie |
+| VALIDATION | Rânduri independente cu așteptări și observații | Insigna nu înlocuiește valoarea observată |
+| FAILURE | Cauză originală, fără comparații business | Păstrăm mecanicile în așteptare și ținta reală |
+| Observarea URL-ului | Aceeași graniță de eroare ca pentru text | Publicăm o singură dată și păstrăm cauza primară |
+
+REPORT-EVIDENCE verifică valorile reale ale catalogului păstrat, ruta, identitatea
+selectată, textul cumpărării și câmpurile ordonate ale mecanicilor. Completează
+geometria; este contractul exemplului din sursă, nu un oracol universal de produs.

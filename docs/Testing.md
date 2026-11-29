@@ -6,7 +6,7 @@ Porturile de înregistrare sunt controale deterministe de contract, nu o aplica�
 
 ```mermaid
 flowchart LR
-    Source["Source and declared contracts"] --> Component["52 component / governance checks"]
+    Source["Source and declared contracts"] --> Component["56 component / governance checks"]
     Component --> Native["Native NUnit outcomes"]
     Native --> Shared["One retained catalog scenario"]
     Shared --> PW["Playwright execution"]
@@ -27,13 +27,13 @@ Săgețile arată validarea și circulația dovezilor. Succesul componentelor nu
 
 | Nivel | Selecție | Dovadă |
 |---|---|---|
-| Core | 10 verificări | Validare, căi relative, dovezi imuabile și cauze primare |
-| UI | 4 verificări | O singură observație, mecanică eșuată, verdict și selectarea furnizorului |
+| Core | 11 verificări | Validare, căi relative, dovezi imuabile și cauze primare |
+| UI | 5 verificări | O singură observație, mecanică eșuată, verdict și selectarea furnizorului |
 | Playwright | 2 verificări | Identitate și eliberarea tuturor responsabililor cu păstrarea cauzei |
 | Selenium | 2 verificări | Identitate, eliberarea driverului și serviciului fără dublare |
-| Reporting | 10 verificări | JAR original real, eșec persistent, rezultate terminale și acțiuni |
+| Reporting | 11 verificări | JAR original real, eșec persistent, rezultate terminale și acțiuni |
 | NUnit | 8 verificări | Runner intern real, configurare/eliberare/skip și respingerea paralelismului |
-| Governance | 16 verificări | Responsabilitatea codului/proiectelor, proveniență, documente și controale negative |
+| Governance | 17 verificări | Responsabilitatea codului/proiectelor, proveniență, documente și controale negative |
 | Aplicație | 1 metodă existentă | Aceleași patru așteptări de catalog pe fiecare furnizor real |
 
 Probele NUnit de componentă execută intenționat cazuri interne reușite, omise și eșuate.
@@ -66,7 +66,7 @@ Vezi [raportarea](Reporting.md), [configurația](Configuration.md) și
 [păstrarea artefactelor](../artifacts/README.md). [Harta conversiei](Conversion.md)
 păstrează explicite granițele acceptanței sursei și țintei.
 
-Inventarul vizibil este verificat față de adnotările sursei și selecția din test.ps1. Cele 52 de verificări implicite devin 53 doar prin adăugarea metodei UI existente. Probele native injectează erori în publicare peste raportarea Java reală și verifică separat rezultatul nativ și eliberarea resursei.
+Inventarul vizibil este verificat față de adnotările sursei și selecția din test.ps1. Cele 56 de verificări implicite devin 57 doar prin adăugarea metodei UI existente. Probele native injectează erori în publicare peste raportarea Java reală și verifică separat rezultatul nativ și eliberarea resursei.
 
 Procesele Transport.Probes verifică exclusiv conductele locale și controlul erorilor: identificator greșit, JSON invalid, EOF, anulare, așteptare la coadă și închidere. Nu execută o aplicație și nu produc rapoarte. Controalele existente de raportare pornesc separat JAR-ul Java original.
 

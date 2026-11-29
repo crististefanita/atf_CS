@@ -20,6 +20,7 @@ public final class Bridge {
         public UiAuditEvent {
             comparisons = List.copyOf(comparisons); screenshot = screenshot.clone();
             if (elapsedNanos < 0 || kind == Kind.ACTION && !comparisons.isEmpty() || kind == Kind.VALIDATION && comparisons.isEmpty()) throw new IllegalArgumentException("Invalid audit ownership or elapsed time");
+            if (kind == Kind.ACTION && failure != null || kind == Kind.FAILURE && (failure == null || !comparisons.isEmpty())) throw new IllegalArgumentException("Audit kind and failure evidence are contradictory");
         }
     }
     public interface UiAuditSink {
