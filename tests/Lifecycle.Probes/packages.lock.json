@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "NUnitLite": {
+        "type": "Direct",
+        "requested": "[4.3.2, )",
+        "resolved": "4.3.2",
+        "contentHash": "fPZm5HuS5zqiH/cIWxQfuwBiqRFFvtYkaAE11autStCTZS1X7D/JUEkvYTRnR4iVDB+EqHfIWRX9EzIUPTooSQ==",
+        "dependencies": {
+          "NUnit": "[4.3.2]"
+        }
+      },
+      "atf.core": {
+        "type": "Project"
+      },
+      "atf.nunit": {
+        "type": "Project",
+        "dependencies": {
+          "Atf.Core": "[1.0.0, )",
+          "Atf.Reporting": "[1.0.0, )",
+          "Atf.UI": "[1.0.0, )",
+          "NUnit": "[4.3.2, )"
+        }
+      },
+      "atf.reporting": {
+        "type": "Project",
+        "dependencies": {
+          "Atf.Core": "[1.0.0, )"
+        }
+      },
+      "atf.ui": {
+        "type": "Project",
+        "dependencies": {
+          "Atf.Core": "[1.0.0, )"
+        }
+      },
+      "NUnit": {
+        "type": "CentralTransitive",
+        "requested": "[4.3.2, )",
+        "resolved": "4.3.2",
+        "contentHash": "puVXayXNmEu7MFQSUswGmUjOy3M3baprMbkLl5PAutpeDoGTr+jPv33qAYsqxywi2wJCq8l/O3EhHoLulPE1iQ=="
+      }
+    }
+  }
+}

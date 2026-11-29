@@ -1,0 +1,31 @@
+# Constructive governance
+
+Every finding names its owner and a repair hint. Negative controls must fail for
+the intended defect; a repaired example must pass. Source checks use Roslyn syntax,
+so SDK names inside localized product literals are not treated as imports.
+
+| Rule | Rejected condition | Repair direction |
+|---|---|---|
+| SDK-OWNER / PROJECT-EDGE | Provider SDK or dependency in the wrong owner | Use the neutral UI contract |
+| NAMESPACE-PATH / TEST-SCOPE | Namespace drift or executable tests in production | Restore module/source ownership |
+| CODE-ENGLISH | Localized identifiers or comments | English code; localized literals remain data |
+| LIBRARY-ORIGIN | Physical or loaded publication differs | Restore the original published pair |
+| DOC-TECHNOLOGY | Missing/stale version or wrong owner | Follow the actual SDK, central versions and POM |
+| DOC-DIRECTION / DOC-LEGEND | Vertical flow or borrowed legend | Horizontal useful flow and its own legend |
+| DOC-DIAGRAM-SIZE | One/two-node understanding diagram | Use three useful nodes or concise prose/table |
+| DOC-COMMAND / DOC-FENCE | Visible recipe or unclosed code fence | Closed operational disclosure and valid fences |
+| DOC-LINK / DOC-PROSE | Missing/absolute link or dense prose | Relative owner links and readable structure |
+| EDITION-LANGUAGE / EDITION-CODE | Untranslated narrative or executable drift | Translate Markdown, preserve shared bytes |
+
+These controls are bounded source inspections, not full proof of natural language,
+Mermaid meaning or all MSBuild evaluations. Visual report inspection and semantic
+review remain distinct acceptance steps.
+
+<details>
+<summary>Audit the actual paired editions</summary>
+
+```powershell
+dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-editions <english-root> <romanian-root>
+```
+
+</details>

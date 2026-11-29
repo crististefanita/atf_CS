@@ -1,0 +1,62 @@
+using Atf.Core;
+using Atf.Governance;
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text.Json;
+namespace Atf.Governance.Checks;
+
+public sealed class ProjectGovernanceTests
+{
+    private static string Root => RunConfiguration.FindRoot();
+    [Test]
+    public void OwnedSourcesRespectNamespaceDirectoryAndSdkBoundaries()
+    {
+        var findings = new List<Finding>();
+        foreach (var module in BoundaryRules.Modules) foreach (var area in new[] { "src/Atf." + module, "tests/Atf." + module + ".Checks" }) foreach (var file in Directory.EnumerateFiles(Path.Combine(Root, area), "*.cs", SearchOption.AllDirectories).Where(f => !f.Split(Path.DirectorySeparatorChar).Any(part => part is "obj" or "bin"))) findings.AddRange(BoundaryRules.Inspect(module, Path.GetRelativePath(Root, file).Replace('\\', '/'), File.ReadAllText(file)));
+        Assert.That(findings, Is.Empty, string.Join("\n", findings));
+    }
+    [Test]
+    public void NegativeBoundariesHaveOwnedHintsAndRealRepair()
+    {
+        var wrong = BoundaryRules.Inspect("UI", "Example.cs", "using OpenQA.Selenium; namespace Atf.UI; class Example {}"); Assert.That(wrong.Any(f => f.Rule == "SDK-OWNER"), Is.True); Assert.That(wrong.All(f => f.Hint.Length > 0), Is.True);
+        Assert.That(BoundaryRules.Inspect("UI", "Example.cs", "namespace Atf.UI; class Example { string example = \"OpenQA.Selenium.WebDriver\"; }"), Is.Empty);
+        var localized = "namespace Atf.UI; // Observa" + (char)0x021b + "ie\nclass Example {}"; Assert.That(BoundaryRules.Inspect("UI", "Example.cs", localized).Any(f => f.Rule == "CODE-ENGLISH"), Is.True);
+        var data = "namespace Atf.UI; class Example { string data = \"" + new string((char)0x021b, 15000) + "\"; }"; Assert.That(BoundaryRules.Inspect("UI", "Example.cs", data), Is.Empty);
+        Assert.That(BoundaryRules.Inspect("UI", "src/Atf.UI/Other/Example.cs", "namespace Atf.UI; class Example {}").Any(f => f.Rule == "NAMESPACE-PATH"), Is.True);
+        Assert.That(BoundaryRules.Inspect("UI", "src/Atf.UI/Example.cs", "using NUnit.Framework; namespace Atf.UI; class Example { [Test] public void ExampleTest(){} }").Any(f => f.Rule == "TEST-SCOPE"), Is.True);
+        Assert.That(BoundaryRules.Inspect("Reporting", "Example.cs", "using AventStack.ExtentReports; namespace Atf.Reporting; class Example {}").Any(f => f.Rule == "LIBRARY-SOURCE"), Is.True);
+    }
+    [Test]
+    public void PhysicalReportingPairMatchesRecordedProducerProvenance()
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "library-provenance.json"))); var libraries = json.RootElement.GetProperty("libraries"); Assert.That(libraries.GetArrayLength(), Is.EqualTo(1)); var library = libraries[0];
+        foreach (var kind in new[] { "jar", "pom" }) Assert.That(Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(Root, library.GetProperty(kind).GetString()!)))), Is.EqualTo(library.GetProperty(kind + "Sha256").GetString()), "LIBRARY-ORIGIN: Repair hint: restore the original publication pair");
+        using var jar = ZipFile.OpenRead(Path.Combine(Root, library.GetProperty("jar").GetString()!)); Assert.That(jar.GetEntry("atf/reporting/ui/UiExtentReportSession.class"), Is.Not.Null); Assert.That(jar.Entries.Any(e => e.FullName.StartsWith("com/atf/", StringComparison.Ordinal)), Is.False);
+        Assert.That(File.ReadAllText(Path.Combine(Root, "atf.yaml")), Does.Contain("assertionMaxDisplayCharacters: 240"));
+    }
+    [Test]
+    public void ApplicationUsesOneNeutralScenarioForBothEngines()
+    {
+        var file = Path.Combine(Root, "tests/Atf.Tests.Checks/UI/CatalogUiTests.cs"); var text = File.ReadAllText(file); Assert.That(text, Does.Not.Contain("OpenQA.Selenium")); Assert.That(text, Does.Not.Contain("Microsoft.Playwright")); Assert.That(text, Does.Contain("ExpectSelectedNameAsync(selected)"));
+        Assert.That(System.Text.RegularExpressions.Regex.Matches(text, @"\[Test(?:\(|\])"), Has.Count.EqualTo(1)); Assert.That(System.Text.RegularExpressions.Regex.IsMatch(text, @"\b(?:if|switch)\s*\("), Is.False, "Repair hint: keep engine variation in provider composition");
+    }
+    [Test]
+    public void ProductionDependenciesAndReusableIdentitiesHaveOwnedHints()
+    {
+        var findings = new List<Finding>(); foreach (var module in BoundaryRules.Modules) findings.AddRange(BoundaryRules.InspectProject(module, File.ReadAllText(Path.Combine(Root, "src/Atf." + module, "Atf." + module + ".csproj")))); Assert.That(findings, Is.Empty, string.Join("\n", findings));
+        foreach (var file in EditionAudit.Files(Root)) if (!file.EndsWith(".jar", StringComparison.Ordinal)) Assert.That(GenericNamingRules.Inspect(file, File.ReadAllText(Path.Combine(Root, file))), Is.Empty, "Repair hint: use generic module identities");
+    }
+    [Test]
+    public void DocumentsKeepOwnerRoutesLegendsAndCollapsedRecipes()
+    {
+        foreach (var module in BoundaryRules.Modules) Assert.That(File.Exists(Path.Combine(Root, "src/Atf." + module, "README.md")), Is.True, "Repair hint: document the responsible module");
+        var findings = EditionAudit.Files(Root).Where(f => f.EndsWith(".md", StringComparison.Ordinal)).SelectMany(f => DocumentationRules.Inspect(Root, f, File.ReadAllText(Path.Combine(Root, f)))).ToArray(); Assert.That(findings, Is.Empty, string.Join("\n", findings.Select(f => f.ToString())));
+        Assert.That(File.Exists(Path.Combine(Root, "AGENTS.md")), Is.False); Assert.That(Directory.Exists(Path.Combine(Root, "atf-atlas")), Is.False);
+        var readme = File.ReadAllText(Path.Combine(Root, "README.md")); Assert.That(readme, Does.Not.Contain("main_RO")); Assert.That(readme, Does.Not.Contain("main_ro"));
+    }
+    [Test]
+    public void PublicTechnologySummaryFollowsSelectedModels()
+    {
+        var findings = TechnologyRules.Inspect(File.ReadAllText(Path.Combine(Root, "README.md")), TechnologyRules.Selected(Root)); Assert.That(findings, Is.Empty, string.Join("\n", findings));
+    }
+}

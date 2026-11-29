@@ -1,0 +1,63 @@
+using Atf.Core;
+namespace Atf.Reporting;
+
+public sealed class ReportRun : IAsyncDisposable
+{
+    private readonly JavaReportTransport transport;
+    private ReportCase? active;
+    private bool closed;
+    public string Path { get; }
+    private ReportRun(JavaReportTransport transport, string path) { this.transport = transport; Path = path; }
+    public static async Task<ReportRun> OpenAsync(RunConfiguration configuration, string suite)
+    {
+        var transport = await JavaReportTransport.StartAsync(configuration.ProjectRoot);
+        try
+        {
+            var opened = await transport.SendAsync("open", new { root = configuration.ProjectRoot, engine = configuration.Engine.ToString().ToLowerInvariant(), headless = configuration.Headless, timeoutNanos = configuration.Timeout.Ticks * 100, width = configuration.Width, height = configuration.Height, baseUrl = configuration.BaseUrl.ToString(), directory = configuration.ReportDirectory, suite });
+            return new(transport, opened.GetProperty("path").GetString()!);
+        }
+        catch (Exception primary) { try { await transport.DisposeAsync(); } catch (Exception next) { FailurePreservation.Suppress(primary, next); } throw; }
+    }
+    public async Task<ReportCase> OpenCaseAsync(string testClass, string testPackage, string title)
+    {
+        ObjectDisposedException.ThrowIf(closed, this);
+        if (active?.Finished == false) throw new InvalidOperationException("Finish the active invocation before starting another");
+        await transport.SendAsync("case", new { testClass, testPackage, title });
+        active = new(transport); return active;
+    }
+    public async Task FlushAsync() => _ = await transport.SendAsync("flush", new { });
+    public Task<System.Text.Json.JsonElement> InspectCandidateAsync(string path) => transport.SendAsync("audit", new { path = System.IO.Path.GetFullPath(path) });
+    public async ValueTask DisposeAsync()
+    {
+        if (closed) return; closed = true; Exception? primary = null;
+        try { if (active?.Finished == false) await active.DisposeAsync(); await transport.SendAsync("close", new { }); } catch (Exception next) { primary = next; }
+        try { await transport.DisposeAsync(); } catch (Exception next) { if (primary == null) primary = next; else FailurePreservation.Suppress(primary, next); }
+        if (primary != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(primary).Throw();
+    }
+}
+public sealed class ReportCase : IUiAuditSink, IAsyncDisposable
+{
+    private readonly JavaReportTransport transport;
+    private bool cleanup;
+    private Outcome finalOutcome;
+    public bool Finished { get; private set; }
+    internal ReportCase(JavaReportTransport transport) { this.transport = transport; }
+    public async Task ReadyAsync(string browser) => _ = await transport.SendAsync("ready", new { browser });
+    public async Task AcceptAsync(UiAuditEvent observation) => _ = await transport.SendAsync("event", new { kind = observation.Kind.ToString(), title = observation.Title, target = observation.Target, comparisons = observation.Comparisons.Select(c => new { name = c.Name, expected = c.Expected, actual = c.Actual, passed = c.Passed }), screenshot = Convert.ToBase64String(observation.Screenshot), elapsedNanos = observation.ElapsedNanos, failure = observation.Failure?.ToString() });
+    public async Task FailureAsync(string title, Exception cause, byte[]? screenshot = null) => _ = await transport.SendAsync("failure", new { title, failure = cause.ToString(), screenshot = Convert.ToBase64String(screenshot ?? []) });
+    public async Task SkippedAsync(string reason) => _ = await transport.SendAsync("skip", new { reason });
+    public async Task BeginCleanupAsync(Outcome outcome) { await transport.SendAsync("cleanup", new { outcome = outcome.ToString() }); cleanup = true; }
+    public async Task<Outcome> FinishAsync(Outcome requested)
+    {
+        if (Finished) return finalOutcome;
+        var response = await transport.SendAsync("finish", new { outcome = requested.ToString() });
+        finalOutcome = Enum.Parse<Outcome>(response.GetProperty("outcome").GetString()!); Finished = true; return finalOutcome;
+    }
+    public async ValueTask DisposeAsync()
+    {
+        if (Finished) return;
+        await FailureAsync("Invocation was not completed", new InvalidOperationException("A report case must receive its terminal outcome"));
+        if (!cleanup) await BeginCleanupAsync(Outcome.FAIL);
+        await FinishAsync(Outcome.FAIL);
+    }
+}

@@ -1,0 +1,49 @@
+# Original Java reporting, auditable .NET observations
+
+The consumer computes business comparisons and retains complete expected/actual
+values. The exact published Java JAR owns HTML, CSS, interaction and redaction.
+C# has no parallel Extent renderer. [Provenance](../lib/README.md) binds the bytes.
+
+```mermaid
+flowchart LR
+    Actions["Completed mechanics"] --> Checkpoint["Next UI checkpoint"]
+    Observation["Captured state"] --> Comparison["Independent expected / actual"]
+    Comparison --> Checkpoint
+    Checkpoint --> Transport["Strict JSON-lines"]
+    Transport --> Java["Original Java Reporting"]
+    Java --> HTML["Extent + artifact inspection"]
+```
+
+<details>
+<summary>Legend — comparison and presentation owners</summary>
+
+Mechanics attach once to the next validation and are cleared. Comparison verdicts come from C# observations. The Java adapter maps them to published API values and authors the phase inventory used by the original artifact inspector.
+
+</details>
+
+## Read the report
+
+| Surface | Meaning | Acceptance boundary |
+|---|---|---|
+| SETUP | Browser acquisition | Failure prevents the body |
+| TEST BODY | Operations and business checkpoints | Four independent comparisons in the retained example |
+| Actions | Completed mechanics preceding this checkpoint | Collapsed; attached once |
+| Assert | Name, expected, actual and result | A failed comparison cannot become PASS |
+| Screenshot | Complete configured viewport PNG | Context, not an independent verdict |
+| TEARDOWN | Resource release | Failure cannot hide the body result |
+
+The published 240-character preview remains unchanged. Neutral C# values and
+transport retain complete text. Java phase timing includes process publication;
+per-action elapsed time is observed in C#. Cross-runtime wall-clock timings are
+not claimed identical to the Java source framework.
+
+## Transport and failure ownership
+
+One owned Java process serves one report run. Versioned request IDs, serialized
+operations and acknowledgements protect ordering. Startup checks the actually
+loaded publication hash against the original manifest. Each request has a 120-second
+deadline; disposal closes stdin and bounds process release.
+
+Malformed operations and out-of-order calls are rejected. Missing comparisons,
+unfinished invocations and cleanup-only failures reject success. A transport failure
+fails the native invocation. UI steps never manufacture HTTP evidence.

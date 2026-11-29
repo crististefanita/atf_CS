@@ -1,0 +1,14 @@
+# Report catalog
+
+Each real provider publishes the original Java Extent index.html after report
+closure and artifact inspection. Selected current exports are ignored generated
+files, not source documents.
+
+| Selection | Evidence owner | Required acceptance |
+|---|---|---|
+| current/playwright | Same catalog scenario through Playwright .NET | Native PASS and four reported comparisons |
+| current/selenium | Same catalog scenario through Selenium .NET | Native PASS and four reported comparisons |
+
+The adjacent execution receipt identifies the source revision, engine, physical
+publication hash and original report. [Testing](../../docs/Testing.md) explains
+the run selection; [reporting](../../docs/Reporting.md) explains business evidence.

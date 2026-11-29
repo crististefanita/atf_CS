@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup>
+  <ProjectReference Include="../Atf.Core/Atf.Core.csproj" />
+  <ProjectReference Include="../Atf.UI/Atf.UI.csproj" />
+  <PackageReference Include="Microsoft.Playwright" />
+</ItemGroup></Project>

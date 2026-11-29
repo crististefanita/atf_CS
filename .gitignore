@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/target/
+/artifacts/runs/
+/artifacts/reports/current/
+/artifacts/test-results/
+/.vs/
+*.user

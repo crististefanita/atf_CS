@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "atf.core": {
+        "type": "Project"
+      },
+      "atf.ui": {
+        "type": "Project",
+        "dependencies": {
+          "Atf.Core": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}

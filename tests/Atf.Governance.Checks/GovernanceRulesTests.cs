@@ -1,0 +1,44 @@
+using Atf.Core;
+using Atf.Governance;
+namespace Atf.Governance.Checks;
+
+public sealed class GovernanceRulesTests
+{
+    private static string Root => RunConfiguration.FindRoot();
+    private static IReadOnlyList<Finding> Inspect(string text) => DocumentationRules.Inspect(Root, "README.md", text);
+    private static string Diagram => new string((char)96, 3) + "mermaid\nflowchart LR\nA[Capture] --> B[Compare] --> C[Report]\n" + new string((char)96, 3) + "\n\nLegend: arrows carry owned observations.\n";
+    [Test]
+    public void OperationalRecipesRequireAClosedDisclosureAndRepair()
+    {
+        var wrong = Inspect("dotnet test Atf.slnx"); Assert.That(wrong.Any(f => f.Rule == "DOC-COMMAND"), Is.True); Assert.That(wrong.All(f => f.Hint.Length > 0), Is.True); Assert.That(Inspect("<details>\n<summary>Commands</summary>\ndotnet test Atf.slnx\n</details>"), Is.Empty); Assert.That(Inspect("<details open>\ntext\n</details>").Any(f => f.Rule == "DOC-DISCLOSURE"), Is.True);
+    }
+    [Test]
+    public void FlowchartsRequireHorizontalDirectionAndTheirOwnLegends()
+    {
+        Assert.That(Inspect(Diagram), Is.Empty); Assert.That(Inspect(Diagram.Replace("flowchart LR", "flowchart TD", StringComparison.Ordinal)).Any(f => f.Rule == "DOC-DIRECTION"), Is.True); var unlegended = Diagram[..Diagram.IndexOf("Legend:", StringComparison.Ordinal)]; Assert.That(Inspect(Diagram + "\n## Another flow\n" + unlegended).Any(f => f.Rule == "DOC-LEGEND"), Is.True);
+    }
+    [Test]
+    public void OneAndTwoNodeDiagramsCannotPretendToExplainAProject()
+    {
+        foreach (var nodes in new[] { "A[Only]", "A[First] --> B[Second]" }) Assert.That(Inspect(new string((char)96, 3) + "mermaid\nflowchart LR\n" + nodes + "\n" + new string((char)96, 3) + "\nLegend: flow\n").Any(f => f.Rule == "DOC-DIAGRAM-SIZE"), Is.True); Assert.That(Inspect(Diagram), Is.Empty);
+    }
+    [Test]
+    public void LiteralMarkupCannotSpoofDisclosureOrHideUnclosedFences()
+    {
+        var fence = new string((char)96, 3); Assert.That(Inspect(fence + "html\n<details open>\n</details>\n" + fence), Is.Empty); Assert.That(Inspect(fence + "html\n<details>\n" + fence + "\ndotnet test Atf.slnx").Any(f => f.Rule == "DOC-COMMAND"), Is.True); Assert.That(Inspect("~~~shell\nexample").Any(f => f.Rule == "DOC-FENCE"), Is.True);
+    }
+    [Test]
+    public void DenseProseAndMachineSpecificOrMissingLinksHaveRepairHints()
+    {
+        var leak = BoundaryRules.InspectProject("Core", "<Project><ItemGroup><ProjectReference Include='../Atf.Selenium/Atf.Selenium.csproj' /><PackageReference Include='NUnit' /></ItemGroup></Project>"); Assert.That(leak.Select(f => f.Rule), Does.Contain("PROJECT-EDGE")); Assert.That(leak.Select(f => f.Rule), Does.Contain("PACKAGE-OWNER")); Assert.That(leak.All(f => f.Hint.Length > 0), Is.True); Assert.That(BoundaryRules.InspectProject("Core", "<Project />"), Is.Empty);
+        Assert.That(GenericNamingRules.Inspect("Example.cs", "namespace Atf." + "J" + "8" + "; class Example {}"), Is.Not.Empty); Assert.That(GenericNamingRules.Inspect("Example.cs", "namespace Atf.Core; // Published version 1.0.0-j26"), Is.Empty);
+        Assert.That(Inspect(new string('x', 501)).Any(f => f.Rule == "DOC-PROSE"), Is.True); Assert.That(Inspect("[Owner](C:/machine/README.md)").Any(f => f.Rule == "DOC-LINK"), Is.True); Assert.That(Inspect("[Owner](missing.md)").Any(f => f.Rule == "DOC-LINK"), Is.True); Assert.That(Inspect("[Owner](docs/Testing.md)"), Is.Empty);
+    }
+    [Test]
+    public void TranslationRejectsUntranslatedNarrativeAndChangedRecipes()
+    {
+        var english = "# Test strategy\n\nThe native test result and its observed comparisons retain separate owners and independently audited evidence.\n"; var ro = "# Strategia de testare\n\nRezultatul nativ și comparațiile observate au responsabilități distincte și dovezi auditate independent.\n";
+        Assert.That(EditionAudit.InspectTranslation("Testing.md", english, english).Any(f => f.Rule == "EDITION-LANGUAGE"), Is.True); Assert.That(EditionAudit.InspectTranslation("Testing.md", english, ro), Is.Empty); Assert.That(EditionAudit.InspectTranslation("Testing.md", english, ro + english.Split('\n')[2]).Any(f => f.Rule == "EDITION-LANGUAGE"), Is.True);
+        var fence = new string((char)96, 3); Assert.That(EditionAudit.InspectTranslation("Testing.md", english + fence + "shell\ndotnet test\n" + fence, ro + fence + "shell\ndotnet build\n" + fence).Any(f => f.Rule == "EDITION-STRUCTURE"), Is.True);
+    }
+}

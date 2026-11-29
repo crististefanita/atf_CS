@@ -1,0 +1,24 @@
+# Atf.Reporting
+
+The .NET adapter sends typed observations over one serialized Java process channel. Startup verifies the actually loaded original JAR. The Java consumer adapter authors phase and comparison inventories; the publication renders and inspects Extent. Candidate audits can reject a changed HTML verdict against the closed source inventory.
+
+```mermaid
+flowchart LR
+    Evidence["C# comparisons + PNG"] --> Protocol["Versioned JSON-lines"] --> Publication["Original Java JAR"] --> HTML["Inspected Extent HTML"]
+```
+
+<details>
+<summary>Legend — ownership and arrow meaning</summary>
+
+Arrows show this module’s responsibility and observation order. They do not independently prove application acceptance.
+
+</details>
+
+This project depends on Core only. The publication owns CSS and interaction; no .NET renderer is selected.
+
+| Entry | Purpose |
+|---|---|
+| [Project](Atf.Reporting.csproj) | Declared production dependencies |
+| [Checks](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) | Native contracts owned by the module |
+| [Architecture](../../docs/Architecture.md) | Boundaries and lifecycle |
+| [Testing](../../docs/Testing.md) | Selection and proof limits |
