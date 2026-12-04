@@ -103,12 +103,26 @@ public sealed class GovernanceRulesTests
         Assert.That(GenericNamingRules.Inspect("Example.cs", "namespace Atf." + "J" + "8" + "; class Example {}"), Is.Not.Empty); Assert.That(GenericNamingRules.Inspect("Example.cs", "namespace Atf.Core; // Published version 1.0.0-j26"), Is.Empty);
     }
     [Test]
-    public void TranslationRejectsUntranslatedNarrativeAndChangedRecipes()
+    public async Task TranslationRejectsUntranslatedNarrativeAndChangedRecipes()
     {
-        var english = "# Test strategy\n\nThe native test result and its observed comparisons retain separate owners and independently audited evidence.\n"; var ro = "# Strategia de testare\n\nRezultatul nativ și comparațiile observate au responsabilități distincte și dovezi auditate independent.\n";
-        Assert.That(EditionAudit.InspectTranslation("Testing.md", english, english).Any(f => f.Rule == "EDITION-LANGUAGE"), Is.True); Assert.That(EditionAudit.InspectTranslation("Testing.md", english, ro), Is.Empty); Assert.That(EditionAudit.InspectTranslation("Testing.md", english, ro + english.Split('\n')[2]).Any(f => f.Rule == "EDITION-LANGUAGE"), Is.True);
-        var fence = new string((char)96, 3); Assert.That(EditionAudit.InspectTranslation("Testing.md", english + fence + "shell\ndotnet test\n" + fence, ro + fence + "shell\ndotnet build\n" + fence).Any(f => f.Rule == "EDITION-STRUCTURE"), Is.True);
-        Assert.That(EditionAudit.InspectTranslation("Testing.md", english + "~~~shell\ndotnet test\n~~~", ro + "~~~shell\ndotnet build\n~~~").Any(f => f.Rule == "EDITION-STRUCTURE"), Is.True);
-        Assert.That(EditionAudit.InspectTranslation("Testing.md", english + "\n## Acceptance\n", ro).Any(f => f.Rule == "EDITION-STRUCTURE"), Is.True);
+        var directory = Directory.CreateTempSubdirectory("atf-edition-bridge-").FullName;
+        try
+        {
+            var english = Directory.CreateDirectory(Path.Combine(directory, "en")).FullName;
+            var romanian = Directory.CreateDirectory(Path.Combine(directory, "ro")).FullName;
+            const string guide = "Guide.md";
+            const string en = "# Test strategy\n\nKeep native evidence with its producing run.\n";
+            const string translated = "# Strategia de testare\n\nPăstrează dovada nativă lângă rularea care a produs-o.\n";
+            const string recipe = "\n<details>\n<summary>Run the selected native tests</summary>\n\n~~~shell\ndotnet test\n~~~\n\n</details>\n";
+            File.WriteAllText(Path.Combine(english, guide), en + recipe);
+            var owned = Path.Combine(romanian, guide);
+            File.WriteAllText(owned, en + recipe.Replace("dotnet test", "dotnet build", StringComparison.Ordinal));
+            var findings = await SharedMarkdownLinks.InspectAsync(Root, romanian, [guide], english);
+            Assert.That(findings.Select(finding => finding.Rule), Does.Contain("EDITION-LANGUAGE").And.Contain("EDITION-STRUCTURE"));
+            Assert.That(findings.All(finding => finding.Path == guide && finding.Hint.Length > 0), Is.True);
+            File.WriteAllText(owned, translated + recipe.Replace("Run the selected native tests", "Rulează testele native selectate", StringComparison.Ordinal));
+            Assert.That(await SharedMarkdownLinks.InspectAsync(Root, romanian, [guide], english), Is.Empty);
+        }
+        finally { Directory.Delete(directory, true); }
     }
 }

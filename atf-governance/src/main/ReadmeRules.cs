@@ -38,29 +38,20 @@ public static class ReadmeRules
     {
         var findings = new List<Finding>();
         void Add(string rule, string message, string hint) => findings.Add(new(rule, path, message, hint));
-        var lines = new List<Line>(); var disclosures = new List<Disclosure>(); var stack = new Stack<Disclosure>(); string? fence = null;
-        // Preserve line numbers while excluding literal examples and HTML comments from the contract.
-        var content = Regex.Replace(text, @"(?s)<!--.*?-->", match => new string('\n', match.Value.Count(c => c == '\n')));
-        var source = content.Replace("\r\n", "\n").Split('\n');
-        for (int i = 0; i < source.Length; i++)
+        var lines = new List<Line>(); var disclosures = new List<Disclosure>(); var stack = new Stack<Disclosure>();
+        foreach (var physical in MarkdownContent.VisibleLines(text))
         {
-            var line = source[i].Trim(); var marker = Regex.Match(line, @"^(`{3,}|~{3,})(.*)$");
-            if (marker.Success)
-            {
-                if (fence == null) fence = marker.Groups[1].Value;
-                else if (marker.Groups[1].Value[0] == fence[0] && marker.Groups[1].Length >= fence.Length && marker.Groups[2].Value.Trim().Length == 0) fence = null;
-                continue;
-            }
-            if (fence != null) continue;
-            lines.Add(new(i + 1, line, stack.Count));
+            var line = physical.Text.Trim();
+            var number = physical.Number;
+            lines.Add(new(number, line, stack.Count));
             var opening = Regex.Match(line, @"^<details\b([^>]*)>$", RegexOptions.IgnoreCase);
             if (opening.Success)
             {
-                var disclosure = new Disclosure(i + 1, stack.Count, Regex.IsMatch(opening.Groups[1].Value, @"\bopen\b", RegexOptions.IgnoreCase));
+                var disclosure = new Disclosure(number, stack.Count, Regex.IsMatch(opening.Groups[1].Value, @"\bopen\b", RegexOptions.IgnoreCase));
                 disclosures.Add(disclosure); stack.Push(disclosure);
             }
             else if (line.StartsWith("<summary>", StringComparison.OrdinalIgnoreCase) && stack.Count > 0) stack.Peek().Summary = line;
-            else if (line.Equals("</details>", StringComparison.OrdinalIgnoreCase) && stack.Count > 0) stack.Pop().End = i + 1;
+            else if (line.Equals("</details>", StringComparison.OrdinalIgnoreCase) && stack.Count > 0) stack.Pop().End = number;
         }
         var romanian = language == "ro" || language == null && lines.Any(line => line.Text == "## Pe scurt");
         var heading = romanian ? "## Pe scurt" : "## At a glance";

@@ -32,6 +32,7 @@ flowchart LR
 | Director | Conținut | Păstrare |
 |---|---|---|
 | test-results | TRX de modul, XML NUnit intern și controale de proces | Generat; păstrează calificarea selectată separat |
+| test-results/governance/ | Fișiere TRX ale verificărilor selectate | În afara catalogului public; folosește un director distinct pe rulare |
 | runs | HTML Extent per rulare, cu capturi inline | Generat; director unic per rulare |
 | reports/current | Exporturi selectate opțional per motor | Generat; actualizează doar după calificare |
 | reports/accepted | Două snapshot-uri guvernate și confirmări alăturate | Versionat; selecțiile vechi se recuperează din Git |

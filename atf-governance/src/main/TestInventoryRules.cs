@@ -61,7 +61,7 @@ public static class TestInventoryRules
         else if (!int.TryParse(application.Groups[1].Value, out var count) || !scriptRows.TryAdd(Application, count))
             Add("Invalid application selection count");
 
-        var rows = MarkdownContent.Parse(strategy).Lines.Where(line => line.Depth == 0 && line.Text.TrimStart().StartsWith('|'))
+        var rows = MarkdownContent.VisibleLines(strategy).Where(line => line.Depth == 0 && line.Text.TrimStart().StartsWith('|'))
             .Select(line => line.Text.Trim().Split('|')).Where(cells => cells.Length >= 4).ToArray();
         if (selected.ContainsKey("Playwright") || selected.ContainsKey("Selenium"))
         {

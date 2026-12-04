@@ -65,3 +65,5 @@ Aceste verificări limitate completează revizia semantică și vizuală; nu dem
 Inventarul testelor vizibil în documentație este verificat față de sursă și script. Calificarea globală a numelor și numele identice de proiecte externe nu trebuie să poată ocoli responsabilitățile. Fiecare refuz include o direcție de remediere.
 
 Vezi [standardul documentației](../docs/governance/Documentation.md) și [registrul de modificări ale testelor](../docs/governance/ATF_Test_Changes_Baseline.md).
+
+Rezultatul TRX original se păstrează în [artefactele de testare](../artifacts/README.md). Auditul edițiilor folosește biblioteca pentru limbă, structură și identitatea diagramelor.
