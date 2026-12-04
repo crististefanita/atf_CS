@@ -19,28 +19,60 @@ flowchart LR
 <details>
 <summary><strong>Legendă — selecție și dovezi</strong></summary>
 
-- Selecția implicită rulează verificări de componentă și guvernanță.
+- Selecția implicită rulează probe unitare, de componentă, de integrare locală și de guvernanță.
 - Selecția furnizorului rulează un contract comun pe o pagină locală în browserul ales.
 - Selecția aplicației rulează aceleași șase metode prin furnizorul ales.
 - TRX stabilește rezultatele execuției. Extent păstrează observațiile și comparațiile denumite.
 
 </details>
 
-| Nivel | Selecție | Dovadă |
-|---|---|---|
-| Core | 11 verificări | Validare, căi relative și păstrarea cauzelor |
-| Api | 12 verificări | Limite HTTP, anonimizare și dovezi pasive |
-| UI | 16 verificări | Observări, termene și diagnosticarea traficului pasiv |
-| Playwright | 5 verificări | Configurare, captură pasivă și eliberare ordonată |
-| Selenium | 3 verificări | Eliberarea driverului și responsabilitatea capturii |
-| Reporting | 12 verificări | JAR încărcat, transport și dovezi terminale |
-| NUnit | 9 verificări | Configurare, eliberare amânată, omitere și rezultate native |
-| ShopContracts | 7 verificări | Reguli API, totaluri și identificatori de factură |
-| Shop | 6 verificări | Fluxuri de cont și checkout, pregătirea și compunerea observațiilor |
-| Rag | 4 verificări | Domeniul surselor, octeți UTF-8 și intervalele citărilor |
-| Governance | 30 verificări | Responsabilități, căi portabile și integrarea controlului modificării testelor |
-| Browser local | 1 contract pe motor | Completare, refuz și remediere, etichetă, primul element și eliberare |
-| Aplicație | 6 cazuri | Aceleași așteptări Shop pe oricare furnizor |
+## Matrice detaliată module × niveluri de testare
+
+Rândurile trimit la modulele declarate în [soluția .NET](../Atf.slnx). [Versiunea HTML](testing/ATF_TestingGuide.html) are o coloană pentru fiecare nivel.
+
+| Modul | Niveluri implicite | Niveluri la cerere | Granița verificată |
+|---|---|---|---|
+| [atf-core](../atf-core/README.md) | Unitar, Componentă | — | Configurație, căi relative la rădăcină și păstrarea cauzelor |
+| [atf-api](../atf-api/README.md) | Unitar, Componentă | — | Validarea cererilor HTTP, anonimizare și dovezi pasive |
+| [atf-ui](../atf-ui/README.md) | Componentă | — | Observări, validare și diagnosticarea traficului pasiv |
+| [atf-playwright](../atf-playwright/README.md) | Componentă | Integrare · browser local | Captură Playwright, eliberarea resurselor și operații în browser |
+| [atf-selenium](../atf-selenium/README.md) | Componentă | Integrare · browser local | Captură Selenium, responsabilitatea driverului și operații în browser |
+| [atf-reporting](../atf-reporting/README.md) | Componentă, Integrare | — | Publicare Extent, valori de audit și rezultate terminale |
+| [atf-nunit](../atf-nunit/README.md) | Unitar, Componentă, Integrare | — | Runner nativ, pregătire, omitere și eliberare amânată |
+| [atf-shop-contracts](../atf-shop-contracts/README.md) | Unitar | — | Așteptări pentru comandă, totaluri și reguli pentru dovezi API |
+| [atf-shop](../atf-shop/README.md) | Componentă | E2E · Shop | Componente de cont și checkout, parcursuri de cumpărare în aplicație |
+| [atf-rag](../atf-rag/README.md) | Componentă | — | Domeniul surselor, identitatea octeților și intervalele citărilor |
+| [atf-governance](../atf-governance/README.md) | Unitar, Componentă, Integrare | — | Responsabilități, documentație și admiterea dovezilor păstrate |
+
+<details>
+<summary>Legendă — niveluri și selecții</summary>
+
+- `—` — modulul nu declară o verificare pentru acea selecție.
+- Unitar — o regulă izolată. Componentă — granița publică a modulului cu date și colaboratori controlați.
+- Integrare — colaborare reală, cum ar fi runnerul nativ, biblioteca de raportare sau browserul. Probele în browserul local se selectează explicit.
+- `Shop` — selecție E2E explicită pe aplicația demonstrativă. Aceleași metode rulează cu Playwright sau Selenium.
+
+</details>
+
+Catalogul precizează metoda păstrată și revizia ei. Rezultatele native și dovezile de randare sunt legate prin manifest. [Catalogul dovezilor](../artifacts/reports/README.md).
+
+## Selecții native
+
+| Nivel | Selecție |
+|---|---|
+| Core | 11 verificări |
+| Api | 12 verificări |
+| UI | 16 verificări |
+| Playwright | 5 verificări |
+| Selenium | 3 verificări |
+| Reporting | 12 verificări |
+| NUnit | 9 verificări |
+| ShopContracts | 7 verificări |
+| Shop | 6 verificări |
+| Rag | 4 verificări |
+| Governance | 30 verificări |
+| Browser local | 1 contract pe motor |
+| Aplicație | 6 cazuri |
 
 ## Ce cazuri Shop rulează?
 

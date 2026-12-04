@@ -2,8 +2,7 @@
 
 ## Pe scurt
 
-Metoda de catalog păstrată are un snapshot HTML calificat per motor. Fiecare selecție
-păstrează împreună rezultatul nativ, dovezile randate și revizia testată.
+Aceste rapoarte păstrează verificarea identității produsului din catalog, pe revizia `2c17624`, pentru fiecare motor. [Strategia de testare](../../docs/Testing.md) descrie și selecția completă a aplicației.
 
 | Motor | HTML versionat | Dovezi alăturate |
 |---|---|---|
