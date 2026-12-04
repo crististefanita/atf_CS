@@ -95,7 +95,8 @@ public final class ReportRun implements AutoCloseable {
     }
 
     private void retainAudit() {
-        var audit = Map.of("schemaVersion", 1, "engine", configuration.engine().id(), "viewportWidth", configuration.width(),
+        var audit = Map.of("schemaVersion", 1, "engine", configuration.engine().id(), "runId", path().getParent().getFileName().toString(),
+                "viewportWidth", configuration.width(),
                 "viewportHeight", configuration.height(), "htmlSha256", originalDigest, "cases", cases.stream().map(ReportCase::audit).toList());
         try {
             Files.writeString(path().resolveSibling("audit.json"), new ObjectMapper().writeValueAsString(audit) + "\n");

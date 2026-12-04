@@ -5,15 +5,16 @@ Default checks verify local contracts. Browser opt-in proves provider operations
 ## Which lane proves what?
 
 ```mermaid
+%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Run["Explicit selection"] -->|default| Components["Component checks"]
+    Run["Test selection"] -->|default| Components["Local contracts"]
     Run -->|provider opt-in| Browser["Local browser"]
-    Run -->|UI opt-in| UI["Six Shop cases"]
-    Components -->|record| Native["Native outcomes"]
+    Run -->|UI opt-in| UI["Shop cases"]
+    Components -->|records| Native["Native TRX"]
     Browser -->|records| Native
     UI -->|records| Native
     UI -->|publishes| HTML["Extent HTML"]
-    HTML -->|inspect offline| Render["Render receipt"]
+    HTML -->|inspect| Render["Render receipt"]
 ```
 
 <details>

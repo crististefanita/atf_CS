@@ -36,11 +36,11 @@ public sealed class NativeRunEvidenceTests
         run.Trx.Descendants(Native + "UnitTestResult").First().SetAttributeValue("executionId", Guid.NewGuid());
         run.WriteNative();
         Assert.That(run.Inspect().Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-NATIVE" }));
-        run.Trx = MakeNative();
+        run.Trx = MakeNative(run.RunId);
         run.Trx.Descendants(Native + "UnitTestResult").Last().SetAttributeValue("outcome", "NotExecuted");
         run.WriteNative();
         Assert.That(run.Inspect().Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-NATIVE" }));
-        run.Trx = MakeNative();
+        run.Trx = MakeNative(run.RunId);
         run.WriteNative();
         Assert.That(run.Inspect(), Is.Empty);
     }
@@ -56,6 +56,9 @@ public sealed class NativeRunEvidenceTests
         Assert.That(run.Inspect().Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-AUDIT" }));
         firstStep["phase"] = "TEST BODY";
         firstStep["comparisons"]![0]!["actual"] = "";
+        run.WriteAudit();
+        Assert.That(run.Inspect().Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-AUDIT" }));
+        firstStep["comparisons"]![0]!["actual"] = "Unrelated product";
         run.WriteAudit();
         Assert.That(run.Inspect().Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-AUDIT" }));
         firstStep["comparisons"]![0]!["actual"] = "Combination Pliers";
@@ -126,6 +129,11 @@ public sealed class NativeRunEvidenceTests
     {
         using var playwright = new Fixture();
         using var selenium = new Fixture("selenium");
+        using var sameEngine = new Fixture();
+        Assert.That(NativeRunEvidence.Inspect("playwright", playwright.ReportDirectory, selenium.NativePath).Select(f => f.Rule),
+            Is.EquivalentTo(new[] { "RUN-NATIVE" }));
+        Assert.That(NativeRunEvidence.Inspect("playwright", playwright.ReportDirectory, sameEngine.NativePath).Select(f => f.Rule),
+            Is.EquivalentTo(new[] { "RUN-NATIVE" }));
         var seleniumCatalog = selenium.Case(Methods[0])["events"]![0]!;
         seleniumCatalog["elapsedNanos"] = 4000;
         var playwrightCart = playwright.Case("ConfiguredGuestCanCompletePurchase")["events"]![0]!["exchanges"]!;
@@ -172,20 +180,22 @@ public sealed class NativeRunEvidenceTests
         public string ReportDirectory => root;
         public string Html => Path.Combine(root, "extent-report.html");
         public string NativePath => Path.Combine(root, "Application.trx");
+        public string RunId { get; }
         public JsonObject Audit { get; }
         public XDocument Trx { get; set; }
 
         public Fixture(string engine = "playwright")
         {
+            RunId = engine + "-20261204-120000000-" + Guid.NewGuid().ToString("N")[..8];
             File.WriteAllText(Html, "<html><title>Application evidence fixture</title></html>");
             var htmlHash = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Html)));
             Audit = new JsonObject
             {
-                ["schemaVersion"] = 1, ["engine"] = engine,
+                ["schemaVersion"] = 1, ["engine"] = engine, ["runId"] = RunId,
                 ["viewportWidth"] = 1280, ["viewportHeight"] = 800, ["htmlSha256"] = htmlHash,
                 ["cases"] = new JsonArray(Methods.Select(MakeAuditCase).ToArray())
             };
-            Trx = MakeNative();
+            Trx = MakeNative(RunId);
             WriteAudit();
             WriteNative();
         }
@@ -239,7 +249,7 @@ public sealed class NativeRunEvidenceTests
         {
             ["phase"] = phase, ["kind"] = "VALIDATION", ["title"] = title, ["target"] = "#observed",
             ["elapsedNanos"] = 100, ["failureType"] = "", ["screenshotSha256"] = "",
-            ["comparisons"] = new JsonArray(MakeRow(name, "Observed evidence", "Independent fixture value", true)),
+            ["comparisons"] = new JsonArray(MakeRow(name, "Combination Pliers", "Combination Pliers", true)),
             ["exchanges"] = exchanges
         };
 
@@ -250,7 +260,7 @@ public sealed class NativeRunEvidenceTests
             MakeRow("API response content type", "application/json", "application/json", true));
         foreach (var name in names)
             rows.Add(name == "API order total" ? MakeRow(name, "24.70", "24.70", true)
-                : MakeRow(name, "Independent expected value", "Observed API value", true));
+                : MakeRow(name, "Independent expected value", name == "API product name" ? "Independent expected value" : "Observed API value", true));
         return new()
         {
             ["method"] = method, ["url"] = "https://api.example.test" + route, ["status"] = status,
@@ -263,14 +273,15 @@ public sealed class NativeRunEvidenceTests
     private static JsonObject MakeRow(string name, string expected, string actual, bool passed) =>
         new() { ["name"] = name, ["expected"] = expected, ["actual"] = actual, ["passed"] = passed };
 
-    private static XDocument MakeNative()
+    private static XDocument MakeNative(string runId)
     {
         var identities = Methods.Select(name => (Name: name, Test: Guid.NewGuid(), Invocation: Guid.NewGuid())).ToArray();
         return new XDocument(new XElement(Native + "TestRun",
             new XAttribute(XNamespace.Xmlns + "native", Native.NamespaceName),
             new XElement(Native + "Results", identities.Select(item => new XElement(Native + "UnitTestResult",
                 new XAttribute("testId", item.Test), new XAttribute("executionId", item.Invocation),
-                new XAttribute("testName", item.Name), new XAttribute("outcome", "Passed")))),
+                new XAttribute("testName", item.Name), new XAttribute("outcome", "Passed"),
+                new XElement(Native + "Output", new XElement(Native + "StdOut", "ATF_REPORT_RUN " + runId))))),
             new XElement(Native + "TestDefinitions", identities.Select(item => new XElement(Native + "UnitTest",
                 new XAttribute("id", item.Test), new XElement(Native + "Execution", new XAttribute("id", item.Invocation)),
                 new XElement(Native + "TestMethod", new XAttribute("className", "Atf.Shop.Checks.UI.ShopUiTests"),

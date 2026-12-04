@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Globalization;
+using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
 namespace Atf.Governance;
@@ -31,11 +32,13 @@ public static class NativeRunEvidence
             return [new("RUN-ENGINE", "audit.json", "Choose a supported engine", "Use playwright or selenium from the original application run")];
 
         var findings = new List<Finding>();
+        string? runId = null;
         try
         {
             using var auditSource = Open(Path.Combine(reportDirectory, "audit.json"), AuditLimit);
             using var html = Open(Path.Combine(reportDirectory, "extent-report.html"), HtmlLimit);
             using var audit = JsonDocument.Parse(auditSource, new JsonDocumentOptions { MaxDepth = 24, AllowDuplicateProperties = false });
+            runId = audit.RootElement.GetProperty("runId").GetString();
             CheckAudit(engine, audit.RootElement, Convert.ToHexStringLower(SHA256.HashData(html)), findings);
             if (findings.Count == 0) captureAudit?.Invoke(audit.RootElement);
         }
@@ -53,7 +56,7 @@ public static class NativeRunEvidence
                 XmlResolver = null,
                 MaxCharactersInDocument = TrxLimit
             });
-            if (!NativePassed(XDocument.Load(safeXml)))
+            if (!NativePassed(XDocument.Load(safeXml), runId))
                 AddNative(findings);
         }
         catch (Exception failure) when (failure is IOException or UnauthorizedAccessException or XmlException or InvalidOperationException or ArgumentException)
@@ -67,10 +70,11 @@ public static class NativeRunEvidence
     {
         if (root.GetProperty("schemaVersion").GetInt32() != 1
             || root.GetProperty("engine").GetString() != engine
+            || !Regex.IsMatch(root.GetProperty("runId").GetString() ?? "", @"\A" + engine + @"-[0-9]{8}-[0-9]{9}-[0-9a-f]{8}\z", RegexOptions.CultureInvariant)
             || root.GetProperty("htmlSha256").GetString() != htmlHash
             || root.GetProperty("viewportWidth").GetInt32() <= 0
             || root.GetProperty("viewportHeight").GetInt32() <= 0)
-            AddAudit(findings, "Schema, engine, viewport or original HTML hash differs");
+            AddAudit(findings, "Schema, engine, run identity, viewport or original HTML hash differs");
 
         var methods = new List<string?>();
         foreach (var test in root.GetProperty("cases").EnumerateArray())
@@ -222,9 +226,11 @@ public static class NativeRunEvidence
         !string.IsNullOrWhiteSpace(row.GetProperty("name").GetString())
         && row.GetProperty("expected").ValueKind == JsonValueKind.String
         && row.GetProperty("actual").ValueKind == JsonValueKind.String
-        && row.GetProperty("passed").ValueKind == JsonValueKind.True);
+        && row.GetProperty("passed").ValueKind == JsonValueKind.True
+        && (row.GetProperty("name").GetString() is not ("Selected product name is preserved" or "API product name")
+            || row.GetProperty("expected").GetString() == row.GetProperty("actual").GetString()));
 
-    private static bool NativePassed(XDocument document)
+    private static bool NativePassed(XDocument document, string? runId)
     {
         var root = document.Root;
         if (root?.Name != Trx + "TestRun") return false;
@@ -257,10 +263,19 @@ public static class NativeRunEvidence
                 || !Guid.TryParse((string?)result.Attribute("testId"), out var testId)
                 || !Guid.TryParse((string?)result.Attribute("executionId"), out var executionId)
                 || !identity.Remove((testId, executionId), out var method)
-                || (string?)result.Attribute("testName") != method)
+                || (string?)result.Attribute("testName") != method
+                || runId is not null && !HasRunStamp(result, runId))
                 return false;
         }
         return identity.Count == 0;
+    }
+
+    private static bool HasRunStamp(XElement result, string runId)
+    {
+        var stdout = result.Elements(Trx + "Output").SingleOrDefault()?.Elements(Trx + "StdOut").SingleOrDefault();
+        var stamps = (stdout?.Value ?? "").Split('\n').Select(line => line.Trim())
+            .Where(line => line.StartsWith("ATF_REPORT_RUN ", StringComparison.Ordinal)).ToArray();
+        return stamps is [var stamp] && stamp == "ATF_REPORT_RUN " + runId;
     }
 
     private static bool SameSelection(IEnumerable<string?> methods) =>
@@ -278,6 +293,6 @@ public static class NativeRunEvidence
         "Retain the selected engine's exact original Extent HTML and source-authored audit with named passing body comparisons"));
 
     private static void AddNative(List<Finding> findings) => findings.Add(new("RUN-NATIVE", "Application.trx",
-        "Original TRX does not reconcile the exact six passing Shop identities and native counts",
+        "Original TRX does not reconcile the exact six passing Shop identities, counts and report run stamp",
         "Supply the original Application.trx from a complete opt-in Shop run"));
 }

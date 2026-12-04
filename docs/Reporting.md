@@ -111,3 +111,9 @@ resolve against the captured root; a later working-directory change cannot redir
 inspection. Native component controls exercise these boundaries against the real JAR.
 
 </details>
+
+## Shop run admission
+
+The audit retains the session identity and SHA-256 of the original HTML. Each NUnit case writes that identity to TRX. Admission rejects a TRX from another session and contradictory product names even when the reported verdict passes.
+
+[Test selections](testing/ATF_TestingGuide.md) · [Historical catalog](../artifacts/reports/README.md).

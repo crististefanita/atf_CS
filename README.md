@@ -34,12 +34,13 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 ## From expectation to evidence
 
 ```mermaid
+%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Test["Shop case"] -->|calls| UI["Neutral UI"]
+    Test["Shop case"] -->|uses| UI["UI contract"]
     UI -->|selects| Engine{"Engine"}
     Engine -->|runs| PW["Playwright"]
     Engine -->|runs| SE["Selenium"]
-    PW -->|observes| Evidence["UI + HTTP evidence"]
+    PW -->|observes| Evidence["UI + API proof"]
     SE -->|observes| Evidence
     UI -->|compares| Evidence
     Evidence -->|sends| Bridge["Java bridge"]

@@ -21,7 +21,7 @@ The [declared paths](../../config/test-change-paths.txt) cover test sources, run
 
 The owning module reviews the precise delta. The governance reviewer checks the
 independent refusal, the repaired case and the receipt before promotion. This is
-the .NET companion to Java F-079 and follows the J1 test-change register model.
+the local control for native NUnit evidence.
 
 ## Record and verify native proof
 
