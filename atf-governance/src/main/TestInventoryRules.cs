@@ -7,6 +7,7 @@ namespace Atf.Governance;
 public static class TestInventoryRules
 {
     private const string Application = "Application";
+    private const string ProviderBrowserMethod = "VerifyLocalProviderContract";
     public const string ShopSuite = "atf-shop/src/test/UI/ShopUiTests.cs";
     internal static IReadOnlyList<string> ShopMethods { get; } = Array.AsReadOnly(new[]
     {
@@ -28,7 +29,13 @@ public static class TestInventoryRules
                 .SelectMany(file => Cases(File.ReadAllText(Path.Combine(root, file)))).ToArray();
             if (module != "Shop" && declarations.Any(test => test.Ui))
                 throw new InvalidOperationException("TEST-INVENTORY: move application UI selections to the Shop owner");
-            result[module] = declarations.Where(test => !test.Ui).Sum(test => test.Count);
+            var providerCases = declarations.Where(test => test.ProviderBrowser).ToArray();
+            var expectedProviderCases = module is "Playwright" or "Selenium" ? 1 : 0;
+            if (providerCases.Length != expectedProviderCases ||
+                providerCases.Any(test => test.Ui || !test.Explicit || test.Count != 1 || test.Name != ProviderBrowserMethod))
+                throw new InvalidOperationException(
+                    $"TEST-INVENTORY: {module} must own {expectedProviderCases} explicit ProviderBrowser case(s). Use the shared browser contract with the native provider.");
+            result[module] = declarations.Where(test => !test.Ui && !test.ProviderBrowser).Sum(test => test.Count);
             application += declarations.Where(test => test.Ui).Sum(test => test.Count);
         }
         result.Add(Application, application);
@@ -39,7 +46,7 @@ public static class TestInventoryRules
     {
         var findings = new List<Finding>();
         void Add(string message) => findings.Add(new("TEST-INVENTORY", "docs/Testing.md", message,
-            "Align the visible owner rows and test.ps1 with the annotated native cases; keep Shop components and application UI separately selectable"));
+            "Align the visible owner rows and test.ps1 with the annotated native cases. Select default checks, local browser proof and Shop UI separately"));
         var declaration = Regex.Match(script, @"\$taskSelection\s*=\s*\[ordered\]@\{([^}]+)\}");
         var scriptRows = new Dictionary<string, int>();
         foreach (Match match in Regex.Matches(declaration.Groups[1].Value, @"(\w+)\s*=\s*(\d+)"))
@@ -56,6 +63,17 @@ public static class TestInventoryRules
 
         var rows = MarkdownContent.Parse(strategy).Lines.Where(line => line.Depth == 0 && line.Text.TrimStart().StartsWith('|'))
             .Select(line => line.Text.Trim().Split('|')).Where(cells => cells.Length >= 4).ToArray();
+        if (selected.ContainsKey("Playwright") || selected.ContainsKey("Selenium"))
+        {
+            var browser = Regex.Match(script, @"\$taskProviderSelection\s*=\s*(\d+)");
+            var browserRows = rows.Where(cells => cells[1].Trim() is "Local browser" or "Browser local").ToArray();
+            if (browser.Groups[1].Value != "1" || !script.Contains("if ($ProviderBrowser)", StringComparison.Ordinal) ||
+                !script.Contains("TestCategory!=ProviderBrowser", StringComparison.Ordinal) ||
+                !script.Contains("TestCategory=ProviderBrowser&FullyQualifiedName=", StringComparison.Ordinal) ||
+                !script.Contains("Checks.BrowserComponentTests." + ProviderBrowserMethod, StringComparison.Ordinal) ||
+                browserRows.Length != 1 || !Regex.IsMatch(browserRows[0][2].Trim(), @"^1\b"))
+                Add("Local browser opt-in must select one provider case and keep it outside the default lane");
+        }
         foreach (var item in selected)
         {
             if (!scriptRows.TryGetValue(item.Key, out var actual) || actual != item.Value)
@@ -78,7 +96,7 @@ public static class TestInventoryRules
         var findings = new List<Finding>();
         void Add(string message) => findings.Add(new("TEST-SHOP", ShopSuite, message,
             "Use the six named application tests, one UI category and a common scenario flow for both providers"));
-        if (cases.Any(test => !test.Ui || test.Count != 1) ||
+        if (cases.Any(test => !test.Ui || test.ProviderBrowser || test.Count != 1) ||
             !cases.Select(test => test.Name).Order(StringComparer.Ordinal).SequenceEqual(ShopMethods.Order(StringComparer.Ordinal)))
             Add("The Shop fixture must declare exactly the six owned native methods once each");
         var syntax = CSharpSyntaxTree.ParseText(source).GetRoot();
@@ -104,15 +122,17 @@ public static class TestInventoryRules
 
             var owners = method.Ancestors().OfType<TypeDeclarationSyntax>().SelectMany(type => type.AttributeLists)
                 .SelectMany(list => list.Attributes);
-            var ui = attributes.Concat(owners).Any(attribute => Name(attribute) == "Category"
-                && attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression is LiteralExpressionSyntax literal
-                && literal.Token.ValueText == "UI");
-            yield return new NativeCase(method.Identifier.ValueText, count, ui);
+            var nativeAttributes = attributes.Concat(owners).ToArray();
+            var categories = nativeAttributes.Where(attribute => Name(attribute) == "Category")
+                .Select(attribute => attribute.ArgumentList?.Arguments.FirstOrDefault()?.Expression)
+                .OfType<LiteralExpressionSyntax>().Select(literal => literal.Token.ValueText).ToArray();
+            yield return new NativeCase(method.Identifier.ValueText, count, categories.Contains("UI"),
+                categories.Contains("ProviderBrowser"), nativeAttributes.Any(attribute => Name(attribute) == "Explicit"));
         }
     }
 
     private static string Name(AttributeSyntax attribute) => attribute.Name.ToString().Split('.', ':').Last()
         .Replace("Attribute", "", StringComparison.Ordinal);
 
-    private sealed record NativeCase(string Name, int Count, bool Ui);
+    private sealed record NativeCase(string Name, int Count, bool Ui, bool ProviderBrowser, bool Explicit);
 }

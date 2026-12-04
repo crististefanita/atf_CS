@@ -8,7 +8,7 @@ Adaptează contractul UI neutru la operații WebDriver. Așteptările explicite 
 
 - **Responsabilitate:** ChromeDriverService, ChromeDriver, așteptările de vizibilitate și observațiile viewport-ului.
 - **Graniță:** Compatibilitatea browser/driver se configurează; testele aplicației nu importă WebDriver.
-- **Verificare:** [Verificările native](src/test/Atf.Selenium.Checks.csproj) verifică motorul admis și eliberarea driverului/serviciului fără dublare.
+- **Verificare:** [Verificările native](src/test/Atf.Selenium.Checks.csproj) acoperă admiterea și eliberarea. [Contractul în browser local](src/test/BrowserComponentTests.cs) verifică completarea și selecția.
 
 <a id="technology-stack"></a>
 

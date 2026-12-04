@@ -8,7 +8,7 @@ Adaptează contractul UI neutru la operații Playwright asincrone. O invocare de
 
 - **Responsabilitate:** Achiziția browserului, limitele de timp, limba, viewport-ul și eliberarea ordonată.
 - **Graniță:** Paginile aplicației folosesc operații neutre și nu referă SDK-ul Playwright.
-- **Verificare:** [Verificările native](src/test/Atf.Playwright.Checks.csproj) resping motorul incompatibil și verifică ordinea eliberării fără deschiderea unui browser.
+- **Verificare:** [Verificările native](src/test/Atf.Playwright.Checks.csproj) verifică admiterea și ordinea eliberării. [Contractul în browser local](src/test/BrowserComponentTests.cs) califică operațiile Chromium pe o pagină controlată.
 
 <a id="technology-stack"></a>
 

@@ -1,14 +1,16 @@
 # Strategia de testare și granițele acceptanței
 
-Alege dovezile potrivite schimbării. Selecția implicită verifică contractele locale. Rularea aplicației cere browser, cont de test și serviciu demonstrativ pregătite.
+Selecția implicită verifică contractele locale. Rularea în browser local testează operațiile furnizorului pe o pagină controlată. Rularea aplicației cere browser, cont de test și serviciu demonstrativ pregătite.
 
 ## Ce demonstrează fiecare nivel?
 
 ```mermaid
 flowchart LR
     Run["Explicit selection"] -->|default| Components["Component checks"]
+    Run -->|provider opt-in| Browser["Local browser"]
     Run -->|UI opt-in| UI["Six Shop cases"]
     Components -->|record| Native["Native outcomes"]
+    Browser -->|records| Native
     UI -->|records| Native
     UI -->|publishes| HTML["Extent HTML"]
     HTML -->|inspect offline| Render["Render receipt"]
@@ -18,7 +20,8 @@ flowchart LR
 <summary>Legendă — selecție și dovezi</summary>
 
 - Selecția implicită rulează verificări de componentă și guvernanță.
-- Selecția explicită rulează aceleași șase metode prin furnizorul ales.
+- Selecția furnizorului rulează un contract comun pe o pagină locală în browserul ales.
+- Selecția aplicației rulează aceleași șase metode prin furnizorul ales.
 - TRX stabilește rezultatele execuției. Extent păstrează observațiile și comparațiile denumite.
 
 </details>
@@ -35,6 +38,7 @@ flowchart LR
 | Shop | 17 verificări | Contracte pentru preț, cantitate, cont și comandă |
 | Rag | 4 verificări | Domeniul surselor, octeți UTF-8 și intervalele citărilor |
 | Governance | 29 verificări | Responsabilități, căi autonome și paritatea dovezilor |
+| Browser local | 1 contract pe motor | Completare, refuz și remediere, etichetă, primul element și eliberare |
 | Aplicație | 6 cazuri | Aceleași așteptări Shop pe oricare furnizor |
 
 ## Ce cazuri Shop rulează?
@@ -63,12 +67,16 @@ Folosește SDK-ul din global.json, Java 21 și Maven. Perechile JAR/POM și fiș
 ```powershell
 ./build.ps1 -Locked
 ./test.ps1
+./test.ps1 -Engine playwright -ProviderBrowser
+./test.ps1 -Engine selenium -ProviderBrowser
 dotnet run --project atf-shop/src/main -c Release --no-build -- --prepare-fixture
 ./test.ps1 -Engine playwright -IncludeUi
 ./test.ps1 -Engine selenium -IncludeUi
 ```
 
-Pregătește o singură dată contul sintetic înaintea rulării UI explicite. Vezi [configurația](Configuration.md) pentru fișierul contului și prerechizitele browserului.
+Pregătește executabilele potrivite pentru rularea locală. Browserul deschide aceeași pagină HTML din memorie, în mod headless, și înregistrează un rezultat TRX nativ.
+
+Pregătește o singură dată contul sintetic înaintea rulării explicite a aplicației. Vezi [configurația](Configuration.md) pentru fișierul contului și prerechizitele browserului.
 
 </details>
 
