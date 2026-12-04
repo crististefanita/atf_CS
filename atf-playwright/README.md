@@ -8,7 +8,7 @@ Adapt the neutral UI contract to asynchronous Playwright operations. One invocat
 
 - **Owns:** Browser acquisition, explicit timeouts, locale, viewport and ordered release.
 - **Boundary:** Application pages use neutral operations and never reference the Playwright SDK.
-- **Verification:** [Native checks](src/test/Atf.Playwright.Checks.csproj) reject an incompatible engine and verify release order without opening a browser.
+- **Verification:** [Native checks](src/test/Atf.Playwright.Checks.csproj) verify admission and release order. The [local browser contract](src/test/BrowserComponentTests.cs) qualifies real Chromium operations on a controlled page.
 
 <a id="technology-stack"></a>
 

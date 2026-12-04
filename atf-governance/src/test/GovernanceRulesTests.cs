@@ -20,6 +20,18 @@ public sealed class GovernanceRulesTests
         Assert.That(TestInventoryRules.Inspect(duplicated, visible, selected).Any(f => f.Rule == "TEST-INVENTORY" && f.Hint.Length > 0), Is.True);
         Assert.That(TestInventoryRules.Inspect(script.Replace("TestCategory!=UI", "TestCategory=UI", StringComparison.Ordinal), visible, selected)
             .Any(f => f.Rule == "TEST-INVENTORY"), Is.True);
+        selected["Playwright"] = 5;
+        selected["Selenium"] = 3;
+        var providerScript = script.Replace("Shop=2", "Shop=2;Playwright=5;Selenium=3", StringComparison.Ordinal) + """
+
+            $taskProviderSelection = 1
+            $defaultFilter = 'TestCategory!=ProviderBrowser'
+            if ($ProviderBrowser) { $filter = "TestCategory=ProviderBrowser&FullyQualifiedName=Atf.$taskModule.Checks.BrowserComponentTests.VerifyLocalProviderContract" }
+            """;
+        var providerStrategy = visible + "\n| Playwright | 5 checks | admission |\n| Selenium | 3 checks | admission |\n| Local browser | 1 per engine | provider contract |";
+        Assert.That(TestInventoryRules.Inspect(providerScript, providerStrategy, selected), Is.Empty);
+        Assert.That(TestInventoryRules.Inspect(providerScript.Replace("TestCategory!=ProviderBrowser", "TestCategory=ProviderBrowser", StringComparison.Ordinal),
+            providerStrategy, selected), Has.Some.Matches<Finding>(f => f.Rule == "TEST-INVENTORY" && f.Hint.Length > 0));
         var wrong = Inspect("dotnet test Atf.slnx"); Assert.That(wrong.Any(f => f.Rule == "DOC-COMMAND"), Is.True); Assert.That(wrong.All(f => f.Hint.Length > 0), Is.True); Assert.That(Inspect("<details>\n<summary>Commands</summary>\n\ndotnet test Atf.slnx\n</details>"), Is.Empty); Assert.That(Inspect("<details open>\ntext\n</details>").Any(f => f.Rule == "DOC-DISCLOSURE"), Is.True);
     }
     [Test]

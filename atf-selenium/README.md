@@ -8,7 +8,7 @@ Adapt the neutral UI contract to WebDriver operations. Bounded explicit waits an
 
 - **Owns:** ChromeDriverService, ChromeDriver, visibility waits and viewport observations.
 - **Boundary:** Browser/driver compatibility is configured; application tests never import WebDriver.
-- **Verification:** [Native checks](src/test/Atf.Selenium.Checks.csproj) verify engine admission and preserve driver/service release without double disposal.
+- **Verification:** [Native checks](src/test/Atf.Selenium.Checks.csproj) cover admission and release. The [local browser contract](src/test/BrowserComponentTests.cs) checks input and selection.
 
 <a id="technology-stack"></a>
 

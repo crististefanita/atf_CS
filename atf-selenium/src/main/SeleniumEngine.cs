@@ -30,7 +30,8 @@ internal sealed class SeleniumEngine(IWebDriver driver, IDisposable service, Tim
 
     public Task FillAsync(string css, string value)
     {
-        var input = Visible(css, item => item.Enabled && item.GetDomProperty("readOnly") != "true");
+        var input = Visible(css, item => item.Enabled &&
+            !string.Equals(item.GetDomProperty("readOnly"), "true", StringComparison.OrdinalIgnoreCase));
         if (input.GetDomAttribute("type") == "date")
         {
             ((IJavaScriptExecutor)driver).ExecuteScript("""

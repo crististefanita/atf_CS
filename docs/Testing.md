@@ -1,14 +1,16 @@
 # Test strategy and acceptance boundaries
 
-Choose the evidence needed for the change. The default lane verifies local contracts. The application lane requires a prepared browser, fixture and demo service.
+Default checks verify local contracts. Browser opt-in proves provider operations on a controlled page. Application opt-in requires a prepared browser, fixture and demo service.
 
 ## Which lane proves what?
 
 ```mermaid
 flowchart LR
     Run["Explicit selection"] -->|default| Components["Component checks"]
+    Run -->|provider opt-in| Browser["Local browser"]
     Run -->|UI opt-in| UI["Six Shop cases"]
     Components -->|record| Native["Native outcomes"]
+    Browser -->|records| Native
     UI -->|records| Native
     UI -->|publishes| HTML["Extent HTML"]
     HTML -->|inspect offline| Render["Render receipt"]
@@ -18,6 +20,7 @@ flowchart LR
 <summary>Legend — selection and evidence</summary>
 
 - The default lane runs component and governance checks.
+- Provider opt-in runs one shared contract against a local page in the selected browser.
 - Application opt-in runs the same six methods through one selected provider.
 - TRX establishes execution outcomes. Extent retains named observations and comparisons.
 
@@ -35,6 +38,7 @@ flowchart LR
 | Shop | 17 checks | Price, quantity, account and order contracts |
 | Rag | 4 checks | Source scope, UTF-8 bytes and citation ranges |
 | Governance | 29 checks | Ownership, standalone paths and evidence parity |
+| Local browser | 1 contract per engine | Input, refusal and repair, label selection, first match and release |
 | Application | 6 cases | Same named Shop expectations on either provider |
 
 ## Which Shop cases run?
@@ -63,12 +67,16 @@ Use the SDK from global.json, Java 21 and Maven. The JAR/POM pairs and NuGet loc
 ```powershell
 ./build.ps1 -Locked
 ./test.ps1
+./test.ps1 -Engine playwright -ProviderBrowser
+./test.ps1 -Engine selenium -ProviderBrowser
 dotnet run --project atf-shop/src/main -c Release --no-build -- --prepare-fixture
 ./test.ps1 -Engine playwright -IncludeUi
 ./test.ps1 -Engine selenium -IncludeUi
 ```
 
-Prepare the synthetic existing-account fixture once before the explicit UI run. See [configuration](Configuration.md) for the account file and browser prerequisites.
+Prepare the matching browser binaries for the local lane. It opens the same in-memory HTML page headlessly and records one native TRX result.
+
+Prepare the synthetic existing-account fixture once before the explicit application run. See [configuration](Configuration.md) for the account file and browser prerequisites.
 
 </details>
 

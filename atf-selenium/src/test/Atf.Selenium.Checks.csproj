@@ -8,6 +8,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../../atf-ui/src/test/Support/ProviderBrowserContract.cs" Link="Support/ProviderBrowserContract.cs" />
     <ProjectReference Include="../main/Atf.Selenium.csproj" />
     <PackageReference Include="NUnit" />
     <PackageReference Include="NUnit3TestAdapter" />
