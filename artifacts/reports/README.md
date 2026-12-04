@@ -2,8 +2,7 @@
 
 ## At a glance
 
-The retained catalog method has one qualified HTML snapshot per engine. Each selection
-keeps its native outcome, rendered evidence and tested revision together.
+These reports retain the catalog product identity check at revision `2c17624` for each engine. The [test strategy](../../docs/Testing.md) also describes the full application selection.
 
 | Engine | Versioned HTML | Adjacent proof |
 |---|---|---|
