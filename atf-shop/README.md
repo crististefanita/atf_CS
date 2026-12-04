@@ -61,4 +61,15 @@ flowchart LR
 | Test fixtures | [Local observation port](src/test/Fixtures/ShopFlowFixture.cs) and [synthetic HTTP exchanges](src/test/Fixtures/ShopTrafficFixture.cs) |
 | `src/test/UI` | Run the same NUnit scenario fixture with either provider |
 
+### Account and checkout component evidence
+
+| Case | Verified evidence |
+|---|---|
+| Accepted login and ready account | Confirmed heading from the settled read, linked to the accepted login |
+| Accepted login and unresolved account | Original UI readiness failure and the accepted exchange in a separate checkpoint |
+| Rejected login, HTTP 401 | Expected 200, observed 401, and one credential submission |
+| Rejected order, HTTP 409 | Expected HTTP 2xx, observed 409, missing confirmation and one captured mutation |
+
+Checks inspect typed audit events through the local UI port. Failure cases preserve the primary cause and attach the checkpoint failure as a secondary diagnostic.
+
 [Testing](../docs/Testing.md) lists the cases and the data required to run them.
