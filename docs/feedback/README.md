@@ -6,7 +6,6 @@ Urmărește lucrările deschise, cu responsabil și criteriu observabil de înch
 
 | ID | Prioritate | Responsabil | Acțiune și criteriu de închidere |
 |---|---|---|---|
-| F-031 | P2 | [Governance](../Governance.md) | Aplică profilul comun de diagrame cu legende în liste explicative și referințe valide către surse în ambele ediții |
 | F-032 | P2 | [NUnit](../../atf-nunit/README.md) | Păstrează duratele măsurate la pornire, pregătire, eliberare și închiderea raportului și verifică prezența etapelor așteptate |
 | F-034 | P2 | [Raportare](../../atf-reporting/README.md) | Califică cele șase cazuri Shop existente pe ambele motoare cu publicația curentă. Leagă Extent, auditul și TRX-ul de aceeași rulare. Respinge un TRX străin și comparațiile trecute cu titluri de produs diferite |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Indică fișierul cu UTF-8 invalid. Un test cu surse mixte trebuie să păstreze citările valide și să respingă sursele invalide selectate explicit |

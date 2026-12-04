@@ -14,7 +14,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Bridges an explicit Markdown inventory to the original shared link and publication verifiers. */
+/** Runs shared documentation rules over an explicit CS document inventory. */
 public final class MarkdownLinkAudit {
     private static final ObjectMapper JSON = new ObjectMapper();
 
@@ -31,15 +31,20 @@ public final class MarkdownLinkAudit {
         var request = JSON.readValue(input.readLine(), Request.class);
         var root = Path.of(request.root()).toRealPath();
         var scope = ProjectScope.required(root, request.documents());
-        var findings = new ArrayList<Violation>();
+        var findings = new ArrayList<Finding>();
         for (var file : scope.files()) {
             if (!file.getFileName().toString().endsWith(".md"))
                 throw new IllegalArgumentException("GOV-DOC-SCOPE: only Markdown files belong in this audit");
             var source = MarkdownSource.parse(Files.readString(file));
-            DocumentationLocalLinks.validate(file, root, source.visibleLines(), DocumentationLocalLinks.Profile.references(), findings);
+            String relative = root.relativize(file).toString().replace('\\', '/');
+            DocumentationProfile.inspect(relative, source).forEach(check -> findings.add(new Finding(check.code(), relative,
+                    "Line " + check.line() + ": " + check.observed(), check.hint())));
+            var links = new ArrayList<Violation>();
+            DocumentationLocalLinks.validate(file, root, source.visibleLines(), DocumentationLocalLinks.Profile.references(), links);
+            links.forEach(link -> findings.add(new Finding(link.code(), link.file().toString().replace('\\', '/'),
+                    "Line " + link.line() + ": " + link.finding(), link.fix())));
         }
-        var result = new Result(GovernancePublication.KIT, scope.files().size(), findings.stream().map(finding -> new Finding(
-                finding.code(), finding.file().toString().replace('\\', '/'), "Line " + finding.line() + ": " + finding.finding(), finding.fix())).toList());
+        var result = new Result(GovernancePublication.KIT, scope.files().size(), List.copyOf(findings));
         JSON.writeValue(new OutputStreamWriter(System.out, StandardCharsets.UTF_8), result);
     }
 }

@@ -19,7 +19,17 @@ flowchart LR
 <details>
 <summary><strong>Legendă — corelare și publicare</strong></summary>
 
-Fiecare cerere are un identificator de responsabil și o versiune; răspunsurile trebuie să corespundă. Canalul transportă dovezile apelantului, iar publicația originală generează HTML. Codul Java nu execută UI-ul aplicației.
+- Fiecare cerere are un identificator de responsabil și o versiune; răspunsurile trebuie să corespundă.
+- Canalul transportă dovezile apelantului, iar publicația originală generează HTML.
+- Codul Java nu execută UI-ul aplicației.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [atf-reporting](../README.md)
+- [Raportare](../../docs/Reporting.md)
 
 </details>
 

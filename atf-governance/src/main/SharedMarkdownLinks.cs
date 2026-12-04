@@ -1,7 +1,7 @@
 using System.Text.Json;
 namespace Atf.Governance;
 
-/// <summary>Adapt the qualified library to a single bounded audit of an explicit Markdown inventory.</summary>
+/// <summary>Adapt the qualified library to a single bounded audit of Markdown structure, diagrams and links.</summary>
 public static class SharedMarkdownLinks
 {
     private const string Coordinate = "atf.api:atf-governance-kit:1.0.0-g12";
@@ -24,7 +24,7 @@ public static class SharedMarkdownLinks
         }
         catch (OperationCanceledException)
         {
-            return [new("GOV-LINK-BRIDGE", SharedGovernanceBridge.Directory, "Markdown link audit exceeded the two-minute process budget",
+            return [new("GOV-LINK-BRIDGE", SharedGovernanceBridge.Directory, "Shared Markdown audit exceeded the two-minute process budget",
                 "Check Java startup and local repository load, then rerun the documentation audit")];
         }
         catch (Exception failure) when (failure is IOException or InvalidOperationException or

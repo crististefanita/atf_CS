@@ -40,7 +40,15 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-Furnizorul achiziționează runtime-ul, browserul și contextul înaintea paginii neutre. Încearcă fiecare eliberare în ordinea inversă a responsabilității și păstrează prima cauză.
+- Furnizorul achiziționează runtime-ul, browserul și contextul înaintea paginii neutre. Încearcă fiecare eliberare în ordinea inversă a responsabilității și păstrează prima cauză.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [atf-ui](../atf-ui/README.md)
+- [Configurare](../docs/Configuration.md)
 
 </details>
 

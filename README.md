@@ -55,6 +55,14 @@ flowchart LR
 
 </details>
 
+<details>
+<summary>Referințe</summary>
+
+- [Arhitectură](docs/Architecture.md)
+- [Strategia de testare](docs/Testing.md)
+
+</details>
+
 ## Responsabilitatea modulelor
 
 Fiecare folder se află la rădăcina repository-ului și include documentația, sursele și verificările modulului.

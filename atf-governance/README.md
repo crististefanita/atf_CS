@@ -41,7 +41,15 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-Regulile transformă sursa în constatări și direcții de remediere. Reverificarea contractului reparat elimină constatarea; succesul static nu demonstrează toate proprietățile semantice sau vizuale.
+- Regulile transformă sursa în constatări și direcții de remediere. Reverificarea contractului reparat elimină constatarea; succesul static nu demonstrează toate proprietățile semantice sau vizuale.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [Guvernanță](../docs/Governance.md)
+- [Politica documentației](../docs/governance/Documentation.md)
 
 </details>
 

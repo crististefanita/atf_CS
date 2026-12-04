@@ -41,7 +41,15 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-Serializarea transportă observații deținute de apelant. Publicația Java originală generează HTML; confirmarea transportului nu demonstrează un verdict de business.
+- Serializarea transportă observații deținute de apelant. Publicația Java originală generează HTML; confirmarea transportului nu demonstrează un verdict de business.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [Raportare](../docs/Reporting.md)
+- [Catalogul dovezilor](../artifacts/reports/README.md)
 
 </details>
 

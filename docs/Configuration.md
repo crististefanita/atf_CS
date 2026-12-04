@@ -27,7 +27,15 @@ flowchart LR
 <details>
 <summary><strong>Legendă — validare înaintea alocării</strong></summary>
 
-Fișierul și suprascrierile de mediu formează o singură intrare. Validarea verifică valorile și căile, apoi capturează rădăcina și setările; schimbările ulterioare ale directorului curent nu redirecționează resursele.
+- Fișierul și suprascrierile de mediu formează o singură intrare. Validarea verifică valorile și căile, apoi capturează rădăcina și setările; schimbările ulterioare ale directorului curent nu redirecționează resursele.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [atf-core](../atf-core/README.md)
+- [Arhitectură](Architecture.md)
 
 </details>
 

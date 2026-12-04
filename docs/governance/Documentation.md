@@ -9,7 +9,7 @@ menținut pentru detalii.
 - Fiecare README începe cu un singur titlu și orientarea vizibilă Pe scurt.
 - Documentul principal și modulele de producție adaugă Responsabilitate, Graniță și Verificare.
 - Inventarul tehnologic rămâne într-o secțiune închisă înaintea secțiunii următoare.
-- Explică relațiile prin diagrame utile; imediat după fiecare apare legenda proprie închisă.
+- Explică relațiile prin diagrame utile; fiecare are o legendă colapsată și o secțiune separată de referințe.
 - Păstrează vizibile criteriile; colapsează comenzile, inventarele și justificările operaționale.
 
 Ancorele stabile at-a-glance și technology-stack corespund între ediții.
@@ -25,7 +25,17 @@ flowchart LR
 <details>
 <summary><strong>Legendă — sursă factuală și verificare limitată</strong></summary>
 
-Sursa stabilește dependențele și comportamentul; documentul formulează afirmația cu responsabil. Controalele negative și reparate protejează forma verificabilă. Revizia cititorului verifică sensul și utilizarea randată, pe care sursa nu le demonstrează complet.
+- Sursa stabilește dependențele și comportamentul; documentul formulează afirmația cu responsabil.
+- Controalele negative și reparate protejează forma verificabilă.
+- Revizia cititorului verifică sensul și utilizarea randată, pe care sursa nu le demonstrează complet.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [atf-governance](../../atf-governance/README.md)
+- [Guvernanță](../Governance.md)
 
 </details>
 
@@ -68,7 +78,7 @@ nu măsoară coloanele randate sau toate construcțiile Mermaid/MSBuild.
 
 ## Remediază constructiv
 
-[Regulile README](../../atf-governance/src/main/ReadmeRules.cs), [regulile Markdown](../../atf-governance/src/main/DocumentationRules.cs)
+[Regulile README](../../atf-governance/src/main/ReadmeRules.cs), [regulile Markdown](../../atf-governance/src/main/DocumentationRules.cs) și [puntea comună](../../atf-governance/src/main/SharedMarkdownLinks.cs)
 și [controalele negative/reparate](../../atf-governance/src/test/DocumentationLayoutTests.cs)
 indică domeniul contractului, poziția sursei și direcția de remediere.
 

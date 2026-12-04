@@ -15,7 +15,17 @@ flowchart LR
 <details>
 <summary><strong>Legendă — dovadă independentă a artefactului</strong></summary>
 
-Browserul deschide HTML salvat și blochează cererile externe. Auditorul verifică dovezile autorului sursei, secțiunile colapsate și geometria, apoi salvează vederile reale. Confirmarea sa este separată de rezultatul aplicației native și inventarul NUnit.
+- Browserul deschide HTML salvat și blochează cererile externe.
+- Auditorul verifică dovezile autorului sursei, secțiunile colapsate și geometria, apoi salvează vederile reale.
+- Confirmarea sa este separată de rezultatul aplicației native și inventarul NUnit.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [Raportare](../../../../docs/Reporting.md)
+- [Catalogul dovezilor](../../../../artifacts/reports/README.md)
 
 </details>
 

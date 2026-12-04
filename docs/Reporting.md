@@ -14,7 +14,17 @@ flowchart LR
 <details>
 <summary><strong>Legendă — observație, verdict și prezentare</strong></summary>
 
-UI observă o singură dată și calculează comparația înaintea transportului. Puntea mapează valorile apelantului în API-ul original de raportare. Captura oferă context; confirmarea transportului și aspectul HTML nu demonstrează independent acceptanța.
+- UI observă o singură dată și calculează comparația înaintea transportului.
+- Puntea mapează valorile apelantului în API-ul original de raportare.
+- Captura oferă context; confirmarea transportului și aspectul HTML nu demonstrează independent acceptanța.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [atf-reporting](../atf-reporting/README.md)
+- [Arhitectură](Architecture.md)
 
 </details>
 
@@ -44,7 +54,17 @@ flowchart LR
 <details>
 <summary><strong>Legendă — contextul supraviețuiește întreruperii</strong></summary>
 
-Mecanicile finalizate ajung la următorul responsabil al dovezii. Comparația oferă verdictul de business; eroarea păstrează cauza originală, iar omiterea intenționată păstrează contextul fără o comparație reușită inventată. Eșecul și omiterea rămân rezultate distincte.
+- Mecanicile finalizate ajung la următorul responsabil al dovezii.
+- Comparația oferă verdictul de business; eroarea păstrează cauza originală, iar omiterea intenționată păstrează contextul fără o comparație reușită inventată.
+- Eșecul și omiterea rămân rezultate distincte.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [atf-ui](../atf-ui/README.md)
+- [atf-nunit](../atf-nunit/README.md)
 
 </details>
 

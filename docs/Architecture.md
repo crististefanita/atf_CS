@@ -24,6 +24,14 @@ flowchart LR
 
 </details>
 
+<details>
+<summary>Referințe</summary>
+
+- [atf-nunit](../atf-nunit/README.md)
+- [Raportare](Reporting.md)
+
+</details>
+
 ## Cine deține fiecare graniță?
 
 | Responsabil | Dependențe de producție | Responsabilitate |
@@ -75,6 +83,14 @@ flowchart LR
 - Scenariul definește așteptări independente pentru rezultatele UI și API.
 - Traficul aparține furnizorului și invocării observate.
 - Raportarea păstrează numele, valoarea așteptată și valoarea observată ale fiecărei comparații.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [atf-ui](../atf-ui/README.md)
+- [atf-shop](../atf-shop/README.md)
 
 </details>
 

@@ -48,6 +48,14 @@ flowchart LR
 
 </details>
 
+<details>
+<summary>Referințe</summary>
+
+- [Strategia de testare](../docs/Testing.md)
+- [atf-shop-contracts](../atf-shop-contracts/README.md)
+
+</details>
+
 ## Responsabilitatea surselor și a testelor
 
 | Zonă | Responsabilitate |

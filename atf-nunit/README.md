@@ -43,7 +43,15 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-Doar configurarea reușită admite corpul testului. Execuția normală și configurarea eșuată încearcă eliberarea; rezultatul nativ și acceptanța raportului rămân autorități distincte.
+- Doar configurarea reușită admite corpul testului. Execuția normală și configurarea eșuată încearcă eliberarea; rezultatul nativ și acceptanța raportului rămân autorități distincte.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [Strategia de testare](../docs/Testing.md)
+- [Arhitectură](../docs/Architecture.md)
 
 </details>
 

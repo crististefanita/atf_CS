@@ -41,7 +41,15 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-Binarele configurate pornesc un serviciu și un driver proprii. Așteptările explicite limitate preced observațiile; serviciul este eliberat și când oprirea driverului eșuează.
+- Binarele configurate pornesc un serviciu și un driver proprii. Așteptările explicite limitate preced observațiile; serviciul este eliberat și când oprirea driverului eșuează.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [atf-ui](../atf-ui/README.md)
+- [Configurare](../docs/Configuration.md)
 
 </details>
 

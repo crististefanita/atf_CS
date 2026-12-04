@@ -42,4 +42,12 @@ flowchart LR
 
 </details>
 
+<details>
+<summary>Referințe</summary>
+
+- [Arhitectură](../docs/Architecture.md)
+- [Strategia de testare](../docs/Testing.md)
+
+</details>
+
 [Testarea](../docs/Testing.md) identifică verificările de componentă.

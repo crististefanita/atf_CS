@@ -42,6 +42,14 @@ flowchart LR
 
 </details>
 
+<details>
+<summary>Referințe</summary>
+
+- [Guvernanță](../docs/Governance.md)
+- [atf-governance](../atf-governance/README.md)
+
+</details>
+
 [Guvernanța](../docs/Governance.md) stabilește ce alte dovezi sunt necesare unui verdict.
 
 <details>

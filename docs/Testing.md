@@ -26,35 +26,17 @@ flowchart LR
 
 </details>
 
-## Matrice detaliată module × niveluri de testare
-
-Rândurile trimit la modulele declarate în [soluția .NET](../Atf.slnx). [Versiunea HTML](testing/ATF_TestingGuide.html) are o coloană pentru fiecare nivel.
-
-| Modul | Niveluri implicite | Niveluri la cerere | Granița verificată |
-|---|---|---|---|
-| [atf-core](../atf-core/README.md) | Unitar, Componentă | — | Configurație, căi relative la rădăcină și păstrarea cauzelor |
-| [atf-api](../atf-api/README.md) | Unitar, Componentă | — | Validarea cererilor HTTP, anonimizare și dovezi pasive |
-| [atf-ui](../atf-ui/README.md) | Componentă | — | Observări, validare și diagnosticarea traficului pasiv |
-| [atf-playwright](../atf-playwright/README.md) | Componentă | Integrare · browser local | Captură Playwright, eliberarea resurselor și operații în browser |
-| [atf-selenium](../atf-selenium/README.md) | Componentă | Integrare · browser local | Captură Selenium, responsabilitatea driverului și operații în browser |
-| [atf-reporting](../atf-reporting/README.md) | Componentă, Integrare | — | Publicare Extent, valori de audit și rezultate terminale |
-| [atf-nunit](../atf-nunit/README.md) | Unitar, Componentă, Integrare | — | Runner nativ, pregătire, omitere și eliberare amânată |
-| [atf-shop-contracts](../atf-shop-contracts/README.md) | Unitar | — | Așteptări pentru comandă, totaluri și reguli pentru dovezi API |
-| [atf-shop](../atf-shop/README.md) | Componentă | E2E · Shop | Componente de cont și checkout, parcursuri de cumpărare în aplicație |
-| [atf-rag](../atf-rag/README.md) | Componentă | — | Domeniul surselor, identitatea octeților și intervalele citărilor |
-| [atf-governance](../atf-governance/README.md) | Unitar, Componentă, Integrare | — | Responsabilități, documentație și admiterea dovezilor păstrate |
-
 <details>
-<summary>Legendă — niveluri și selecții</summary>
+<summary>Referințe</summary>
 
-- `—` — modulul nu declară o verificare pentru acea selecție.
-- Unitar — o regulă izolată. Componentă — granița publică a modulului cu date și colaboratori controlați.
-- Integrare — colaborare reală, cum ar fi runnerul nativ, biblioteca de raportare sau browserul. Probele în browserul local se selectează explicit.
-- `Shop` — selecție E2E explicită pe aplicația demonstrativă. Aceleași metode rulează cu Playwright sau Selenium.
+- [Module și niveluri de testare](testing/ATF_TestingGuide.md)
+- [Catalogul dovezilor](../artifacts/reports/README.md)
 
 </details>
 
-Catalogul precizează metoda păstrată și revizia ei. Rezultatele native și dovezile de randare sunt legate prin manifest. [Catalogul dovezilor](../artifacts/reports/README.md).
+## Harta verificărilor
+
+[Ghidul de testare](testing/ATF_TestingGuide.md) arată nivelurile, selecția și granița verificată pentru fiecare modul.
 
 ## Selecții native
 
@@ -70,7 +52,7 @@ Catalogul precizează metoda păstrată și revizia ei. Rezultatele native și d
 | ShopContracts | 7 verificări |
 | Shop | 6 verificări |
 | Rag | 4 verificări |
-| Governance | 30 verificări |
+| Governance | 25 verificări |
 | Browser local | 1 contract pe motor |
 | Aplicație | 6 cazuri |
 

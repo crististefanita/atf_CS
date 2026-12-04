@@ -14,7 +14,17 @@ flowchart LR
 <details>
 <summary><strong>Legendă — sursă, contract și remediere</strong></summary>
 
-Declarațiile live susțin contractul documentat. Verificarea limitată respinge abaterea și oferă o indicație de remediere cu responsabil. Reverificarea exemplului reparat închide abaterea concretă, fără a demonstra toate proprietățile semantice sau vizuale.
+- Declarațiile live susțin contractul documentat.
+- Verificarea limitată respinge abaterea și oferă o indicație de remediere cu responsabil.
+- Reverificarea exemplului reparat închide abaterea concretă, fără a demonstra toate proprietățile semantice sau vizuale.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [atf-governance](../atf-governance/README.md)
+- [Politica documentației](governance/Documentation.md)
 
 </details>
 
@@ -24,7 +34,7 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 
 [Standardul documentației](governance/Documentation.md) deține compoziția lizibilă.
 [Regulile README](../atf-governance/src/main/ReadmeRules.cs) protejează inventarele selectate;
-[regulile Markdown](../atf-governance/src/main/DocumentationRules.cs) guvernează toate documentele menținute.
+[Profilul Markdown CS](../atf-governance/src/main/DocumentationRules.cs) verifică orientarea și limitele de proză. [Puntea comună](../atf-governance/src/main/SharedMarkdownLinks.cs) aplică regulile bibliotecii pentru structură, diagrame și legături.
 
 | Responsabil | Domeniu | Dovadă nativă |
 |---|---|---|

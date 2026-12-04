@@ -36,7 +36,15 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-Admiterea validează setările înaintea construirii valorilor imuabile. Consumatorii alocă resursele; Core păstrează comparațiile și cauzele primare.
+- Admiterea validează setările înaintea construirii valorilor imuabile. Consumatorii alocă resursele; Core păstrează comparațiile și cauzele primare.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [Configurare](../docs/Configuration.md)
+- [Arhitectură](../docs/Architecture.md)
 
 </details>
 

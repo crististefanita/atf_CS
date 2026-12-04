@@ -38,7 +38,15 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-Etichetele separă observarea, comparația și publicarea. Furnizorii execută mecanica; doar comparația independentă decide acceptanța de business.
+- Etichetele separă observarea, comparația și publicarea. Furnizorii execută mecanica; doar comparația independentă decide acceptanța de business.
+
+</details>
+
+<details>
+<summary>Referințe</summary>
+
+- [Arhitectură](../docs/Architecture.md)
+- [Raportare](../docs/Reporting.md)
 
 </details>
 
