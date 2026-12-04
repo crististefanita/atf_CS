@@ -57,8 +57,8 @@ flowchart LR
 | `src/main/Flows` | Compose account, cart and checkout stages |
 | `src/main/Services` | Prepares the fixture. The [UI adapter](../atf-ui/README.md) selects observed exchanges |
 | `src/main/Validation` | Attaches comparisons to evidence. [Shop contracts](../atf-shop-contracts/README.md) define the rules |
-| `src/test/Flows` | Verifies the flow components |
-| `src/test/Fixtures` | Supply shared synthetic HTTP exchanges to component checks |
+| Flow checks | [Account](src/test/Flows/AccountStageTests.cs), [checkout](src/test/Flows/CheckoutStageTests.cs) and [journey lifecycle](src/test/Flows/ShopJourneyTests.cs) |
+| Test fixtures | [Local observation port](src/test/Fixtures/ShopFlowFixture.cs) and [synthetic HTTP exchanges](src/test/Fixtures/ShopTrafficFixture.cs) |
 | `src/test/UI` | Run the same NUnit scenario fixture with either provider |
 
 [Testing](../docs/Testing.md) lists the cases and the data required to run them.
