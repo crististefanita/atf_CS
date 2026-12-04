@@ -8,6 +8,29 @@ namespace Atf.Governance.Checks;
 public sealed class ProjectGovernanceTests
 {
     private static string Root => RunConfiguration.FindRoot();
+
+    [Test]
+    public async Task ExplicitTestChangeScopeUsesSharedGate()
+    {
+        Assert.That(Directory.Exists(Path.Combine(Root, TestChangeReview.Feedback)), Is.True,
+            "TEST-CHANGE-OWNER: Restore the active feedback directory");
+        foreach (var path in new[] { TestChangeReview.Baseline, TestChangeReview.ProtectedPaths })
+            Assert.That(File.Exists(Path.Combine(Root, path)), Is.True,
+                $"TEST-CHANGE-OWNER: Restore the declared local input {path}");
+
+        var baseRef = Environment.GetEnvironmentVariable(TestChangeReview.BaseVariable);
+        var stamp = Environment.GetEnvironmentVariable(TestChangeReview.StampVariable);
+        var archive = Environment.GetEnvironmentVariable(TestChangeReview.ArchiveVariable);
+        if (baseRef == null && stamp == null && archive == null)
+            return;
+
+        Assert.That(baseRef, Is.Not.Null.And.Not.Empty, $"TEST-CHANGE-BASE: Select an exact Git base with {TestChangeReview.BaseVariable}");
+        if (stamp != null)
+            TestContext.Out.WriteLine("ATF_CHANGE_PROOF " + stamp);
+        var result = await TestChangeReview.RunAsync(Root, ["check", baseRef!, archive ?? "-"]);
+        Assert.That(result.ExitCode, Is.Zero, result.Error);
+        Assert.That(result.Output.Trim(), Is.EqualTo("TEST-CHANGE-ACCEPTED"), "The published kit must explicitly accept the selected Git scope");
+    }
     [Test]
     public void RenderingReceiptsRejectSemanticContradictionsWithRepairHints()
     {

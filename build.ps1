@@ -22,7 +22,7 @@ try {
 
     & mvn -B -ntp -f atf-reporting/bridge/pom.xml package
     if ($LASTEXITCODE -ne 0) { throw 'Java reporting bridge build failed' }
-    & mvn -B -ntp -f atf-governance/bridge/pom.xml package
+    & mvn -B -ntp -f atf-governance/bridge/pom.xml clean package
     if ($LASTEXITCODE -ne 0) { throw 'Shared governance bridge build failed' }
     $taskRestore = @('restore', 'Atf.slnx')
     if ($Locked) { $taskRestore += '--locked-mode' }

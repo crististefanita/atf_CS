@@ -38,7 +38,7 @@ flowchart LR
 | ShopContracts | 7 verificări | Reguli API, totaluri și identificatori de factură |
 | Shop | 6 verificări | Fluxuri de cont și checkout, pregătirea și compunerea observațiilor |
 | Rag | 4 verificări | Domeniul surselor, octeți UTF-8 și intervalele citărilor |
-| Governance | 29 verificări | Responsabilități, căi autonome și paritatea dovezilor |
+| Governance | 30 verificări | Responsabilități, căi portabile și integrarea controlului modificării testelor |
 | Browser local | 1 contract pe motor | Completare, refuz și remediere, etichetă, primul element și eliberare |
 | Aplicație | 6 cazuri | Aceleași așteptări Shop pe oricare furnizor |
 
@@ -58,6 +58,7 @@ flowchart LR
 - Fiecare modul își păstrează verificările de componentă în `src/test`. Probele NUnit imbricate exercită eșecuri așteptate.
 - [Selecția runnerului](../test.ps1) verifică totalurile exacte și rezultatele TRX originale.
 - [Contractul raportării](Reporting.md) leagă dovezile de cazul observat.
+- [Registrul de modificări ale testelor](governance/ATF_Test_Changes_Baseline.md) descrie revizia cu bază exactă și dovada nativă pentru căile protejate.
 - [Guvernanța](Governance.md) verifică responsabilitățile, tipurile de dovezi obligatorii și paritatea dintre motoare.
 
 <details>

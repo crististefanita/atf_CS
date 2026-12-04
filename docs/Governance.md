@@ -28,7 +28,7 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 
 | Responsabil | Domeniu | Dovadă nativă |
 |---|---|---|
-| Governance Kit publicat | Legături și ancore Markdown comune | Rezolvă căile și fragmentele exacte prin JAR-ul încărcat |
+| Governance Kit publicat | Navigare Markdown și modificări protejate ale testelor | Verifică rutele, domeniul Git exact și rezultatele native asociate |
 | Atf.Governance | Responsabilitate Roslyn, graful soluției și selecția testelor | Respinge referințele externe și proprietarii locali lipsă |
 | Verificări Shop | Cazurile selectate și ambii furnizori | Descoperă aceleași șase identități într-o singură suită |
 | Auditul edițiilor | Structura EN/RO și octeții surselor comune | Auditează cele două rădăcini după buildul blocat |
@@ -55,6 +55,7 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 | DOC-LINK | Trimitere absentă sau specifică stației | Legătură relativă către responsabil |
 | EDITION-STRUCTURE / LANGUAGE / CODE | Secțiuni lipsă, cod diferit sau narațiune netradusă | Ierarhie, secțiuni, legături și octeți pereche |
 | TEST-INVENTORY | Sursa, scriptul și numerele vizibile diferă | Reconciliază selecția executabilă |
+| TEST-CHANGE / TEST-PROOF | Cale protejată fără control curent sau dovadă originală | Urmează [registrul de modificări ale testelor](governance/ATF_Test_Changes_Baseline.md) |
 | ARTIFACT-SNAPSHOT / RENDER-READABILITY | Snapshot schimbat sau confirmare de randare invalidă | Recalifică octeții și geometria |
 | REPORT-EVIDENCE | Insignele verzi contrazic valori/acțiuni | Restabilește sensul comparațiilor și ordinea |
 
@@ -73,7 +74,8 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 
 - Roslyn distinge referințele SDK de șirurile din datele de test.
 - Verificările Markdown inspectează paragrafele complete, ambii delimitatori și legenda de lângă fiecare diagramă.
-- Auditul comun al legăturilor Markdown are un buget de două minute pentru procesul Java.
+- Puntea Java verificată alocă două minute auditului Markdown și șase minute reviziei Git a testelor. Biblioteca limitează fiecare operație Git.
+- [Registrul de modificări ale testelor](governance/ATF_Test_Changes_Baseline.md) păstrează modificările Git revizuite și dovezile lor native.
 
 <details>
 <summary><strong>Auditează edițiile reale după build-ul blocat</strong></summary>

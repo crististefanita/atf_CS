@@ -27,7 +27,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 | NUnit3TestAdapter | 6.3.1 | `verification` — Descoperă verificările NUnit în runnerul nativ | [Declarație](src/test/Atf.Governance.Checks.csproj) |
 | Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Găzduiește execuția nativă și rezultatele TRX | [Declarație](src/test/Atf.Governance.Checks.csproj) |
 | Java | 21 | `verification` — Rulează puntea Java selectată | [Declarație](bridge/pom.xml) |
-| Governance Kit | 1.0.0-g8 | `verification` — Validează rutele Markdown prin biblioteca comună | [Declarație](../lib/governance-provenance.json) |
+| Governance Kit | 1.0.0-g12 | `verification` — Validează rutele Markdown și modificările testelor | [Declarație](../lib/governance-provenance.json) |
 
 </details>
 
@@ -56,4 +56,4 @@ Aceste verificări limitate completează revizia semantică și vizuală; nu dem
 
 Inventarul testelor vizibil în documentație este verificat față de sursă și script. Calificarea globală a numelor și numele identice de proiecte externe nu trebuie să poată ocoli responsabilitățile. Fiecare refuz include o direcție de remediere.
 
-Vezi [standardul documentației](../docs/governance/Documentation.md).
+Vezi [standardul documentației](../docs/governance/Documentation.md) și [registrul de modificări ale testelor](../docs/governance/ATF_Test_Changes_Baseline.md).
