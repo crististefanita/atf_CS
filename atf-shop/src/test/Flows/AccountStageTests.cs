@@ -1,3 +1,4 @@
+using Atf.Core;
 using Atf.Shop.Checks.Fixtures;
 using Atf.Shop.Configuration;
 using Atf.Shop.Flows;
@@ -25,14 +26,18 @@ public sealed class AccountStageTests
             var ui = fixture.Actions();
             var stage = new AccountStage(ui, ShopFlowFixture.Settings(file), new ShopEvidence(ui, false), ShopFlowFixture.UiOrigin);
             var primary = Assert.ThrowsAsync<BusinessComparisonException>(async () => await stage.PrepareAsync(ShopScenario.ExistingAccount))!;
+            var failure = fixture.Events.Single(item => item.Title == "Account page is displayed");
             var verification = fixture.Events.Single(item => item.Title == "Customer session did not become ready");
-            Assert.That(primary.Message, Does.Contain("Account page is displayed"));
-            Assert.That(fixture.Clicks, Is.EqualTo(1));
-            Assert.That(verification.Exchanges.Single().Exchange, Is.SameAs(fixture.Rows[0]));
-            Assert.That(verification.Exchanges.Single().Passed, Is.True);
-            Assert.That(verification.Comparisons.Single().Actual, Is.EqualTo("Login"));
-            Assert.That(verification.Comparisons.Single().Passed, Is.False);
-            Assert.That(((List<Exception>)primary.Data["Atf.Suppressed"]!).Count, Is.EqualTo(1));
+            var login = verification.Exchanges.Single();
+            Assert.That(primary.Message, Does.Contain("Account page is displayed"), "Keep the account readiness failure");
+            Assert.That(failure.Kind, Is.EqualTo(AuditKind.FAILURE), "Publish a failed readiness observation");
+            Assert.That(failure.Failure, Is.SameAs(primary), "Keep the original readiness cause");
+            Assert.That(fixture.Clicks, Is.EqualTo(1), "Submit credentials once");
+            Assert.That(login.Exchange, Is.SameAs(fixture.Rows[0]), "Retain the accepted login in the failure checkpoint");
+            Assert.That(login.Passed, Is.True, "Preserve the accepted API verdict");
+            Assert.That(verification.Comparisons.Single(), Is.EqualTo(new Comparison("Account heading", "My account", "Login", false)),
+                "Explain the unresolved account heading");
+            Assert.That(primary.Data["Atf.Suppressed"], Is.EqualTo(new[] { verification.Failure }), "Keep the diagnostic failure secondary");
         }
         finally { temporary.Delete(recursive: true); }
     }
@@ -50,9 +55,10 @@ public sealed class AccountStageTests
             var ui = fixture.Actions(TimeSpan.FromSeconds(2));
             await new AccountStage(ui, ShopFlowFixture.Settings(file), new ShopEvidence(ui, false), ShopFlowFixture.UiOrigin).PrepareAsync(ShopScenario.ExistingAccount);
             var proof = fixture.Events.Single(item => item.Title == "Customer session is confirmed");
-            Assert.That(proof.Comparisons.Single().Actual, Is.EqualTo("My account"));
-            Assert.That(proof.Comparisons.Single().Passed, Is.True);
-            Assert.That(proof.Exchanges.Single().Exchange, Is.SameAs(accepted));
+            Assert.That(proof.Comparisons.Single(), Is.EqualTo(new Comparison("Account heading", "My account", "My account", true)),
+                "Publish the bounded settled snapshot");
+            Assert.That(proof.Exchanges.Single().Exchange, Is.SameAs(accepted), "Link the original login exchange");
+            Assert.That(proof.Exchanges.Single().Passed, Is.True, "Retain the accepted status and token proof");
             Assert.That(fixture.AccountHeadingReads, Is.EqualTo(3), "Publish the bounded settled snapshot without rereading the heading.");
             Assert.That(fixture.Clicks, Is.EqualTo(1));
         }
@@ -73,11 +79,17 @@ public sealed class AccountStageTests
             var stage = new AccountStage(ui, ShopFlowFixture.Settings(file), new ShopEvidence(ui, false), ShopFlowFixture.UiOrigin);
             var primary = Assert.ThrowsAsync<BusinessComparisonException>(async () => await stage.PrepareAsync(ShopScenario.ExistingAccount))!;
             var proof = fixture.Events.Single(item => item.Title == "Customer sign-in is rejected");
-            Assert.That(primary.Message, Does.Contain("Original login request returned HTTP 401"));
-            Assert.That(proof.Exchanges.Single().Exchange, Is.SameAs(rejected));
-            Assert.That(proof.Comparisons.Single().Passed, Is.False);
-            Assert.That(fixture.AccountHeadingReads, Is.EqualTo(1), "Record one rejected-state snapshot without waiting for a session.");
-            Assert.That(fixture.Clicks, Is.EqualTo(1));
+            var login = proof.Exchanges.Single();
+            var status = login.Comparisons.Single(row => row.Name == "API HTTP status");
+            Assert.That(primary.Message, Does.Contain("Original login request returned HTTP 401"), "Keep HTTP 401 as the primary reason");
+            Assert.That(login.Exchange, Is.SameAs(rejected), "Bind the failed comparison to the original login");
+            Assert.That(status, Is.EqualTo(new Comparison("API HTTP status", "200", "401", false)),
+                "Compare the expected and observed login statuses");
+            Assert.That(proof.Comparisons.Single(), Is.EqualTo(new Comparison("Account heading", "My account", "", false)),
+                "Record the heading seen when login was rejected");
+            Assert.That(fixture.AccountHeadingReads, Is.EqualTo(1), "Record one rejected-state snapshot without waiting for a session");
+            Assert.That(fixture.Clicks, Is.EqualTo(1), "Submit credentials once");
+            Assert.That(primary.Data["Atf.Suppressed"], Is.EqualTo(new[] { proof.Failure }), "Keep the audit rejection secondary");
         }
         finally { temporary.Delete(recursive: true); }
     }

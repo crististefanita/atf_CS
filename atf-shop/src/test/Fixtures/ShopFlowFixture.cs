@@ -1,6 +1,7 @@
 using Atf.Api;
 using Atf.Core;
 using Atf.Shop.Configuration;
+using Atf.Shop.Pages;
 using Atf.UI;
 
 namespace Atf.Shop.Checks.Fixtures;
@@ -15,6 +16,7 @@ internal sealed class ShopFlowFixture : IUiEngine, IUiAuditSink
     public int CaptureCalls { get; private set; }
     public int Clicks { get; private set; }
     public int AccountHeadingReads { get; private set; }
+    public int OrderConfirmationReads { get; private set; }
 
     public UiActions Actions(TimeSpan? timeout = null) => new(this, this, timeout ?? TimeSpan.FromSeconds(1));
     public Task NavigateAsync(Uri url) => Task.CompletedTask;
@@ -25,7 +27,8 @@ internal sealed class ShopFlowFixture : IUiEngine, IUiAuditSink
     public Task<byte[]> ScreenshotAsync() => Task.FromResult<byte[]>([]);
     public Task<ElementState> ObserveAsync(string selector)
     {
-        var text = selector == "h1" ? AccountHeadings[Math.Min(AccountHeadingReads++, AccountHeadings.Count - 1)] : "";
+        if (selector == ShopControl.Confirmation.Selector) OrderConfirmationReads++;
+        var text = selector == ShopControl.Account.Selector ? AccountHeadings[Math.Min(AccountHeadingReads++, AccountHeadings.Count - 1)] : "";
         return Task.FromResult(new ElementState(text, "", "", "", "block", "visible", true, true, 1, 100, 20));
     }
     public Task CaptureTrafficAsync(Uri origin) { CaptureCalls++; return Task.CompletedTask; }

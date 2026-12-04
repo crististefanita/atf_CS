@@ -61,4 +61,15 @@ flowchart LR
 | Fixture-uri de test | [Port local de observare](src/test/Fixtures/ShopFlowFixture.cs) și [schimburi HTTP sintetice](src/test/Fixtures/ShopTrafficFixture.cs) |
 | `src/test/UI` | Rulează același fixture NUnit cu oricare dintre furnizori |
 
+### Dovezi de componentă pentru cont și checkout
+
+| Caz | Dovadă verificată |
+|---|---|
+| Cont autentificat și pregătit | Titlul confirmat din citirea stabilizată, corelat cu autentificarea acceptată |
+| Autentificare acceptată și cont nepregătit | Eșecul inițial al așteptării UI și schimbul acceptat într-un punct de control separat |
+| Autentificare respinsă, HTTP 401 | 200 așteptat, 401 observat și o singură trimitere a datelor de autentificare |
+| Comandă respinsă, HTTP 409 | HTTP 2xx așteptat, 409 observat, confirmare lipsă și o singură mutație capturată |
+
+Probele verifică evenimentele de audit tipizate prin portul UI local. Cazurile de eșec păstrează cauza principală și atașează eroarea punctului de control ca diagnostic secundar.
+
 [Testarea](../docs/Testing.md) listează cazurile și datele necesare rulării.
