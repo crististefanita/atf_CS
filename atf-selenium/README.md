@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — relationships and limits</summary>
+<summary><strong>Legend — relationships and limits</strong></summary>
 
 Configured binaries start an owned service and driver. Bounded explicit waits precede observations; release still attempts the service if driver shutdown fails.
 
@@ -54,4 +54,4 @@ Configured binaries start an owned service and driver. Bounded explicit waits pr
 
 Quit closes and disposes WebDriver under the [Selenium contract](https://www.selenium.dev/selenium/docs/api/dotnet/webdriver/OpenQA.Selenium.WebDriver.html). The adapter does not repeat driver Dispose; service release is independently attempted even when Quit fails.
 
-See the [documentation standard](../docs/Documentation.md).
+See the [documentation standard](../docs/governance/Documentation.md).

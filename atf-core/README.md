@@ -34,7 +34,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — relationships and limits</summary>
+<summary><strong>Legend — relationships and limits</strong></summary>
 
 Admission validates caller settings before creating immutable values. Resource allocation stays with consumers; Core preserves comparisons and primary causes.
 
@@ -53,4 +53,4 @@ Admission validates caller settings before creating immutable values. Resource a
 - Null comparison rows are rejected before publication, when the audit event is constructed.
 - ACTION carries no exception; FAILURE requires the original cause and contains no business comparison rows.
 
-See the [documentation standard](../docs/Documentation.md).
+See the [documentation standard](../docs/governance/Documentation.md).

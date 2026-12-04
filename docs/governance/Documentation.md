@@ -12,7 +12,7 @@ verification. Keep orientation visible, and link to one maintained owner for dee
 - Keep acceptance criteria visible; collapse commands, version inventories and operational rationale.
 
 Stable at-a-glance and technology-stack anchors match between editions.
-The [root README](../README.md) and [Core README](../atf-core/README.md) are live examples.
+The [root README](../../README.md) and [Core README](../../atf-core/README.md) are live examples.
 
 ## How does a claim stay trustworthy?
 
@@ -22,7 +22,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — factual source and bounded verification</summary>
+<summary><strong>Legend — factual source and bounded verification</strong></summary>
 
 Source establishes dependencies and behavior; the document states the owned claim. Negative and repaired controls protect its verifiable form. Reader review checks meaning and rendered usability, which a source gate cannot prove completely.
 
@@ -67,10 +67,10 @@ measure rendered column widths or every Mermaid/MSBuild construct.
 
 ## Repair constructively
 
-[README rules](../atf-governance/src/main/ReadmeRules.cs), [Markdown rules](../atf-governance/src/main/DocumentationRules.cs)
-and [negative/repaired controls](../atf-governance/src/test/DocumentationLayoutTests.cs)
+[README rules](../../atf-governance/src/main/ReadmeRules.cs), [Markdown rules](../../atf-governance/src/main/DocumentationRules.cs)
+and [negative/repaired controls](../../atf-governance/src/test/DocumentationLayoutTests.cs)
 name the bounded contract, source position and repair direction.
 
-Fix the owned document first, reconcile [feedback](feedback/README.md), rerun checks
-and the [paired-edition audit](Governance.md). Close a criterion only after its intended
+Fix the owned document first, reconcile [feedback](../feedback/README.md), rerun checks
+and the [paired-edition audit](../Governance.md). Close a criterion only after its intended
 negative control and repaired document have both been observed.

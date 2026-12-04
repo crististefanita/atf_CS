@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — relationships and limits</summary>
+<summary><strong>Legend — relationships and limits</strong></summary>
 
 Only successful setup admits the body. Both normal execution and setup failure attempt cleanup; native outcome and report acceptance remain separate authorities.
 
@@ -58,4 +58,4 @@ Native NUnit preserves body and teardown issues. Inner component probes are sepa
 
 IReportCase separates invocation publication from browser ownership. Native controls exercise diagnostic and cleanup-transition errors around the actual Java publication. In both cases the runner rejects success and the resource port closes exactly once.
 
-See the [documentation standard](../docs/Documentation.md).
+See the [documentation standard](../docs/governance/Documentation.md).

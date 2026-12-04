@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — relationships and limits</summary>
+<summary><strong>Legend — relationships and limits</strong></summary>
 
 Rules turn source evidence into owned findings and repair directions. Rechecking a restored contract removes the finding; passing a static check does not prove every semantic or visual property.
 
@@ -56,4 +56,4 @@ These bounded checks complement semantic and visual review; they are not complet
 
 The documented visible test inventory is checked against source and script. Global name qualification and matching external project filenames must not bypass ownership. Every refusal includes a repair direction.
 
-See the [documentation standard](../docs/Documentation.md).
+See the [documentation standard](../docs/governance/Documentation.md).

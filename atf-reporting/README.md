@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — relationships and limits</summary>
+<summary><strong>Legend — relationships and limits</strong></summary>
 
 Serialization transports caller-owned observations. The original Java publication renders HTML; transport acknowledgement alone does not prove a business verdict.
 
@@ -61,4 +61,4 @@ The publication owns CSS and interaction. Each run binds the original HTML and m
 - extent-report.html is the published name; [render acceptance](src/test/Report.RenderChecks/README.md) inspects the saved artifact.
 - Pending mechanics stay with failure or skip; the [reporting contract](../docs/Reporting.md) rejects PASS without validation.
 
-See the [documentation standard](../docs/Documentation.md).
+See the [documentation standard](../docs/governance/Documentation.md).

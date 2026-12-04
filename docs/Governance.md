@@ -12,7 +12,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — source, contract and repair</summary>
+<summary><strong>Legend — source, contract and repair</strong></summary>
 
 Live declarations support the documented contract. A bounded check rejects drift and gives an owned repair hint. Rechecking the repaired example closes that specific gap; it does not prove every semantic or visual property.
 
@@ -22,7 +22,7 @@ Live declarations support the documented contract. A bounded check rejects drift
 - Preserve the original failed control and demonstrate the repaired case.
 - Reconcile the criterion in feedback after native and paired-edition checks.
 
-The [documentation standard](Documentation.md) owns readable composition.
+The [documentation standard](governance/Documentation.md) owns readable composition.
 [README rules](../atf-governance/src/main/ReadmeRules.cs) protect selected inventories;
 [Markdown rules](../atf-governance/src/main/DocumentationRules.cs) govern all maintained documents.
 
@@ -34,7 +34,7 @@ The [documentation standard](Documentation.md) owns readable composition.
 | Edition audit | EN/RO document structure and shared source bytes | Audit the two edition roots after a locked build |
 
 <details>
-<summary>Rule catalogue and constructive remediation</summary>
+<summary><strong>Rule catalogue and constructive remediation</strong></summary>
 
 | Rule | Rejected condition | Repair direction |
 |---|---|---|
@@ -76,7 +76,7 @@ The [documentation standard](Documentation.md) owns readable composition.
 - The shared Markdown link audit has a two-minute Java process budget.
 
 <details>
-<summary>Audit both actual editions after the locked build</summary>
+<summary><strong>Audit both actual editions after the locked build</strong></summary>
 
 ```powershell
 dotnet run --project atf-governance/src/main -c Release --no-build -- --audit-editions <english-root> <romanian-root>
@@ -94,3 +94,5 @@ dotnet run --project atf-governance/src/main -c Release --no-build -- --compare-
 - Semantic rules require original HTTP comparisons for three cases and preserve UI-only scope for the others.
 - The provider check compares ordered audit entries from independently qualified originals.
 - Disclosure interaction and 1440/1100 px geometry belong to a separate render receipt.
+
+The [test change register](governance/ATF_Test_Changes_Baseline.md) links local controls to native evidence.

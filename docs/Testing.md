@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — selection and evidence</summary>
+<summary><strong>Legend — selection and evidence</strong></summary>
 
 - The default lane runs component and governance checks.
 - Provider opt-in runs one shared contract against a local page in the selected browser.
@@ -61,7 +61,7 @@ flowchart LR
 - [Governance](Governance.md) checks ownership, required evidence modes and parity between provider runs.
 
 <details>
-<summary>Build prerequisites and reproducible lane commands</summary>
+<summary><strong>Build prerequisites and reproducible lane commands</strong></summary>
 
 Use the SDK from global.json, Java 21 and Maven. The JAR/POM pairs and NuGet locks are versioned.
 

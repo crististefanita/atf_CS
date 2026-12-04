@@ -38,7 +38,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — relationships and limits</summary>
+<summary><strong>Legend — relationships and limits</strong></summary>
 
 The provider acquires runtime, browser and context before exposing the neutral page. It attempts every release in reverse ownership order and retains the first cause.
 
@@ -56,4 +56,4 @@ Context, browser and runtime release are attempted in order even when an earlier
 - Completed HTTP mutations trigger an immediate read of the original response.
 - Capture retains the same request identity and reports evidence loss when the original body is unavailable.
 
-See the [documentation standard](../docs/Documentation.md).
+See the [documentation standard](../docs/governance/Documentation.md).

@@ -34,7 +34,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — relationships and limits</summary>
+<summary><strong>Legend — relationships and limits</strong></summary>
 
 - The inventory includes each module README and the sources under its `src` directory.
 - Search matches whole words and identifier segments.
@@ -45,7 +45,7 @@ flowchart LR
 [Governance](../docs/Governance.md) defines what outside evidence is needed for a verdict.
 
 <details>
-<summary>Retrieve citations for a local review</summary>
+<summary><strong>Retrieve citations for a local review</strong></summary>
 
 ```powershell
 dotnet run --project atf-governance/src/main -c Release --no-build -- --retrieve "order evidence"

@@ -35,7 +35,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — relationships and limits</summary>
+<summary><strong>Legend — relationships and limits</strong></summary>
 
 - Keep the operation, source and outcome attached to their original invocation.
 - HTTP evidence feeds an independently declared comparison.

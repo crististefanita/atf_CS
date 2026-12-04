@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — relationships and limits</summary>
+<summary><strong>Legend — relationships and limits</strong></summary>
 
 - The selected case declares its own entry point, observations and expected result.
 - Checkout scenarios distinguish UI-only observations from those with API evidence.

@@ -13,7 +13,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — independent artifact proof</summary>
+<summary><strong>Legend — independent artifact proof</strong></summary>
 
 The browser opens saved HTML and blocks external requests. The auditor checks the retained source-authored evidence, disclosures and geometry, then records actual views. Its receipt is separate from the native application result and NUnit inventory.
 
@@ -32,7 +32,7 @@ for the existing catalog route, selected identity and ordered actions. Four gree
 badges do not replace the actual expected/observed values.
 
 <details>
-<summary>Run after a locked build, with an installed browser</summary>
+<summary><strong>Run after a locked build, with an installed browser</strong></summary>
 
 ```powershell
 dotnet run --project atf-reporting/src/test/Report.RenderChecks --no-build -c Release -- artifacts/reports/accepted/playwright/extent-report.html artifacts/test-results/render-playwright

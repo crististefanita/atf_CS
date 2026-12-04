@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — admission before allocation</summary>
+<summary><strong>Legend — admission before allocation</strong></summary>
 
 The properties file and environment overrides form one input. Admission validates values and paths, then captures the root and settings; later working-directory changes do not redirect resources.
 
@@ -36,7 +36,7 @@ The properties file and environment overrides form one input. Admission validate
 - Optional binaries must name existing files; an explicit absolute output directory is supported.
 
 <details>
-<summary>Exact keys, defaults and admission</summary>
+<summary><strong>Exact keys, defaults and admission</strong></summary>
 
 The defaults are in [atf.properties](../config/atf.properties). The file uses UTF-8
 key=value syntax, without Java property escape processing.
@@ -75,7 +75,7 @@ protect both admission paths.
 - The configured timeout bounds Selenium driver initialization and browser operations.
 
 <details>
-<summary>Use locally installed browser and driver binaries</summary>
+<summary><strong>Use locally installed browser and driver binaries</strong></summary>
 
 ```powershell
 $env:ATF_UI_ENGINE='selenium'

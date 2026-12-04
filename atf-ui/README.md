@@ -36,7 +36,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — relationships and limits</summary>
+<summary><strong>Legend — relationships and limits</strong></summary>
 
 Labels distinguish observation, comparison and publication. Providers supply mechanics; only the independent comparison decides business acceptance.
 
@@ -65,7 +65,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — deadline and release</summary>
+<summary><strong>Legend — deadline and release</strong></summary>
 
 - One monotonic deadline covers polling, each read and the readiness decision.
 - Expiry records one failure. A late observation cannot satisfy the wait.
@@ -74,10 +74,10 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — implementation and component proof</summary>
+<summary><strong>References — implementation and component proof</strong></summary>
 
 [Wait implementation](src/main/UiActions.cs) · [Component checks](src/test/UiContractTests.cs)
 
 </details>
 
-See the [documentation standard](../docs/Documentation.md).
+See the [documentation standard](../docs/governance/Documentation.md).

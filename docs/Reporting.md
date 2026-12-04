@@ -12,7 +12,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — observation, verdict and presentation</summary>
+<summary><strong>Legend — observation, verdict and presentation</strong></summary>
 
 UI observes once and computes the comparison before transport. The bridge maps caller values into the original reporting API. A screenshot gives context; acknowledgement and HTML appearance cannot independently prove acceptance.
 
@@ -42,7 +42,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — context survives interruption</summary>
+<summary><strong>Legend — context survives interruption</strong></summary>
 
 Completed mechanics move to their next evidence owner. Comparison supplies a business verdict; failure retains its original cause, while intentional skip retains context without inventing a successful comparison. Failure and skip remain distinct outcomes.
 
@@ -71,7 +71,7 @@ against its own published contract. Check each current scenario against its name
 - The historical catalog keeps its compact profile and native and render receipts.
 
 <details>
-<summary>Transport admission, cancellation and release</summary>
+<summary><strong>Transport admission, cancellation and release</strong></summary>
 
 One Java process serves a report run through correlated, serialized JSON-lines.
 Startup verifies the actually loaded publication. The [transport](../atf-reporting/src/main/JavaReportTransport.cs)

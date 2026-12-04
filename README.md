@@ -47,7 +47,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — execution and evidence ownership</summary>
+<summary><strong>Legend — execution and evidence ownership</strong></summary>
 
 - The Shop fixture supplies expected outcomes and selects the provider once.
 - The UI port and API lane capture observations. Named comparisons record what matched.
@@ -79,7 +79,7 @@ The catalog case reads the named product and compares its identity and purchase 
 The account and checkout cases use their own test data and verify the resulting state.
 
 <details>
-<summary>Build, default checks and the same Shop suite on either engine</summary>
+<summary><strong>Build, default checks and the same Shop suite on either engine</strong></summary>
 
 ```powershell
 ./build.ps1 -Locked
@@ -109,4 +109,4 @@ The retained catalog snapshots bind their original revision, native outcome and 
 
 - At 1100 px the compact navigator leaves space for evidence; [offline checks](atf-reporting/src/test/Report.RenderChecks/README.md) inspect tables and interaction.
 - [Reporting](docs/Reporting.md) and [semantic governance](docs/Governance.md) retain failure/skip context without invented business success.
-- The [documentation standard](docs/Documentation.md) owns visible orientation, closed inventories and verifiable claims.
+- The [documentation standard](docs/governance/Documentation.md) owns visible orientation, closed inventories and verifiable claims.

@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — admission and release</summary>
+<summary><strong>Legend — admission and release</strong></summary>
 
 - Setup captures settings, opens the selected browser and admits the test body.
 - Setup and body failures reach the same release path.
@@ -70,7 +70,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — expectations and observations</summary>
+<summary><strong>Legend — expectations and observations</strong></summary>
 
 - The scenario supplies independent expectations for UI and API results.
 - Traffic belongs to the provider and the observed invocation.
@@ -90,7 +90,7 @@ The [lifecycle adapter](../atf-nunit/src/main/BaseUiTest.cs) owns orchestration.
 [testing](Testing.md) identifies the checks that exercise these boundaries.
 
 <details>
-<summary>Java composition and publication boundary</summary>
+<summary><strong>Java composition and publication boundary</strong></summary>
 
 The [bridge](../atf-reporting/bridge/README.md) transports caller evidence to the Reporting JAR.
 The publication owns rendering, assets, redaction and artifact inspection.
