@@ -42,6 +42,14 @@ flowchart LR
 
 </details>
 
+<details>
+<summary>References</summary>
+
+- [Governance](../docs/Governance.md)
+- [atf-governance](../atf-governance/README.md)
+
+</details>
+
 [Governance](../docs/Governance.md) defines what outside evidence is needed for a verdict.
 
 <details>

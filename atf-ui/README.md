@@ -38,7 +38,15 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-Labels distinguish observation, comparison and publication. Providers supply mechanics; only the independent comparison decides business acceptance.
+- Labels distinguish observation, comparison and publication. Providers supply mechanics; only the independent comparison decides business acceptance.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [Architecture](../docs/Architecture.md)
+- [Reporting](../docs/Reporting.md)
 
 </details>
 

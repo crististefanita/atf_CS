@@ -14,7 +14,7 @@ try {
     $taskStamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmssfff') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
     $taskResultRoot = Join-Path $PSScriptRoot ('artifacts/test-results/' + $Engine + '-' + $taskStamp)
     New-Item -ItemType Directory -Path $taskResultRoot | Out-Null
-    $taskSelection = [ordered]@{Core=11; Api=12; UI=16; Playwright=5; Selenium=3; Reporting=12; NUnit=9; ShopContracts=7; Shop=6; Rag=4; Governance=30}
+    $taskSelection = [ordered]@{Core=11; Api=12; UI=16; Playwright=5; Selenium=3; Reporting=12; NUnit=9; ShopContracts=7; Shop=6; Rag=4; Governance=25}
     $taskUiSelection = 6
     $taskProviderSelection = 1
     if ($ProviderBrowser) {

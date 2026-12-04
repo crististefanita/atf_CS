@@ -24,6 +24,14 @@ flowchart LR
 
 </details>
 
+<details>
+<summary>References</summary>
+
+- [atf-nunit](../atf-nunit/README.md)
+- [Reporting](Reporting.md)
+
+</details>
+
 ## Who owns each boundary?
 
 | Owner | Production dependencies | Responsibility |
@@ -75,6 +83,14 @@ flowchart LR
 - The scenario supplies independent expectations for UI and API results.
 - Traffic belongs to the provider and the observed invocation.
 - Reporting preserves each comparison with its name, expected value and actual value.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [atf-ui](../atf-ui/README.md)
+- [atf-shop](../atf-shop/README.md)
 
 </details>
 

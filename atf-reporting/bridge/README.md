@@ -19,7 +19,17 @@ flowchart LR
 <details>
 <summary><strong>Legend — correlation and publication</strong></summary>
 
-Each request has a versioned owner ID; replies must match it. The channel transports caller evidence, while the original publication renders HTML. Java code does not execute application UI.
+- Each request has a versioned owner ID; replies must match it.
+- The channel transports caller evidence, while the original publication renders HTML.
+- Java code does not execute application UI.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [atf-reporting](../README.md)
+- [Reporting](../../docs/Reporting.md)
 
 </details>
 

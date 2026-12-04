@@ -42,4 +42,12 @@ flowchart LR
 
 </details>
 
+<details>
+<summary>References</summary>
+
+- [Architecture](../docs/Architecture.md)
+- [Test strategy](../docs/Testing.md)
+
+</details>
+
 [Testing](../docs/Testing.md) identifies the component acceptance lane.

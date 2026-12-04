@@ -41,7 +41,15 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-Serialization transports caller-owned observations. The original Java publication renders HTML; transport acknowledgement alone does not prove a business verdict.
+- Serialization transports caller-owned observations. The original Java publication renders HTML; transport acknowledgement alone does not prove a business verdict.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [Reporting](../docs/Reporting.md)
+- [Evidence catalog](../artifacts/reports/README.md)
 
 </details>
 

@@ -14,7 +14,17 @@ flowchart LR
 <details>
 <summary><strong>Legend — source, contract and repair</strong></summary>
 
-Live declarations support the documented contract. A bounded check rejects drift and gives an owned repair hint. Rechecking the repaired example closes that specific gap; it does not prove every semantic or visual property.
+- Live declarations support the documented contract.
+- A bounded check rejects drift and gives an owned repair hint.
+- Rechecking the repaired example closes that specific gap; it does not prove every semantic or visual property.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [atf-governance](../atf-governance/README.md)
+- [Documentation policy](governance/Documentation.md)
 
 </details>
 
@@ -24,7 +34,7 @@ Live declarations support the documented contract. A bounded check rejects drift
 
 The [documentation standard](governance/Documentation.md) owns readable composition.
 [README rules](../atf-governance/src/main/ReadmeRules.cs) protect selected inventories;
-[Markdown rules](../atf-governance/src/main/DocumentationRules.cs) govern all maintained documents.
+The [CS Markdown profile](../atf-governance/src/main/DocumentationRules.cs) checks orientation and sentence budgets. The [shared bridge](../atf-governance/src/main/SharedMarkdownLinks.cs) applies the library rules for structure, diagrams and links.
 
 | Owner | Scope | Native proof |
 |---|---|---|

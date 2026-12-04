@@ -36,7 +36,15 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-Admission validates caller settings before creating immutable values. Resource allocation stays with consumers; Core preserves comparisons and primary causes.
+- Admission validates caller settings before creating immutable values. Resource allocation stays with consumers; Core preserves comparisons and primary causes.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [Configuration](../docs/Configuration.md)
+- [Architecture](../docs/Architecture.md)
 
 </details>
 

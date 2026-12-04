@@ -55,6 +55,14 @@ flowchart LR
 
 </details>
 
+<details>
+<summary>References</summary>
+
+- [Architecture](docs/Architecture.md)
+- [Test strategy](docs/Testing.md)
+
+</details>
+
 ## Module ownership
 
 Each folder sits at the repository root and owns its README, production sources and checks.

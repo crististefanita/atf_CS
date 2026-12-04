@@ -48,6 +48,14 @@ flowchart LR
 
 </details>
 
+<details>
+<summary>References</summary>
+
+- [Test strategy](../docs/Testing.md)
+- [atf-shop-contracts](../atf-shop-contracts/README.md)
+
+</details>
+
 ## Source and test ownership
 
 | Area | Responsibility |

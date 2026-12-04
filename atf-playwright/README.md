@@ -40,7 +40,15 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-The provider acquires runtime, browser and context before exposing the neutral page. It attempts every release in reverse ownership order and retains the first cause.
+- The provider acquires runtime, browser and context before exposing the neutral page. It attempts every release in reverse ownership order and retains the first cause.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [atf-ui](../atf-ui/README.md)
+- [Configuration](../docs/Configuration.md)
 
 </details>
 

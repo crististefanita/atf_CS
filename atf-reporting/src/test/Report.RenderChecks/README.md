@@ -15,7 +15,17 @@ flowchart LR
 <details>
 <summary><strong>Legend — independent artifact proof</strong></summary>
 
-The browser opens saved HTML and blocks external requests. The auditor checks the retained source-authored evidence, disclosures and geometry, then records actual views. Its receipt is separate from the native application result and NUnit inventory.
+- The browser opens saved HTML and blocks external requests.
+- The auditor checks the retained source-authored evidence, disclosures and geometry, then records actual views.
+- Its receipt is separate from the native application result and NUnit inventory.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [Reporting](../../../../docs/Reporting.md)
+- [Evidence catalog](../../../../artifacts/reports/README.md)
 
 </details>
 

@@ -15,7 +15,17 @@ flowchart LR
 <details>
 <summary><strong>Legend — execution is not automatic acceptance</strong></summary>
 
-A run produces native and report evidence. Qualification compares outcomes, artifact meaning and rendering; only the selected passing scope becomes an accepted snapshot. An HTML file alone is not acceptance.
+- A run produces native and report evidence.
+- Qualification compares outcomes, artifact meaning and rendering; only the selected passing scope becomes an accepted snapshot.
+- An HTML file alone is not acceptance.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [Evidence catalog](reports/README.md)
+- [Test strategy](../docs/Testing.md)
 
 </details>
 

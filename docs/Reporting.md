@@ -14,7 +14,17 @@ flowchart LR
 <details>
 <summary><strong>Legend — observation, verdict and presentation</strong></summary>
 
-UI observes once and computes the comparison before transport. The bridge maps caller values into the original reporting API. A screenshot gives context; acknowledgement and HTML appearance cannot independently prove acceptance.
+- UI observes once and computes the comparison before transport.
+- The bridge maps caller values into the original reporting API.
+- A screenshot gives context; acknowledgement and HTML appearance cannot independently prove acceptance.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [atf-reporting](../atf-reporting/README.md)
+- [Architecture](Architecture.md)
 
 </details>
 
@@ -44,7 +54,17 @@ flowchart LR
 <details>
 <summary><strong>Legend — context survives interruption</strong></summary>
 
-Completed mechanics move to their next evidence owner. Comparison supplies a business verdict; failure retains its original cause, while intentional skip retains context without inventing a successful comparison. Failure and skip remain distinct outcomes.
+- Completed mechanics move to their next evidence owner.
+- Comparison supplies a business verdict; failure retains its original cause, while intentional skip retains context without inventing a successful comparison.
+- Failure and skip remain distinct outcomes.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [atf-ui](../atf-ui/README.md)
+- [atf-nunit](../atf-nunit/README.md)
 
 </details>
 

@@ -1,0 +1,73 @@
+package com.atf.governance.bridge;
+
+import atf.governance.documentation.profiled.DiagramSupportRules;
+import atf.governance.markdown.MarkdownChecks;
+import atf.governance.markdown.MarkdownChecks.Check;
+import atf.governance.markdown.MarkdownSource;
+import atf.governance.markdown.MermaidGraph;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Pattern;
+
+/** The CS reading limits and command vocabulary, applied to shared Markdown and Mermaid facts. */
+final class DocumentationProfile {
+    private static final Pattern COMMAND = Pattern.compile(
+            "^\\s*(?:&\\s+)?(?:dotnet|mvn|\\.[/\\\\](?:build|test)\\.ps1)(?:\\s|$)", Pattern.CASE_INSENSITIVE);
+    private static final Pattern PRESENTATION = Pattern.compile("(?i)<(?:style|font|div)\\b|<[^>]*\\bstyle\\s*=");
+    private static final Pattern NODE_LABEL = Pattern.compile(
+            "\\b([A-Za-z][A-Za-z0-9_]*)\\s*[\\[({]\\s*(?:\"([^\"]*)\"|([^\\]})]+))\\s*[\\]})]");
+    private static final DiagramSupportRules.FlowProfile FLOW = new DiagramSupportRules.FlowProfile(
+            Set.of("flowchart", "graph"), Set.of("LR", "RL"), 3, 2, 3, true);
+    private static final DiagramSupportRules.SupportProfile SUPPORT = new DiagramSupportRules.SupportProfile(
+            Pattern.compile("(?i)^Legend(?:ă)?\\b"), Pattern.compile("(?i)^(?:References|Referințe)\\b"),
+            1, 6, 220, true, true);
+    private static final Set<String> LITERAL_LANGUAGES = Set.of("markdown", "md", "html", "mermaid", "json", "xml", "yaml", "cs", "csharp", "java");
+
+    private DocumentationProfile() { }
+
+    static List<Check> inspect(String relative, MarkdownSource source) {
+        var findings = new ArrayList<Check>();
+        findings.addAll(MarkdownChecks.typedFences(source));
+        findings.addAll(MarkdownChecks.disclosures(source));
+        findings.addAll(MarkdownChecks.tables(source));
+        findings.addAll(MarkdownChecks.presentation(source, PRESENTATION));
+        findings.addAll(MarkdownChecks.collapsedCommands(source, COMMAND, LITERAL_LANGUAGES));
+        findings.addAll(DiagramSupportRules.inspect(source, FLOW, SUPPORT));
+        var visible = source.lines().stream()
+                .map(line -> line.depth() == 0 ? line : new MarkdownSource.Line(line.number(), "", 0)).toList();
+        findings.addAll(MarkdownChecks.prose(new MarkdownSource(visible, List.of(), List.of(), List.of()), 500));
+        for (var table : source.tables()) {
+            int columns = table.rows().getFirst().size();
+            var longCell = table.rows().stream().flatMap(List::stream).anyMatch(cell -> cell.codePointCount(0, cell.length()) > 240);
+            if (columns < 2 || columns > 4 || longCell)
+                findings.add(new Check("DOC-TABLE", table.start(), "Table exceeds the CS reading budget",
+                        "Use 2–4 columns and cells within 240 characters; link to deeper detail."));
+        }
+        for (var block : source.blocks()) if (block.language().equals("mermaid")) {
+            var graph = MermaidGraph.parse(block.body());
+            if (Set.of("flowchart", "graph").contains(graph.type()))
+                diagramBudgets(relative, block, graph, findings);
+        }
+        return List.copyOf(findings);
+    }
+
+    private static void diagramBudgets(String relative, MarkdownSource.Block block, MermaidGraph graph, List<Check> findings) {
+        if (graph.nodes().size() > 8)
+            findings.add(new Check("DOC-DIAGRAM-SIZE", block.start(), "Flowchart exceeds eight named concepts",
+                    "Split independent questions or use a table."));
+        int maximum = relative.equals("README.md") ? 18 : 24;
+        for (var line : MermaidGraph.statements(block.body())) {
+            var node = NODE_LABEL.matcher(line.text());
+            while (node.find()) {
+                var label = (node.group(2) == null ? node.group(3) : node.group(2)).strip();
+                if (label.codePointCount(0, label.length()) > maximum || label.toLowerCase(java.util.Locale.ROOT).contains("<br"))
+                    findings.add(new Check("DOC-DIAGRAM-LABEL", block.start() + line.line(),
+                            "Oversized node " + node.group(1), "Use one concept of at most " + maximum + " characters; move detail to the legend."));
+            }
+        }
+        if (graph.edges().stream().anyMatch(edge -> edge.label().length() == 1 || edge.label().length() > 16))
+            findings.add(new Check("DOC-DIAGRAM-EDGE", block.start(), "Relationship label exceeds the CS reading budget",
+                    "Name the relationship with a short verb of 2–16 characters."));
+    }
+}

@@ -27,7 +27,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 | NUnit3TestAdapter | 6.3.1 | `verification` — Discover NUnit checks in the native runner | [Declaration](src/test/Atf.Governance.Checks.csproj) |
 | Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Host native execution and TRX results | [Declaration](src/test/Atf.Governance.Checks.csproj) |
 | Java | 21 | `verification` — Run the selected Java bridge | [Declaration](bridge/pom.xml) |
-| Governance Kit | 1.0.0-g12 | `verification` — Validate Markdown routes and recorded test changes | [Declaration](../lib/governance-provenance.json) |
+| Governance Kit | 1.0.0-g12 | `verification` — Validate Markdown structure, diagrams and recorded test changes | [Declaration](../lib/governance-provenance.json) |
 
 </details>
 
@@ -41,7 +41,15 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-Rules turn source evidence into owned findings and repair directions. Rechecking a restored contract removes the finding; passing a static check does not prove every semantic or visual property.
+- Rules turn source evidence into owned findings and repair directions. Rechecking a restored contract removes the finding; passing a static check does not prove every semantic or visual property.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [Governance](../docs/Governance.md)
+- [Documentation policy](../docs/governance/Documentation.md)
 
 </details>
 

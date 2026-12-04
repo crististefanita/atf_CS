@@ -5,10 +5,8 @@ namespace Atf.Governance.Checks;
 public sealed class GovernanceRulesTests
 {
     private static string Root => RunConfiguration.FindRoot();
-    private static IReadOnlyList<Finding> Inspect(string text) => DocumentationRules.Inspect("Example.md", text);
-    private static string Diagram => new string((char)96, 3) + "mermaid\nflowchart LR\nA[Capture] -->|compares| B[Compare] -->|publishes| C[Report]\n" + new string((char)96, 3) + "\n\n<details>\n<summary>Legend — evidence owners</summary>\n\nArrows carry owned observations.\n\n</details>\n";
     [Test]
-    public void OperationalRecipesRequireAClosedDisclosureAndRepair()
+    public void NativeSelectionsMatchTheRunnerAndStrategy()
     {
         var selected = new Dictionary<string, int> { ["Core"] = 9, ["Shop"] = 2, ["Application"] = 6 };
         var script = "$taskSelection = [ordered]@{Core=9;Shop=2}\n$taskUiSelection = 6\n$filter = 'TestCategory!=UI'\nif ($IncludeUi) { $filter = 'TestCategory=UI' }";
@@ -32,25 +30,9 @@ public sealed class GovernanceRulesTests
         Assert.That(TestInventoryRules.Inspect(providerScript, providerStrategy, selected), Is.Empty);
         Assert.That(TestInventoryRules.Inspect(providerScript.Replace("TestCategory!=ProviderBrowser", "TestCategory=ProviderBrowser", StringComparison.Ordinal),
             providerStrategy, selected), Has.Some.Matches<Finding>(f => f.Rule == "TEST-INVENTORY" && f.Hint.Length > 0));
-        var wrong = Inspect("dotnet test Atf.slnx"); Assert.That(wrong.Any(f => f.Rule == "DOC-COMMAND"), Is.True); Assert.That(wrong.All(f => f.Hint.Length > 0), Is.True); Assert.That(Inspect("<details>\n<summary>Commands</summary>\n\ndotnet test Atf.slnx\n</details>"), Is.Empty); Assert.That(Inspect("<details open>\ntext\n</details>").Any(f => f.Rule == "DOC-DISCLOSURE"), Is.True);
     }
     [Test]
-    public void FlowchartsRequireHorizontalDirectionAndTheirOwnLegends()
-    {
-        Assert.That(Inspect(Diagram), Is.Empty); Assert.That(Inspect(Diagram.Replace("flowchart LR", "flowchart TD", StringComparison.Ordinal)).Any(f => f.Rule == "DOC-DIRECTION"), Is.True); var unlegended = Diagram[..Diagram.IndexOf("<details>", StringComparison.Ordinal)]; Assert.That(Inspect(Diagram + "\n## Another flow\n" + unlegended).Any(f => f.Rule == "DOC-LEGEND"), Is.True);
-    }
-    [Test]
-    public void OneAndTwoNodeDiagramsCannotPretendToExplainAProject()
-    {
-        foreach (var nodes in new[] { "A[Only]", "A[First] --> B[Second]" }) Assert.That(Inspect(new string((char)96, 3) + "mermaid\nflowchart LR\n" + nodes + "\n" + new string((char)96, 3) + "\nLegend: flow\n").Any(f => f.Rule == "DOC-DIAGRAM-SIZE"), Is.True); Assert.That(Inspect(Diagram), Is.Empty);
-    }
-    [Test]
-    public void LiteralMarkupCannotSpoofDisclosureOrHideUnclosedFences()
-    {
-        var fence = new string((char)96, 3); Assert.That(Inspect(fence + "html\n<details open>\n</details>\n" + fence), Is.Empty); Assert.That(Inspect(fence + "html\n<details>\n" + fence + "\ndotnet test Atf.slnx").Any(f => f.Rule == "DOC-COMMAND"), Is.True); Assert.That(Inspect("~~~shell\nexample").Any(f => f.Rule == "DOC-FENCE"), Is.True);
-    }
-    [Test]
-    public async Task SharedMarkdownLinksRejectEscapesAndMissingAnchorsAndAcceptTheRepair()
+    public async Task SharedDocumentationAppliesTheCsProfileAndReportsOwnedRepairs()
     {
         var directory = Directory.CreateTempSubdirectory("atf-document-links-").FullName;
         try
@@ -59,9 +41,10 @@ public sealed class GovernanceRulesTests
             File.WriteAllText(Path.Combine(directory, "outside.md"), "# External fixture");
             File.WriteAllText(Path.Combine(project, "inside.md"), "# Owned section");
             var entry = Path.Combine(project, "Example.md");
-            File.WriteAllText(entry, "[Outside](../outside.md)\n[Inside][section]\n\n[section]: inside.md#missing");
+            const string wide = "| A | B | C | D | E |\n|---|---|---|---|---|\n| 1 | 2 | 3 | 4 | 5 |";
+            File.WriteAllText(entry, "[Outside](../outside.md)\n[Inside][section]\n\n[section]: inside.md#missing\n\n" + wide);
             var wrong = await SharedMarkdownLinks.InspectAsync(Root, project, ["Example.md"]);
-            Assert.That(wrong.Select(f => f.Rule), Is.EquivalentTo(new[] { "DOC-LINK-PORTABILITY", "DOC-README-ANCHOR" }));
+            Assert.That(wrong.Select(f => f.Rule), Is.EquivalentTo(new[] { "DOC-TABLE", "DOC-LINK-PORTABILITY", "DOC-README-ANCHOR" }));
             Assert.That(wrong.All(f => f.Path == "Example.md" && f.Message.Contains("Line ", StringComparison.Ordinal) && f.Hint.Length > 0), Is.True);
             File.WriteAllText(entry, "[Inside][section]\n\n[section]: inside.md#owned-section");
             Assert.That(await SharedMarkdownLinks.InspectAsync(Root, project, ["Example.md"]), Is.Empty);
@@ -118,7 +101,6 @@ public sealed class GovernanceRulesTests
         Assert.That(GenericNamingRules.Inspect("Example.md", "The pinned producer is ATF J0"), Is.Empty);
         var leak = BoundaryRules.InspectProject("Core", "<Project><ItemGroup><ProjectReference Include='../../../atf-selenium/src/main/Atf.Selenium.csproj' /><PackageReference Include='NUnit' /></ItemGroup></Project>"); Assert.That(leak.Select(f => f.Rule), Does.Contain("PROJECT-EDGE")); Assert.That(leak.Select(f => f.Rule), Does.Contain("PACKAGE-OWNER")); Assert.That(leak.All(f => f.Hint.Length > 0), Is.True); Assert.That(BoundaryRules.InspectProject("Core", "<Project />"), Is.Empty);
         Assert.That(GenericNamingRules.Inspect("Example.cs", "namespace Atf." + "J" + "8" + "; class Example {}"), Is.Not.Empty); Assert.That(GenericNamingRules.Inspect("Example.cs", "namespace Atf.Core; // Published version 1.0.0-j26"), Is.Empty);
-        Assert.That(Inspect(new string('x', 501)).Any(f => f.Rule == "DOC-PROSE"), Is.True);
     }
     [Test]
     public void TranslationRejectsUntranslatedNarrativeAndChangedRecipes()

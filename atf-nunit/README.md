@@ -43,7 +43,15 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-Only successful setup admits the body. Both normal execution and setup failure attempt cleanup; native outcome and report acceptance remain separate authorities.
+- Only successful setup admits the body. Both normal execution and setup failure attempt cleanup; native outcome and report acceptance remain separate authorities.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [Test strategy](../docs/Testing.md)
+- [Architecture](../docs/Architecture.md)
 
 </details>
 

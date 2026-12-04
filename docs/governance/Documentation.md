@@ -8,7 +8,7 @@ verification. Keep orientation visible, and link to one maintained owner for dee
 - Each owner README starts with one title and visible At a glance orientation.
 - Root and production modules add concise Owns, Boundary and Verification facts.
 - Their technology inventory stays in one closed disclosure before the next section.
-- Explain relationships with useful diagrams; follow each immediately with its own closed legend.
+- Explain relationships with useful diagrams; follow each with its own closed legend and a separate source disclosure.
 - Keep acceptance criteria visible; collapse commands, version inventories and operational rationale.
 
 Stable at-a-glance and technology-stack anchors match between editions.
@@ -24,7 +24,17 @@ flowchart LR
 <details>
 <summary><strong>Legend — factual source and bounded verification</strong></summary>
 
-Source establishes dependencies and behavior; the document states the owned claim. Negative and repaired controls protect its verifiable form. Reader review checks meaning and rendered usability, which a source gate cannot prove completely.
+- Source establishes dependencies and behavior; the document states the owned claim.
+- Negative and repaired controls protect its verifiable form.
+- Reader review checks meaning and rendered usability, which a source gate cannot prove completely.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [atf-governance](../../atf-governance/README.md)
+- [Governance](../Governance.md)
 
 </details>
 
@@ -67,7 +77,7 @@ measure rendered column widths or every Mermaid/MSBuild construct.
 
 ## Repair constructively
 
-[README rules](../../atf-governance/src/main/ReadmeRules.cs), [Markdown rules](../../atf-governance/src/main/DocumentationRules.cs)
+[README rules](../../atf-governance/src/main/ReadmeRules.cs), [Markdown rules](../../atf-governance/src/main/DocumentationRules.cs) and the [shared bridge](../../atf-governance/src/main/SharedMarkdownLinks.cs)
 and [negative/repaired controls](../../atf-governance/src/test/DocumentationLayoutTests.cs)
 name the bounded contract, source position and repair direction.
 

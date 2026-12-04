@@ -41,7 +41,15 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-Configured binaries start an owned service and driver. Bounded explicit waits precede observations; release still attempts the service if driver shutdown fails.
+- Configured binaries start an owned service and driver. Bounded explicit waits precede observations; release still attempts the service if driver shutdown fails.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [atf-ui](../atf-ui/README.md)
+- [Configuration](../docs/Configuration.md)
 
 </details>
 

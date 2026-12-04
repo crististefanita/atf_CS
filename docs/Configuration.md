@@ -27,7 +27,15 @@ flowchart LR
 <details>
 <summary><strong>Legend — admission before allocation</strong></summary>
 
-The properties file and environment overrides form one input. Admission validates values and paths, then captures the root and settings; later working-directory changes do not redirect resources.
+- The properties file and environment overrides form one input. Admission validates values and paths, then captures the root and settings; later working-directory changes do not redirect resources.
+
+</details>
+
+<details>
+<summary>References</summary>
+
+- [atf-core](../atf-core/README.md)
+- [Architecture](Architecture.md)
 
 </details>
 
