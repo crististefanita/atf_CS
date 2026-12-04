@@ -55,7 +55,7 @@ flowchart LR
 | `src/main/Configuration` | Citește setările Shop și datele contului sintetic |
 | `src/main/Pages` | Păstrează locatorii din catalog și pagina de produs |
 | `src/main/Flows` | Compune etapele de cont, coș și finalizare a comenzii |
-| `src/main/Services` | Pregătește contul de test și observă schimburile HTTP din browser |
+| `src/main/Services` | Pregătește contul de test. [Adaptorul UI](../atf-ui/README.md) selectează schimburile observate |
 | `src/main/Validation` | Atașează comparațiile la dovezi. [Contractele Shop](../atf-shop-contracts/README.md) definesc regulile |
 | `src/test/Flows` | Verifică fluxurile ca teste de componentă |
 | `src/test/Fixtures` | Furnizează schimburi HTTP sintetice comune testelor de componentă |

@@ -1,10 +1,10 @@
 using Atf.Core;
 using Atf.Shop.Configuration;
 using Atf.Shop.Pages;
-using Atf.Shop.Services;
 using Atf.Shop.Validation;
 using Atf.ShopContracts;
 using Atf.UI;
+using Atf.UI.Api;
 using System.Globalization;
 
 namespace Atf.Shop.Flows;
@@ -12,7 +12,7 @@ namespace Atf.Shop.Flows;
 internal sealed class CheckoutStage(UiActions ui, ShopSettings settings, ShopEvidence evidence,
     ScenarioPolicy policy, CatalogStage.PreparedProduct product)
 {
-    private readonly ShopBrowserApi browserApi = new(ui, policy.Api);
+    private readonly BrowserApi browserApi = new(ui, policy.Api);
 
     public async Task CompleteAsync()
     {
@@ -42,7 +42,7 @@ internal sealed class CheckoutStage(UiActions ui, ShopSettings settings, ShopEvi
         IReadOnlyList<NetworkValidation> network = [];
         if (policy.Api)
         {
-            var state = await browserApi.AwaitAsync(product.AdditionFence, row => ShopBrowserApi.Route(row, "GET", "/carts/" + cartId), "cart state");
+            var state = await browserApi.AwaitAsync(product.AdditionFence, row => BrowserApi.Route(row, "GET", "/carts/" + cartId), "cart state");
             network = [ShopApiRules.CartAddition(added, product.Id, settings.Quantity), ShopApiRules.CartState(state, product.Id, settings.Quantity)];
         }
         await evidence.CheckpointAsync("Cart contains the configured product and quantity", rows, network);
@@ -128,7 +128,7 @@ internal sealed class CheckoutStage(UiActions ui, ShopSettings settings, ShopEvi
         IReadOnlyList<NetworkValidation> network = [];
         if (policy.Api)
         {
-            var payment = await browserApi.SingleMutationAsync(fence, row => ShopBrowserApi.Route(row, "POST", "/payment/check"), "payment check");
+            var payment = await browserApi.SingleMutationAsync(fence, row => BrowserApi.Route(row, "POST", "/payment/check"), "payment check");
             network = [ShopApiRules.Payment(payment, settings.PaymentMethod)];
         }
         await evidence.CheckpointAsync("Demo payment is accepted", rows, network);

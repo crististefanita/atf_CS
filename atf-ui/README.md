@@ -48,6 +48,7 @@ Exact un furnizor trebuie să corespundă motorului cerut înainte de deschidere
 |---|---|
 | [Proiect](src/main/Atf.UI.csproj) | Dependențe de producție declarate |
 | [Verificări](src/test/Atf.UI.Checks.csproj) | Contracte native deținute de modul |
+| [Observare API din browser](src/main/Api/BrowserApi.cs) | Selectează schimburile capturate și păstrează cauza eșecului. [Probe de componentă](src/test/Api/BrowserApiTests.cs) |
 | [Arhitectură](../docs/Architecture.md) | Granițe și ciclu de viață |
 | [Testare](../docs/Testing.md) | Selecție și limitele dovezilor |
 

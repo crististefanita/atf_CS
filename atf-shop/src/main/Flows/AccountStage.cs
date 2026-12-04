@@ -1,17 +1,17 @@
 using Atf.Core;
 using Atf.Shop.Configuration;
 using Atf.Shop.Pages;
-using Atf.Shop.Services;
 using Atf.Shop.Validation;
 using Atf.ShopContracts;
 using Atf.UI;
+using Atf.UI.Api;
 
 namespace Atf.Shop.Flows;
 
 internal sealed class AccountStage(UiActions ui, ShopSettings settings, ShopEvidence evidence, Uri baseUrl)
 {
     private const string AccountHeadingText = "My account";
-    private readonly ShopBrowserApi browserApi = new(ui, includeDiagnostics: true);
+    private readonly BrowserApi browserApi = new(ui, includeDiagnostics: true);
 
     public async Task PrepareAsync(ShopScenario scenario)
     {
@@ -24,7 +24,7 @@ internal sealed class AccountStage(UiActions ui, ShopSettings settings, ShopEvid
         await FillAsync(ShopControl.LoginPassword, account.Password);
         var fence = await ui.TrafficMarkerAsync();
         await ui.ClickAsync("Submit credentials once", ShopControl.LoginSubmit.Selector);
-        var login = await browserApi.SingleMutationAsync(fence, row => ShopBrowserApi.Route(row, "POST", "/users/login"), "account login");
+        var login = await browserApi.SingleMutationAsync(fence, row => BrowserApi.Route(row, "POST", "/users/login"), "account login");
         var original = ShopApiRules.Login(login);
         if (login.Status != 200)
         {
@@ -79,7 +79,7 @@ internal sealed class AccountStage(UiActions ui, ShopSettings settings, ShopEvid
         await FillAsync(ShopControl.RegisterPassword, account.Password);
         var fence = await ui.TrafficMarkerAsync();
         await ui.ClickAsync("Submit registration once", ShopControl.RegisterSubmit.Selector);
-        var registration = await browserApi.SingleMutationAsync(fence, row => ShopBrowserApi.Route(row, "POST", "/users/register"), "new account registration");
+        var registration = await browserApi.SingleMutationAsync(fence, row => BrowserApi.Route(row, "POST", "/users/register"), "new account registration");
         var original = ShopApiRules.Registration(registration);
         await TransitionAsync(() => ui.ExpectPathPrefixAsync("Registration returns to sign in", "/auth/login"),
             "Registration did not reach sign in", SignInFormAsync, original);

@@ -1,10 +1,10 @@
 using Atf.Core;
 using Atf.Shop.Configuration;
 using Atf.Shop.Pages;
-using Atf.Shop.Services;
 using Atf.Shop.Validation;
 using Atf.ShopContracts;
 using Atf.UI;
+using Atf.UI.Api;
 using System.Globalization;
 
 namespace Atf.Shop.Flows;
@@ -22,7 +22,7 @@ internal sealed class CatalogStage(UiActions ui, ShopEvidence evidence, ShopSett
         var searchFence = await ui.TrafficMarkerAsync();
         await ui.FillAsync("Search configured product", ShopControl.Search.Selector, settings.Product);
         await ui.ClickAsync("Submit product search", ShopControl.SearchSubmit.Selector);
-        var browserApi = new ShopBrowserApi(ui, api);
+        var browserApi = new BrowserApi(ui, api);
         var search = await browserApi.AwaitAsync(searchFence,
             row => row.Method is "GET" or "QUERY" && row.Url.AbsolutePath == "/products/search", "catalog search");
         var selector = SelectedProduct(settings.Product);
@@ -43,7 +43,7 @@ internal sealed class CatalogStage(UiActions ui, ShopEvidence evidence, ShopSett
         IReadOnlyList<NetworkValidation> network = [];
         if (api)
         {
-            var detail = await browserApi.AwaitAsync(detailFence, row => ShopBrowserApi.Route(row, "GET", "/products/" + id),
+            var detail = await browserApi.AwaitAsync(detailFence, row => BrowserApi.Route(row, "GET", "/products/" + id),
                 "selected product detail");
             network = [ShopApiRules.Search(search, settings.Product, id), ShopApiRules.Product(detail, settings.Product, id)];
         }
