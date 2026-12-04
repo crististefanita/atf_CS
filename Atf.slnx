@@ -34,6 +34,10 @@
     <Project Path="atf-selenium/src/main/Atf.Selenium.csproj" />
     <Project Path="atf-selenium/src/test/Atf.Selenium.Checks.csproj" />
   </Folder>
+  <Folder Name="/atf-shop-contracts/">
+    <Project Path="atf-shop-contracts/src/main/Atf.ShopContracts.csproj" />
+    <Project Path="atf-shop-contracts/src/test/Atf.ShopContracts.Checks.csproj" />
+  </Folder>
   <Folder Name="/atf-shop/">
     <Project Path="atf-shop/src/main/Atf.Shop.csproj" />
     <Project Path="atf-shop/src/test/Atf.Shop.Checks.csproj" />

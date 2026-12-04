@@ -34,7 +34,8 @@ flowchart LR
 | [Playwright](../atf-playwright/README.md) / [Selenium](../atf-selenium/README.md) | Core, API, UI, owned SDK | Browser acquisition, observation and release |
 | [Reporting](../atf-reporting/README.md) | Core | Typed evidence and owned process transport |
 | [NUnit](../atf-nunit/README.md) | Core, UI, Reporting, NUnit | Setup, native outcome and cleanup |
-| [Shop](../atf-shop/README.md) | Core, API, UI | Application pages and services. Native composition stays in checks |
+| [Shop contracts](../atf-shop-contracts/README.md) | Core | API comparisons and order expectations |
+| [Shop](../atf-shop/README.md) | Core, API, UI, ShopContracts | Application pages and services. Native composition stays in checks |
 | [RAG](../atf-rag/README.md) | .NET base library | Bounded read-only source retrieval |
 | [Governance](../atf-governance/README.md) | Core, RAG, Roslyn, published verification tool | Source, document and evidence contracts |
 

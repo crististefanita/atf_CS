@@ -35,7 +35,8 @@ flowchart LR
 | Selenium | 3 checks | Driver/service release and capture ownership |
 | Reporting | 12 checks | Loaded JAR, transport and terminal evidence |
 | NUnit | 9 checks | Setup, deferred cleanup, skip and native outcomes |
-| Shop | 17 checks | Price, quantity, account and order contracts |
+| ShopContracts | 7 checks | API evidence rules, totals and invoice identifiers |
+| Shop | 10 checks | Flows, exchange capture and observation composition |
 | Rag | 4 checks | Source scope, UTF-8 bytes and citation ranges |
 | Governance | 29 checks | Ownership, standalone paths and evidence parity |
 | Local browser | 1 contract per engine | Input, refusal and repair, label selection, first match and release |

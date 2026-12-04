@@ -23,6 +23,7 @@ Selections follow the project declarations. `source` identifies a local project 
 | Atf.Core | source | `runtime` — Supply the reusable module contract | [Declaration](../atf-core/src/main/Atf.Core.csproj) |
 | Atf.UI | source | `runtime` — Supply the reusable module contract | [Declaration](../atf-ui/src/main/Atf.UI.csproj) |
 | Atf.Api | source | `runtime` — Supply the reusable module contract | [Declaration](../atf-api/src/main/Atf.Api.csproj) |
+| Atf.ShopContracts | source | `runtime` — Supply the application contracts | [Declaration](../atf-shop-contracts/src/main/Atf.ShopContracts.csproj) |
 | Atf.NUnit | source | `verification` — Compose the native application run | [Declaration](src/test/Atf.Shop.Checks.csproj) |
 | Atf.Playwright | source | `verification` — Compose the native application run | [Declaration](src/test/Atf.Shop.Checks.csproj) |
 | Atf.Selenium | source | `verification` — Compose the native application run | [Declaration](src/test/Atf.Shop.Checks.csproj) |
@@ -55,8 +56,8 @@ flowchart LR
 | `src/main/Pages` | Keep catalog and product locators |
 | `src/main/Flows` | Compose account, cart and checkout stages |
 | `src/main/Services` | Prepare the fixture and observe browser HTTP exchanges |
-| `src/main/Validation` | Compare expected Shop state and publish evidence |
-| `src/test/Flows`, `src/test/Validation` | Verify flow and validation contracts as components |
+| `src/main/Validation` | Attaches comparisons to evidence. [Shop contracts](../atf-shop-contracts/README.md) define the rules |
+| `src/test/Flows` | Verifies the flow components |
 | `src/test/Fixtures` | Supply shared synthetic HTTP exchanges to component checks |
 | `src/test/UI` | Run the same NUnit scenario fixture with either provider |
 

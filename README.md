@@ -6,7 +6,7 @@
 
 ATF runs one Shop suite through either Playwright or Selenium. UI and HTTP observations feed named comparisons, and Extent associates the result with the original actions and supporting evidence.
 
-- **Owns:** Ten .NET modules cover configuration, UI, API, lifecycle, Shop, reporting, retrieval and governance.
+- **Owns:** Eleven .NET modules cover configuration, UI, API, lifecycle, Shop, reporting, retrieval and governance.
 - **Boundary:** A provider owns browser mechanics. The Java Reporting JAR owns Extent rendering through a local process.
 - **Verification:** [Testing strategy](docs/Testing.md) covers component contracts, the six opt-in Shop cases and historical report audits.
 
@@ -68,6 +68,7 @@ Each folder sits at the repository root and owns its README, production sources 
 | `atf-selenium` | WebDriver browser acquisition and release | [Selenium](atf-selenium/README.md) |
 | `atf-reporting` | C# evidence transport to the original Java renderer | [Reporting](atf-reporting/README.md) |
 | `atf-nunit` | Native invocation outcomes and cleanup ownership | [NUnit](atf-nunit/README.md) |
+| `atf-shop-contracts` | Shop API rules and independent order expectations | [Contracts](atf-shop-contracts/README.md) |
 | `atf-shop` | Shop pages, services and the six shared scenarios | [Shop](atf-shop/README.md) |
 | `atf-rag` | Read-only retrieval with source citations | [RAG](atf-rag/README.md) |
 | `atf-governance` | Source, document and publication contracts | [Governance](atf-governance/README.md) |

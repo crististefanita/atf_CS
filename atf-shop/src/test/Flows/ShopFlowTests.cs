@@ -4,6 +4,7 @@ using Atf.Shop.Configuration;
 using Atf.Shop.Flows;
 using Atf.Shop.Services;
 using Atf.Shop.Validation;
+using Atf.ShopContracts;
 using Atf.UI;
 using static Atf.Shop.Checks.Fixtures.ShopTrafficFixture;
 

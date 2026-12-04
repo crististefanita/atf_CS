@@ -6,7 +6,7 @@ namespace Atf.Governance;
 
 public static class BoundaryRules
 {
-    public static IReadOnlyList<string> Modules { get; } = Array.AsReadOnly(new[] { "Core", "Api", "UI", "Playwright", "Selenium", "Reporting", "NUnit", "Shop", "Rag", "Governance" });
+    public static IReadOnlyList<string> Modules { get; } = Array.AsReadOnly(new[] { "Core", "Api", "UI", "Playwright", "Selenium", "Reporting", "NUnit", "ShopContracts", "Shop", "Rag", "Governance" });
     private static readonly string[] ProbeDirectories =
     [
         "atf-reporting/src/test/Report.RenderChecks",
@@ -14,7 +14,7 @@ public static class BoundaryRules
         "atf-nunit/src/test/Lifecycle.Probes"
     ];
 
-    public static string ModuleDirectory(string module) => "atf-" + module.ToLowerInvariant();
+    public static string ModuleDirectory(string module) => module == "ShopContracts" ? "atf-shop-contracts" : "atf-" + module.ToLowerInvariant();
 
     private static string SourceDirectory(string module, bool checks) => ModuleDirectory(module) + (checks ? "/src/test" : "/src/main");
 
@@ -99,7 +99,8 @@ public static class BoundaryRules
             ["Selenium"] = ["Core", "UI", "Api"],
             ["Reporting"] = ["Core"],
             ["NUnit"] = ["Core", "UI", "Reporting"],
-            ["Shop"] = ["Core", "UI", "Api"],
+            ["Shop"] = ["Core", "UI", "Api", "ShopContracts"],
+            ["ShopContracts"] = ["Core"],
             ["Rag"] = [],
             ["Governance"] = ["Core", "Rag"]
         };

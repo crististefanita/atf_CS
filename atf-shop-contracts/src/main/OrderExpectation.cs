@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace Atf.Shop.Validation;
+namespace Atf.ShopContracts;
 
 /// <summary>Independent cart amount and invoice oracles.</summary>
 public sealed partial record OrderExpectation
