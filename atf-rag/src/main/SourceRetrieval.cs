@@ -63,11 +63,14 @@ public static partial class SourceRetrieval
             throw new DirectoryNotFoundException(basePath.FullName);
 
         var paths = new SortedSet<string>(StringComparer.Ordinal);
-        foreach (string file in new[] { "README.md", "Atf.slnx", "Directory.Build.props", "Directory.Packages.props" })
+        foreach (string file in new[] { "README.md", "Atf.slnx" })
             if (File.Exists(Path.Combine(basePath.FullName, file)))
                 AddOwned(basePath, file, paths);
 
-        foreach (string file in new[] { "config/atf.properties", "config/atf.yaml" })
+        foreach (string file in new[]
+        {
+            "config/atf.properties", "config/atf.yaml", "config/dotnet/Build.props", "config/dotnet/Packages.props"
+        })
             if (File.Exists(Path.Combine(basePath.FullName, file)))
                 AddOwned(basePath, file, paths);
 

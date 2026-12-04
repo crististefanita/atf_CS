@@ -21,12 +21,17 @@ public sealed class SourceRetrievalTests
         Write("atf-shop/README.md", "Shop owns the order flow.\n");
         Write("atf-shop/src/test/OrderTest.cs", "class OrderTest {}\n");
         Write("atf-shop/bridge/private-integration.md", "independent total");
+        Write("config/dotnet/Build.props", "<TargetFramework>net10.0</TargetFramework>");
+        Write("config/dotnet/Packages.props", "<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>");
         Write("config/account.local.properties", "independent total");
         Write("artifacts/runs/report.html", "independent total");
         Write("atf-shop/src/main/obj/Generated.cs", "independent total");
 
         Assert.That(SourceRetrieval.Inventory(root.FullName), Is.EqualTo(new[]
-            { "atf-shop/README.md", file, "atf-shop/src/test/OrderTest.cs" }));
+        {
+            "atf-shop/README.md", file, "atf-shop/src/test/OrderTest.cs", "config/dotnet/Build.props",
+            "config/dotnet/Packages.props"
+        }));
 
         var citation = SourceRetrieval.Retrieve(root.FullName, "independent total", 5).Single();
         Assert.That(citation.Path, Is.EqualTo(file));

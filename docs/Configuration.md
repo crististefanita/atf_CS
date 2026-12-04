@@ -3,6 +3,18 @@
 Capture the framework properties once, before allocating a browser or report.
 File loading and direct construction share admission in [RunConfiguration](../atf-core/src/main/RunConfiguration.cs).
 
+## .NET build configuration
+
+Each .NET project loads the shared build settings through a project-relative import.
+
+| File | Responsibility |
+|---|---|
+| [Build.props](../config/dotnet/Build.props) | Target framework, compiler and restore settings |
+| [Packages.props](../config/dotnet/Packages.props) | Central package versions imported by the shared build settings |
+| [Atf.slnx](../Atf.slnx) | Solution entry point for the CLI and IDE |
+| [global.json](../global.json) | SDK selection for commands launched in the checkout |
+| [NuGet.Config](../NuGet.Config) | Package source policy for repository restores |
+
 ## How do settings become an invocation?
 
 ```mermaid

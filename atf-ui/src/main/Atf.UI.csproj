@@ -1,4 +1,11 @@
-<Project Sdk="Microsoft.NET.Sdk"><ItemGroup>
-  <ProjectReference Include="../../../atf-core/src/main/Atf.Core.csproj" />
-  <ProjectReference Include="../../../atf-api/src/main/Atf.Api.csproj" />
-</ItemGroup></Project>
+<Project>
+  <PropertyGroup>
+    <DirectoryBuildPropsPath>$(MSBuildProjectDirectory)/../../../config/dotnet/Build.props</DirectoryBuildPropsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <ItemGroup>
+    <ProjectReference Include="../../../atf-core/src/main/Atf.Core.csproj" />
+    <ProjectReference Include="../../../atf-api/src/main/Atf.Api.csproj" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

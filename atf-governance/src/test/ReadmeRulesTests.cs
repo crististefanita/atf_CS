@@ -84,7 +84,7 @@ public sealed class ReadmeRulesTests
         var root = RunConfiguration.FindRoot(); var temporary = Directory.CreateTempSubdirectory("atf-readme-models-").FullName;
         try
         {
-            var files = new[] { "global.json", "Directory.Packages.props", TechnologyRules.ReportingPom(root),
+            var files = new[] { "global.json", "config/dotnet/Packages.props", TechnologyRules.ReportingPom(root),
                     "lib/library-provenance.json", "lib/governance-provenance.json", "atf-reporting/bridge/pom.xml", "atf-governance/bridge/pom.xml" }
                 .Concat(BoundaryRules.Modules.SelectMany(module => new[] { BoundaryRules.ProjectPath(module), BoundaryRules.ProjectPath(module, checks: true) }));
             foreach (var file in files) { var target = Path.Combine(temporary, file); Directory.CreateDirectory(Path.GetDirectoryName(target)!); File.Copy(Path.Combine(root, file), target); }

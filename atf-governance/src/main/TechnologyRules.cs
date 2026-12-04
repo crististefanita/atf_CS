@@ -24,9 +24,9 @@ public static class TechnologyRules
         return new Dictionary<string, TechnologySelection>
         {
             [".NET SDK"] = new(global.RootElement.GetProperty("sdk").GetProperty("version").GetString()!, "global.json", "build"),
-            ["NUnit"] = new(versions["NUnit"], "Directory.Packages.props", "runtime / verification"),
-            ["Playwright"] = new(versions["Microsoft.Playwright"], "Directory.Packages.props", "runtime"),
-            ["Selenium"] = new(versions["Selenium.WebDriver"], "Directory.Packages.props", "runtime"),
+            ["NUnit"] = new(versions["NUnit"], StandaloneRules.CentralPackages, "runtime / verification"),
+            ["Playwright"] = new(versions["Microsoft.Playwright"], StandaloneRules.CentralPackages, "runtime"),
+            ["Selenium"] = new(versions["Selenium.WebDriver"], StandaloneRules.CentralPackages, "runtime"),
             ["Java"] = new(java, ReportingBridge, "reporting / verification"),
             ["Reporting"] = new(publication.Root!.Element(ns + "version")!.Value, reportingPom, "reporting"),
             ["ExtentReports"] = new(extent, reportingPom, "reporting"),
@@ -103,7 +103,7 @@ public static class TechnologyRules
     }
 
     private static Dictionary<string, string> PackageVersions(string root) =>
-        XDocument.Load(Path.Combine(root, "Directory.Packages.props")).Descendants("PackageVersion")
+        XDocument.Load(Path.Combine(root, StandaloneRules.CentralPackages)).Descendants("PackageVersion")
             .ToDictionary(n => (string)n.Attribute("Include")!, n => (string)n.Attribute("Version")!);
 
     public static IReadOnlyList<Finding> Inspect(string table, IReadOnlyDictionary<string, TechnologySelection> selected, string path = "README.md")

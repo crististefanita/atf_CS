@@ -20,9 +20,9 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 | Technology | Selection | Purpose | Declaration |
 |---|---|---|---|
 | .NET SDK | 10.0.404 | `build` — Compile C# and host native checks | [Declaration](global.json) |
-| NUnit | 4.3.2 | `runtime / verification` — Invocation lifecycle and native verdicts | [Declaration](Directory.Packages.props) |
-| Playwright | 1.65.1 | `runtime` — Asynchronous Chromium provider | [Declaration](Directory.Packages.props) |
-| Selenium | 4.54.0 | `runtime` — WebDriver Chromium provider | [Declaration](Directory.Packages.props) |
+| NUnit | 4.3.2 | `runtime / verification` — Invocation lifecycle and native verdicts | [Declaration](config/dotnet/Packages.props) |
+| Playwright | 1.65.1 | `runtime` — Asynchronous Chromium provider | [Declaration](config/dotnet/Packages.props) |
+| Selenium | 4.54.0 | `runtime` — WebDriver Chromium provider | [Declaration](config/dotnet/Packages.props) |
 | Java | 21 | `reporting / verification` — Host the two published Java libraries | [Declaration](atf-reporting/bridge/pom.xml) |
 | Reporting | 1.0.0-j31 | `reporting` — Published evidence API and HTML inspection | [Declaration](lib/atf-reporting-1.0.0-j31.pom) |
 | ExtentReports | 5.1.2 | `reporting` — HTML inside the original Java publication | [Declaration](lib/atf-reporting-1.0.0-j31.pom) |
