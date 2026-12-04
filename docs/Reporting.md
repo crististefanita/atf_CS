@@ -12,7 +12,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — observație, verdict și prezentare</summary>
+<summary><strong>Legendă — observație, verdict și prezentare</strong></summary>
 
 UI observă o singură dată și calculează comparația înaintea transportului. Puntea mapează valorile apelantului în API-ul original de raportare. Captura oferă context; confirmarea transportului și aspectul HTML nu demonstrează independent acceptanța.
 
@@ -42,7 +42,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — contextul supraviețuiește întreruperii</summary>
+<summary><strong>Legendă — contextul supraviețuiește întreruperii</strong></summary>
 
 Mecanicile finalizate ajung la următorul responsabil al dovezii. Comparația oferă verdictul de business; eroarea păstrează cauza originală, iar omiterea intenționată păstrează contextul fără o comparație reușită inventată. Eșecul și omiterea rămân rezultate distincte.
 
@@ -71,7 +71,7 @@ față de contractul său publicat. Verifică fiecare scenariu curent prin obser
 - Catalogul istoric păstrează profilul compact și confirmările de execuție și randare.
 
 <details>
-<summary>Admiterea transportului, anularea și eliberarea</summary>
+<summary><strong>Admiterea transportului, anularea și eliberarea</strong></summary>
 
 Un proces Java deservește o rulare prin JSON-lines corelate și serializate.
 Pornirea verifică publicația încărcată efectiv. [Transportul](../atf-reporting/src/main/JavaReportTransport.cs)

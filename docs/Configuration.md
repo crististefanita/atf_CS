@@ -25,7 +25,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — validare înaintea alocării</summary>
+<summary><strong>Legendă — validare înaintea alocării</strong></summary>
 
 Fișierul și suprascrierile de mediu formează o singură intrare. Validarea verifică valorile și căile, apoi capturează rădăcina și setările; schimbările ulterioare ale directorului curent nu redirecționează resursele.
 
@@ -36,7 +36,7 @@ Fișierul și suprascrierile de mediu formează o singură intrare. Validarea ve
 - Binarele opționale trebuie să existe; ieșirea poate fi și un director absolut explicit.
 
 <details>
-<summary>Cheile exacte, valorile implicite și validarea</summary>
+<summary><strong>Cheile exacte, valorile implicite și validarea</strong></summary>
 
 Valorile implicite sunt în [atf.properties](../config/atf.properties). Fișierul folosește
 sintaxa UTF-8 key=value, fără procesarea secvențelor de escape Java.
@@ -75,7 +75,7 @@ protejează ambele căi de validare.
 - Timpul configurat limitează pornirea driverului Selenium și operațiile în browser.
 
 <details>
-<summary>Folosește binarele browser și driver instalate local</summary>
+<summary><strong>Folosește binarele browser și driver instalate local</strong></summary>
 
 ```powershell
 $env:ATF_UI_ENGINE='selenium'

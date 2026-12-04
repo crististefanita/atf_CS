@@ -15,7 +15,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — admitere și eliberare</summary>
+<summary><strong>Legendă — admitere și eliberare</strong></summary>
 
 - Configurarea fixează setările, deschide browserul ales și admite corpul testului.
 - Eșecurile configurării și ale corpului ajung pe aceeași cale de eliberare.
@@ -70,7 +70,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — așteptări și observații</summary>
+<summary><strong>Legendă — așteptări și observații</strong></summary>
 
 - Scenariul definește așteptări independente pentru rezultatele UI și API.
 - Traficul aparține furnizorului și invocării observate.
@@ -90,7 +90,7 @@ flowchart LR
 [testarea](Testing.md) identifică verificările acestor granițe.
 
 <details>
-<summary>Compunerea Java și granița publicării</summary>
+<summary><strong>Compunerea Java și granița publicării</strong></summary>
 
 [Puntea](../atf-reporting/bridge/README.md) transportă dovezile către JAR-ul Reporting.
 Publicația deține randarea, resursele, anonimizarea datelor și inspecția artefactelor.

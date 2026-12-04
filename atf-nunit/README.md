@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — relații și limite</summary>
+<summary><strong>Legendă — relații și limite</strong></summary>
 
 Doar configurarea reușită admite corpul testului. Execuția normală și configurarea eșuată încearcă eliberarea; rezultatul nativ și acceptanța raportului rămân autorități distincte.
 
@@ -58,4 +58,4 @@ NUnit păstrează problemele corpului și teardown-ului. Probele interne sunt ex
 
 IReportCase separă publicarea invocării de responsabilitatea browserului. Controalele native verifică erori de diagnostic și de început al fazei de eliberare peste publicația Java reală. În ambele situații runnerul respinge succesul, iar portul resursei se închide o singură dată.
 
-Vezi [standardul documentației](../docs/Documentation.md).
+Vezi [standardul documentației](../docs/governance/Documentation.md).

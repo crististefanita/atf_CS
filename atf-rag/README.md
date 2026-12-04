@@ -34,7 +34,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — relații și limite</summary>
+<summary><strong>Legendă — relații și limite</strong></summary>
 
 - Inventarul include README-ul fiecărui modul și sursele din directorul său `src`.
 - Căutarea potrivește cuvinte întregi și segmente de identificatori.
@@ -45,7 +45,7 @@ flowchart LR
 [Guvernanța](../docs/Governance.md) stabilește ce alte dovezi sunt necesare unui verdict.
 
 <details>
-<summary>Regăsește citări pentru revizia locală</summary>
+<summary><strong>Regăsește citări pentru revizia locală</strong></summary>
 
 ```powershell
 dotnet run --project atf-governance/src/main -c Release --no-build -- --retrieve "order evidence"

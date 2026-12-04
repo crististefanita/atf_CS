@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — selecție și dovezi</summary>
+<summary><strong>Legendă — selecție și dovezi</strong></summary>
 
 - Selecția implicită rulează verificări de componentă și guvernanță.
 - Selecția furnizorului rulează un contract comun pe o pagină locală în browserul ales.
@@ -61,7 +61,7 @@ flowchart LR
 - [Guvernanța](Governance.md) verifică responsabilitățile, tipurile de dovezi obligatorii și paritatea dintre motoare.
 
 <details>
-<summary>Prerechizite și comenzi reproductibile</summary>
+<summary><strong>Prerechizite și comenzi reproductibile</strong></summary>
 
 Folosește SDK-ul din global.json, Java 21 și Maven. Perechile JAR/POM și fișierele NuGet lock sunt versionate.
 

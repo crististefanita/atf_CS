@@ -13,7 +13,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — execuția nu înseamnă acceptanță automată</summary>
+<summary><strong>Legendă — execuția nu înseamnă acceptanță automată</strong></summary>
 
 Rularea produce rezultate native și dovezi în raport. Calificarea compară rezultatele, sensul artefactului și randarea; doar domeniul selectat trecut devine snapshot acceptat. Un fișier HTML singur nu reprezintă acceptanță.
 

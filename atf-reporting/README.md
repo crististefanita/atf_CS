@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — relații și limite</summary>
+<summary><strong>Legendă — relații și limite</strong></summary>
 
 Serializarea transportă observații deținute de apelant. Publicația Java originală generează HTML; confirmarea transportului nu demonstrează un verdict de business.
 
@@ -61,4 +61,4 @@ Publicația deține CSS-ul și interacțiunea. Fiecare rulare leagă HTML-ul ori
 - extent-report.html este numele publicat; [auditul randării](src/test/Report.RenderChecks/README.md) verifică artefactul salvat.
 - Mecanicile în așteptare rămân cu eroarea sau omiterea; [contractul raportării](../docs/Reporting.md) respinge PASS fără validare.
 
-Vezi [standardul documentației](../docs/Documentation.md).
+Vezi [standardul documentației](../docs/governance/Documentation.md).

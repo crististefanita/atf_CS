@@ -36,7 +36,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — relații și limite</summary>
+<summary><strong>Legendă — relații și limite</strong></summary>
 
 Etichetele separă observarea, comparația și publicarea. Furnizorii execută mecanica; doar comparația independentă decide acceptanța de business.
 
@@ -65,7 +65,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — termen și eliberare</summary>
+<summary><strong>Legendă — termen și eliberare</strong></summary>
 
 - Același termen, calculat cu un ceas monoton, acoperă verificările, citirile și decizia de acceptare.
 - Expirarea înregistrează un singur eșec. O observație întârziată nu poate valida așteptarea.
@@ -74,10 +74,10 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — implementare și verificarea componentei</summary>
+<summary><strong>Referințe — implementare și verificarea componentei</strong></summary>
 
 [Implementarea așteptării](src/main/UiActions.cs) · [Verificări de componentă](src/test/UiContractTests.cs)
 
 </details>
 
-Vezi [standardul documentației](../docs/Documentation.md).
+Vezi [standardul documentației](../docs/governance/Documentation.md).

@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — relații și limite</summary>
+<summary><strong>Legendă — relații și limite</strong></summary>
 
 Regulile transformă sursa în constatări și direcții de remediere. Reverificarea contractului reparat elimină constatarea; succesul static nu demonstrează toate proprietățile semantice sau vizuale.
 
@@ -56,4 +56,4 @@ Aceste verificări limitate completează revizia semantică și vizuală; nu dem
 
 Inventarul testelor vizibil în documentație este verificat față de sursă și script. Calificarea globală a numelor și numele identice de proiecte externe nu trebuie să poată ocoli responsabilitățile. Fiecare refuz include o direcție de remediere.
 
-Vezi [standardul documentației](../docs/Documentation.md).
+Vezi [standardul documentației](../docs/governance/Documentation.md).

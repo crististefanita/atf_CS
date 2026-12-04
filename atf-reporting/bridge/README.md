@@ -17,14 +17,14 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — corelare și publicare</summary>
+<summary><strong>Legendă — corelare și publicare</strong></summary>
 
 Fiecare cerere are un identificator de responsabil și o versiune; răspunsurile trebuie să corespundă. Canalul transportă dovezile apelantului, iar publicația originală generează HTML. Codul Java nu execută UI-ul aplicației.
 
 </details>
 
 <details>
-<summary>Grupurile protocolului și limitele măsurate</summary>
+<summary><strong>Grupurile protocolului și limitele măsurate</strong></summary>
 
 | Grup | Responsabil | Validare |
 |---|---|---|

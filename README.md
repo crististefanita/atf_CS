@@ -47,7 +47,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — execuție și responsabilitatea dovezilor</summary>
+<summary><strong>Legendă — execuție și responsabilitatea dovezilor</strong></summary>
 
 - Suita Shop declară rezultatele așteptate și selectează furnizorul o singură dată.
 - Interfața UI și nivelul API culeg observațiile. Comparațiile consemnează ce s-a potrivit.
@@ -79,7 +79,7 @@ Cazul de catalog citește produsul după nume și compară identitatea și stare
 Cazurile de cont și comandă folosesc datele proprii de test și verifică starea rezultată.
 
 <details>
-<summary>Compilare, verificări implicite și aceeași suită Shop pe fiecare motor</summary>
+<summary><strong>Compilare, verificări implicite și aceeași suită Shop pe fiecare motor</strong></summary>
 
 ```powershell
 ./build.ps1 -Locked
@@ -110,4 +110,4 @@ Calificarea curentă pornește de la o rulare nouă a selecției.
 
 - La 1100 px, navigatorul compact lasă spațiu dovezilor; [verificările offline](atf-reporting/src/test/Report.RenderChecks/README.md) inspectează tabelele și interacțiunea.
 - [Raportarea](docs/Reporting.md) și [guvernanța semantică](docs/Governance.md) păstrează contextul erorilor/omiterii fără succes de business inventat.
-- [Standardul documentației](docs/Documentation.md) deține orientarea vizibilă, inventarele închise și afirmațiile verificabile.
+- [Standardul documentației](docs/governance/Documentation.md) deține orientarea vizibilă, inventarele închise și afirmațiile verificabile.

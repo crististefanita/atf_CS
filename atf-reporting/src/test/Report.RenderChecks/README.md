@@ -13,7 +13,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — dovadă independentă a artefactului</summary>
+<summary><strong>Legendă — dovadă independentă a artefactului</strong></summary>
 
 Browserul deschide HTML salvat și blochează cererile externe. Auditorul verifică dovezile autorului sursei, secțiunile colapsate și geometria, apoi salvează vederile reale. Confirmarea sa este separată de rezultatul aplicației native și inventarul NUnit.
 
@@ -32,7 +32,7 @@ pentru ruta, identitatea și acțiunile ordonate ale catalogului existent. Patru
 verzi nu înlocuiesc valorile așteptate/observate reale.
 
 <details>
-<summary>Rulează după un build blocat, cu browser instalat</summary>
+<summary><strong>Rulează după un build blocat, cu browser instalat</strong></summary>
 
 ```powershell
 dotnet run --project atf-reporting/src/test/Report.RenderChecks --no-build -c Release -- artifacts/reports/accepted/playwright/extent-report.html artifacts/test-results/render-playwright

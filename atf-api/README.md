@@ -35,7 +35,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — relații și limite</summary>
+<summary><strong>Legendă — relații și limite</strong></summary>
 
 - Păstrează operația, sursa și rezultatul legate de invocarea originală.
 - Dovezile HTTP alimentează o comparație declarată independent.

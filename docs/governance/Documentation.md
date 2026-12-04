@@ -13,7 +13,7 @@ menținut pentru detalii.
 - Păstrează vizibile criteriile; colapsează comenzile, inventarele și justificările operaționale.
 
 Ancorele stabile at-a-glance și technology-stack corespund între ediții.
-[README-ul principal](../README.md) și [README-ul Core](../atf-core/README.md) sunt exemple live.
+[README-ul principal](../../README.md) și [README-ul Core](../../atf-core/README.md) sunt exemple live.
 
 ## Cum rămâne o afirmație de încredere?
 
@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — sursă factuală și verificare limitată</summary>
+<summary><strong>Legendă — sursă factuală și verificare limitată</strong></summary>
 
 Sursa stabilește dependențele și comportamentul; documentul formulează afirmația cu responsabil. Controalele negative și reparate protejează forma verificabilă. Revizia cititorului verifică sensul și utilizarea randată, pe care sursa nu le demonstrează complet.
 
@@ -68,10 +68,10 @@ nu măsoară coloanele randate sau toate construcțiile Mermaid/MSBuild.
 
 ## Remediază constructiv
 
-[Regulile README](../atf-governance/src/main/ReadmeRules.cs), [regulile Markdown](../atf-governance/src/main/DocumentationRules.cs)
-și [controalele negative/reparate](../atf-governance/src/test/DocumentationLayoutTests.cs)
+[Regulile README](../../atf-governance/src/main/ReadmeRules.cs), [regulile Markdown](../../atf-governance/src/main/DocumentationRules.cs)
+și [controalele negative/reparate](../../atf-governance/src/test/DocumentationLayoutTests.cs)
 indică domeniul contractului, poziția sursei și direcția de remediere.
 
-Repară documentul responsabil, reconciliază [feedback-ul](feedback/README.md), rerulează
-verificările și [auditul edițiilor](Governance.md). Închide criteriul doar după observarea
+Repară documentul responsabil, reconciliază [feedback-ul](../feedback/README.md), rerulează
+verificările și [auditul edițiilor](../Governance.md). Închide criteriul doar după observarea
 controlului negativ urmărit și a documentului reparat.

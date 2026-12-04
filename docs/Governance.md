@@ -12,7 +12,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — sursă, contract și remediere</summary>
+<summary><strong>Legendă — sursă, contract și remediere</strong></summary>
 
 Declarațiile live susțin contractul documentat. Verificarea limitată respinge abaterea și oferă o indicație de remediere cu responsabil. Reverificarea exemplului reparat închide abaterea concretă, fără a demonstra toate proprietățile semantice sau vizuale.
 
@@ -22,7 +22,7 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 - Păstrează controlul eșuat original și demonstrează cazul reparat.
 - Reconciliază criteriul în feedback după verificările native și ale edițiilor.
 
-[Standardul documentației](Documentation.md) deține compoziția lizibilă.
+[Standardul documentației](governance/Documentation.md) deține compoziția lizibilă.
 [Regulile README](../atf-governance/src/main/ReadmeRules.cs) protejează inventarele selectate;
 [regulile Markdown](../atf-governance/src/main/DocumentationRules.cs) guvernează toate documentele menținute.
 
@@ -34,7 +34,7 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 | Auditul edițiilor | Structura EN/RO și octeții surselor comune | Auditează cele două rădăcini după buildul blocat |
 
 <details>
-<summary>Catalogul regulilor și remedierea constructivă</summary>
+<summary><strong>Catalogul regulilor și remedierea constructivă</strong></summary>
 
 | Regulă | Situație respinsă | Direcție de remediere |
 |---|---|---|
@@ -76,7 +76,7 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 - Auditul comun al legăturilor Markdown are un buget de două minute pentru procesul Java.
 
 <details>
-<summary>Auditează edițiile reale după build-ul blocat</summary>
+<summary><strong>Auditează edițiile reale după build-ul blocat</strong></summary>
 
 ```powershell
 dotnet run --project atf-governance/src/main -c Release --no-build -- --audit-editions <english-root> <romanian-root>
@@ -94,3 +94,5 @@ dotnet run --project atf-governance/src/main -c Release --no-build -- --compare-
 - Regulile semantice cer comparații HTTP originale pentru trei cazuri și păstrează scopul exclusiv UI pentru celelalte.
 - Verificarea motoarelor compară în ordine înregistrările din rapoartele originale calificate independent.
 - Interacțiunea secțiunilor și geometria 1440/1100 px aparțin unei confirmări separate.
+
+[Registrul modificărilor testelor](governance/ATF_Test_Changes_Baseline.md) leagă verificările locale de dovada nativă.

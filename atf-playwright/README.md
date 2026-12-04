@@ -38,7 +38,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — relații și limite</summary>
+<summary><strong>Legendă — relații și limite</strong></summary>
 
 Furnizorul achiziționează runtime-ul, browserul și contextul înaintea paginii neutre. Încearcă fiecare eliberare în ordinea inversă a responsabilității și păstrează prima cauză.
 
@@ -56,4 +56,4 @@ Contextul, browserul și runtime-ul sunt eliberate în ordine, chiar dacă o eta
 - Mutațiile HTTP finalizate declanșează citirea imediată a răspunsului original.
 - Captura păstrează identitatea cererii și semnalează pierderea dovezii când corpul original lipsește.
 
-Vezi [standardul documentației](../docs/Documentation.md).
+Vezi [standardul documentației](../docs/governance/Documentation.md).

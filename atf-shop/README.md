@@ -41,7 +41,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — relații și limite</summary>
+<summary><strong>Legendă — relații și limite</strong></summary>
 
 - Cazul selectat declară punctul de intrare, observațiile și rezultatul așteptat.
 - Scenariile de comandă disting observațiile din UI de cele susținute și prin API.

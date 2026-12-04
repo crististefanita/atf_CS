@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — relații și limite</summary>
+<summary><strong>Legendă — relații și limite</strong></summary>
 
 Binarele configurate pornesc un serviciu și un driver proprii. Așteptările explicite limitate preced observațiile; serviciul este eliberat și când oprirea driverului eșuează.
 
@@ -54,4 +54,4 @@ Binarele configurate pornesc un serviciu și un driver proprii. Așteptările ex
 
 Quit închide și eliberează WebDriver conform [contractului Selenium](https://www.selenium.dev/selenium/docs/api/dotnet/webdriver/OpenQA.Selenium.WebDriver.html). Adaptorul nu repetă Dispose pe driver; eliberarea serviciului este încercată separat chiar când Quit eșuează.
 
-Vezi [standardul documentației](../docs/Documentation.md).
+Vezi [standardul documentației](../docs/governance/Documentation.md).

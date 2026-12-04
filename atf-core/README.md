@@ -34,7 +34,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — relații și limite</summary>
+<summary><strong>Legendă — relații și limite</strong></summary>
 
 Admiterea validează setările înaintea construirii valorilor imuabile. Consumatorii alocă resursele; Core păstrează comparațiile și cauzele primare.
 
@@ -53,4 +53,4 @@ Admiterea validează setările înaintea construirii valorilor imuabile. Consuma
 - Rândurile nule de comparație sunt respinse înaintea publicării, la construirea evenimentului de audit.
 - ACTION nu transportă o excepție; FAILURE cere cauza originală și nu conține rânduri de comparație de business.
 
-Vezi [standardul documentației](../docs/Documentation.md).
+Vezi [standardul documentației](../docs/governance/Documentation.md).
