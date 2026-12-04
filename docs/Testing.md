@@ -30,11 +30,11 @@ flowchart LR
 |---|---|---|
 | Core | 11 verificări | Validare, căi relative și păstrarea cauzelor |
 | Api | 12 verificări | Limite HTTP, anonimizare și dovezi pasive |
-| UI | 9 verificări | Observații neutre și comparații independente |
+| UI | 12 verificări | Termene de observare, citiri întârziate sau blocate, comparații independente |
 | Playwright | 5 verificări | Configurare, captură pasivă și eliberare ordonată |
 | Selenium | 3 verificări | Eliberarea driverului și responsabilitatea capturii |
 | Reporting | 12 verificări | JAR încărcat, transport și dovezi terminale |
-| NUnit | 8 verificări | Configurare, eliberare, omitere și rezultate native |
+| NUnit | 9 verificări | Configurare, eliberare amânată, omitere și rezultate native |
 | Shop | 17 verificări | Contracte pentru preț, cantitate, cont și comandă |
 | Rag | 4 verificări | Domeniul surselor, octeți UTF-8 și intervalele citărilor |
 | Governance | 29 verificări | Responsabilități, căi autonome și paritatea dovezilor |

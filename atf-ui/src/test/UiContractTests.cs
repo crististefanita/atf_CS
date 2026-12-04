@@ -48,6 +48,12 @@ public sealed class UiContractTests
         Assert.That(result, Is.EqualTo("ready"));
         Assert.That(observations, Is.EqualTo(2));
         Assert.That(sink.Events, Is.Empty);
+
+        var original = new InvalidOperationException("Readiness comparator failed");
+        var failure = Assert.ThrowsAsync<InvalidOperationException>(async () =>
+            await actions.AwaitAsync("Wait for ready state", "#state", () => Task.FromResult(new[] { "safe value" }), _ => throw original));
+        Assert.That(failure, Is.SameAs(original));
+        Assert.That(sink.Events.Single().Comparisons.Single().Actual, Does.Contain("observed entries=1"));
     }
 
     [Test]
@@ -64,6 +70,88 @@ public sealed class UiContractTests
         Assert.That(proof.Failure, Is.SameAs(failure));
         Assert.That(proof.Comparisons.Single().Expected, Is.EqualTo("ready"));
         Assert.That(proof.Comparisons.Single().Actual, Does.Contain("20 ms budget").And.Not.Contain("possibly sensitive state"));
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task ReadinessDeadlineStopsBlockedReadsWithoutRacingCaptureOrRelease(bool synchronous)
+    {
+        var clock = new ObservationClock();
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var pending = new TaskCompletionSource<ElementState>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var callbackEnded = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var engine = new RecordingEngine
+        {
+            Observation = () =>
+            {
+                entered.SetResult();
+                return synchronous ? Task.FromResult(pending.Task.GetAwaiter().GetResult()) : pending.Task;
+            }
+        };
+        var sink = new RecordingSink();
+        var budget = TimeSpan.FromSeconds(1);
+        var safety = TimeSpan.FromSeconds(5);
+        var actions = new UiActions(engine, sink, budget, clock);
+        var readiness = actions.AwaitAsync("Wait for ready state", "#state", "ready", async () =>
+        {
+            try
+            {
+                await actions.ObserveAsync("#state");
+                return await actions.ObserveAsync("#late-read");
+            }
+            finally { callbackEnded.SetResult(); }
+        }, _ => true);
+
+        try
+        {
+            await entered.Task.WaitAsync(safety);
+            clock.Expire(budget);
+            var failure = Assert.ThrowsAsync<BusinessComparisonException>(async () => await readiness.WaitAsync(safety))!;
+            var proof = sink.Events.Single();
+            Assert.That(proof.Failure, Is.SameAs(failure));
+            Assert.That(proof.Kind, Is.EqualTo(AuditKind.FAILURE));
+            Assert.That(proof.Comparisons.Single().Actual, Does.Contain("browser release waits for active read"));
+            Assert.That(engine.Screenshots, Is.Zero);
+            Assert.ThrowsAsync<InvalidOperationException>(async () => await actions.ClickAsync("Click", "#button"));
+            Assert.That(engine.Clicks, Is.Zero);
+            Assert.That(await actions.ReleaseBrowserAsync().WaitAsync(safety), Is.False);
+            Assert.That(engine.Closed.Task.IsCompleted, Is.False);
+        }
+        finally { pending.TrySetResult(ElementState.Absent); }
+
+        await callbackEnded.Task.WaitAsync(safety);
+        await engine.Closed.Task.WaitAsync(safety);
+        Assert.That(engine.Reads, Is.EqualTo(1));
+        Assert.That(engine.Screenshots, Is.Zero);
+        Assert.That(engine.Releases, Is.EqualTo(1));
+        Assert.That(sink.Events, Has.Count.EqualTo(1));
+    }
+
+    [Test]
+    public async Task ReadinessRejectsPositiveObservationAtDeadlineBeforeTimerFires()
+    {
+        var clock = new ObservationClock();
+        var budget = TimeSpan.FromSeconds(1);
+        var engine = new RecordingEngine
+        {
+            Observation = () =>
+            {
+                clock.Expire(budget, signalTimer: false);
+                return Task.FromResult(ElementState.Absent);
+            }
+        };
+        var sink = new RecordingSink();
+        var actions = new UiActions(engine, sink, budget, clock);
+        var failure = Assert.ThrowsAsync<BusinessComparisonException>(async () => await actions.AwaitAsync(
+            "Wait for ready state", "#state", "ready", () => actions.ObserveAsync("#state"), _ => true));
+
+        var proof = sink.Events.Single();
+        Assert.That(proof.Failure, Is.SameAs(failure));
+        Assert.That(proof.Kind, Is.EqualTo(AuditKind.FAILURE));
+        Assert.That(proof.Comparisons.Single().Passed, Is.False);
+        Assert.That(engine.Reads, Is.EqualTo(1));
+        Assert.That(engine.Screenshots, Is.Zero);
+        Assert.That(await actions.ReleaseBrowserAsync(), Is.True);
     }
 
     [Test]
@@ -109,11 +197,42 @@ public sealed class UiContractTests
         public int Reads; public Exception? CaptureFailure { get; init; }
         public Exception? ClickFailure { get; init; }
         public Exception? UrlFailure { get; init; }
+        public Func<Task<ElementState>>? Observation { get; init; }
+        public int Clicks { get; private set; }
+        public int Screenshots { get; private set; }
+        public int Releases { get; private set; }
+        public TaskCompletionSource Closed { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public string Description => "Recording component port";
-        public Task NavigateAsync(Uri url) => Task.CompletedTask; public Task FillAsync(string css, string value) => Task.CompletedTask; public Task ClickAsync(string css) { if (ClickFailure != null) throw ClickFailure; return Task.CompletedTask; }
+        public Task NavigateAsync(Uri url) => Task.CompletedTask; public Task FillAsync(string css, string value) => Task.CompletedTask; public Task ClickAsync(string css) { Clicks++; if (ClickFailure != null) throw ClickFailure; return Task.CompletedTask; }
         public Task<string> TextAsync(string css) { Reads++; return Task.FromResult("observed"); }
+        public Task<ElementState> ObserveAsync(string selector) { Reads++; return Observation?.Invoke() ?? Task.FromResult(ElementState.Absent); }
         public Task<Uri> CurrentUrlAsync() { if (UrlFailure != null) throw UrlFailure; return Task.FromResult(new Uri("https://example.invalid/product/1")); }
-        public Task<byte[]> ScreenshotAsync() { if (CaptureFailure != null) throw CaptureFailure; return Task.FromResult(Array.Empty<byte>()); }
-        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+        public Task<byte[]> ScreenshotAsync() { Screenshots++; if (CaptureFailure != null) throw CaptureFailure; return Task.FromResult(Array.Empty<byte>()); }
+        public ValueTask DisposeAsync() { Releases++; Closed.TrySetResult(); return ValueTask.CompletedTask; }
+    }
+
+    private sealed class ObservationClock : TimeProvider
+    {
+        private long ticks;
+        private ControlledTimer? timer;
+
+        public override long TimestampFrequency => TimeSpan.TicksPerSecond;
+        public override long GetTimestamp() => Volatile.Read(ref ticks);
+        public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period) =>
+            timer = new ControlledTimer(callback, state);
+
+        public void Expire(TimeSpan budget, bool signalTimer = true)
+        {
+            Volatile.Write(ref ticks, budget.Ticks);
+            if (signalTimer) timer!.Fire();
+        }
+
+        private sealed class ControlledTimer(TimerCallback callback, object? state) : ITimer
+        {
+            public void Fire() => callback(state);
+            public bool Change(TimeSpan dueTime, TimeSpan period) => true;
+            public void Dispose() { }
+            public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+        }
     }
 }

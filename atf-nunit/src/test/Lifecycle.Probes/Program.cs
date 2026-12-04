@@ -32,6 +32,40 @@ namespace Atf.Lifecycle.Probes
         protected override IReportCase AdaptReportCase(ReportCase candidate) => new PublicationFault(candidate, false);
         [Test] public Task SuccessfulBody() => UI.ExpectTextAsync("Component value", "#value", "observed");
     }
+    public sealed class BlockedReadinessProbe : BaseUiTest
+    {
+        private readonly TaskCompletionSource<ElementState> pending = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private RecordingPort port = null!;
+        private bool readStarted;
+
+        protected override Task<IUiEngine> OpenEngineAsync(RunConfiguration configuration)
+        {
+            port = new RecordingPort(false, () =>
+            {
+                readStarted = true;
+                return pending.Task;
+            });
+            return Task.FromResult<IUiEngine>(port);
+        }
+
+        [Test] public Task WaitWithinDeadline() => UI.AwaitAsync("Blocked component read", "#locked", "ready",
+            () => UI.ObserveAsync("#locked"), _ => true);
+
+        [OneTimeTearDown]
+        public async Task DrainTimedOutReadAsync()
+        {
+            var wasReading = readStarted;
+            var captured = port.Captures;
+            var releasedBeforeDrain = port.Released.Task.IsCompleted;
+            pending.TrySetResult(ElementState.Absent);
+            await port.Released.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            Assert.That(wasReading, Is.True);
+            Assert.That(captured, Is.Zero);
+            Assert.That(releasedBeforeDrain, Is.False);
+            File.WriteAllText(Path.Combine(Configuration.ReportDirectory, "read-drained.txt"), "Safe release verified");
+        }
+    }
+
     internal sealed class PublicationFault(IReportCase original, bool diagnostic) : IReportCase
     {
         public bool Finished => original.Finished;
@@ -43,15 +77,28 @@ namespace Atf.Lifecycle.Probes
         public Task<Outcome> FinishAsync(Outcome outcome) => original.FinishAsync(outcome);
         public ValueTask DisposeAsync() => original.DisposeAsync();
     }
-    internal sealed class RecordingPort(bool rejectCleanup) : IUiEngine
+    internal sealed class RecordingPort(bool rejectCleanup, Func<Task<ElementState>>? observation = null) : IUiEngine
     {
         public string Description => "Recording component port";
+        public int Captures { get; private set; }
+        public TaskCompletionSource Released { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public Task NavigateAsync(Uri url) => Task.CompletedTask;
         public Task ClickAsync(string css) => Task.CompletedTask;
         public Task FillAsync(string css, string value) => Task.CompletedTask;
         public Task<string> TextAsync(string css) => Task.FromResult("observed");
         public Task<Uri> CurrentUrlAsync() => Task.FromResult(new Uri("https://component.example.invalid/product/1"));
-        public Task<byte[]> ScreenshotAsync() => Task.FromResult(Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jKZkAAAAASUVORK5CYII="));
-        public ValueTask DisposeAsync() { File.AppendAllText(Path.Combine(RunConfiguration.Load().ReportDirectory, "closed.txt"), "closed\n"); if (rejectCleanup) throw new InvalidOperationException("Original cleanup rejection"); return ValueTask.CompletedTask; }
+        public Task<ElementState> ObserveAsync(string selector) => observation?.Invoke() ?? Task.FromResult(ElementState.Absent);
+        public Task<byte[]> ScreenshotAsync()
+        {
+            Captures++;
+            return Task.FromResult(Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jKZkAAAAASUVORK5CYII="));
+        }
+        public ValueTask DisposeAsync()
+        {
+            File.AppendAllText(Path.Combine(RunConfiguration.Load().ReportDirectory, "closed.txt"), "closed\n");
+            Released.TrySetResult();
+            if (rejectCleanup) throw new InvalidOperationException("Original cleanup rejection");
+            return ValueTask.CompletedTask;
+        }
     }
 }

@@ -4,7 +4,7 @@
 
 ## Pe scurt
 
-Paginile apelează un singur contract asincron neutru. Fiecare așteptare observă starea o dată și publică un verdict calculat independent.
+Paginile apelează un singur contract asincron neutru. Fiecare comparație publică un verdict calculat independent.
 
 - **Responsabilitate:** Selectarea motorului, operații auditabile și comparații între așteptări și observații.
 - **Graniță:** Furnizorii dețin mecanica browserului; acțiunile finalizate nu demonstrează singure acceptanța.
@@ -52,5 +52,31 @@ Exact un furnizor trebuie să corespundă motorului cerut înainte de deschidere
 | [Testare](../docs/Testing.md) | Selecție și limitele dovezilor |
 
 Observațiile URL eșuate sunt publicate o singură dată prin aceeași graniță de eroare ca observațiile text. Cauzele originale supraviețuiesc problemelor de captură și publicare.
+
+## Termenul așteptării
+
+```mermaid
+flowchart LR
+    Wait["Readiness wait"] -->|shares| Deadline["One deadline"]
+    Deadline -->|admits| Ready["Timely result"]
+    Deadline -->|rejects| Failure["Failure evidence"]
+    Failure -->|active read| Release["Deferred release"]
+```
+
+<details>
+<summary>Legendă — termen și eliberare</summary>
+
+- Același termen, calculat cu un ceas monoton, acoperă verificările, citirile și decizia de acceptare.
+- Expirarea înregistrează un singur eșec. O observație întârziată nu poate valida așteptarea.
+- Citirea activă păstrează sesiunea până la încheiere. Invocarea respinge operațiile noi în browser.
+
+</details>
+
+<details>
+<summary>Referințe — implementare și verificarea componentei</summary>
+
+[Implementarea așteptării](src/main/UiActions.cs) · [Verificări de componentă](src/test/UiContractTests.cs)
+
+</details>
 
 Vezi [standardul documentației](../docs/Documentation.md).

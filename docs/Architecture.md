@@ -20,6 +20,7 @@ flowchart LR
 - Configurarea fixează setările, deschide browserul ales și admite corpul testului.
 - Eșecurile configurării și ale corpului ajung pe aceeași cale de eliberare.
 - NUnit înregistrează rezultatul nativ. Raportul păstrează eroarea și contextul original.
+- Dacă o citire expirată rămâne activă, ciclul de viață consemnează eliberarea amânată și închide browserul după citire.
 
 </details>
 
