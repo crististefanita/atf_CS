@@ -11,6 +11,12 @@
       "atf.core": {
         "type": "Project"
       },
+      "atf.shopcontracts": {
+        "type": "Project",
+        "dependencies": {
+          "Atf.Core": "[1.0.0, )"
+        }
+      },
       "atf.ui": {
         "type": "Project",
         "dependencies": {

@@ -23,6 +23,7 @@ Selecțiile urmează declarațiile proiectului. `source` indică o referință l
 | Atf.Core | source | `runtime` — Furnizează contractul reutilizabil al modulului | [Declarație](../atf-core/src/main/Atf.Core.csproj) |
 | Atf.UI | source | `runtime` — Furnizează contractul reutilizabil al modulului | [Declarație](../atf-ui/src/main/Atf.UI.csproj) |
 | Atf.Api | source | `runtime` — Furnizează contractul reutilizabil al modulului | [Declarație](../atf-api/src/main/Atf.Api.csproj) |
+| Atf.ShopContracts | source | `runtime` — Furnizează contractele de domeniu | [Declarație](../atf-shop-contracts/src/main/Atf.ShopContracts.csproj) |
 | Atf.NUnit | source | `verification` — Compune rularea nativă a aplicației | [Declarație](src/test/Atf.Shop.Checks.csproj) |
 | Atf.Playwright | source | `verification` — Compune rularea nativă a aplicației | [Declarație](src/test/Atf.Shop.Checks.csproj) |
 | Atf.Selenium | source | `verification` — Compune rularea nativă a aplicației | [Declarație](src/test/Atf.Shop.Checks.csproj) |
@@ -55,8 +56,8 @@ flowchart LR
 | `src/main/Pages` | Păstrează locatorii din catalog și pagina de produs |
 | `src/main/Flows` | Compune etapele de cont, coș și finalizare a comenzii |
 | `src/main/Services` | Pregătește contul de test și observă schimburile HTTP din browser |
-| `src/main/Validation` | Compară starea Shop așteptată și publică dovezile |
-| `src/test/Flows`, `src/test/Validation` | Verifică separat contractele fluxurilor și ale validărilor |
+| `src/main/Validation` | Atașează comparațiile la dovezi. [Contractele Shop](../atf-shop-contracts/README.md) definesc regulile |
+| `src/test/Flows` | Verifică fluxurile ca teste de componentă |
 | `src/test/Fixtures` | Furnizează schimburi HTTP sintetice comune testelor de componentă |
 | `src/test/UI` | Rulează același fixture NUnit cu oricare dintre furnizori |
 

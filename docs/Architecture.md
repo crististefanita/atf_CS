@@ -34,7 +34,8 @@ flowchart LR
 | [Playwright](../atf-playwright/README.md) / [Selenium](../atf-selenium/README.md) | Core, API, UI, SDK propriu | Achiziția, observarea și eliberarea browserului |
 | [Reporting](../atf-reporting/README.md) | Core | Dovezi tipizate și transport prin proces propriu |
 | [NUnit](../atf-nunit/README.md) | Core, UI, Reporting, NUnit | Configurare, rezultat nativ și eliberare |
-| [Shop](../atf-shop/README.md) | Core, API, UI | Pagini și servicii ale aplicației. Compunerea nativă rămâne în verificări |
+| [Contracte Shop](../atf-shop-contracts/README.md) | Core | Comparații API și așteptări pentru comandă |
+| [Shop](../atf-shop/README.md) | Core, API, UI, ShopContracts | Pagini și servicii ale aplicației. Compunerea nativă rămâne în verificări |
 | [RAG](../atf-rag/README.md) | Biblioteca .NET de bază | Regăsire limitată, cu acces de citire |
 | [Governance](../atf-governance/README.md) | Core, RAG, Roslyn, instrument publicat | Contracte pentru sursă, documente și dovezi |
 

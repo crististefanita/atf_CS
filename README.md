@@ -6,7 +6,7 @@
 
 ATF rulează aceeași suită Shop prin Playwright sau Selenium. Observațiile UI și HTTP alimentează comparații denumite, iar Extent asociază rezultatul cu acțiunile originale și dovezile aferente.
 
-- **Responsabilitate:** Zece module .NET acoperă configurația, UI, API, ciclul de viață, Shop, raportarea, regăsirea și guvernanța.
+- **Responsabilitate:** Unsprezece module .NET acoperă configurația, UI, API, ciclul de viață, Shop, raportarea, regăsirea și guvernanța.
 - **Graniță:** Furnizorul controlează browserul. JAR-ul Java Reporting randează Extent printr-un proces local.
 - **Verificare:** [Strategia de testare](docs/Testing.md) acoperă contractele de componentă, cele șase cazuri Shop opționale și auditul rapoartelor istorice.
 
@@ -68,6 +68,7 @@ Fiecare folder se află la rădăcina repository-ului și include documentația,
 | `atf-selenium` | Alocarea și eliberarea browserului WebDriver | [Selenium](atf-selenium/README.md) |
 | `atf-reporting` | Transportul dovezilor C# către rendererul Java original | [Reporting](atf-reporting/README.md) |
 | `atf-nunit` | Rezultate native ale invocărilor și responsabilitatea eliberării | [NUnit](atf-nunit/README.md) |
+| `atf-shop-contracts` | Reguli API și așteptări independente pentru comenzi | [Contracte](atf-shop-contracts/README.md) |
 | `atf-shop` | Pagini, servicii și cele șase scenarii comune | [Shop](atf-shop/README.md) |
 | `atf-rag` | Regăsire cu acces de citire și citări din sursă | [RAG](atf-rag/README.md) |
 | `atf-governance` | Contracte pentru cod, documente și publicație | [Governance](atf-governance/README.md) |

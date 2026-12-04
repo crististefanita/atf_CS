@@ -14,7 +14,7 @@ try {
     $taskStamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmssfff') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
     $taskResultRoot = Join-Path $PSScriptRoot ('artifacts/test-results/' + $Engine + '-' + $taskStamp)
     New-Item -ItemType Directory -Path $taskResultRoot | Out-Null
-    $taskSelection = [ordered]@{Core=11; Api=12; UI=12; Playwright=5; Selenium=3; Reporting=12; NUnit=9; Shop=17; Rag=4; Governance=29}
+    $taskSelection = [ordered]@{Core=11; Api=12; UI=12; Playwright=5; Selenium=3; Reporting=12; NUnit=9; ShopContracts=7; Shop=10; Rag=4; Governance=29}
     $taskUiSelection = 6
     $taskProviderSelection = 1
     if ($ProviderBrowser) {
@@ -27,7 +27,8 @@ try {
     $taskResults = [Collections.Generic.List[object]]::new()
     foreach ($taskModule in $taskSelection.Keys) {
         $taskOwner = if ($taskModule -eq 'Application') { 'Shop' } else { $taskModule }
-        $taskProject = 'atf-' + $taskOwner.ToLowerInvariant() + '/src/test/Atf.' + $taskOwner + '.Checks.csproj'
+        $taskDirectory = if ($taskOwner -eq 'ShopContracts') { 'atf-shop-contracts' } else { 'atf-' + $taskOwner.ToLowerInvariant() }
+        $taskProject = $taskDirectory + '/src/test/Atf.' + $taskOwner + '.Checks.csproj'
         $taskTrxName = $taskModule + '.trx'
         $taskFilter = switch ($taskModule) {
             'Shop' { @('--filter', 'TestCategory!=UI') }

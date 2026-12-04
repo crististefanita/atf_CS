@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 using System.Globalization;
 using System.Net;
 
-namespace Atf.Shop.Validation;
+namespace Atf.ShopContracts;
 
 /// <summary>Evaluates the original browser exchanges against independent Shop expectations.</summary>
 public static class ShopApiRules

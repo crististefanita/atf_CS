@@ -168,7 +168,14 @@
         "dependencies": {
           "Atf.Api": "[1.0.0, )",
           "Atf.Core": "[1.0.0, )",
+          "Atf.ShopContracts": "[1.0.0, )",
           "Atf.UI": "[1.0.0, )"
+        }
+      },
+      "atf.shopcontracts": {
+        "type": "Project",
+        "dependencies": {
+          "Atf.Core": "[1.0.0, )"
         }
       },
       "atf.ui": {

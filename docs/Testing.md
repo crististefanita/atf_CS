@@ -35,7 +35,8 @@ flowchart LR
 | Selenium | 3 verificări | Eliberarea driverului și responsabilitatea capturii |
 | Reporting | 12 verificări | JAR încărcat, transport și dovezi terminale |
 | NUnit | 9 verificări | Configurare, eliberare amânată, omitere și rezultate native |
-| Shop | 17 verificări | Contracte pentru preț, cantitate, cont și comandă |
+| ShopContracts | 7 verificări | Reguli API, totaluri și identificatori de factură |
+| Shop | 10 verificări | Fluxuri, capturarea schimburilor și compunerea observațiilor |
 | Rag | 4 verificări | Domeniul surselor, octeți UTF-8 și intervalele citărilor |
 | Governance | 29 verificări | Responsabilități, căi autonome și paritatea dovezilor |
 | Browser local | 1 contract pe motor | Completare, refuz și remediere, etichetă, primul element și eliberare |
