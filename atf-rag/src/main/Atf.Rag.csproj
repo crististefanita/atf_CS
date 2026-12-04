@@ -1,1 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk" />
+<Project>
+  <PropertyGroup>
+    <DirectoryBuildPropsPath>$(MSBuildProjectDirectory)/../../../config/dotnet/Build.props</DirectoryBuildPropsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

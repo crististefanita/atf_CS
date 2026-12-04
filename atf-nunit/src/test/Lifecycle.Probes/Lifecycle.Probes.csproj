@@ -1,1 +1,15 @@
-<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><IsPackable>false</IsPackable></PropertyGroup><ItemGroup><ProjectReference Include="../../main/Atf.NUnit.csproj" /><PackageReference Include="NUnitLite" /></ItemGroup></Project>
+<Project>
+  <PropertyGroup>
+    <DirectoryBuildPropsPath>$(MSBuildProjectDirectory)/../../../../config/dotnet/Build.props</DirectoryBuildPropsPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../main/Atf.NUnit.csproj" />
+    <PackageReference Include="NUnitLite" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

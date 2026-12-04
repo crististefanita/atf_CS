@@ -61,11 +61,42 @@ public sealed class GovernanceRulesTests
     public void StandaloneInputsRejectSiblingReferencesAndRestoreOwnedPaths()
     {
         const string path = "atf-ui/src/main/Atf.UI.csproj";
-        const string prefix = "<Project><ItemGroup><ProjectReference Include='";
-        const string end = "' /></ItemGroup></Project>";
-        Assert.That(StandaloneRules.InspectDeclaration(Root, path, prefix + "../../../../foreign/Atf.Core.csproj" + end)
-            .Any(f => f.Rule == "STANDALONE-PATH" && f.Hint.Length > 0), Is.True);
-        Assert.That(StandaloneRules.InspectDeclaration(Root, path, prefix + "../../../atf-core/src/main/Atf.Core.csproj" + end), Is.Empty);
+        const string build = "<PropertyGroup><DirectoryBuildPropsPath>$(MSBuildProjectDirectory)/../../../config/dotnet/Build.props</DirectoryBuildPropsPath></PropertyGroup>";
+        const string sdkProps = "<Import Project='Sdk.props' Sdk='Microsoft.NET.Sdk' />";
+        const string sdkTargets = "<Import Project='Sdk.targets' Sdk='Microsoft.NET.Sdk' />";
+        IReadOnlyList<Finding> Project(string content) =>
+            StandaloneRules.InspectDeclaration(Root, path, "<Project>" + content + "</Project>");
+        const string ownedReference = "<ItemGroup><ProjectReference Include='../../../atf-core/src/main/Atf.Core.csproj' /></ItemGroup>";
+        Assert.That(Project(build + sdkProps + ownedReference + sdkTargets), Is.Empty);
+
+        foreach (var invalidInput in new[]
+        {
+            "<ItemGroup><ProjectReference Include='../../../../foreign/Atf.Core.csproj' /></ItemGroup>",
+            "<Import Project='../../../../foreign/Build.props' />",
+            "<Import Project='Sdk.props' Sdk='Other.Sdk' />",
+            "<Import Project='../../../config/dotnet/Build.props' Sdk='Microsoft.NET.Sdk' />",
+            "<Import Project='Sdk.props' Sdk='Microsoft.NET.Sdk' Version='10.0.0' />",
+            "<ImportGroup>" + sdkProps + "</ImportGroup>"
+        })
+            Assert.That(Project(build + sdkProps + invalidInput + sdkTargets),
+                Has.Some.Matches<Finding>(f => f.Rule == "STANDALONE-PATH" && f.Hint.Length > 0), invalidInput);
+
+        foreach (var invalidBuild in new[]
+        {
+            sdkProps + build + sdkTargets,
+            build.Replace("../../../config", "../../../../config", StringComparison.Ordinal) + sdkProps + sdkTargets,
+            build + sdkProps + build + sdkTargets,
+            build + sdkProps + sdkTargets + ownedReference
+        })
+            Assert.That(Project(invalidBuild), Has.Some.Matches<Finding>(f => f.Rule == "BUILD-POLICY" && f.Hint.Length > 0), invalidBuild);
+
+        const string sharedBuild = "config/dotnet/Build.props";
+        var shared = File.ReadAllText(Path.Combine(Root, sharedBuild));
+        Assert.That(StandaloneRules.InspectDeclaration(Root, sharedBuild, shared), Is.Empty);
+        var missingPackageOwner = shared.Replace("$(MSBuildThisFileDirectory)Packages.props", "../Packages.props", StringComparison.Ordinal);
+        Assert.That(StandaloneRules.InspectDeclaration(Root, sharedBuild, missingPackageOwner),
+            Has.Some.Matches<Finding>(f => f.Rule == "BUILD-POLICY" && f.Hint.Length > 0));
+
         Assert.That(GenericNamingRules.Inspect("Example.md", "https://example.invalid/ATF_" + "J" + "8/tree/main"), Is.Not.Empty);
         Assert.That(GenericNamingRules.Inspect("Example.md", "The pinned producer is ATF J0"), Is.Empty);
         var leak = BoundaryRules.InspectProject("Core", "<Project><ItemGroup><ProjectReference Include='../../../atf-selenium/src/main/Atf.Selenium.csproj' /><PackageReference Include='NUnit' /></ItemGroup></Project>"); Assert.That(leak.Select(f => f.Rule), Does.Contain("PROJECT-EDGE")); Assert.That(leak.Select(f => f.Rule), Does.Contain("PACKAGE-OWNER")); Assert.That(leak.All(f => f.Hint.Length > 0), Is.True); Assert.That(BoundaryRules.InspectProject("Core", "<Project />"), Is.Empty);

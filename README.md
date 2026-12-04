@@ -20,9 +20,9 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 | Tehnologie | Selecție | Rol | Declarație |
 |---|---|---|---|
 | .NET SDK | 10.0.404 | `build` — Compilează C# și găzduiește verificările native | [Declarație](global.json) |
-| NUnit | 4.3.2 | `runtime / verification` — Ciclul invocării și verdicte native | [Declarație](Directory.Packages.props) |
-| Playwright | 1.65.1 | `runtime` — Furnizor Chromium asincron | [Declarație](Directory.Packages.props) |
-| Selenium | 4.54.0 | `runtime` — Furnizor Chromium WebDriver | [Declarație](Directory.Packages.props) |
+| NUnit | 4.3.2 | `runtime / verification` — Ciclul invocării și verdicte native | [Declarație](config/dotnet/Packages.props) |
+| Playwright | 1.65.1 | `runtime` — Furnizor Chromium asincron | [Declarație](config/dotnet/Packages.props) |
+| Selenium | 4.54.0 | `runtime` — Furnizor Chromium WebDriver | [Declarație](config/dotnet/Packages.props) |
 | Java | 21 | `reporting / verification` — Găzduiește cele două biblioteci Java publicate | [Declarație](atf-reporting/bridge/pom.xml) |
 | Reporting | 1.0.0-j31 | `reporting` — API publicat pentru dovezi și inspecția HTML | [Declarație](lib/atf-reporting-1.0.0-j31.pom) |
 | ExtentReports | 5.1.2 | `reporting` — HTML în publicația Java originală | [Declarație](lib/atf-reporting-1.0.0-j31.pom) |

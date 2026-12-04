@@ -3,6 +3,18 @@
 Fixează proprietățile frameworkului înaintea alocării browserului sau raportului.
 Încărcarea fișierului și construcția directă folosesc aceeași validare în [RunConfiguration](../atf-core/src/main/RunConfiguration.cs).
 
+## Configurația compilării .NET
+
+Fiecare proiect .NET încarcă setările comune de compilare printr-un import cu o cale relativă la proiect.
+
+| Fișier | Responsabilitate |
+|---|---|
+| [Build.props](../config/dotnet/Build.props) | Platforma țintă și setările de compilare și restaurare |
+| [Packages.props](../config/dotnet/Packages.props) | Versiunile centralizate ale pachetelor, importate de configurația comună de compilare |
+| [Atf.slnx](../Atf.slnx) | Punctul de intrare al soluției pentru CLI și IDE |
+| [global.json](../global.json) | Selectarea SDK-ului pentru comenzile lansate în copia locală |
+| [NuGet.Config](../NuGet.Config) | Politica surselor de pachete pentru restaurările din repository |
+
 ## Cum devin setările o invocare?
 
 ```mermaid
