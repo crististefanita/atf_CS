@@ -42,7 +42,7 @@ public sealed class JavaReportTransport : IAsyncDisposable
         try
         {
             var hello = await transport.SendAsync("hello", new { });
-            using var provenance = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(root, "library-provenance.json")));
+            using var provenance = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(root, "lib", "library-provenance.json")));
             var expected = provenance.RootElement.GetProperty("libraries")[0];
             if (hello.GetProperty("protocol").GetInt32() != 1 || hello.GetProperty("coordinate").GetString() != expected.GetProperty("coordinate").GetString() || hello.GetProperty("jarSha256").GetString() != expected.GetProperty("jarSha256").GetString()) throw new InvalidOperationException("LIBRARY-ORIGIN: Restore the pinned original reporting JAR; the loaded publication differs");
             return transport;

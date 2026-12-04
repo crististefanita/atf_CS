@@ -12,18 +12,22 @@ public static class TechnologyRules
         var versions = PackageVersions(root);
         using var global = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "global.json")));
         XNamespace ns = "http://maven.apache.org/POM/4.0.0";
-        var publication = XDocument.Load(Path.Combine(root, "lib", "atf-reporting-1.0.0-j26.pom"));
+        var reportingPom = ReportingPom(root);
+        var publication = XDocument.Load(Path.Combine(root, reportingPom));
         var extent = publication.Descendants(ns + "dependency").Single(n => (string?)n.Element(ns + "artifactId") == "extentreports").Element(ns + "version")!.Value;
         var java = XDocument.Load(Path.Combine(root, "bridge", "pom.xml")).Descendants(ns + "maven.compiler.release").Single().Value;
+        using var governance = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "lib", "governance-provenance.json")));
+        var kit = governance.RootElement.GetProperty("governance").GetProperty("coordinate").GetString()!.Split(':')[^1];
         return new Dictionary<string, TechnologySelection>
         {
             [".NET SDK"] = new(global.RootElement.GetProperty("sdk").GetProperty("version").GetString()!, "global.json", "build"),
             ["NUnit"] = new(versions["NUnit"], "Directory.Packages.props", "runtime / verification"),
             ["Playwright"] = new(versions["Microsoft.Playwright"], "Directory.Packages.props", "runtime"),
             ["Selenium"] = new(versions["Selenium.WebDriver"], "Directory.Packages.props", "runtime"),
-            ["Java"] = new(java, "bridge/pom.xml", "reporting"),
-            ["Reporting"] = new(publication.Root!.Element(ns + "version")!.Value, "lib/atf-reporting-1.0.0-j26.pom", "reporting"),
-            ["ExtentReports"] = new(extent, "lib/atf-reporting-1.0.0-j26.pom", "reporting"),
+            ["Java"] = new(java, "bridge/pom.xml", "reporting / verification"),
+            ["Reporting"] = new(publication.Root!.Element(ns + "version")!.Value, reportingPom, "reporting"),
+            ["ExtentReports"] = new(extent, reportingPom, "reporting"),
+            ["Governance Kit"] = new(kit, "lib/governance-provenance.json", "verification"),
             ["Mermaid"] = new("Markdown", "docs/Architecture.md", "documentation")
         };
     }
@@ -68,8 +72,25 @@ public static class TechnologyRules
             }
         }
         if (module == "Reporting") foreach (var name in new[] { "Java", "Reporting", "ExtentReports" })
-            result.Add(name, shared[name] with { Owner = "../../" + shared[name].Owner });
+            result.Add(name, shared[name] with { Owner = "../../" + shared[name].Owner, Scope = "reporting" });
+        if (module == "Governance")
+        {
+            XNamespace ns = "http://maven.apache.org/POM/4.0.0";
+            var bridge = XDocument.Load(Path.Combine(root, "bridge", "governance", "pom.xml"));
+            var java = bridge.Descendants(ns + "maven.compiler.release").Single().Value;
+            result.Add("Java", new(java, "../../bridge/governance/pom.xml", "verification"));
+            result.Add("Governance Kit", shared["Governance Kit"] with { Owner = "../../lib/governance-provenance.json" });
+        }
         return result;
+    }
+
+    public static string ReportingPom(string root)
+    {
+        using var provenance = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "lib", "library-provenance.json")));
+        var target = provenance.RootElement.GetProperty("libraries").EnumerateArray().Single().GetProperty("pom").GetString()!;
+        return StandaloneRules.Resolve(root, Path.GetFullPath(root), target) == null
+            ? throw new InvalidDataException("LIBRARY-ORIGIN: the reporting POM must resolve within the project")
+            : target;
     }
 
     private static Dictionary<string, string> PackageVersions(string root) =>

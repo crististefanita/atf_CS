@@ -27,6 +27,9 @@
       },
       "atf.core": {
         "type": "Project"
+      },
+      "atf.rag": {
+        "type": "Project"
       }
     }
   }

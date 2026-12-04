@@ -2,6 +2,8 @@
   <Project Path="tests/Report.RenderChecks/Report.RenderChecks.csproj" />
   <Project Path="src/Atf.Core/Atf.Core.csproj" />
   <Project Path="tests/Atf.Core.Checks/Atf.Core.Checks.csproj" />
+  <Project Path="src/Atf.Api/Atf.Api.csproj" />
+  <Project Path="tests/Atf.Api.Checks/Atf.Api.Checks.csproj" />
   <Project Path="src/Atf.UI/Atf.UI.csproj" />
   <Project Path="tests/Atf.UI.Checks/Atf.UI.Checks.csproj" />
   <Project Path="src/Atf.Playwright/Atf.Playwright.csproj" />
@@ -12,8 +14,10 @@
   <Project Path="tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj" />
   <Project Path="src/Atf.NUnit/Atf.NUnit.csproj" />
   <Project Path="tests/Atf.NUnit.Checks/Atf.NUnit.Checks.csproj" />
-  <Project Path="src/Atf.Tests/Atf.Tests.csproj" />
-  <Project Path="tests/Atf.Tests.Checks/Atf.Tests.Checks.csproj" />
+  <Project Path="src/Atf.Shop/Atf.Shop.csproj" />
+  <Project Path="tests/Atf.Shop.Checks/Atf.Shop.Checks.csproj" />
+  <Project Path="src/Atf.Rag/Atf.Rag.csproj" />
+  <Project Path="tests/Atf.Rag.Checks/Atf.Rag.Checks.csproj" />
   <Project Path="src/Atf.Governance/Atf.Governance.csproj" />
   <Project Path="tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj" />
   <Project Path="tests/Lifecycle.Probes/Lifecycle.Probes.csproj" />

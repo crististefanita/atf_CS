@@ -14,13 +14,13 @@ The [manifest](accepted/manifest.json) binds the tested revision, original publi
 presentation profile and exact HTML/native/render hashes. Both editions retain identical
 snapshots; a later source change is not automatically covered by an older receipt.
 
-## Refresh a selection
+## Qualify a current selection
 
-1. Qualify the retained method's native result and four observed comparisons.
-2. Close and inspect original Extent evidence, then run offline interaction/geometry acceptance.
-3. Retain original bytes and the profile recovery hash beside the new receipts.
-4. Update the manifest only for the selected passing scope; preserve the previous selection.
+1. Retain the native result for each selected Shop method.
+2. Verify the Extent HTML against the case evidence and its publisher digest.
+3. Inspect the saved report and bind any rendering receipt to the exact HTML.
+4. Publish the evidence with the actual source revision, provider and selected scope.
 
-Generated current exports remain under ignored current/playwright or current/selenium.
-They become versioned evidence only through qualification. [Testing](../../docs/Testing.md)
-and [reporting](../../docs/Reporting.md) explain the independent acceptance layers.
+Current execution files go under the configured `artifacts/runs`; module TRX files go under
+`artifacts/test-results`. [Testing](../../docs/Testing.md) and [reporting](../../docs/Reporting.md)
+define the evidence required before accepting a new release.

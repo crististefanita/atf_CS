@@ -1,5 +1,6 @@
 using Atf.Core;
 using Atf.UI;
+using System.Text.Json;
 namespace Atf.UI.Checks;
 
 public sealed class UiContractTests
@@ -33,6 +34,68 @@ public sealed class UiContractTests
         Assert.That(sink.Events[0].Kind, Is.EqualTo(AuditKind.FAILURE));
         Assert.That(sink.Events[0].Target, Is.EqualTo("page URL"));
         Assert.That(sink.Events[0].Failure, Is.SameAs(original));
+    }
+
+    [Test]
+    public async Task ReadinessYieldsTheObservedValueAndKeepsMechanicsOutOfTheReport()
+    {
+        var engine = new RecordingEngine();
+        var sink = new RecordingSink();
+        var actions = new UiActions(engine, sink, TimeSpan.FromSeconds(1));
+        var observations = 0;
+        var result = await actions.AwaitAsync("Wait for ready state", "#state", "ready",
+            () => Task.FromResult(++observations == 1 ? "waiting" : "ready"), state => state == "ready");
+        Assert.That(result, Is.EqualTo("ready"));
+        Assert.That(observations, Is.EqualTo(2));
+        Assert.That(sink.Events, Is.Empty);
+    }
+
+    [Test]
+    public void ReadinessDiagnosticsBindExpectationAndWithholdArbitraryObservedText()
+    {
+        var engine = new RecordingEngine();
+        var sink = new RecordingSink();
+        var actions = new UiActions(engine, sink, TimeSpan.FromMilliseconds(20));
+        var failure = Assert.ThrowsAsync<BusinessComparisonException>(async () =>
+            await actions.AwaitAsync("Wait for ready state", "#state", "ready",
+                () => Task.FromResult("possibly sensitive state"), state => state == "ready"));
+        var proof = sink.Events.Single();
+        Assert.That(proof.Kind, Is.EqualTo(AuditKind.FAILURE));
+        Assert.That(proof.Failure, Is.SameAs(failure));
+        Assert.That(proof.Comparisons.Single().Expected, Is.EqualTo("ready"));
+        Assert.That(proof.Comparisons.Single().Actual, Does.Contain("20 ms budget").And.Not.Contain("possibly sensitive state"));
+    }
+
+    [Test]
+    public void CheckpointRetainsTheOriginalExchangeWhenTheApiOracleFails()
+    {
+        var uri = new Uri("https://example.invalid/api/orders");
+        var exchange = new NetworkExchange(41, "POST", uri, 403, "{}", "{}", "application/json", 100);
+        var validation = new NetworkValidation(exchange, [new Comparison("HTTP status", "201", "403", false)]);
+        var sink = new RecordingSink();
+        var engine = new RecordingEngine();
+        var actions = new UiActions(engine, sink, TimeSpan.FromSeconds(1));
+        var failure = Assert.ThrowsAsync<BusinessComparisonException>(async () =>
+            await actions.CheckpointAsync("Order complete", "#status",
+                [Comparison.Text("UI status", "Order saved", "Order saved")], [validation]));
+        var proof = sink.Events.Single();
+        Assert.That(proof.Kind, Is.EqualTo(AuditKind.VALIDATION));
+        Assert.That(proof.Failure, Is.SameAs(failure));
+        Assert.That(proof.Exchanges.Single().Exchange, Is.SameAs(exchange));
+        Assert.That(proof.Comparisons.Single().Passed, Is.True);
+    }
+
+    [Test]
+    public void DomSnapshotKeepsFirstMatchStateAndTotalCount()
+    {
+        using var present = JsonDocument.Parse("""
+            { "text":"first", "value":"1", "href":"/first", "selectedText":"One",
+              "display":"none", "visibility":"visible", "visible":false, "enabled":true, "count":2, "width":0, "height":0 }
+            """);
+        using var absent = JsonDocument.Parse("{}");
+        var state = DomSnapshot.Read(present.RootElement);
+        Assert.That(state, Is.EqualTo(new ElementState("first", "1", "/first", "One", "none", "visible", false, true, 2, 0, 0)));
+        Assert.That(DomSnapshot.Read(absent.RootElement), Is.SameAs(ElementState.Absent));
     }
     [Test]
     public void ProviderSelectionRejectsMissingAndDuplicateBeforeOpening()

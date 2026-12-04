@@ -21,10 +21,13 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 |---|---|---|---|
 | .NET SDK | 10.0.404 | `build` — Compile C# and host native checks | [Declaration](../../global.json) |
 | Atf.Core | source | `runtime` — Configuration, comparisons and failure ownership | [Declaration](../Atf.Core/Atf.Core.csproj) |
+| Atf.Rag | source | `runtime` — Retrieve exact source citations for local review | [Declaration](../Atf.Rag/Atf.Rag.csproj) |
 | Microsoft.CodeAnalysis.CSharp | 4.13.0 | `runtime` — Parse C# declarations for ownership checks | [Declaration](Atf.Governance.csproj) |
 | NUnit | 4.3.2 | `verification` — Invocation lifecycle and native verdicts | [Declaration](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) |
 | NUnit3TestAdapter | 6.3.1 | `verification` — Discover NUnit checks in the native runner | [Declaration](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) |
 | Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Host native execution and TRX results | [Declaration](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) |
+| Java | 21 | `verification` — Run the selected Java bridge | [Declaration](../../bridge/governance/pom.xml) |
+| Governance Kit | 1.0.0-g8 | `verification` — Validate Markdown routes through the shared library | [Declaration](../../lib/governance-provenance.json) |
 
 </details>
 

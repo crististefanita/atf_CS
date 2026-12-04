@@ -15,12 +15,30 @@ public final class Bridge {
     public enum Engine { playwright, selenium; public String id() { return name(); } }
     public record RunConfiguration(Path projectRoot, Engine engine, boolean headless, Duration timeout, int width, int height, java.net.URI baseUrl, Path reportDirectory) { }
     public record Comparison(String name, String expected, String actual, boolean passed) { }
-    public record UiAuditEvent(Kind kind, String title, String target, List<Comparison> comparisons, byte[] screenshot, long elapsedNanos, Throwable failure) {
+    public record BrowserExchange(List<Comparison> comparisons, String method, java.net.URI url, int status,
+                                  String requestJson, String responseJson, String contentType, long elapsedNanos, long sequence) {
+        public BrowserExchange {
+            comparisons = List.copyOf(comparisons);
+            if (comparisons.isEmpty() || status < 100 || status > 599 || elapsedNanos < 0 || sequence < 0
+                    || url.getHost() == null || url.getUserInfo() != null
+                    || !Set.of("http", "https").contains(url.getScheme())) {
+                throw new IllegalArgumentException("Invalid browser exchange evidence");
+            }
+        }
+
+        public boolean passed() { return comparisons.stream().allMatch(Comparison::passed); }
+    }
+
+    public record UiAuditEvent(Kind kind, String title, String target, List<Comparison> comparisons, byte[] screenshot,
+                               long elapsedNanos, Throwable failure, List<BrowserExchange> exchanges) {
         public enum Kind { ACTION, VALIDATION, FAILURE }
         public UiAuditEvent {
-            comparisons = List.copyOf(comparisons); screenshot = screenshot.clone();
+            comparisons = List.copyOf(comparisons);
+            exchanges = List.copyOf(exchanges);
+            screenshot = screenshot.clone();
             if (elapsedNanos < 0 || kind == Kind.ACTION && !comparisons.isEmpty() || kind == Kind.VALIDATION && comparisons.isEmpty()) throw new IllegalArgumentException("Invalid audit ownership or elapsed time");
-            if (kind == Kind.ACTION && failure != null || kind == Kind.FAILURE && (failure == null || !comparisons.isEmpty())) throw new IllegalArgumentException("Audit kind and failure evidence are contradictory");
+            if (kind == Kind.ACTION && failure != null || kind == Kind.FAILURE && (failure == null || comparisons.stream().anyMatch(Comparison::passed))
+                    || kind != Kind.VALIDATION && !exchanges.isEmpty()) throw new IllegalArgumentException("Audit kind and failure evidence are contradictory");
         }
     }
     public interface UiAuditSink {
@@ -39,7 +57,7 @@ public final class Bridge {
     private final ObjectMapper json = new ObjectMapper();
     private ReportRun run;
     private ReportCase active;
-    private boolean ready, cleanup, terminal, closed, flushed;
+    private boolean ready, preparing, cleanup, terminal, closed, flushed;
     private long previous;
     private static String required(JsonNode node, String key) {
         JsonNode value = node.get(key);
@@ -62,7 +80,7 @@ public final class Bridge {
         case "hello": {
             fields(data);
             Path origin = Path.of(atf.reporting.ui.UiExtentReportSession.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-            return Map.of("protocol", 1, "coordinate", "atf.api:atf-reporting:1.0.0-j26", "jarSha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(origin))));
+            return Map.of("protocol", 1, "coordinate", "atf.api:atf-reporting:1.0.0-j31", "jarSha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(origin))));
         }
         case "open": {
             if (run != null) throw new IllegalStateException("A report is already open");
@@ -77,22 +95,25 @@ public final class Bridge {
             return Map.of("path", run.path().toString());
         }
         case "case":
-            fields(data, "testClass", "testPackage", "title");
+            fields(data, "testClass", "testPackage", "title", "method");
             if (run == null || active != null) throw new IllegalStateException("Open a run and finish its previous case first");
-            active = run.openCase(required(data,"testClass"), required(data,"testPackage"), required(data,"title")); ready = false; cleanup = false; terminal = false; return Map.of();
+            active = run.openCase(required(data,"testClass"), required(data,"testPackage"), required(data,"title"), data.path("method").asText(""));
+            ready = false; preparing = false; cleanup = false; terminal = false; return Map.of();
         case "ready":
-            fields(data, "browser"); requireCase(); if (ready || cleanup) throw new IllegalStateException("Browser readiness is only valid during setup"); active.ready(required(data,"browser")); ready = true; return Map.of();
+            fields(data, "browser"); requireCase(); if (ready || preparing || cleanup) throw new IllegalStateException("Browser readiness is only valid during setup"); active.ready(required(data,"browser")); ready = true; return Map.of();
+        case "begin-preparation":
+            fields(data, "browser"); requireCase(); if (ready || preparing || cleanup) throw new IllegalStateException("Preparation requires a newly acquired browser");
+            active.beginPreparation(required(data, "browser")); preparing = true; return Map.of();
+        case "complete-preparation":
+            fields(data); requireCase(); if (!preparing || cleanup) throw new IllegalStateException("No active browser preparation to complete");
+            active.completePreparation(); preparing = false; ready = true; return Map.of();
         case "event": {
-            fields(data, "kind", "title", "target", "comparisons", "screenshot", "elapsedNanos", "failure");
-            requireCase(); if (!ready || cleanup) throw new IllegalStateException("Observations require an active test body");
-            var comparisons = new ArrayList<Comparison>();
-            if (!data.path("comparisons").isArray() || !data.path("elapsedNanos").isIntegralNumber()) throw new IllegalArgumentException("Comparisons and elapsed time are required");
-            for (JsonNode row : data.path("comparisons")) {
-                fields(row, "name", "expected", "actual", "passed");
-                if (!row.path("passed").isBoolean() || !row.path("expected").isTextual() || !row.path("actual").isTextual()) throw new IllegalArgumentException("Comparison values and boolean verdict are required");
-                comparisons.add(new Comparison(required(row,"name"), row.path("expected").asText(), row.path("actual").asText(), row.path("passed").asBoolean()));
-            }
-            active.accept(new UiAuditEvent(UiAuditEvent.Kind.valueOf(required(data,"kind")), required(data,"title"), required(data,"target"), comparisons, Base64.getDecoder().decode(data.path("screenshot").asText()), data.path("elapsedNanos").asLong(), cause(data)));
+            fields(data, "kind", "title", "target", "comparisons", "screenshot", "elapsedNanos", "failure", "exchanges");
+            requireCase(); if ((!ready && !preparing) || cleanup) throw new IllegalStateException("Observations require setup or an active test body");
+            if (!data.path("elapsedNanos").isIntegralNumber()) throw new IllegalArgumentException("Elapsed time is required");
+            active.accept(new UiAuditEvent(UiAuditEvent.Kind.valueOf(required(data,"kind")), required(data,"title"), required(data,"target"),
+                    comparisons(data.path("comparisons")), Base64.getDecoder().decode(data.path("screenshot").asText()),
+                    data.path("elapsedNanos").asLong(), cause(data), exchanges(data.path("exchanges"))));
             return Map.of();
         }
         case "failure":
@@ -101,6 +122,9 @@ public final class Bridge {
             fields(data, "reason"); requireCase(); active.skipped(required(data,"reason")); return Map.of();
         case "cleanup":
             fields(data, "outcome"); requireCase(); if (cleanup) throw new IllegalStateException("Cleanup has already started"); active.beginCleanup(Outcome.valueOf(required(data,"outcome"))); cleanup = true; return Map.of();
+        case "released":
+            fields(data, "browser"); requireCase(); if (!cleanup) throw new IllegalStateException("Browser release evidence requires active cleanup");
+            active.released(required(data, "browser")); return Map.of();
         case "finish": {
             fields(data, "outcome"); requireCase(); if (!cleanup) throw new IllegalStateException("Cleanup must precede a terminal verdict");
             Outcome outcome = active.finish(Outcome.valueOf(required(data,"outcome"))); terminal = true; active = null; return Map.of("outcome", outcome.name());
@@ -126,6 +150,35 @@ public final class Bridge {
             if (run == null || active != null) throw new IllegalStateException("Finish every invocation before closing the report"); run.close(); closed = true; return Map.of("path", run.path().toString(), "inspected", true);
         default: throw new IllegalArgumentException("Unknown protocol operation: " + op);
         }
+    }
+
+    private static List<Comparison> comparisons(JsonNode rows) {
+        if (!rows.isArray()) throw new IllegalArgumentException("Comparisons must be an array");
+        var parsed = new ArrayList<Comparison>();
+        for (JsonNode row : rows) {
+            fields(row, "name", "expected", "actual", "passed");
+            if (!row.path("passed").isBoolean() || !row.path("expected").isTextual() || !row.path("actual").isTextual())
+                throw new IllegalArgumentException("Comparison values and boolean verdict are required");
+            parsed.add(new Comparison(required(row, "name"), row.path("expected").asText(), row.path("actual").asText(), row.path("passed").asBoolean()));
+        }
+        return parsed;
+    }
+
+    private static List<BrowserExchange> exchanges(JsonNode rows) {
+        if (rows.isMissingNode()) return List.of();
+        if (!rows.isArray()) throw new IllegalArgumentException("Browser exchanges must be an array");
+        var parsed = new ArrayList<BrowserExchange>();
+        for (JsonNode row : rows) {
+            fields(row, "comparisons", "method", "url", "status", "requestJson", "responseJson", "contentType", "elapsedNanos", "sequence");
+            if (!row.path("status").isIntegralNumber() || !row.path("elapsedNanos").isIntegralNumber()
+                    || !row.path("sequence").isIntegralNumber() || !row.path("requestJson").isTextual()
+                    || !row.path("responseJson").isTextual() || !row.path("contentType").isTextual())
+                throw new IllegalArgumentException("Browser exchange lacks original request, response or numeric evidence");
+            parsed.add(new BrowserExchange(comparisons(row.path("comparisons")), required(row, "method"),
+                    java.net.URI.create(required(row, "url")), row.path("status").asInt(), row.path("requestJson").asText(),
+                    row.path("responseJson").asText(), row.path("contentType").asText(), row.path("elapsedNanos").asLong(), row.path("sequence").asLong()));
+        }
+        return parsed;
     }
     private static Throwable cause(JsonNode data) { return data.path("failure").isTextual() && !data.path("failure").asText().isBlank() ? new IllegalStateException(data.path("failure").asText()) : null; }
     private void requireCase() { if (active == null || terminal) throw new IllegalStateException("No active report case"); }

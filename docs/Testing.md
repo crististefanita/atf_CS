@@ -1,14 +1,13 @@
 # Test strategy and acceptance boundaries
 
-Choose the evidence needed for the change. The default component lane stays separate
-from the opt-in application lane; an offline render audit examines a saved artifact.
+Choose the evidence needed for the change. The default lane verifies local contracts. The application lane requires a prepared browser, fixture and demo service.
 
 ## Which lane proves what?
 
 ```mermaid
 flowchart LR
     Run["Explicit selection"] -->|default| Components["Component checks"]
-    Run -->|UI opt-in| UI["Retained UI case"]
+    Run -->|UI opt-in| UI["Six Shop cases"]
     Components -->|record| Native["Native outcomes"]
     UI -->|records| Native
     UI -->|publishes| HTML["Extent HTML"]
@@ -16,70 +15,72 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — selection, not an automatic pipeline</summary>
+<summary>Legend — selection and evidence</summary>
 
-Default selection runs component and governance checks. UI is a separate explicit opt-in using the same retained method through Playwright or Selenium. Native XML establishes execution outcomes; Extent and its offline receipt add independently checked evidence.
+- The default lane runs component and governance checks.
+- Application opt-in runs the same six methods through one selected provider.
+- TRX establishes execution outcomes. Extent retains named observations and comparisons.
 
 </details>
 
 | Lane | Selection | Proof |
 |---|---|---|
 | Core | 11 checks | Admission, root-relative paths and preserved failures |
-| UI | 5 checks | Single observation and independent comparisons |
-| Playwright | 2 checks | Identity and ordered release without browser allocation |
-| Selenium | 2 checks | Driver/service release without duplicate disposal |
-| Reporting | 11 checks | Original JAR, protocol integrity and terminal evidence |
-| NUnit | 8 checks | Native setup, cleanup, skip and sequential admission |
-| Governance | 22 checks | Source, documents, negative controls and repair hints |
-| Application | 1 existing method | Same four catalog comparisons through either real provider |
+| Api | 12 checks | Bounded HTTP, redaction and passive evidence |
+| UI | 9 checks | Neutral observation and independent comparisons |
+| Playwright | 5 checks | Configuration, passive capture and ordered release |
+| Selenium | 3 checks | Driver/service release and capture ownership |
+| Reporting | 12 checks | Loaded JAR, transport and terminal evidence |
+| NUnit | 8 checks | Setup, cleanup, skip and native outcomes |
+| Shop | 17 checks | Price, quantity, account and order contracts |
+| Rag | 4 checks | Source scope, UTF-8 bytes and citation ranges |
+| Governance | 29 checks | Ownership, standalone paths and evidence parity |
+| Application | 6 cases | Same named Shop expectations on either provider |
 
-The governed default selection is 61 checks. Explicit UI admission adds the retained
-method, making 62 for that engine; it does not add another business scenario.
+## Which Shop cases run?
+
+| Case | Expected outcome | Evidence |
+|---|---|---|
+| Catalog | Selected product retains its name and route on the detail page | UI state |
+| Existing account | Prepared customer signs in and completes a purchase | UI plus login, cart and order exchanges |
+| New account | Fresh customer registers, signs in and completes a purchase | UI plus registration, login and order exchanges |
+| Configured guest purchase | Requested quantity and payment lead to an order | UI plus service evidence |
+| Configured guest UI only | Checkout reaches the expected confirmation | UI checks by stage |
+| Configured guest single flow | The continuous UI journey reaches the expected confirmation | Compound action and UI comparison |
 
 ## Keep proof levels distinct
 
-- Component checks protect module contracts; they do not prove the remote application.
-- Nested NUnit probes intentionally produce failure/skip XML; passing outer checks inspect it.
-- Local process probes test protocol faults and shutdown, without executing an application.
-- Native UI outcomes and four observed comparisons qualify the retained application selection.
-- Offline inspection checks report meaning, interaction and geometry at 1440/1100 px.
-
-Counts follow source annotations and the explicit [runner selection](../test.ps1).
-[Governance](Governance.md) rejects drift; [reporting](Reporting.md) explains why a
-green badge or a completed click alone cannot prove acceptance.
+- Native component checks own the module contracts. Nested NUnit probes exercise expected faults.
+- The [runner selection](../test.ps1) checks exact case totals and original TRX outcomes.
+- The [reporting contract](Reporting.md) binds evidence to the observed case.
+- [Governance](Governance.md) checks ownership, required evidence modes and parity between provider runs.
 
 <details>
 <summary>Build prerequisites and reproducible lane commands</summary>
 
-Use the SDK from global.json, Java 21 and Maven on PATH. Restore in locked mode;
-the original JAR/POM and NuGet lock files are versioned.
-
-The concurrent run-close control has a 150-second outer guard covering publication
-and process release. It asserts shared-task identity before waiting; the 15-second
-graceful process budget is not the complete run-close budget.
+Use the SDK from global.json, Java 21 and Maven. The JAR/POM pairs and NuGet locks are versioned.
 
 ```powershell
 ./build.ps1 -Locked
 ./test.ps1
+dotnet run --project src/Atf.Shop -c Release --no-build -- --prepare-fixture
 ./test.ps1 -Engine playwright -IncludeUi
 ./test.ps1 -Engine selenium -IncludeUi
 ```
 
-The explicit UI commands need the locally installed, configured browser and driver.
-See [configuration](Configuration.md); tracked files contain no workstation paths.
+Prepare the synthetic existing-account fixture once before the explicit UI run. See [configuration](Configuration.md) for the account file and browser prerequisites.
 
 </details>
 
-## Accept and retain only the executed scope
+## Accept and retain the executed scope
 
 | Evidence | Required interpretation | Owner |
 |---|---|---|
-| Module TRX | Exact selected total, no unexpected fail or skip | Native runner |
-| Inner probe XML | Expected fault observed by a passing outer check | Module component check |
-| Application result | Same named method and observed values | Native UI run |
-| Render receipt | Saved HTML, interactions, comparisons and geometry | [Offline auditor](../tests/Report.RenderChecks/README.md) |
+| Module TRX | Exact selection and native outcome | Runner |
+| Inner probe XML | Expected fault within a passing outer check | Component |
+| Application result | Six named methods and their observed values | Native UI run |
+| Render receipt | Saved HTML, interactions and geometry | [Offline auditor](../tests/Report.RenderChecks/README.md) |
 | Accepted snapshot | Exact bytes and tested revision | [Report catalog](../artifacts/reports/README.md) |
 
-Retained qualification covers Windows, .NET 10, Java 21 and selected desktop browsers.
-Other platforms and long-run timing need separate evidence. [Artifact retention](../artifacts/README.md)
-and the [conversion map](Conversion.md) keep historical producer proof distinct from a new run.
+The [historical catalog artifacts](../artifacts/README.md) record their original one-case scope.
+Current Shop evidence belongs to the new execution and its native results.

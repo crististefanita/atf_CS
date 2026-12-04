@@ -17,6 +17,7 @@ public abstract class BaseUiTest
     protected UiActions UI => actions ?? throw new InvalidOperationException("No active UI invocation; execute through NUnit");
     protected Uri BaseUrl => Configuration.BaseUrl;
     protected abstract Task<IUiEngine> OpenEngineAsync(RunConfiguration configuration);
+    protected virtual Task PrepareScenarioAsync() => Task.CompletedTask;
     protected virtual IReportCase AdaptReportCase(ReportCase candidate) => candidate;
     public static void RequireSequential(Type fixture)
     {
@@ -35,15 +36,21 @@ public abstract class BaseUiTest
     {
         var test = TestContext.CurrentContext.Test;
         var title = test.Properties.Get("Description")?.ToString();
-        report = AdaptReportCase(await run!.OpenCaseAsync(GetType().Name, GetType().Namespace ?? "Atf.Tests", string.IsNullOrWhiteSpace(title) ? test.Name : title));
+        report = AdaptReportCase(await run!.OpenCaseAsync(GetType().Name, GetType().Namespace ?? "Atf",
+            string.IsNullOrWhiteSpace(title) ? test.Name : title, test.MethodName ?? test.Name));
+        var preparedBrowser = false;
         try
         {
             engine = await OpenEngineAsync(Configuration); actions = new(engine, report, Configuration.Timeout);
-            await report.ReadyAsync(engine.Description);
+            await report.BeginPreparationAsync(engine.Description);
+            preparedBrowser = true;
+            await PrepareScenarioAsync();
+            await report.CompletePreparationAsync();
         }
         catch (Exception primary)
         {
-            try { await report.FailureAsync("Browser setup failed; test body was not executed", primary); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
+            var failure = preparedBrowser ? "Scenario preparation failed; test body was not executed" : "Browser setup failed; test body was not executed";
+            try { await report.FailureAsync(failure, primary); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
             try { await report.BeginCleanupAsync(Outcome.FAIL); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
             if (engine != null) try { await engine.DisposeAsync(); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
             try { await report.FinishAsync(Outcome.FAIL); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
@@ -81,7 +88,12 @@ public abstract class BaseUiTest
             await Attempt(() => current.BeginCleanupAsync(body));
             if (engine != null)
             {
-                try { await engine.DisposeAsync(); }
+                try
+                {
+                    var browser = engine.Description;
+                    await engine.DisposeAsync();
+                    await Attempt(() => current.ReleasedAsync(browser));
+                }
                 catch (Exception next)
                 {
                     Preserve(next);
@@ -106,6 +118,10 @@ public abstract class BaseUiTest
     public async Task CloseReportAsync()
     {
         if (run == null) return;
-        var path = run.Path; await run.DisposeAsync(); TestContext.AddTestAttachment(path, "Original Java Extent report"); run = null;
+        var current = run;
+        await current.DisposeAsync();
+        TestContext.AddTestAttachment(current.Path, "Original Java Extent report");
+        TestContext.AddTestAttachment(current.AuditPath, "Source-authored browser audit");
+        run = null;
     }
 }

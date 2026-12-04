@@ -21,9 +21,10 @@ UI observes once and computes the comparison before transport. The bridge maps c
 | Report surface | Meaning | Acceptance boundary |
 |---|---|---|
 | SETUP | Browser acquisition | Failure prevents the body |
-| TEST BODY | Observations and business checkpoints | Four independent comparisons in the retained example |
+| TEST BODY | Observations and business checkpoints | Independent expected and actual values per named case |
 | Actions | Completed mechanics before a checkpoint | Attached once; initially collapsed |
 | Assert | Name, expected, actual, result | Failed values cannot be promoted to PASS |
+| API evidence | Operation, method, status, duration and bounded HTTP bodies | Belongs to the original invocation and carries its own comparisons |
 | Screenshot | Full configured viewport PNG | Context, not a verdict |
 | TEARDOWN | Release and terminal reconciliation | Cannot hide a body failure |
 
@@ -52,22 +53,22 @@ Completed mechanics move to their next evidence owner. Comparison supplies a bus
 - FAILURE retains the original cause, pending mechanics and actual target.
 - An unvalidated trailing action rejects PASS; intentional SKIP uses non-verdict observations.
 
-[Semantic rules](../src/Atf.Governance/ReportEvidenceRules.cs) check the retained catalog's
-route, identity, purchase-action text and mechanic order. They are an example-specific
-contract, rather than a universal business oracle.
+[Semantic rules](../src/Atf.Governance/ReportEvidenceRules.cs) check the historical catalog snapshot
+against its own published contract. Check each current scenario against its named observations.
 
 ## Readable, recoverable HTML
 
 | Boundary | Preserved contract | Protection |
 |---|---|---|
 | Original publication | Exact JAR/POM and original styles/scripts | [Library provenance](../lib/README.md) |
-| Compact view | 220 px navigator at 993–1200 px | Owned geometry profile; no changed observations |
+| Compact view | Layout delivered by the selected Reporting JAR | Current HTML and its publisher digest |
 | Preview | 240-character assertion preview; full caller values retained | Publication configuration and typed transport |
 | Accepted artifact | extent-report.html with complete inline PNGs | Native result, artifact inspection and render receipt |
 
-Removing the single consumer profile recovers the original HTML and its recorded hash.
-At 1440 px the published layout is preserved; [offline checks](../tests/Report.RenderChecks/README.md)
-inspect 1440/1100 px interaction, comparison meaning and geometry.
+- Current runs retain the original HTML and a separate audit JSON keyed by method.
+- The Extent class chart groups by fixture. The Tests view and TRX show individual scenarios.
+- The [offline checks](../tests/Report.RenderChecks/README.md) inspect meaning, interaction and geometry.
+- The historical catalog keeps its compact profile and native and render receipts.
 
 <details>
 <summary>Transport admission, cancellation and release</summary>

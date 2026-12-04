@@ -20,6 +20,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 | Technology | Selection | Purpose | Declaration |
 |---|---|---|---|
 | .NET SDK | 10.0.404 | `build` — Compile C# and host native checks | [Declaration](../../global.json) |
+| Atf.Api | source | `runtime` — Use the bounded HTTP and passive evidence APIs | [Declaration](../Atf.Api/Atf.Api.csproj) |
 | Atf.Core | source | `runtime` — Configuration, comparisons and failure ownership | [Declaration](../Atf.Core/Atf.Core.csproj) |
 | Atf.UI | source | `runtime` — Neutral browser and expectation contracts | [Declaration](../Atf.UI/Atf.UI.csproj) |
 | Selenium.WebDriver | 4.54.0 | `runtime` — ChromeDriver and service ownership | [Declaration](Atf.Selenium.csproj) |

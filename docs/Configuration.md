@@ -1,6 +1,6 @@
 # Configuration as a captured contract
 
-Load the nine declared properties once, before browser or reporting allocation.
+Capture the framework properties once, before allocating a browser or report.
 File loading and direct construction share admission in [RunConfiguration](../src/Atf.Core/RunConfiguration.cs).
 
 ## How do settings become an invocation?
@@ -49,14 +49,16 @@ protect both admission paths.
 
 | Input | Meaning | Failure boundary |
 |---|---|---|
-| ATF_PROJECT_ROOT | Explicit root; blank falls back to discovery | Root needs global.json and config/atf.properties |
+| ATF_PROJECT_ROOT | Explicit root, with discovery when blank | Root needs Atf.slnx and config/atf.properties |
 | ATF_UI_* | Uppercase property key with dots replaced by underscores | Unknown UI overrides are rejected |
 | ATF_APP_BASE_URL / ATF_REPORTS_DIRECTORY | Application URL and output overrides | Same admission as file values |
 | JAVA_HOME | Java installation; blank selects java through PATH | The bridge must already be built |
 
-Keep workstation paths outside tracked files. Empty browser/driver properties enable
-provider discovery; Playwright needs its installed Chromium or a selected executable,
-and Selenium needs compatible browser and driver binaries.
+- Keep workstation paths outside tracked files.
+- Use optional overrides to select a browser or driver explicitly.
+- Playwright uses prepared Chromium or a selected executable. Selenium requires a compatible driver.
+- Use Playwright's matching Chromium for HTTP evidence across page navigation.
+- The configured timeout bounds Selenium driver initialization and browser operations.
 
 <details>
 <summary>Use locally installed browser and driver binaries</summary>
@@ -72,7 +74,17 @@ $env:ATF_UI_DRIVER_BINARY='<matching-driver-path>'
 
 ## Reporting settings have a separate owner
 
-[atf.yaml](../atf.yaml) configures the Java publication, including extent-report.html
+[atf.yaml](../config/atf.yaml) configures the Java publication, including extent-report.html
 and the 240-character assertion preview. It is separate from the nine C# properties.
 Candidate inspection resolves paths against the captured root; see [reporting](Reporting.md)
 and the qualified boundaries in [testing](Testing.md).
+
+## Shop settings and account ownership
+
+| Input | Scope |
+|---|---|
+| [Shop properties](../config/practice-shop.properties) | API host, named product, quantity, billing and payment expectations |
+| `shop.account.file` | Root-relative private test-account properties |
+| Public demo configuration | One product, a configured delivery address and Cash on Delivery |
+
+Keep the account file in `config/` with the `.local.properties` suffix. Its values are supplied by the test environment.

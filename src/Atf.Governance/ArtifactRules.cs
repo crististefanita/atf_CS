@@ -15,11 +15,13 @@ public static class ArtifactRules
         {
             var directory = Path.Combine(root, "artifacts", "reports", "accepted");
             using var manifest = JsonDocument.Parse(suppliedManifest ?? File.ReadAllText(Path.Combine(directory, "manifest.json")));
-            using var provenance = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "library-provenance.json")));
-            var selected = provenance.RootElement.GetProperty("libraries")[0];
+            using var provenance = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "lib", "library-provenance.json")));
             var record = manifest.RootElement;
-            if (record.GetProperty("format").GetInt32() != 1 || record.GetProperty("reportingCoordinate").GetString() != selected.GetProperty("coordinate").GetString()
-                || record.GetProperty("reportingJarSha256").GetString() != selected.GetProperty("jarSha256").GetString()) Add("Publication identity differs");
+            var recordedHistoricalPair = provenance.RootElement.GetProperty("historicalLibraries").EnumerateArray().Any(pair =>
+                pair.GetProperty("coordinate").GetString() == record.GetProperty("reportingCoordinate").GetString() &&
+                pair.GetProperty("jarSha256").GetString() == record.GetProperty("reportingJarSha256").GetString());
+            if (record.GetProperty("format").GetInt32() != 1 || !recordedHistoricalPair)
+                Add("The historical publication identity differs from its versioned library record");
             var reports = record.GetProperty("reports").EnumerateArray().ToArray();
             if (reports.Length != 2 || !reports.Select(r => r.GetProperty("engine").GetString()).Order().SequenceEqual(new[] { "playwright", "selenium" })) Add("Exactly one accepted snapshot per engine is required");
             foreach (var report in reports)
@@ -39,7 +41,13 @@ public static class ArtifactRules
                 var native = XDocument.Load(Path.Combine(directory, report.GetProperty("native").GetString()!));
                 XNamespace ns = native.Root!.Name.Namespace;
                 var cases = native.Descendants(ns + "UnitTestResult").ToArray();
-                if (cases.Length != 1 || (string?)cases[0].Attribute("outcome") != "Passed" || (string?)cases[0].Attribute("testName") != "SelectedProductKeepsItsIdentityOnTheDetailPage") Add("Native application result is not the retained passing method");
+                var test = native.Descendants(ns + "TestMethod").SingleOrDefault();
+                const string historicalMethod = "SelectedProductKeepsItsIdentityOnTheDetailPage";
+                if (cases.Length != 1 || (string?)cases[0].Attribute("outcome") != "Passed" ||
+                    (string?)cases[0].Attribute("testName") != historicalMethod ||
+                    (string?)test?.Attribute("name") != historicalMethod ||
+                    (string?)test?.Attribute("className") != "Atf.Tests.Checks.UI.CatalogUiTests")
+                    Add("Native application result does not own the original passing fixture and method");
                 var receipt = File.ReadAllText(Path.Combine(directory, report.GetProperty("render").GetString()!));
                 findings.AddRange(InspectRendering(receipt));
                 using var rendering = JsonDocument.Parse(receipt);
@@ -51,7 +59,7 @@ public static class ArtifactRules
                 if (!html.Contains("data:image/png;base64,", StringComparison.Ordinal) || !html.Contains("ASSERTION", StringComparison.Ordinal)) Add("Original inline evidence is absent");
                 if (result.GetProperty("htmlSha256").GetString() != report.GetProperty("htmlSha256").GetString()) Add("Rendering receipt does not own these HTML bytes");
                 var presentation = Regex.Match(html, "<style id=\"atf-consumer-responsive\" data-atf-original-sha256=\"([0-9a-f]{64})\">(.*?)</style>", RegexOptions.Singleline);
-                var css = File.ReadAllText(Path.Combine(root, "bridge/src/main/resources/com/atf/bridge/extent-responsive.css"));
+                var css = File.ReadAllText(Path.Combine(root, "bridge/historical/extent-responsive.css"));
                 if (!presentation.Success || Regex.Matches(html, "id=\"atf-consumer-responsive\"").Count != 1 || presentation.Groups[2].Value != css) Add("The candidate must retain exactly the owned geometry profile");
                 else
                 {

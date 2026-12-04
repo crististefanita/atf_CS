@@ -11,6 +11,12 @@
           "NUnit": "[4.3.2]"
         }
       },
+      "atf.api": {
+        "type": "Project",
+        "dependencies": {
+          "Atf.Core": "[1.0.0, )"
+        }
+      },
       "atf.core": {
         "type": "Project"
       },
@@ -32,6 +38,7 @@
       "atf.ui": {
         "type": "Project",
         "dependencies": {
+          "Atf.Api": "[1.0.0, )",
           "Atf.Core": "[1.0.0, )"
         }
       },

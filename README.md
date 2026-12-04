@@ -4,11 +4,11 @@
 
 ## At a glance
 
-ATF runs the same NUnit business scenario through a configured Playwright or Selenium provider. Expected/actual comparisons stay independent of browser mechanics and produce auditable Extent evidence.
+ATF runs one Shop suite through either Playwright or Selenium. UI and HTTP observations feed named comparisons, and Extent associates the result with the original actions and supporting evidence.
 
-- **Owns:** The .NET modules own configuration, neutral UI and lifecycle; the original Java Reporting JAR owns HTML.
-- **Boundary:** One retained catalog scenario; providers are interchangeable and reporting crosses an explicit process boundary.
-- **Verification:** [Testing strategy](docs/Testing.md) separates component contracts, the retained browser case and offline report audits.
+- **Owns:** Ten .NET modules cover configuration, UI, API, lifecycle, Shop, reporting, retrieval and governance.
+- **Boundary:** A provider owns browser mechanics. The Java Reporting JAR owns Extent rendering through a local process.
+- **Verification:** [Testing strategy](docs/Testing.md) covers component contracts, the six opt-in Shop cases and historical report audits.
 
 <a id="technology-stack"></a>
 
@@ -21,11 +21,12 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 |---|---|---|---|
 | .NET SDK | 10.0.404 | `build` — Compile C# and host native checks | [Declaration](global.json) |
 | NUnit | 4.3.2 | `runtime / verification` — Invocation lifecycle and native verdicts | [Declaration](Directory.Packages.props) |
-| Playwright | 1.53.0 | `runtime` — Asynchronous Chromium provider | [Declaration](Directory.Packages.props) |
+| Playwright | 1.65.1 | `runtime` — Asynchronous Chromium provider | [Declaration](Directory.Packages.props) |
 | Selenium | 4.54.0 | `runtime` — WebDriver Chromium provider | [Declaration](Directory.Packages.props) |
-| Java | 21 | `reporting` — Host the original reporting process | [Declaration](bridge/pom.xml) |
-| Reporting | 1.0.0-j26 | `reporting` — Published evidence API and HTML inspection | [Declaration](lib/atf-reporting-1.0.0-j26.pom) |
-| ExtentReports | 5.1.2 | `reporting` — HTML inside the original Java publication | [Declaration](lib/atf-reporting-1.0.0-j26.pom) |
+| Java | 21 | `reporting / verification` — Host the two published Java libraries | [Declaration](bridge/pom.xml) |
+| Reporting | 1.0.0-j31 | `reporting` — Published evidence API and HTML inspection | [Declaration](lib/atf-reporting-1.0.0-j31.pom) |
+| ExtentReports | 5.1.2 | `reporting` — HTML inside the original Java publication | [Declaration](lib/atf-reporting-1.0.0-j31.pom) |
+| Governance Kit | 1.0.0-g8 | `verification` — Shared Markdown navigation rules | [Declaration](lib/governance-provenance.json) |
 | Mermaid | Markdown | `documentation` — Architecture and evidence diagrams | [Declaration](docs/Architecture.md) |
 
 </details>
@@ -34,11 +35,13 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 
 ```mermaid
 flowchart LR
-    Test["NUnit case"] -->|calls| UI["Neutral UI"]
+    Test["Shop case"] -->|calls| UI["Neutral UI"]
     UI -->|selects| Engine{"Engine"}
     Engine -->|runs| PW["Playwright"]
     Engine -->|runs| SE["Selenium"]
-    UI -->|records| Evidence["Comparisons + PNG"]
+    PW -->|observes| Evidence["UI + HTTP evidence"]
+    SE -->|observes| Evidence
+    UI -->|compares| Evidence
     Evidence -->|sends| Bridge["Java bridge"]
     Bridge -->|publishes| Report["Extent HTML"]
 ```
@@ -46,7 +49,9 @@ flowchart LR
 <details>
 <summary>Legend — execution and evidence ownership</summary>
 
-Arrows show calls or evidence transport. Providers execute mechanics; comparisons decide acceptance. The Java publication owns HTML and its artifact inspection. A completed click alone is not business proof.
+- The Shop fixture supplies expected outcomes and selects the provider once.
+- The UI port and API lane capture observations. Named comparisons record what matched.
+- The Java bridge publishes those values and the original evidence in Extent.
 
 </details>
 
@@ -55,22 +60,23 @@ Arrows show calls or evidence transport. Providers execute mechanics; comparison
 | Module | Responsibility | Details |
 |---|---|---|
 | Atf.Core | Immutable configuration, comparisons and preserved failures | [Core](src/Atf.Core/README.md) |
+| Atf.Api | Bounded client, redacted HTTP evidence and passive capture | [API](src/Atf.Api/README.md) |
 | Atf.UI | Neutral engine contract and audited operations | [UI](src/Atf.UI/README.md) |
 | Atf.Playwright | Playwright browser acquisition and release | [Playwright](src/Atf.Playwright/README.md) |
 | Atf.Selenium | WebDriver browser acquisition and release | [Selenium](src/Atf.Selenium/README.md) |
 | Atf.Reporting | C# evidence transport to the original Java renderer | [Reporting](src/Atf.Reporting/README.md) |
 | Atf.NUnit | Native invocation outcomes and cleanup ownership | [NUnit](src/Atf.NUnit/README.md) |
-| Atf.Tests | Application pages and the shared catalog scenario | [Tests](src/Atf.Tests/README.md) |
+| Atf.Shop | Shop pages, services and the six shared scenarios | [Shop](src/Atf.Shop/README.md) |
+| Atf.Rag | Read-only retrieval with source citations | [RAG](src/Atf.Rag/README.md) |
 | Atf.Governance | Source, document and publication contracts | [Governance](src/Atf.Governance/README.md) |
 
 ## Run and understand
 
-The retained catalog example observes the first product, opens its detail page
-and checks identity, route and purchase-action text. It reads the configured public
-demo without creating accounts or changing products.
+The catalog case reads the named product and compares its identity and purchase state.
+The account and checkout cases use their own test data and verify the resulting state.
 
 <details>
-<summary>Build, default checks and the same scenario on either engine</summary>
+<summary>Build, default checks and the same Shop suite on either engine</summary>
 
 ```powershell
 ./build.ps1 -Locked
@@ -83,17 +89,15 @@ demo without creating accounts or changing products.
 
 Read [architecture](docs/Architecture.md), [configuration](docs/Configuration.md),
 [testing strategy](docs/Testing.md) and the [reporting contract](docs/Reporting.md).
-The [conversion map](docs/Conversion.md) states equivalence and platform differences;
-[feedback](docs/feedback/README.md) tracks accepted work.
+[Active feedback](docs/feedback/README.md) records work with an owner and an observable closure criterion.
 
 ## Failure ownership
 
-Evidence publication and browser release have separate owners. A reporting error cannot prevent cleanup from being attempted. The [Java/.NET comparison](docs/Comparison.md) explains preserved behavior and platform limits.
+The NUnit adapter attempts resource release after setup, body or reporting failure. The [lifecycle contract](docs/Architecture.md) explains how the primary cause is preserved.
 
 ## Accepted Extent reports
 
-Snapshots retain their tested revision and adjacent native/rendering evidence.
-A qualified selection does not automatically cover later source changes.
+The retained catalog snapshots bind their original revision, native outcome and rendering evidence. Current qualification starts with a fresh execution of the selected scope.
 
 | Engine | Qualified report | Details |
 |---|---|---|

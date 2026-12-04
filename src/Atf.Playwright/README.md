@@ -20,9 +20,10 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 | Technology | Selection | Purpose | Declaration |
 |---|---|---|---|
 | .NET SDK | 10.0.404 | `build` — Compile C# and host native checks | [Declaration](../../global.json) |
+| Atf.Api | source | `runtime` — Use the bounded HTTP and passive evidence APIs | [Declaration](../Atf.Api/Atf.Api.csproj) |
 | Atf.Core | source | `runtime` — Configuration, comparisons and failure ownership | [Declaration](../Atf.Core/Atf.Core.csproj) |
 | Atf.UI | source | `runtime` — Neutral browser and expectation contracts | [Declaration](../Atf.UI/Atf.UI.csproj) |
-| Microsoft.Playwright | 1.53.0 | `runtime` — Chromium runtime and page operations | [Declaration](Atf.Playwright.csproj) |
+| Microsoft.Playwright | 1.65.1 | `runtime` — Chromium runtime and page operations | [Declaration](Atf.Playwright.csproj) |
 | NUnit | 4.3.2 | `verification` — Invocation lifecycle and native verdicts | [Declaration](../../tests/Atf.Playwright.Checks/Atf.Playwright.Checks.csproj) |
 | NUnit3TestAdapter | 6.3.1 | `verification` — Discover NUnit checks in the native runner | [Declaration](../../tests/Atf.Playwright.Checks/Atf.Playwright.Checks.csproj) |
 | Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Host native execution and TRX results | [Declaration](../../tests/Atf.Playwright.Checks/Atf.Playwright.Checks.csproj) |
@@ -51,5 +52,8 @@ The provider acquires runtime, browser and context before exposing the neutral p
 | [Testing](../../docs/Testing.md) | Selection and proof limits |
 
 Context, browser and runtime release are attempted in order even when an earlier step fails. Runtime disposal cannot replace the first cause. SDK-interface controls check order and idempotence without allocating a browser.
+
+- Completed HTTP mutations trigger an immediate read of the original response.
+- Capture retains the same request identity and reports evidence loss when the original body is unavailable.
 
 See the [documentation standard](../../docs/Documentation.md).

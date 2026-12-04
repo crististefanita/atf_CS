@@ -1,4 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk"><ItemGroup>
-  <ProjectReference Include="../Atf.UI/Atf.UI.csproj" />
-
-</ItemGroup></Project>

@@ -26,6 +26,13 @@ The [documentation standard](Documentation.md) owns readable composition.
 [README rules](../src/Atf.Governance/ReadmeRules.cs) protect selected inventories;
 [Markdown rules](../src/Atf.Governance/DocumentationRules.cs) govern all maintained documents.
 
+| Owner | Scope | Native proof |
+|---|---|---|
+| Published Governance Kit | Common Markdown links and anchors | Resolve exact paths and fragments through the loaded JAR |
+| Atf.Governance | Roslyn ownership, solution graph and test selection | Reject escaping project references and missing local owners |
+| Shop checks | Selected application cases and both providers | Discover the same six identities through one fixture |
+| Edition audit | EN/RO document structure and shared source bytes | Audit the two edition roots after a locked build |
+
 <details>
 <summary>Rule catalogue and constructive remediation</summary>
 
@@ -58,17 +65,21 @@ The [documentation standard](Documentation.md) owns readable composition.
 | Source/component checks | Declared ownership, controlled refusals and repaired behavior | Complete MSBuild/language proof |
 | Paired-edition CLI | Same paths/bytes, code blocks, links and document hierarchy | Full natural-language translation quality |
 | Artifact admission | Exact native/render receipts and retained source semantics | A new application run |
+| Current Shop run | Engine, original HTML digest, six native outcomes and required UI/API comparisons | Visual inspection |
+| Provider parity | Same ordered actions, named expectations and HTTP route shapes | Per-run IDs, timings and screenshots |
 | Reader inspection | Observed layout, wrapping and useful diagrams | A universal browser or business guarantee |
 
-Roslyn distinguishes actual SDK references from string data. Markdown checks inspect
-whole paragraphs and both fence styles; a later legend cannot satisfy another diagram.
-Source thresholds complement rendered review rather than replacing it.
+- Roslyn distinguishes SDK references from strings in test data.
+- Markdown checks inspect complete paragraphs, both fence styles and each diagram’s immediate legend.
+- The shared Markdown link audit has a two-minute Java process budget.
 
 <details>
 <summary>Audit both actual editions after the locked build</summary>
 
 ```powershell
 dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-editions <english-root> <romanian-root>
+dotnet run --project src/Atf.Governance -c Release --no-build -- --verify-run playwright <report-directory> <Application.trx>
+dotnet run --project src/Atf.Governance -c Release --no-build -- --compare-runs <playwright-report-directory> <playwright-trx> <selenium-report-directory> <selenium-trx>
 ```
 
 </details>
@@ -77,5 +88,7 @@ dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-edition
 
 - Test selection follows annotations, the runner script and the visible testing table.
 - Artifact admission binds exact HTML, original publication, tested revision and receipts.
-- Semantic rules compare actual route, identity, action completion and ordering.
+- Current-run verification matches audit cases to the original application TRX.
+- Semantic rules require original HTTP comparisons for three cases and preserve UI-only scope for the others.
+- The provider check compares ordered audit entries from independently qualified originals.
 - Disclosure interaction and 1440/1100 px geometry belong to a separate render receipt.

@@ -130,8 +130,12 @@
         "type": "Project",
         "dependencies": {
           "Atf.Core": "[1.0.0, )",
+          "Atf.Rag": "[1.0.0, )",
           "Microsoft.CodeAnalysis.CSharp": "[4.13.0, )"
         }
+      },
+      "atf.rag": {
+        "type": "Project"
       },
       "Microsoft.CodeAnalysis.CSharp": {
         "type": "CentralTransitive",

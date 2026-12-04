@@ -41,10 +41,10 @@ the existing diagnostic uses the historical wording 16 MiB.
 
 </details>
 
-## Presentation stays a consumer concern
+## Report and audit outputs
 
-The original JAR remains unchanged. One packaged CSS profile adjusts geometry;
-removing it recovers the original HTML hash. Artifact and profile inspection precede
-acceptance; observations, verdicts, scripts and original styles are preserved.
+The Reporting JAR publishes Extent HTML. The bridge records the HTML digest and
+the case evidence in `audit.json`. Historical catalog reports retain their original
+[presentation profile](historical/extent-responsive.css) under their own manifest.
 
 See [reporting](../docs/Reporting.md) and the [build declaration](pom.xml).

@@ -21,6 +21,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 |---|---|---|---|
 | .NET SDK | 10.0.404 | `build` — Compile C# and host native checks | [Declaration](../../global.json) |
 | Atf.Core | source | `runtime` — Configuration, comparisons and failure ownership | [Declaration](../Atf.Core/Atf.Core.csproj) |
+| Atf.Api | source | `runtime` — Use the bounded HTTP and passive evidence APIs | [Declaration](../Atf.Api/Atf.Api.csproj) |
 | NUnit | 4.3.2 | `verification` — Invocation lifecycle and native verdicts | [Declaration](../../tests/Atf.UI.Checks/Atf.UI.Checks.csproj) |
 | NUnit3TestAdapter | 6.3.1 | `verification` — Discover NUnit checks in the native runner | [Declaration](../../tests/Atf.UI.Checks/Atf.UI.Checks.csproj) |
 | Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Host native execution and TRX results | [Declaration](../../tests/Atf.UI.Checks/Atf.UI.Checks.csproj) |

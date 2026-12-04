@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType></PropertyGroup><ItemGroup>
   <ProjectReference Include="../Atf.Core/Atf.Core.csproj" />
+  <ProjectReference Include="../Atf.Rag/Atf.Rag.csproj" />
   <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
 </ItemGroup></Project>

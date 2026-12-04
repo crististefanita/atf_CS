@@ -26,8 +26,8 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 | NUnit3TestAdapter | 6.3.1 | `verification` — Discover NUnit checks in the native runner | [Declaration](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) |
 | Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Host native execution and TRX results | [Declaration](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) |
 | Java | 21 | `reporting` — Host the original reporting process | [Declaration](../../bridge/pom.xml) |
-| Reporting | 1.0.0-j26 | `reporting` — Published evidence API and HTML inspection | [Declaration](../../lib/atf-reporting-1.0.0-j26.pom) |
-| ExtentReports | 5.1.2 | `reporting` — HTML inside the original Java publication | [Declaration](../../lib/atf-reporting-1.0.0-j26.pom) |
+| Reporting | 1.0.0-j31 | `reporting` — Published evidence API and HTML inspection | [Declaration](../../lib/atf-reporting-1.0.0-j31.pom) |
+| ExtentReports | 5.1.2 | `reporting` — HTML inside the original Java publication | [Declaration](../../lib/atf-reporting-1.0.0-j31.pom) |
 
 </details>
 
@@ -45,7 +45,7 @@ Serialization transports caller-owned observations. The original Java publicatio
 
 </details>
 
-The publication owns original CSS and interaction. One byte-bound consumer profile adjusts compact geometry; no .NET renderer is selected.
+The publication owns CSS and interaction. Each run binds the original HTML and method-keyed evidence to its digest.
 
 | Entry | Purpose |
 |---|---|

@@ -1,0 +1,16 @@
+{
+  "governance": {
+    "coordinate": "atf.api:atf-governance-kit:1.0.0-g8",
+    "jar": "lib/atf-governance-kit-1.0.0-g8.jar",
+    "pom": "lib/atf-governance-kit-1.0.0-g8.pom",
+    "jarSha256": "6f040a8945446d1f45953d0ca402ff284a41bee182a693d7465bfb5c75989a24",
+    "pomSha256": "d144454dbcb35d1c62806fe34ce086eeb090b15e2e69be5ffd2145a3c61cebac"
+  },
+  "lexicalCore": {
+    "coordinate": "atf.api:atf-core:1.0.0-c6",
+    "jar": "lib/atf-core-1.0.0-c6.jar",
+    "pom": "lib/atf-core-1.0.0-c6.pom",
+    "jarSha256": "77918aeb75acf938f081933d3511ac7a907919eb22b45c083cd8003f8968c9e6",
+    "pomSha256": "8d6b8be24d9be7992f649a30041e3d66bc49d0e0ab869e856cb7131390f109ba"
+  }
+}

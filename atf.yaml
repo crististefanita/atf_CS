@@ -1,9 +1,0 @@
-reporting:
-  assertionMaxDisplayCharacters: 240
-  bodyMaxDisplayCharacters: 12000
-  extent:
-    enabled: true
-    outputDirectory: artifacts/runs
-    fileName: extent-report.html
-    timestampEnabled: false
-    screenshotPolicy: each-checkpoint

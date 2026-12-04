@@ -52,7 +52,7 @@ public sealed record RunConfiguration
         var configured = Environment.GetEnvironmentVariable("ATF_PROJECT_ROOT")?.Trim();
         if (string.IsNullOrEmpty(configured)) configured = null;
         for (var dir = new DirectoryInfo(Path.GetFullPath(configured ?? start ?? Environment.CurrentDirectory)); dir != null; dir = configured == null ? dir.Parent : null)
-            if (File.Exists(Path.Combine(dir.FullName, "global.json")) && File.Exists(Path.Combine(dir.FullName, "config", "atf.properties"))) return dir.FullName;
+            if (File.Exists(Path.Combine(dir.FullName, "Atf.slnx")) && File.Exists(Path.Combine(dir.FullName, "config", "atf.properties"))) return dir.FullName;
         throw new InvalidOperationException("Cannot locate the project; set ATF_PROJECT_ROOT to its root directory");
     }
     public static RunConfiguration Load()

@@ -11,6 +11,7 @@ public sealed class ReportRun : IAsyncDisposable
     private bool closed;
     private Task? disposal;
     public string Path { get; }
+    public string AuditPath => System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Path)!, "audit.json");
     private ReportRun(JavaReportTransport transport, string path, string projectRoot) { this.transport = transport; Path = path; this.projectRoot = projectRoot; }
     public static async Task<ReportRun> OpenAsync(RunConfiguration configuration, string suite)
     {
@@ -22,11 +23,11 @@ public sealed class ReportRun : IAsyncDisposable
         }
         catch (Exception primary) { try { await transport.DisposeAsync(); } catch (Exception next) { FailurePreservation.Suppress(primary, next); } throw; }
     }
-    public async Task<ReportCase> OpenCaseAsync(string testClass, string testPackage, string title)
+    public async Task<ReportCase> OpenCaseAsync(string testClass, string testPackage, string title, string? method = null)
     {
         ObjectDisposedException.ThrowIf(Volatile.Read(ref closed), this);
         if (active?.Finished == false) throw new InvalidOperationException("Finish the active invocation before starting another");
-        await transport.SendAsync("case", new { testClass, testPackage, title });
+        await transport.SendAsync("case", new { testClass, testPackage, title, method });
         active = new(transport); return active;
     }
     public async Task FlushAsync()
@@ -63,10 +64,37 @@ public sealed class ReportCase : IReportCase
     public bool Finished { get; private set; }
     internal ReportCase(JavaReportTransport transport) { this.transport = transport; }
     public async Task ReadyAsync(string browser) => _ = await transport.SendAsync("ready", new { browser });
-    public async Task AcceptAsync(UiAuditEvent observation) => _ = await transport.SendAsync("event", new { kind = observation.Kind.ToString(), title = observation.Title, target = observation.Target, comparisons = observation.Comparisons.Select(c => new { name = c.Name, expected = c.Expected, actual = c.Actual, passed = c.Passed }), screenshot = Convert.ToBase64String(observation.Screenshot), elapsedNanos = observation.ElapsedNanos, failure = observation.Failure?.ToString() });
+    public async Task BeginPreparationAsync(string browser) => _ = await transport.SendAsync("begin-preparation", new { browser });
+    public async Task CompletePreparationAsync() => _ = await transport.SendAsync("complete-preparation", new { });
+    public async Task AcceptAsync(UiAuditEvent observation) => _ = await transport.SendAsync("event", new
+    {
+        kind = observation.Kind.ToString(),
+        title = observation.Title,
+        target = observation.Target,
+        comparisons = observation.Comparisons.Select(PublishComparison),
+        exchanges = observation.Exchanges.Select(validation => new
+        {
+            comparisons = validation.Comparisons.Select(PublishComparison),
+            method = validation.Exchange.Method,
+            url = validation.Exchange.Url.OriginalString,
+            status = validation.Exchange.Status,
+            requestJson = validation.Exchange.RequestJson,
+            responseJson = validation.Exchange.ResponseJson,
+            contentType = validation.Exchange.ContentType,
+            elapsedNanos = validation.Exchange.ElapsedNanos,
+            sequence = validation.Exchange.Sequence
+        }),
+        screenshot = Convert.ToBase64String(observation.Screenshot),
+        elapsedNanos = observation.ElapsedNanos,
+        failure = observation.Failure?.ToString()
+    });
+
+    private static object PublishComparison(Comparison row) => new
+        { name = row.Name, expected = row.Expected, actual = row.Actual, passed = row.Passed };
     public async Task FailureAsync(string title, Exception cause, byte[]? screenshot = null) => _ = await transport.SendAsync("failure", new { title, failure = cause.ToString(), screenshot = Convert.ToBase64String(screenshot ?? []) });
     public async Task SkippedAsync(string reason) => _ = await transport.SendAsync("skip", new { reason });
     public async Task BeginCleanupAsync(Outcome outcome) { await transport.SendAsync("cleanup", new { outcome = outcome.ToString() }); cleanup = true; }
+    public async Task ReleasedAsync(string browser) => _ = await transport.SendAsync("released", new { browser });
     public async Task<Outcome> FinishAsync(Outcome requested)
     {
         if (Finished) return finalOutcome;

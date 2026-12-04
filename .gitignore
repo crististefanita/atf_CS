@@ -6,3 +6,4 @@
 /artifacts/test-results/
 /.vs/
 *.user
+/config/*.local.properties

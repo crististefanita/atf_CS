@@ -1,8 +1,8 @@
 # Architecture and ownership
 
-One NUnit invocation connects neutral application pages, a selected browser provider
-and auditable evidence. Modules keep mechanics, business verdicts and HTML publication
-under separate owners.
+Each NUnit invocation uses a Shop workflow and one selected browser provider.
+The test owns the expected result. The UI port and API layer return the observed values
+used by the report, and the renderer publishes the resulting evidence.
 
 ## When can the test body run?
 
@@ -17,7 +17,9 @@ flowchart LR
 <details>
 <summary>Legend — admission and release</summary>
 
-Successful setup admits the body. Setup failure follows the release path directly; completed or failed bodies also reach release. Reporting failures cannot prevent browser release from being attempted.
+- Setup captures settings, opens the selected browser and admits the test body.
+- Setup and body failures reach the same release path.
+- NUnit records the native outcome. The report retains the original error and its context.
 
 </details>
 
@@ -25,13 +27,38 @@ Successful setup admits the body. Setup failure follows the release path directl
 
 | Owner | Production dependencies | Responsibility |
 |---|---|---|
-| [Core](../src/Atf.Core/README.md) | .NET base library | Immutable settings, comparisons and original causes |
-| [UI](../src/Atf.UI/README.md) | Core | Neutral operations and independent comparisons |
-| [Playwright](../src/Atf.Playwright/README.md) / [Selenium](../src/Atf.Selenium/README.md) | Core, UI, owned SDK | Browser acquisition, observation and release |
+| [Core](../src/Atf.Core/README.md) | .NET base library | Settings, comparisons, network observations and original causes |
+| [API](../src/Atf.Api/README.md) | Core | Bounded HTTP and passive traffic evidence |
+| [UI](../src/Atf.UI/README.md) | Core, API | Neutral operations, observation and independent comparisons |
+| [Playwright](../src/Atf.Playwright/README.md) / [Selenium](../src/Atf.Selenium/README.md) | Core, API, UI, owned SDK | Browser acquisition, observation and release |
 | [Reporting](../src/Atf.Reporting/README.md) | Core | Typed evidence and owned process transport |
 | [NUnit](../src/Atf.NUnit/README.md) | Core, UI, Reporting, NUnit | Setup, native outcome and cleanup |
-| [Tests](../src/Atf.Tests/README.md) | UI | Application pages; composition stays in checks |
-| [Governance](../src/Atf.Governance/README.md) | Core, Roslyn | Source, document and evidence contracts |
+| [Shop](../src/Atf.Shop/README.md) | Core, API, UI | Application pages and services. Native composition stays in checks |
+| [RAG](../src/Atf.Rag/README.md) | .NET base library | Bounded read-only source retrieval |
+| [Governance](../src/Atf.Governance/README.md) | Core, RAG, Roslyn, published verification tool | Source, document and evidence contracts |
+
+## How does a Shop expectation reach Extent?
+
+```mermaid
+flowchart LR
+    Scenario["Shop scenario"] -->|acts through| Port["UI port"]
+    Port -->|opens| Browser["Selected browser"]
+    Browser -->|observes| Traffic["Passive HTTP traffic"]
+    Scenario -->|queries| Api["Owned HTTP API"]
+    Traffic -->|supplies| Check["Named comparisons"]
+    Api -->|supplies| Check
+    Port -->|supplies| Check
+    Check -->|records| Report["Extent evidence"]
+```
+
+<details>
+<summary>Legend — expectations and observations</summary>
+
+- The scenario supplies independent expectations for UI and API results.
+- Traffic belongs to the provider and the observed invocation.
+- Reporting preserves each comparison with its name, expected value and actual value.
+
+</details>
 
 ## Failure and publication
 
@@ -47,9 +74,9 @@ The [lifecycle adapter](../src/Atf.NUnit/BaseUiTest.cs) owns orchestration.
 <details>
 <summary>Java composition and publication boundary</summary>
 
-The [bridge](../bridge/README.md) is a separate Java build. It transports and composes
-caller evidence; it does not execute application UI. The original publication owns
-rendering, assets, redaction and artifact inspection.
+The [bridge](../bridge/README.md) transports caller evidence to the Reporting JAR.
+The publication owns rendering, assets, redaction and artifact inspection.
+The governance bridge loads a separate JAR for shared Markdown checks.
 
 One consumer CSS profile changes compact geometry. Original bytes remain recoverable;
 native execution and offline rendering have separate evidence receipts.
