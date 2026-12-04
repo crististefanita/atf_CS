@@ -38,11 +38,13 @@ final class DocumentationProfile {
                 .map(line -> line.depth() == 0 ? line : new MarkdownSource.Line(line.number(), "", 0)).toList();
         findings.addAll(MarkdownChecks.prose(new MarkdownSource(visible, List.of(), List.of(), List.of()), 500));
         for (var table : source.tables()) {
-            int columns = table.rows().getFirst().size();
+            var header = table.rows().getFirst();
+            int maximum = isTestLevelMatrix(relative, header) ? 6 : 4;
+            int columns = header.size();
             var longCell = table.rows().stream().flatMap(List::stream).anyMatch(cell -> cell.codePointCount(0, cell.length()) > 240);
-            if (columns < 2 || columns > 4 || longCell)
+            if (columns < 2 || columns > maximum || longCell)
                 findings.add(new Check("DOC-TABLE", table.start(), "Table exceeds the CS reading budget",
-                        "Use 2–4 columns and cells within 240 characters; link to deeper detail."));
+                        "Use 2–" + maximum + " columns and cells within 240 characters; link to deeper detail."));
         }
         for (var block : source.blocks()) if (block.language().equals("mermaid")) {
             var graph = MermaidGraph.parse(block.body());
@@ -50,6 +52,12 @@ final class DocumentationProfile {
                 diagramBudgets(relative, block, graph, findings);
         }
         return List.copyOf(findings);
+    }
+
+    private static boolean isTestLevelMatrix(String relative, List<String> header) {
+        return relative.equals("docs/testing/ATF_TestingGuide.md")
+                && (header.equals(List.of("Module", "Unit", "Component", "Integration", "E2E", "Main verification boundary"))
+                || header.equals(List.of("Modul", "Unitar", "Componentă", "Integrare", "E2E", "Granița verificată")));
     }
 
     private static void diagramBudgets(String relative, MarkdownSource.Block block, MermaidGraph graph, List<Check> findings) {

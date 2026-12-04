@@ -37,6 +37,7 @@ public abstract class BaseUiTest
     {
         var test = TestContext.CurrentContext.Test;
         var title = test.Properties.Get("Description")?.ToString();
+        TestContext.Out.WriteLine("ATF_REPORT_RUN " + run!.RunId);
         report = AdaptReportCase(await run!.OpenCaseAsync(GetType().Name, GetType().Namespace ?? "Atf",
             string.IsNullOrWhiteSpace(title) ? test.Name : title, test.MethodName ?? test.Name));
         var preparedBrowser = false;

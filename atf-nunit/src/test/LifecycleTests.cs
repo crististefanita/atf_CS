@@ -9,7 +9,21 @@ namespace Atf.NUnit.Checks;
 public sealed class LifecycleTests
 {
     [Test] public async Task NativeBusinessFailureRemainsVisibleWhenCleanupAlsoFails() { var result = await Execute("FailureCleanupProbe"); Assert.That(result.Exit, Is.Not.Zero); Assert.That(result.Xml, Does.Contain("Original business rejection")); Assert.That(result.Xml, Does.Contain("Original cleanup rejection")); Assert.That(result.Closed, Is.EqualTo(1)); }
-    [Test] public async Task NativeSuccessAndIntentionalSkipRemainDistinctAndReleaseResources() { var success = await Execute("SuccessProbe"); var skip = await Execute("SkipProbe"); Assert.That(success.Exit, Is.Zero); Assert.That(success.Result, Is.EqualTo("Passed")); Assert.That(skip.Result, Is.EqualTo("Skipped")); Assert.That(success.Closed + skip.Closed, Is.EqualTo(2)); }
+    [Test]
+    public async Task NativeSuccessAndIntentionalSkipRemainDistinctAndReleaseResources()
+    {
+        var success = await Execute("SuccessProbe"); var skip = await Execute("SkipProbe");
+        Assert.That(success.Exit, Is.Zero);
+        Assert.That(success.Result, Is.EqualTo("Passed"));
+        Assert.That(skip.Result, Is.EqualTo("Skipped"));
+        Assert.That(success.Closed + skip.Closed, Is.EqualTo(2));
+        var path = Directory.GetFiles(success.Directory, "audit.json", SearchOption.AllDirectories).Single();
+        using var audit = JsonDocument.Parse(await File.ReadAllTextAsync(path));
+        var runId = audit.RootElement.GetProperty("runId").GetString();
+        var stdout = XDocument.Parse(success.Xml).Descendants("test-case").Single().Element("output");
+        Assert.That(stdout?.Value, Does.Contain("ATF_REPORT_RUN " + runId),
+            "RUN-NATIVE: preserve the report run identity in the original NUnit output.");
+    }
     [Test] public void FixtureParallelOverrideFailsBeforeAllocation() { var failure = Assert.Throws<InvalidOperationException>(() => BaseUiTest.RequireSequential(typeof(ParallelFixture))); Assert.That(failure!.Message, Does.Contain("sequential")); }
     [Test] public void MethodParallelOverrideCannotBypassSequentialFixtureAdmission() { Assert.Throws<InvalidOperationException>(() => BaseUiTest.RequireSequential(typeof(ParallelMethodFixture))); Assert.DoesNotThrow(() => BaseUiTest.RequireSequential(typeof(SequentialFixture))); }
     [Test] public async Task CleanupOnlyFailureOrEmptyBodyCannotProduceNativeSuccess() { foreach (var name in new[] { "CleanupProbe", "EmptyProbe" }) { var result = await Execute(name); Assert.That(result.Exit, Is.Not.Zero); Assert.That(result.Result, Is.EqualTo("Failed")); Assert.That(result.Closed, Is.EqualTo(1)); } }

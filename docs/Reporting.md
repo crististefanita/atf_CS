@@ -111,3 +111,9 @@ rezolvă față de rădăcina capturată; schimbarea directorului curent nu redi
 inspecția. Controalele native de componentă verifică granițele prin JAR-ul real.
 
 </details>
+
+## Admiterea rulării Shop
+
+Auditul păstrează identitatea sesiunii și SHA-256 pentru HTML-ul original. Fiecare caz NUnit scrie aceeași identitate în TRX. Verificarea refuză un TRX din altă sesiune și un nume de produs contradictoriu chiar dacă verdictul publicat indică trecerea.
+
+[Selecții de testare](testing/ATF_TestingGuide.md) · [Catalog istoric](../artifacts/reports/README.md).

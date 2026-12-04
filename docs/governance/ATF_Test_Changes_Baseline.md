@@ -21,7 +21,7 @@ Registrul identifică verificările deținute de proiect. [Registrul bibliotecil
 
 Responsabilul modulului verifică modificările exacte. Responsabilul
 guvernanței verifică refuzul independent, remedierea și dovezile înainte de
-promovare. Soluția .NET este echivalentă cu F-079 din Java și urmează modelul registrului J1.
+promovare. Acesta este controlul local pentru dovezile native NUnit.
 
 ## Înregistrează și verifică dovada nativă
 

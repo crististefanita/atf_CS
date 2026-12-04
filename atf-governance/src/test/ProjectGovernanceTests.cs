@@ -168,7 +168,12 @@ public sealed class ProjectGovernanceTests
         foreach (var module in BoundaryRules.Modules)
             Assert.That(File.Exists(Path.Combine(Root, BoundaryRules.ModuleDirectory(module), "README.md")), Is.True, "Repair hint: document the responsible module");
         var docs = EditionAudit.Files(Root).Where(f => f.EndsWith(".md", StringComparison.Ordinal)).ToArray();
-        Assert.That(docs, Does.Contain("docs/testing/ATF_TestingGuide.md"), "Repair hint: publish the module matrix in the maintained Markdown guide");
+        const string guide = "docs/testing/ATF_TestingGuide.md";
+        Assert.That(docs, Does.Contain(guide), "Repair hint: publish the module matrix in the maintained Markdown guide");
+        var inventory = File.ReadLines(Path.Combine(Root, guide)).Where(line => line.StartsWith("| [atf-", StringComparison.Ordinal))
+            .Select(line => line[3..line.IndexOf(']')]).ToArray();
+        Assert.That(inventory, Is.EquivalentTo(BoundaryRules.Modules.Select(BoundaryRules.ModuleDirectory)),
+            "DOC-TEST-MATRIX: list each solution module once with its declared verification levels.");
         Assert.That(File.Exists(Path.Combine(Root, "docs/testing/ATF_TestingGuide.html")), Is.False,
             "Repair hint: publish the testing guide in Markdown and keep HTML for Extent evidence");
         var findings = docs.SelectMany(f => DocumentationRules.Inspect(f, File.ReadAllText(Path.Combine(Root, f))))

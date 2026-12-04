@@ -11,6 +11,7 @@ public sealed class ReportRun : IAsyncDisposable
     private bool closed;
     private Task? disposal;
     public string Path { get; }
+    public string RunId => System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(Path))!;
     public string AuditPath => System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Path)!, "audit.json");
     private ReportRun(JavaReportTransport transport, string path, string projectRoot) { this.transport = transport; Path = path; this.projectRoot = projectRoot; }
     public static async Task<ReportRun> OpenAsync(RunConfiguration configuration, string suite)
