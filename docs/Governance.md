@@ -40,7 +40,7 @@ The [documentation standard](Documentation.md) owns readable composition.
 |---|---|---|
 | SDK-OWNER / PROJECT-EDGE | Provider SDK or dependency in the wrong owner | Use the neutral UI contract |
 | MODULE-LAYOUT | Source or project outside its root module | Use the owner’s `src/main` or `src/test` lane |
-| BUILD-POLICY | Root `.props` or missing shared build settings | Use the project-relative path and normal SDK import order |
+| BUILD-POLICY | Duplicate root files or drifting build and restore settings | Use the shared properties and standard SDK import order |
 | NAMESPACE-PATH / TEST-SCOPE | Namespace drift or tests in production | Restore module/source ownership |
 | CODE-ENGLISH / GENERIC-NAME | Localized code or numbered framework identity | English identifiers/comments; reusable names |
 | LIBRARY-ORIGIN | Physical or loaded publication differs | Restore the original pair |

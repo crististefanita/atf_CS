@@ -96,6 +96,11 @@ public sealed class GovernanceRulesTests
         var missingPackageOwner = shared.Replace("$(MSBuildThisFileDirectory)Packages.props", "../Packages.props", StringComparison.Ordinal);
         Assert.That(StandaloneRules.InspectDeclaration(Root, sharedBuild, missingPackageOwner),
             Has.Some.Matches<Finding>(f => f.Rule == "BUILD-POLICY" && f.Hint.Length > 0));
+        const string officialFeed = "https://api.nuget.org/v3/index.json";
+        foreach (var restoreSource in new[] { "", officialFeed + ";https://other.invalid/v3/index.json" })
+            Assert.That(StandaloneRules.InspectDeclaration(Root, sharedBuild,
+                shared.Replace(officialFeed, restoreSource, StringComparison.Ordinal)),
+                Has.Some.Matches<Finding>(f => f.Rule == "BUILD-POLICY" && f.Hint.Contains("RestoreSources", StringComparison.Ordinal)));
 
         Assert.That(GenericNamingRules.Inspect("Example.md", "https://example.invalid/ATF_" + "J" + "8/tree/main"), Is.Not.Empty);
         Assert.That(GenericNamingRules.Inspect("Example.md", "The pinned producer is ATF J0"), Is.Empty);

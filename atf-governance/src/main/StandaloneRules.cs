@@ -6,15 +6,16 @@ namespace Atf.Governance;
 public static class StandaloneRules
 {
     private const string BuildProperties = "config/dotnet/Build.props";
+    private const string NuGetFeed = "https://api.nuget.org/v3/index.json";
     internal const string CentralPackages = "config/dotnet/Packages.props";
 
     public static IReadOnlyList<Finding> Inspect(string root)
     {
         var files = EditionAudit.Files(root);
         var findings = new List<Finding>(BoundaryRules.InspectLayout(files, File.ReadAllText(Path.Combine(root, "Atf.slnx"))));
-        foreach (var legacy in new[] { "Directory.Build.props", "Directory.Packages.props" })
+        foreach (var legacy in new[] { "Directory.Build.props", "Directory.Packages.props", "NuGet.Config" })
             if (files.Contains(legacy, StringComparer.OrdinalIgnoreCase))
-                findings.Add(new("BUILD-POLICY", legacy, "Root-level discovery properties reintroduced",
+                findings.Add(new("BUILD-POLICY", legacy, "Redundant root-level build configuration",
                     "Keep the shared build and package declarations under config/dotnet"));
         foreach (var shared in new[] { BuildProperties, CentralPackages })
             if (Resolve(root, Path.GetFullPath(root), shared) == null)
@@ -44,6 +45,9 @@ public static class StandaloneRules
         if (file == BuildProperties && !UsesOwnedProperty(project, "DirectoryPackagesPropsPath", "$(MSBuildThisFileDirectory)Packages.props"))
             findings.Add(new("BUILD-POLICY", file, "Shared build properties do not select the owned package versions",
                 "Set DirectoryPackagesPropsPath to $(MSBuildThisFileDirectory)Packages.props in an unconditional PropertyGroup"));
+        if (file == BuildProperties && !UsesOwnedProperty(project, "RestoreSources", NuGetFeed))
+            findings.Add(new("BUILD-POLICY", file, "Shared restore properties do not select the NuGet.org feed",
+                "Set RestoreSources to the NuGet.org v3 service index in an unconditional PropertyGroup"));
         foreach (var node in model.Descendants())
         {
             var target = node.Name.LocalName switch

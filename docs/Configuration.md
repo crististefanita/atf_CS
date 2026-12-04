@@ -9,11 +9,13 @@ Each .NET project loads the shared build settings through a project-relative imp
 
 | File | Responsibility |
 |---|---|
-| [Build.props](../config/dotnet/Build.props) | Target framework, compiler and restore settings |
+| [Build.props](../config/dotnet/Build.props) | Target framework, compiler, restore and package source |
 | [Packages.props](../config/dotnet/Packages.props) | Central package versions imported by the shared build settings |
 | [Atf.slnx](../Atf.slnx) | Solution entry point for the CLI and IDE |
 | [global.json](../global.json) | SDK selection for commands launched in the checkout |
-| [NuGet.Config](../NuGet.Config) | Package source policy for repository restores |
+
+Project restore uses the public `nuget.org` feed declared in `Build.props`.
+NuGet source administration follows the local NuGet configuration.
 
 ## How do settings become an invocation?
 
