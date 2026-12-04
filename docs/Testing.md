@@ -38,7 +38,7 @@ flowchart LR
 | ShopContracts | 7 checks | API evidence rules, totals and invoice identifiers |
 | Shop | 6 checks | Account and checkout flows, preparation and evidence composition |
 | Rag | 4 checks | Source scope, UTF-8 bytes and citation ranges |
-| Governance | 29 checks | Ownership, standalone paths and evidence parity |
+| Governance | 30 checks | Ownership, portable paths and test-change integration |
 | Local browser | 1 contract per engine | Input, refusal and repair, label selection, first match and release |
 | Application | 6 cases | Same named Shop expectations on either provider |
 
@@ -58,6 +58,7 @@ flowchart LR
 - Each module owns its component checks in `src/test`. Nested NUnit probes exercise expected faults.
 - The [runner selection](../test.ps1) checks exact case totals and original TRX outcomes.
 - The [reporting contract](Reporting.md) binds evidence to the observed case.
+- The [test-change register](governance/ATF_Test_Changes_Baseline.md) documents exact-base review and native proof for protected paths.
 - [Governance](Governance.md) checks ownership, required evidence modes and parity between provider runs.
 
 <details>

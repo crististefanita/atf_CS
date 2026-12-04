@@ -27,7 +27,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 | NUnit3TestAdapter | 6.3.1 | `verification` — Discover NUnit checks in the native runner | [Declaration](src/test/Atf.Governance.Checks.csproj) |
 | Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Host native execution and TRX results | [Declaration](src/test/Atf.Governance.Checks.csproj) |
 | Java | 21 | `verification` — Run the selected Java bridge | [Declaration](bridge/pom.xml) |
-| Governance Kit | 1.0.0-g8 | `verification` — Validate Markdown routes through the shared library | [Declaration](../lib/governance-provenance.json) |
+| Governance Kit | 1.0.0-g12 | `verification` — Validate Markdown routes and recorded test changes | [Declaration](../lib/governance-provenance.json) |
 
 </details>
 
@@ -56,4 +56,4 @@ These bounded checks complement semantic and visual review; they are not complet
 
 The documented visible test inventory is checked against source and script. Global name qualification and matching external project filenames must not bypass ownership. Every refusal includes a repair direction.
 
-See the [documentation standard](../docs/governance/Documentation.md).
+See the [documentation standard](../docs/governance/Documentation.md) and [test-change register](../docs/governance/ATF_Test_Changes_Baseline.md).

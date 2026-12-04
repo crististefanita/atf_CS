@@ -28,7 +28,7 @@ The [documentation standard](governance/Documentation.md) owns readable composit
 
 | Owner | Scope | Native proof |
 |---|---|---|
-| Published Governance Kit | Common Markdown links and anchors | Resolve exact paths and fragments through the loaded JAR |
+| Published Governance Kit | Markdown navigation and protected test changes | Verify routes, exact Git scope and the bound native results |
 | Atf.Governance | Roslyn ownership, solution graph and test selection | Reject escaping project references and missing local owners |
 | Shop checks | Selected application cases and both providers | Discover the same six identities through one fixture |
 | Edition audit | EN/RO document structure and shared source bytes | Audit the two edition roots after a locked build |
@@ -55,6 +55,7 @@ The [documentation standard](governance/Documentation.md) owns readable composit
 | DOC-LINK | Missing or machine-specific route | Relative maintained owner link |
 | EDITION-STRUCTURE / LANGUAGE / CODE | Missing sections, changed code or untranslated prose | Paired hierarchy, disclosures, links and shared bytes |
 | TEST-INVENTORY | Source, script and visible counts disagree | Reconcile the actual selected lane |
+| TEST-CHANGE / TEST-PROOF | Protected path lacks a current control or original receipt | Follow the [test-change register](governance/ATF_Test_Changes_Baseline.md) |
 | ARTIFACT-SNAPSHOT / RENDER-READABILITY | Changed snapshot or invalid render receipt | Requalify exact bytes and geometry |
 | REPORT-EVIDENCE | Passing badges contradict observed values/actions | Restore actual comparison and ordering meaning |
 
@@ -73,7 +74,8 @@ The [documentation standard](governance/Documentation.md) owns readable composit
 
 - Roslyn distinguishes SDK references from strings in test data.
 - Markdown checks inspect complete paragraphs, both fence styles and each diagram’s immediate legend.
-- The shared Markdown link audit has a two-minute Java process budget.
+- The verified Java bridge gives Markdown two minutes and Git test-change review six minutes, with individual Git operations bounded by the kit.
+- The [test-change register](governance/ATF_Test_Changes_Baseline.md) records reviewed Git deltas and their native proof.
 
 <details>
 <summary><strong>Audit both actual editions after the locked build</strong></summary>

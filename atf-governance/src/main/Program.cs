@@ -7,6 +7,13 @@ internal static class Program
 {
     private static async Task<int> Main(string[] args)
     {
+        if (args is ["--test-changes", .. var review])
+        {
+            var result = await TestChangeReview.RunAsync(RunConfiguration.FindRoot(), review);
+            if (result.Output.Length > 0) Console.WriteLine(result.Output.TrimEnd());
+            if (result.Error.Length > 0) Console.Error.WriteLine(result.Error.TrimEnd());
+            return result.ExitCode;
+        }
         if (args is ["--verify-run", var engine, var report, var native])
             return EvidenceResult(NativeRunEvidence.Inspect(engine, report, native),
                 "PASSED: original Shop application evidence");
@@ -35,7 +42,7 @@ internal static class Program
         }
         if (args is not ["--audit-editions", var en, var ro])
         {
-            Console.Error.WriteLine("Usage: Atf.Governance --audit-editions EN_ROOT RO_ROOT | --test-inventory | --retrieve QUERY | --verify-run ENGINE REPORT_DIRECTORY NATIVE_TRX | --compare-runs PLAYWRIGHT_REPORT PLAYWRIGHT_TRX SELENIUM_REPORT SELENIUM_TRX");
+            Console.Error.WriteLine("Usage: Atf.Governance --audit-editions EN_ROOT RO_ROOT | --test-changes MODE BASE EVIDENCE_DIRECTORY [PROOF_ARGUMENTS] | --test-inventory | --retrieve QUERY | --verify-run ENGINE REPORT_DIRECTORY NATIVE_TRX | --compare-runs PLAYWRIGHT_REPORT PLAYWRIGHT_TRX SELENIUM_REPORT SELENIUM_TRX");
             return 2;
         }
         var findings = await EditionAudit.CompareAsync(Path.GetFullPath(en), Path.GetFullPath(ro));

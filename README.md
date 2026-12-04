@@ -26,7 +26,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 | Java | 21 | `reporting / verification` — Host the two published Java libraries | [Declaration](atf-reporting/bridge/pom.xml) |
 | Reporting | 1.0.0-j31 | `reporting` — Published evidence API and HTML inspection | [Declaration](lib/atf-reporting-1.0.0-j31.pom) |
 | ExtentReports | 5.1.2 | `reporting` — HTML inside the original Java publication | [Declaration](lib/atf-reporting-1.0.0-j31.pom) |
-| Governance Kit | 1.0.0-g8 | `verification` — Shared Markdown navigation rules | [Declaration](lib/governance-provenance.json) |
+| Governance Kit | 1.0.0-g12 | `verification` — Shared Markdown links and test-change governance | [Declaration](lib/governance-provenance.json) |
 | Mermaid | Markdown | `documentation` — Architecture and evidence diagrams | [Declaration](docs/Architecture.md) |
 
 </details>
