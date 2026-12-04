@@ -57,8 +57,8 @@ flowchart LR
 | `src/main/Flows` | Compune etapele de cont, coș și finalizare a comenzii |
 | `src/main/Services` | Pregătește contul de test. [Adaptorul UI](../atf-ui/README.md) selectează schimburile observate |
 | `src/main/Validation` | Atașează comparațiile la dovezi. [Contractele Shop](../atf-shop-contracts/README.md) definesc regulile |
-| `src/test/Flows` | Verifică fluxurile ca teste de componentă |
-| `src/test/Fixtures` | Furnizează schimburi HTTP sintetice comune testelor de componentă |
+| Probe de flux | [Cont](src/test/Flows/AccountStageTests.cs), [checkout](src/test/Flows/CheckoutStageTests.cs) și [lifecycle-ul scenariului](src/test/Flows/ShopJourneyTests.cs) |
+| Fixture-uri de test | [Port local de observare](src/test/Fixtures/ShopFlowFixture.cs) și [schimburi HTTP sintetice](src/test/Fixtures/ShopTrafficFixture.cs) |
 | `src/test/UI` | Rulează același fixture NUnit cu oricare dintre furnizori |
 
 [Testarea](../docs/Testing.md) listează cazurile și datele necesare rulării.
