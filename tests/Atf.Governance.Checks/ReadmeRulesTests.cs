@@ -84,13 +84,14 @@ public sealed class ReadmeRulesTests
         var root = RunConfiguration.FindRoot(); var temporary = Directory.CreateTempSubdirectory("atf-readme-models-").FullName;
         try
         {
-            var files = new[] { "global.json", "Directory.Packages.props", "lib/atf-reporting-1.0.0-j26.pom", "bridge/pom.xml" }
+            var files = new[] { "global.json", "Directory.Packages.props", TechnologyRules.ReportingPom(root),
+                    "lib/library-provenance.json", "lib/governance-provenance.json", "bridge/pom.xml", "bridge/governance/pom.xml" }
                 .Concat(BoundaryRules.Modules.SelectMany(module => new[] { "src/Atf." + module + "/Atf." + module + ".csproj", "tests/Atf." + module + ".Checks/Atf." + module + ".Checks.csproj" }));
             foreach (var file in files) { var target = Path.Combine(temporary, file); Directory.CreateDirectory(Path.GetDirectoryName(target)!); File.Copy(Path.Combine(root, file), target); }
             var core = TechnologyRules.ForModule(temporary, "Core");
             Assert.That(core.Keys, Is.EquivalentTo(new[] { ".NET SDK", "NUnit", "NUnit3TestAdapter", "Microsoft.NET.Test.Sdk" }));
             Assert.That(core["NUnit"].Scope, Is.EqualTo("verification"));
-            Assert.That(TechnologyRules.ForModule(temporary, "Tests")["Atf.Playwright"].Scope, Is.EqualTo("verification"));
+            Assert.That(TechnologyRules.ForModule(temporary, "Shop")["Atf.Playwright"].Scope, Is.EqualTo("verification"));
             Assert.That(TechnologyRules.ForModule(temporary, "Reporting")["ExtentReports"].Scope, Is.EqualTo("reporting"));
             var declaration = Path.Combine(temporary, "src/Atf.Core/Atf.Core.csproj");
             var project = XDocument.Load(declaration);
@@ -99,11 +100,11 @@ public sealed class ReadmeRulesTests
             var changed = TechnologyRules.ForModule(temporary, "Core");
             Assert.That(changed["Microsoft.Playwright"], Is.EqualTo(new TechnologySelection("9.8.7", "Atf.Core.csproj", "runtime")));
             Assert.That(core.ContainsKey("Microsoft.Playwright"), Is.False, "The original source model must not change with a later projection");
-            var checksFile = Path.Combine(temporary, "tests/Atf.Tests.Checks/Atf.Tests.Checks.csproj");
+            var checksFile = Path.Combine(temporary, "tests/Atf.Shop.Checks/Atf.Shop.Checks.csproj");
             var checks = XDocument.Load(checksFile);
             checks.Descendants("ProjectReference").Single(element => ((string)element.Attribute("Include")!).Contains("Atf.Playwright", StringComparison.Ordinal)).Remove();
             checks.Save(checksFile);
-            Assert.That(TechnologyRules.ForModule(temporary, "Tests").ContainsKey("Atf.Playwright"), Is.False);
+            Assert.That(TechnologyRules.ForModule(temporary, "Shop").ContainsKey("Atf.Playwright"), Is.False);
         }
         finally { Directory.Delete(temporary, true); }
     }

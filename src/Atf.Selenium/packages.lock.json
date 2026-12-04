@@ -17,12 +17,19 @@
         "resolved": "4.54.0",
         "contentHash": "djqoNPLtvMpb3LFrOnD5bVJqHOP971psa93QmGPnSN0J9+imzvrvJBbsQNSM3DF7niSKq1YfNpw1Zxsd5UsQDA=="
       },
+      "atf.api": {
+        "type": "Project",
+        "dependencies": {
+          "Atf.Core": "[1.0.0, )"
+        }
+      },
       "atf.core": {
         "type": "Project"
       },
       "atf.ui": {
         "type": "Project",
         "dependencies": {
+          "Atf.Api": "[1.0.0, )",
           "Atf.Core": "[1.0.0, )"
         }
       }

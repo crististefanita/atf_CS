@@ -21,10 +21,13 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 |---|---|---|---|
 | .NET SDK | 10.0.404 | `build` — Compilează C# și găzduiește verificările native | [Declarație](../../global.json) |
 | Atf.Core | source | `runtime` — Configurație, comparații și păstrarea cauzelor | [Declarație](../Atf.Core/Atf.Core.csproj) |
+| Atf.Rag | source | `runtime` — Regăsește citări exacte pentru revizia locală | [Declarație](../Atf.Rag/Atf.Rag.csproj) |
 | Microsoft.CodeAnalysis.CSharp | 4.13.0 | `runtime` — Parsează declarațiile C# pentru verificarea granițelor | [Declarație](Atf.Governance.csproj) |
 | NUnit | 4.3.2 | `verification` — Ciclul invocării și verdicte native | [Declarație](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) |
 | NUnit3TestAdapter | 6.3.1 | `verification` — Descoperă verificările NUnit în runnerul nativ | [Declarație](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) |
 | Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Găzduiește execuția nativă și rezultatele TRX | [Declarație](../../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) |
+| Java | 21 | `verification` — Rulează puntea Java selectată | [Declarație](../../bridge/governance/pom.xml) |
+| Governance Kit | 1.0.0-g8 | `verification` — Validează rutele Markdown prin biblioteca comună | [Declarație](../../lib/governance-provenance.json) |
 
 </details>
 

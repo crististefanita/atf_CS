@@ -57,6 +57,12 @@ public sealed class ProjectGovernanceTests
         }
         manifest["reports"]![0]!["html"] = "playwright/index.html";
         Assert.That(ArtifactRules.Inspect(Root, manifest.ToJsonString()), Is.Not.Empty, "REPORT-NAME: Repair hint: keep report filenames explicit and canonical");
+        using var active = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "lib", "library-provenance.json")));
+        manifest = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(Root, "artifacts/reports/accepted/manifest.json")))!;
+        manifest["reportingCoordinate"] = active.RootElement.GetProperty("libraries")[0].GetProperty("coordinate").GetString();
+        manifest["reportingJarSha256"] = active.RootElement.GetProperty("libraries")[0].GetProperty("jarSha256").GetString();
+        Assert.That(ArtifactRules.Inspect(Root, manifest.ToJsonString()).Any(finding => finding.Message.Contains("historical publication", StringComparison.Ordinal)),
+            Is.True, "ARTIFACT-SNAPSHOT: Repair hint: keep the original version bound to the archived run");
     }
     [Test]
     public void OwnedSourcesRespectNamespaceDirectoryAndSdkBoundaries()
@@ -84,29 +90,38 @@ public sealed class ProjectGovernanceTests
     [Test]
     public void PhysicalReportingPairMatchesRecordedProducerProvenance()
     {
-        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "library-provenance.json"))); var libraries = json.RootElement.GetProperty("libraries"); Assert.That(libraries.GetArrayLength(), Is.EqualTo(1)); var library = libraries[0];
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "lib", "library-provenance.json"))); var libraries = json.RootElement.GetProperty("libraries"); Assert.That(libraries.GetArrayLength(), Is.EqualTo(1)); var library = libraries[0];
+        Assert.That(library.GetProperty("coordinate").GetString(), Is.EqualTo("atf.api:atf-reporting:1.0.0-j31"));
         foreach (var kind in new[] { "jar", "pom" }) Assert.That(Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(Root, library.GetProperty(kind).GetString()!)))), Is.EqualTo(library.GetProperty(kind + "Sha256").GetString()), "LIBRARY-ORIGIN: Repair hint: restore the original publication pair");
         using var jar = ZipFile.OpenRead(Path.Combine(Root, library.GetProperty("jar").GetString()!)); Assert.That(jar.GetEntry("atf/reporting/ui/UiExtentReportSession.class"), Is.Not.Null); Assert.That(jar.Entries.Any(e => e.FullName.StartsWith("com/atf/", StringComparison.Ordinal)), Is.False);
-        Assert.That(File.ReadAllText(Path.Combine(Root, "atf.yaml")), Does.Contain("assertionMaxDisplayCharacters: 240"));
+        Assert.That(File.ReadAllText(Path.Combine(Root, "config", "atf.yaml")), Does.Contain("assertionMaxDisplayCharacters: 240"));
     }
     [Test]
-    public void ApplicationUsesOneNeutralScenarioForBothEngines()
+    public void ApplicationPreservesTheExactNeutralSelectionForBothEngines()
     {
-        var file = Path.Combine(Root, "tests/Atf.Tests.Checks/UI/CatalogUiTests.cs"); var text = File.ReadAllText(file); Assert.That(text, Does.Not.Contain("OpenQA.Selenium")); Assert.That(text, Does.Not.Contain("Microsoft.Playwright")); Assert.That(text, Does.Contain("ExpectSelectedNameAsync(selected)"));
-        Assert.That(System.Text.RegularExpressions.Regex.Matches(text, @"\[Test(?:\(|\])"), Has.Count.EqualTo(1)); Assert.That(System.Text.RegularExpressions.Regex.IsMatch(text, @"\b(?:if|switch)\s*\("), Is.False, "Repair hint: keep engine variation in provider composition");
+        var source = File.ReadAllText(Path.Combine(Root, TestInventoryRules.ShopSuite));
+        Assert.That(TestInventoryRules.InspectShop(source), Is.Empty);
+        Assert.That(TestInventoryRules.InspectShop(source.Replace("ConfiguredGuestCanCompletePurchase", "Invented", StringComparison.Ordinal))
+            .Any(finding => finding.Rule == "TEST-SHOP" && finding.Hint.Length > 0), Is.True);
+        Assert.That(TestInventoryRules.InspectShop("using global::OpenQA.Selenium;\n" + source)
+            .Any(finding => finding.Message.Contains("browser SDK", StringComparison.Ordinal)), Is.True);
     }
     [Test]
     public void ProductionDependenciesAndReusableIdentitiesHaveOwnedHints()
     {
         var findings = new List<Finding>(); foreach (var module in BoundaryRules.Modules) findings.AddRange(BoundaryRules.InspectProject(module, File.ReadAllText(Path.Combine(Root, "src/Atf." + module, "Atf." + module + ".csproj")))); Assert.That(findings, Is.Empty, string.Join("\n", findings));
-        foreach (var file in EditionAudit.Files(Root)) if (!file.EndsWith(".jar", StringComparison.Ordinal)) Assert.That(GenericNamingRules.Inspect(file, File.ReadAllText(Path.Combine(Root, file))), Is.Empty, "Repair hint: use generic module identities");
+        var standalone = StandaloneRules.Inspect(Root);
+        Assert.That(standalone, Is.Empty, string.Join("\n", standalone));
     }
     [Test]
-    public void DocumentsKeepOwnerRoutesLegendsAndCollapsedRecipes()
+    public async Task DocumentsKeepOwnerRoutesLegendsAndCollapsedRecipes()
     {
         Assert.That(TestInventoryRules.Inspect(Root), Is.Empty, "TEST-INVENTORY: Repair hint: align native test selection and visible strategy counts");
         foreach (var module in BoundaryRules.Modules) Assert.That(File.Exists(Path.Combine(Root, "src/Atf." + module, "README.md")), Is.True, "Repair hint: document the responsible module");
-        var findings = EditionAudit.Files(Root).Where(f => f.EndsWith(".md", StringComparison.Ordinal)).SelectMany(f => DocumentationRules.Inspect(Root, f, File.ReadAllText(Path.Combine(Root, f)))).ToArray(); Assert.That(findings, Is.Empty, string.Join("\n", findings.Select(f => f.ToString())));
+        var docs = EditionAudit.Files(Root).Where(f => f.EndsWith(".md", StringComparison.Ordinal)).ToArray();
+        var findings = docs.SelectMany(f => DocumentationRules.Inspect(f, File.ReadAllText(Path.Combine(Root, f))))
+            .Concat(await SharedMarkdownLinks.InspectAsync(Root, Root, docs)).ToArray();
+        Assert.That(findings, Is.Empty, string.Join("\n", findings.Select(f => f.ToString())));
         Assert.That(File.Exists(Path.Combine(Root, "AGENTS.md")), Is.False); Assert.That(Directory.Exists(Path.Combine(Root, "atf-atlas")), Is.False);
         var readme = File.ReadAllText(Path.Combine(Root, "README.md")); Assert.That(readme, Does.Not.Contain("main_RO")); Assert.That(readme, Does.Not.Contain("main_ro"));
     }

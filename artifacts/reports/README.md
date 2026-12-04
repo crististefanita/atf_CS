@@ -14,13 +14,13 @@ păstrează împreună rezultatul nativ, dovezile randate și revizia testată.
 de prezentare și hash-urile exacte HTML/nativ/randare. Edițiile păstrează snapshot-uri
 identice; schimbarea ulterioară a sursei nu este acoperită automat de confirmarea veche.
 
-## Actualizează o selecție
+## Califică o selecție curentă
 
-1. Califică rezultatul nativ și cele patru comparații observate ale metodei păstrate.
-2. Închide și inspectează dovezile Extent originale, apoi verifică interacțiunea/geometria offline.
-3. Păstrează octeții originali și hash-ul recuperării profilului lângă confirmările noi.
-4. Actualizează manifestul doar pentru domeniul selectat trecut; păstrează selecția anterioară.
+1. Păstrează rezultatul nativ al fiecărei metode Shop selectate.
+2. Verifică HTML-ul Extent față de dovezile cazului și hash-ul publicației.
+3. Inspectează raportul salvat și leagă confirmarea randării de HTML-ul exact.
+4. Publică dovezile cu revizia, furnizorul și domeniul efectiv selectate.
 
-Exporturile curente generate rămân în current/playwright sau current/selenium, ignorate.
-Devin dovezi versionate doar prin calificare. [Testarea](../../docs/Testing.md) și
-[raportarea](../../docs/Reporting.md) explică nivelurile independente ale acceptanței.
+Fișierele execuției curente ajung în `artifacts/runs`; modulele scriu TRX în `artifacts/test-results`.
+[Testarea](../../docs/Testing.md) și [raportarea](../../docs/Reporting.md) stabilesc
+dovezile necesare înaintea acceptării unei versiuni noi.

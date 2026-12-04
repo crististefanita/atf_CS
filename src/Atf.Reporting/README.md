@@ -26,8 +26,8 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 | NUnit3TestAdapter | 6.3.1 | `verification` — Descoperă verificările NUnit în runnerul nativ | [Declarație](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) |
 | Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Găzduiește execuția nativă și rezultatele TRX | [Declarație](../../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) |
 | Java | 21 | `reporting` — Găzduiește procesul original de raportare | [Declarație](../../bridge/pom.xml) |
-| Reporting | 1.0.0-j26 | `reporting` — API publicat pentru dovezi și inspecția HTML | [Declarație](../../lib/atf-reporting-1.0.0-j26.pom) |
-| ExtentReports | 5.1.2 | `reporting` — HTML în publicația Java originală | [Declarație](../../lib/atf-reporting-1.0.0-j26.pom) |
+| Reporting | 1.0.0-j31 | `reporting` — API publicat pentru dovezi și inspecția HTML | [Declarație](../../lib/atf-reporting-1.0.0-j31.pom) |
+| ExtentReports | 5.1.2 | `reporting` — HTML în publicația Java originală | [Declarație](../../lib/atf-reporting-1.0.0-j31.pom) |
 
 </details>
 
@@ -45,7 +45,7 @@ Serializarea transportă observații deținute de apelant. Publicația Java orig
 
 </details>
 
-Publicația deține CSS-ul original și interacțiunea. Un profil al consumatorului, legat prin hash, ajustează geometria compactă; nu este selectat un renderer .NET.
+Publicația deține CSS-ul și interacțiunea. Fiecare rulare leagă HTML-ul original și dovezile pe metode de hash-ul lor.
 
 | Intrare | Scop |
 |---|---|

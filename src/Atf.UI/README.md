@@ -21,6 +21,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 |---|---|---|---|
 | .NET SDK | 10.0.404 | `build` — Compilează C# și găzduiește verificările native | [Declarație](../../global.json) |
 | Atf.Core | source | `runtime` — Configurație, comparații și păstrarea cauzelor | [Declarație](../Atf.Core/Atf.Core.csproj) |
+| Atf.Api | source | `runtime` — Folosește API-urile HTTP limitate și dovezile pasive | [Declarație](../Atf.Api/Atf.Api.csproj) |
 | NUnit | 4.3.2 | `verification` — Ciclul invocării și verdicte native | [Declarație](../../tests/Atf.UI.Checks/Atf.UI.Checks.csproj) |
 | NUnit3TestAdapter | 6.3.1 | `verification` — Descoperă verificările NUnit în runnerul nativ | [Declarație](../../tests/Atf.UI.Checks/Atf.UI.Checks.csproj) |
 | Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Găzduiește execuția nativă și rezultatele TRX | [Declarație](../../tests/Atf.UI.Checks/Atf.UI.Checks.csproj) |

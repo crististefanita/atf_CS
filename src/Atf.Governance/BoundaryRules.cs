@@ -6,7 +6,7 @@ namespace Atf.Governance;
 
 public static class BoundaryRules
 {
-    public static IReadOnlyList<string> Modules { get; } = Array.AsReadOnly(new[] { "Core", "UI", "Playwright", "Selenium", "Reporting", "NUnit", "Tests", "Governance" });
+    public static IReadOnlyList<string> Modules { get; } = Array.AsReadOnly(new[] { "Core", "Api", "UI", "Playwright", "Selenium", "Reporting", "NUnit", "Shop", "Rag", "Governance" });
     public static IReadOnlyList<Finding> Inspect(string module, string path, string source)
     {
         var findings = new List<Finding>(); var tree = CSharpSyntaxTree.ParseText(source); var syntax = tree.GetRoot();
@@ -34,7 +34,19 @@ public static class BoundaryRules
     public static IReadOnlyList<Finding> InspectProject(string module, string xml)
     {
         var findings = new List<Finding>(); var model = XDocument.Parse(xml);
-        var edges = new Dictionary<string, string[]> { ["Core"] = [], ["UI"] = ["Core"], ["Playwright"] = ["Core", "UI"], ["Selenium"] = ["Core", "UI"], ["Reporting"] = ["Core"], ["NUnit"] = ["Core", "UI", "Reporting"], ["Tests"] = ["UI"], ["Governance"] = ["Core"] };
+        var edges = new Dictionary<string, string[]>
+        {
+            ["Core"] = [],
+            ["Api"] = ["Core"],
+            ["UI"] = ["Core", "Api"],
+            ["Playwright"] = ["Core", "UI", "Api"],
+            ["Selenium"] = ["Core", "UI", "Api"],
+            ["Reporting"] = ["Core"],
+            ["NUnit"] = ["Core", "UI", "Reporting"],
+            ["Shop"] = ["Core", "UI", "Api"],
+            ["Rag"] = [],
+            ["Governance"] = ["Core", "Rag"]
+        };
         foreach (var edge in model.Descendants("ProjectReference"))
         {
             var include = ((string?)edge.Attribute("Include") ?? "").Replace('\\', '/');

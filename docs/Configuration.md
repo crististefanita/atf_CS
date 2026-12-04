@@ -1,6 +1,6 @@
 # Configurația ca un contract capturat
 
-Încarcă o singură dată cele nouă proprietăți, înaintea alocării browserului sau raportării.
+Fixează proprietățile frameworkului înaintea alocării browserului sau raportului.
 Încărcarea fișierului și construcția directă folosesc aceeași validare în [RunConfiguration](../src/Atf.Core/RunConfiguration.cs).
 
 ## Cum devin setările o invocare?
@@ -49,14 +49,16 @@ protejează ambele căi de validare.
 
 | Intrare | Semnificație | Granița eșecului |
 |---|---|---|
-| ATF_PROJECT_ROOT | Rădăcină explicită; gol activează descoperirea | Rădăcina necesită global.json și config/atf.properties |
+| ATF_PROJECT_ROOT | Rădăcină explicită, cu descoperire când lipsește | Rădăcina necesită Atf.slnx și config/atf.properties |
 | ATF_UI_* | Cheia cu majuscule și punctele înlocuite prin underscore | Suprascrierile UI necunoscute sunt respinse |
 | ATF_APP_BASE_URL / ATF_REPORTS_DIRECTORY | Suprascrieri pentru URL și ieșire | Aceeași validare ca pentru fișier |
 | JAVA_HOME | Instalarea Java; gol selectează java din PATH | Puntea trebuie deja compilată |
 
-Păstrează căile stației în afara fișierelor versionate. Valorile goale activează
-descoperirea furnizorului; Playwright necesită Chromium instalat sau un executabil
-selectat, iar Selenium necesită binare browser și driver compatibile.
+- Păstrează căile stației în afara fișierelor versionate.
+- Folosește suprascrierile opționale pentru a selecta explicit un browser sau un driver.
+- Playwright folosește Chromium pregătit sau un executabil selectat. Selenium cere un driver compatibil.
+- Pentru dovezi HTTP păstrate între navigări, folosește Chromium-ul aferent versiunii Playwright.
+- Timpul configurat limitează pornirea driverului Selenium și operațiile în browser.
 
 <details>
 <summary>Folosește binarele browser și driver instalate local</summary>
@@ -72,7 +74,17 @@ $env:ATF_UI_DRIVER_BINARY='<matching-driver-path>'
 
 ## Setările raportării au alt responsabil
 
-[atf.yaml](../atf.yaml) configurează publicația Java, inclusiv extent-report.html și
+[atf.yaml](../config/atf.yaml) configurează publicația Java, inclusiv extent-report.html și
 previzualizarea de 240 de caractere pentru comparații. Este separat de cele nouă
 proprietăți C#. Inspecția candidaților folosește rădăcina capturată; vezi [raportarea](Reporting.md)
 și granițele calificate în [testare](Testing.md).
+
+## Setările Shop și responsabilitatea contului
+
+| Intrare | Domeniu |
+|---|---|
+| [Proprietăți Shop](../config/practice-shop.properties) | Gazdă API, produs, cantitate, facturare și plată |
+| `shop.account.file` | Proprietățile contului privat de test, relative la rădăcină |
+| Configurația demonstrației publice | Un produs, o adresă de livrare și plată ramburs |
+
+Păstrează fișierul contului în `config/`, cu sufixul `.local.properties`. Mediul de test furnizează valorile.

@@ -26,6 +26,13 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 [Regulile README](../src/Atf.Governance/ReadmeRules.cs) protejează inventarele selectate;
 [regulile Markdown](../src/Atf.Governance/DocumentationRules.cs) guvernează toate documentele menținute.
 
+| Responsabil | Domeniu | Dovadă nativă |
+|---|---|---|
+| Governance Kit publicat | Legături și ancore Markdown comune | Rezolvă căile și fragmentele exacte prin JAR-ul încărcat |
+| Atf.Governance | Responsabilitate Roslyn, graful soluției și selecția testelor | Respinge referințele externe și proprietarii locali lipsă |
+| Verificări Shop | Cazurile selectate și ambii furnizori | Descoperă aceleași șase identități într-o singură suită |
+| Auditul edițiilor | Structura EN/RO și octeții surselor comune | Auditează cele două rădăcini după buildul blocat |
+
 <details>
 <summary>Catalogul regulilor și remedierea constructivă</summary>
 
@@ -58,17 +65,21 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 | Verificări de sursă/componentă | Responsabilități declarate, refuzuri controlate și comportament reparat | Dovada completă MSBuild/a limbajului |
 | CLI pentru ediții pereche | Aceleași căi/octeți, blocuri, legături și ierarhie | Calitatea completă a traducerii naturale |
 | Admiterea artefactului | Confirmări native/de randare exacte și semantica sursei păstrate | Rularea nouă a aplicației |
+| Rularea Shop curentă | Motorul, hash-ul HTML original, șase rezultate native și comparațiile UI/API obligatorii | Inspecția vizuală |
+| Paritatea motoarelor | Aceeași ordine pentru acțiuni, așteptări nominale și formele rutelor HTTP | Identificatori, durate și capturi ale fiecărei rulări |
 | Inspecția cititorului | Aranjare observată, încadrare și diagrame utile | Garanția universală de browser sau business |
 
-Roslyn distinge referințele SDK reale de datele textuale. Verificările Markdown inspectează
-paragrafe complete și ambele tipuri de delimitatori; legenda ulterioară nu validează
-altă diagramă. Pragurile sursei completează revizia randării, fără a o înlocui.
+- Roslyn distinge referințele SDK de șirurile din datele de test.
+- Verificările Markdown inspectează paragrafele complete, ambii delimitatori și legenda de lângă fiecare diagramă.
+- Auditul comun al legăturilor Markdown are un buget de două minute pentru procesul Java.
 
 <details>
 <summary>Auditează edițiile reale după build-ul blocat</summary>
 
 ```powershell
 dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-editions <english-root> <romanian-root>
+dotnet run --project src/Atf.Governance -c Release --no-build -- --verify-run playwright <report-directory> <Application.trx>
+dotnet run --project src/Atf.Governance -c Release --no-build -- --compare-runs <playwright-report-directory> <playwright-trx> <selenium-report-directory> <selenium-trx>
 ```
 
 </details>
@@ -77,5 +88,7 @@ dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-edition
 
 - Selecția testelor urmează adnotările, scriptul de rulare și tabelul vizibil de testare.
 - Admiterea artefactului leagă HTML-ul exact, publicația originală, revizia și confirmările.
-- Regulile semantice compară ruta, identitatea, finalizarea acțiunilor și ordinea reale.
+- Verificarea rulării curente potrivește cazurile din audit cu fișierul TRX original al aplicației.
+- Regulile semantice cer comparații HTTP originale pentru trei cazuri și păstrează scopul exclusiv UI pentru celelalte.
+- Verificarea motoarelor compară în ordine înregistrările din rapoartele originale calificate independent.
 - Interacțiunea secțiunilor și geometria 1440/1100 px aparțin unei confirmări separate.

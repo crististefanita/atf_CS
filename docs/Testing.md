@@ -1,14 +1,13 @@
 # Strategia de testare și granițele acceptanței
 
-Alege dovada necesară schimbării. Rularea implicită de componentă este separată de
-rularea explicită a aplicației; auditul offline inspectează un artefact salvat.
+Alege dovezile potrivite schimbării. Selecția implicită verifică contractele locale. Rularea aplicației cere browser, cont de test și serviciu demonstrativ pregătite.
 
 ## Ce demonstrează fiecare nivel?
 
 ```mermaid
 flowchart LR
     Run["Explicit selection"] -->|default| Components["Component checks"]
-    Run -->|UI opt-in| UI["Retained UI case"]
+    Run -->|UI opt-in| UI["Six Shop cases"]
     Components -->|record| Native["Native outcomes"]
     UI -->|records| Native
     UI -->|publishes| HTML["Extent HTML"]
@@ -16,70 +15,72 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — selecție, nu un lanț automat</summary>
+<summary>Legendă — selecție și dovezi</summary>
 
-Selecția implicită rulează verificări de componentă și guvernanță. UI se activează separat, explicit, cu aceeași metodă păstrată prin Playwright sau Selenium. XML-ul nativ stabilește rezultatul execuției; Extent și confirmarea offline adaugă dovezi verificate independent.
+- Selecția implicită rulează verificări de componentă și guvernanță.
+- Selecția explicită rulează aceleași șase metode prin furnizorul ales.
+- TRX stabilește rezultatele execuției. Extent păstrează observațiile și comparațiile denumite.
 
 </details>
 
 | Nivel | Selecție | Dovadă |
 |---|---|---|
 | Core | 11 verificări | Validare, căi relative și păstrarea cauzelor |
-| UI | 5 verificări | Observație unică și comparații independente |
-| Playwright | 2 verificări | Identitate și eliberare ordonată fără alocarea browserului |
-| Selenium | 2 verificări | Eliberarea driverului/serviciului fără dublare |
-| Reporting | 11 verificări | JAR original, integritatea protocolului și dovezi terminale |
-| NUnit | 8 verificări | Configurare nativă, eliberare, omitere și admitere secvențială |
-| Governance | 22 verificări | Sursă, documente, controale negative și indicații de remediere |
-| Aplicație | 1 metodă existentă | Aceleași patru comparații de catalog prin oricare furnizor real |
+| Api | 12 verificări | Limite HTTP, anonimizare și dovezi pasive |
+| UI | 9 verificări | Observații neutre și comparații independente |
+| Playwright | 5 verificări | Configurare, captură pasivă și eliberare ordonată |
+| Selenium | 3 verificări | Eliberarea driverului și responsabilitatea capturii |
+| Reporting | 12 verificări | JAR încărcat, transport și dovezi terminale |
+| NUnit | 8 verificări | Configurare, eliberare, omitere și rezultate native |
+| Shop | 17 verificări | Contracte pentru preț, cantitate, cont și comandă |
+| Rag | 4 verificări | Domeniul surselor, octeți UTF-8 și intervalele citărilor |
+| Governance | 29 verificări | Responsabilități, căi autonome și paritatea dovezilor |
+| Aplicație | 6 cazuri | Aceleași așteptări Shop pe oricare furnizor |
 
-Selecția implicită guvernată are 61 de verificări. Admiterea UI explicită adaugă metoda
-păstrată, rezultând 62 pentru motorul respectiv; nu adaugă alt scenariu de business.
+## Ce cazuri Shop rulează?
+
+| Caz | Rezultat așteptat | Dovadă |
+|---|---|---|
+| Catalog | Produsul selectat își păstrează numele și ruta pe pagina de detalii | Starea UI |
+| Cont existent | Clientul pregătit se autentifică și finalizează comanda | UI și schimburi HTTP pentru autentificare, coș și comandă |
+| Cont nou | Un client se înregistrează, se autentifică și finalizează comanda | UI și schimburi HTTP pentru înregistrare, autentificare și comandă |
+| Comandă configurată cu vizitator | Cantitatea și plata cerute duc la o comandă | UI și dovezi de serviciu |
+| Vizitator, exclusiv UI | Fluxul ajunge la confirmarea așteptată | Verificări UI pe etape |
+| Vizitator, flux unic | Parcursul UI continuu ajunge la confirmarea așteptată | Acțiune compusă și comparație UI |
 
 ## Separă nivelurile de dovadă
 
-- Verificările de componentă protejează contractele modulelor, fără a demonstra aplicația externă.
-- Probele NUnit interne produc intenționat XML eșuat/omis; verificările exterioare trecute îl inspectează.
-- Probele locale de proces verifică erorile protocolului și oprirea, fără execuție de aplicație.
-- Rezultatul UI nativ și patru comparații observate califică selecția de aplicație păstrată.
-- Inspecția offline verifică sensul, interacțiunea și geometria raportului la 1440/1100 px.
-
-Numerele urmează adnotările sursei și [selecția explicită a runnerului](../test.ps1).
-[Guvernanța](Governance.md) respinge abaterea; [raportarea](Reporting.md) explică de ce
-o insignă verde sau un clic finalizat nu demonstrează singure acceptanța.
+- Verificările native acoperă contractele modulelor. Probele NUnit interne reproduc erorile așteptate.
+- [Selecția runnerului](../test.ps1) verifică totalurile exacte și rezultatele TRX originale.
+- [Contractul raportării](Reporting.md) leagă dovezile de cazul observat.
+- [Guvernanța](Governance.md) verifică responsabilitățile, tipurile de dovezi obligatorii și paritatea dintre motoare.
 
 <details>
-<summary>Prerechizite de build și comenzi reproductibile pentru selecții</summary>
+<summary>Prerechizite și comenzi reproductibile</summary>
 
-Folosește SDK-ul din global.json, Java 21 și Maven în PATH. Restaurează în mod blocat;
-JAR-ul/POM-ul original și fișierele NuGet lock sunt versionate.
-
-Controlul închiderii concurente are o limită exterioară de 150 de secunde pentru publicare
-și eliberarea procesului. Verifică identitatea operației comune înaintea așteptării;
-bugetul de 15 secunde al opririi normale nu este bugetul întregii închideri.
+Folosește SDK-ul din global.json, Java 21 și Maven. Perechile JAR/POM și fișierele NuGet lock sunt versionate.
 
 ```powershell
 ./build.ps1 -Locked
 ./test.ps1
+dotnet run --project src/Atf.Shop -c Release --no-build -- --prepare-fixture
 ./test.ps1 -Engine playwright -IncludeUi
 ./test.ps1 -Engine selenium -IncludeUi
 ```
 
-Comenzile UI explicite necesită browserul și driverul instalate și configurate local.
-Vezi [configurația](Configuration.md); fișierele versionate nu conțin căi ale stației.
+Pregătește o singură dată contul sintetic înaintea rulării UI explicite. Vezi [configurația](Configuration.md) pentru fișierul contului și prerechizitele browserului.
 
 </details>
 
-## Acceptă și păstrează doar domeniul executat
+## Acceptă și păstrează domeniul executat
 
 | Dovadă | Interpretare necesară | Responsabil |
 |---|---|---|
-| TRX de modul | Total selectat exact, fără eșec sau omitere neașteptată | Runnerul nativ |
-| XML al probei interne | Eroare așteptată observată de verificarea exterioară trecută | Verificarea de componentă |
-| Rezultatul aplicației | Aceeași metodă numită și valori observate | Rularea UI nativă |
-| Confirmarea randării | HTML salvat, interacțiuni, comparații și geometrie | [Auditorul offline](../tests/Report.RenderChecks/README.md) |
-| Snapshot acceptat | Octeți exacți și revizie testată | [Catalogul rapoartelor](../artifacts/reports/README.md) |
+| TRX de modul | Selecția exactă și rezultatul nativ | Runner |
+| XML al probei interne | Eroarea așteptată într-o verificare exterioară trecută | Componentă |
+| Rezultatul aplicației | Șase metode denumite și valorile observate | Rulare UI nativă |
+| Confirmarea randării | HTML salvat, interacțiuni și geometrie | [Auditorul offline](../tests/Report.RenderChecks/README.md) |
+| Instantaneu acceptat | Octeți exacți și revizie testată | [Catalogul rapoartelor](../artifacts/reports/README.md) |
 
-Calificarea păstrată acoperă Windows, .NET 10, Java 21 și browsere desktop selectate.
-Alte platforme și stabilitatea de durată necesită dovezi separate. [Păstrarea artefactelor](../artifacts/README.md)
-și [harta conversiei](Conversion.md) separă dovada istorică a producătorului de o rulare nouă.
+[Artefactele istorice de catalog](../artifacts/README.md) păstrează domeniul original de un singur caz.
+Dovezile Shop curente aparțin execuției noi și rezultatelor ei native.

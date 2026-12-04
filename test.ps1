@@ -12,13 +12,20 @@ try {
     $taskStamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmssfff') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
     $taskResultRoot = Join-Path $PSScriptRoot ('artifacts/test-results/' + $Engine + '-' + $taskStamp)
     New-Item -ItemType Directory -Path $taskResultRoot | Out-Null
-    $taskSelection = [ordered]@{Core=11; UI=5; Playwright=2; Selenium=2; Reporting=11; NUnit=8; Governance=22}
-    if ($IncludeUi) { $taskSelection['Tests'] = 1 }
+    $taskSelection = [ordered]@{Core=11; Api=12; UI=9; Playwright=5; Selenium=3; Reporting=12; NUnit=8; Shop=17; Rag=4; Governance=29}
+    $taskUiSelection = 6
+    if ($IncludeUi) { $taskSelection['Application'] = $taskUiSelection }
     $taskResults = [Collections.Generic.List[object]]::new()
     foreach ($taskModule in $taskSelection.Keys) {
-        $taskProject = 'tests/Atf.' + $taskModule + '.Checks/Atf.' + $taskModule + '.Checks.csproj'
+        $taskOwner = if ($taskModule -eq 'Application') { 'Shop' } else { $taskModule }
+        $taskProject = 'tests/Atf.' + $taskOwner + '.Checks/Atf.' + $taskOwner + '.Checks.csproj'
         $taskTrxName = $taskModule + '.trx'
-        & dotnet test $taskProject --no-build --no-restore -c Release --results-directory $taskResultRoot --logger ('trx;LogFileName=' + $taskTrxName)
+        $taskFilter = switch ($taskModule) {
+            'Shop' { @('--filter', 'TestCategory!=UI') }
+            'Application' { @('--filter', 'TestCategory=UI') }
+            default { @() }
+        }
+        & dotnet test $taskProject --no-build --no-restore -c Release --results-directory $taskResultRoot --logger ('trx;LogFileName=' + $taskTrxName) @taskFilter
         $taskExit = $LASTEXITCODE
         $taskTrx = Join-Path $taskResultRoot $taskTrxName
         if (-not (Test-Path -LiteralPath $taskTrx -PathType Leaf)) { throw "No original native result for $taskModule; run ./build.ps1 first" }

@@ -41,10 +41,10 @@ octeți UTF-8; diagnoza existentă păstrează formularea istorică 16 MiB.
 
 </details>
 
-## Prezentarea rămâne responsabilitatea consumatorului
+## Ieșirile de raportare și audit
 
-JAR-ul original rămâne nemodificat. Un profil CSS inclus ajustează geometria;
-eliminarea lui recuperează hash-ul HTML original. Inspecția artefactului și profilului
-precede acceptanța; observațiile, verdictele, scripturile și stilurile originale se păstrează.
+JAR-ul Reporting publică HTML-ul Extent. Puntea consemnează hash-ul HTML și
+dovezile cazurilor în `audit.json`. Rapoartele istorice de catalog păstrează
+[profilul original de prezentare](historical/extent-responsive.css) în manifestul propriu.
 
 Vezi [raportarea](../docs/Reporting.md) și [declarația de build](pom.xml).

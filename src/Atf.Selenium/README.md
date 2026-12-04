@@ -20,6 +20,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 | Tehnologie | Selecție | Rol | Declarație |
 |---|---|---|---|
 | .NET SDK | 10.0.404 | `build` — Compilează C# și găzduiește verificările native | [Declarație](../../global.json) |
+| Atf.Api | source | `runtime` — Folosește API-urile HTTP limitate și dovezile pasive | [Declarație](../Atf.Api/Atf.Api.csproj) |
 | Atf.Core | source | `runtime` — Configurație, comparații și păstrarea cauzelor | [Declarație](../Atf.Core/Atf.Core.csproj) |
 | Atf.UI | source | `runtime` — Contracte neutre pentru browser și așteptări | [Declarație](../Atf.UI/Atf.UI.csproj) |
 | Selenium.WebDriver | 4.54.0 | `runtime` — Responsabilitatea ChromeDriver și a serviciului | [Declarație](Atf.Selenium.csproj) |

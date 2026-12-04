@@ -1,10 +1,9 @@
-using Atf.Core;
 using Atf.Governance;
 namespace Atf.Governance.Checks;
 
 public sealed class DocumentationLayoutTests
 {
-    private static IReadOnlyList<Finding> Inspect(string text) => DocumentationRules.Inspect(RunConfiguration.FindRoot(), "docs/Testing.md", text);
+    private static IReadOnlyList<Finding> Inspect(string text) => DocumentationRules.Inspect("docs/Testing.md", text);
     private const string Diagram = "```mermaid\nflowchart LR\nA[Source] -->|captures| B[Contract] -->|verifies| C[Evidence]\n```\n\n<details>\n<summary>Legend — source and proof</summary>\n\nArrows show the named relationships; evidence has its own owner.\n\n</details>\n";
     private static void Reject(string invalid, string rule, string repaired)
     {
@@ -48,8 +47,7 @@ public sealed class DocumentationLayoutTests
         Reject("<div style=\"font-size:30px\">A custom document font</div>", "DOC-STYLE", table);
         Assert.That(Inspect("````markdown\n" + recipe + "\n[Literal example](missing.md)\n````"), Is.Empty);
         Reject("````markdown\nexample\n```\n", "DOC-FENCE", "````markdown\nexample\n```\n````\n");
-        var root = RunConfiguration.FindRoot();
-        Assert.That(DocumentationRules.Inspect(root, "lib/README.md", "# Library\n\n## Operations\n").Any(finding => finding.Rule == "DOC-README-SHAPE"), Is.True);
-        Assert.That(DocumentationRules.Inspect(root, "lib/README.md", "# Library\n\n## At a glance\n\nThe publication owns evidence rendering.\n"), Is.Empty);
+        Assert.That(DocumentationRules.Inspect("lib/README.md", "# Library\n\n## Operations\n").Any(finding => finding.Rule == "DOC-README-SHAPE"), Is.True);
+        Assert.That(DocumentationRules.Inspect("lib/README.md", "# Library\n\n## At a glance\n\nThe publication owns evidence rendering.\n"), Is.Empty);
     }
 }

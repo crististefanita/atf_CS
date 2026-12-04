@@ -12,7 +12,7 @@ public static class DocumentationRules
     public const int MaxRootNodeCharacters = 18;
     public const int MaxEdgeCharacters = 16;
 
-    public static IReadOnlyList<Finding> Inspect(string root, string path, string text)
+    public static IReadOnlyList<Finding> Inspect(string path, string text)
     {
         var content = MarkdownContent.Parse(text); var findings = new List<Finding>();
         var sourceLines = text.Replace("\r\n", "\n").Split('\n');
@@ -91,17 +91,6 @@ public static class DocumentationRules
                 || table.Any(row => Cells(row.Text).Length != columns || Cells(row.Text).Any(cell => cell.Length > MaxTableCellCharacters)))
                 Add("DOC-TABLE", table[0].Number, "Malformed or oversized table", "Use 2–4 consistent columns, a valid separator and cells within " + MaxTableCellCharacters + " characters; link to deeper detail");
         }
-        foreach (var line in content.Lines)
-            foreach (Match link in Regex.Matches(line.Text, @"\[[^\]]*\]\(([^)]+)\)"))
-            {
-                var target = link.Groups[1].Value.Split('#')[0]; if (target.Length == 0 || target.StartsWith("https://", StringComparison.Ordinal)) continue;
-                if (Uri.TryCreate(target, UriKind.Absolute, out _) || Path.IsPathRooted(target)) { Add("DOC-LINK", line.Number, "Machine-specific link", "Use a project-relative link"); continue; }
-                var file = Path.GetFullPath(target, Path.GetDirectoryName(Path.Combine(root, path))!);
-                var relative = Path.GetRelativePath(Path.GetFullPath(root), file);
-                if (relative == ".." || relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal) || Path.IsPathRooted(relative))
-                    Add("DOC-LINK", line.Number, "Local link escapes the project", "Keep owner links inside the project; use an explicit external HTTPS reference for other projects");
-                else if (!File.Exists(file) && !Directory.Exists(file)) Add("DOC-LINK", line.Number, "Missing local target " + target, "Link to the maintained owner document or source");
-            }
         return findings;
     }
 }

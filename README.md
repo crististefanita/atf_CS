@@ -4,11 +4,11 @@
 
 ## Pe scurt
 
-ATF rulează același scenariu NUnit de business printr-un furnizor Playwright sau Selenium configurat. Comparațiile dintre așteptări și observații rămân independente de mecanica browserului și produc dovezi Extent auditabile.
+ATF rulează aceeași suită Shop prin Playwright sau Selenium. Observațiile UI și HTTP alimentează comparații denumite, iar Extent asociază rezultatul cu acțiunile originale și dovezile aferente.
 
-- **Responsabilitate:** Modulele .NET dețin configurația, UI-ul neutru și ciclul de viață; JAR-ul Java Reporting original deține HTML-ul.
-- **Graniță:** Un singur scenariu de catalog păstrat; furnizorii sunt interschimbabili, iar raportarea traversează o graniță de proces.
-- **Verificare:** [Strategia de testare](docs/Testing.md) separă contractele de componentă, cazul de browser păstrat și auditul offline al rapoartelor.
+- **Responsabilitate:** Zece module .NET acoperă configurația, UI, API, ciclul de viață, Shop, raportarea, regăsirea și guvernanța.
+- **Graniță:** Furnizorul controlează browserul. JAR-ul Java Reporting randează Extent printr-un proces local.
+- **Verificare:** [Strategia de testare](docs/Testing.md) acoperă contractele de componentă, cele șase cazuri Shop opționale și auditul rapoartelor istorice.
 
 <a id="technology-stack"></a>
 
@@ -21,11 +21,12 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 |---|---|---|---|
 | .NET SDK | 10.0.404 | `build` — Compilează C# și găzduiește verificările native | [Declarație](global.json) |
 | NUnit | 4.3.2 | `runtime / verification` — Ciclul invocării și verdicte native | [Declarație](Directory.Packages.props) |
-| Playwright | 1.53.0 | `runtime` — Furnizor Chromium asincron | [Declarație](Directory.Packages.props) |
+| Playwright | 1.65.1 | `runtime` — Furnizor Chromium asincron | [Declarație](Directory.Packages.props) |
 | Selenium | 4.54.0 | `runtime` — Furnizor Chromium WebDriver | [Declarație](Directory.Packages.props) |
-| Java | 21 | `reporting` — Găzduiește procesul original de raportare | [Declarație](bridge/pom.xml) |
-| Reporting | 1.0.0-j26 | `reporting` — API publicat pentru dovezi și inspecția HTML | [Declarație](lib/atf-reporting-1.0.0-j26.pom) |
-| ExtentReports | 5.1.2 | `reporting` — HTML în publicația Java originală | [Declarație](lib/atf-reporting-1.0.0-j26.pom) |
+| Java | 21 | `reporting / verification` — Găzduiește cele două biblioteci Java publicate | [Declarație](bridge/pom.xml) |
+| Reporting | 1.0.0-j31 | `reporting` — API publicat pentru dovezi și inspecția HTML | [Declarație](lib/atf-reporting-1.0.0-j31.pom) |
+| ExtentReports | 5.1.2 | `reporting` — HTML în publicația Java originală | [Declarație](lib/atf-reporting-1.0.0-j31.pom) |
+| Governance Kit | 1.0.0-g8 | `verification` — Reguli comune de navigare Markdown | [Declarație](lib/governance-provenance.json) |
 | Mermaid | Markdown | `documentation` — Diagrame de arhitectură și dovezi | [Declarație](docs/Architecture.md) |
 
 </details>
@@ -34,11 +35,13 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 
 ```mermaid
 flowchart LR
-    Test["NUnit case"] -->|calls| UI["Neutral UI"]
+    Test["Shop case"] -->|calls| UI["Neutral UI"]
     UI -->|selects| Engine{"Engine"}
     Engine -->|runs| PW["Playwright"]
     Engine -->|runs| SE["Selenium"]
-    UI -->|records| Evidence["Comparisons + PNG"]
+    PW -->|observes| Evidence["UI + HTTP evidence"]
+    SE -->|observes| Evidence
+    UI -->|compares| Evidence
     Evidence -->|sends| Bridge["Java bridge"]
     Bridge -->|publishes| Report["Extent HTML"]
 ```
@@ -46,7 +49,9 @@ flowchart LR
 <details>
 <summary>Legendă — execuție și responsabilitatea dovezilor</summary>
 
-Săgețile arată apeluri sau transportul dovezilor. Furnizorii execută mecanica; comparațiile decid acceptanța. Publicația Java deține HTML-ul și inspecția artefactului. Un click finalizat nu demonstrează singur o cerință de business.
+- Suita Shop declară rezultatele așteptate și selectează furnizorul o singură dată.
+- Interfața UI și nivelul API culeg observațiile. Comparațiile consemnează ce s-a potrivit.
+- Puntea Java publică valorile și dovezile originale în Extent.
 
 </details>
 
@@ -55,22 +60,23 @@ Săgețile arată apeluri sau transportul dovezilor. Furnizorii execută mecanic
 | Modul | Responsabilitate | Detalii |
 |---|---|---|
 | Atf.Core | Configurație imuabilă, comparații și păstrarea cauzelor | [Core](src/Atf.Core/README.md) |
+| Atf.Api | Client cu limite, date HTTP anonimizate și captură pasivă | [API](src/Atf.Api/README.md) |
 | Atf.UI | Contract neutru pentru motoare și operații auditabile | [UI](src/Atf.UI/README.md) |
 | Atf.Playwright | Alocarea și eliberarea browserului Playwright | [Playwright](src/Atf.Playwright/README.md) |
 | Atf.Selenium | Alocarea și eliberarea browserului WebDriver | [Selenium](src/Atf.Selenium/README.md) |
 | Atf.Reporting | Transportul dovezilor C# către rendererul Java original | [Reporting](src/Atf.Reporting/README.md) |
 | Atf.NUnit | Rezultate native ale invocărilor și responsabilitatea eliberării | [NUnit](src/Atf.NUnit/README.md) |
-| Atf.Tests | Pagini ale aplicației și scenariul comun de catalog | [Tests](src/Atf.Tests/README.md) |
+| Atf.Shop | Pagini, servicii și cele șase scenarii comune | [Shop](src/Atf.Shop/README.md) |
+| Atf.Rag | Regăsire cu acces de citire și citări din sursă | [RAG](src/Atf.Rag/README.md) |
 | Atf.Governance | Contracte pentru cod, documente și publicație | [Governance](src/Atf.Governance/README.md) |
 
 ## Rulare și înțelegere
 
-Exemplul de catalog păstrat observă primul produs, deschide detaliile și verifică
-identitatea, ruta și textul acțiunii de cumpărare. Citește demonstrația publică
-configurată fără să creeze conturi sau să modifice produse.
+Cazul de catalog citește produsul după nume și compară identitatea și starea de cumpărare.
+Cazurile de cont și comandă folosesc datele proprii de test și verifică starea rezultată.
 
 <details>
-<summary>Compilare, verificări implicite și același scenariu pe fiecare motor</summary>
+<summary>Compilare, verificări implicite și aceeași suită Shop pe fiecare motor</summary>
 
 ```powershell
 ./build.ps1 -Locked
@@ -83,17 +89,16 @@ configurată fără să creeze conturi sau să modifice produse.
 
 Citește [arhitectura](docs/Architecture.md), [configurația](docs/Configuration.md),
 [strategia de testare](docs/Testing.md) și [contractul de raportare](docs/Reporting.md).
-[Harta conversiei](docs/Conversion.md) precizează echivalența și diferențele platformei;
-[feedback-ul](docs/feedback/README.md) urmărește lucrările acceptate.
+[Feedbackul activ](docs/feedback/README.md) consemnează lucrările cu responsabil și criteriu observabil de închidere.
 
 ## Responsabilități la eșec
 
-Publicarea dovezilor și eliberarea browserului au responsabilități distincte. O eroare a raportării nu poate împiedica încercarea de cleanup. [Comparația Java/.NET](docs/Comparison.md) explică echivalența și limitele platformei.
+Adaptorul NUnit încearcă eliberarea resurselor după eșecul configurării, al testului sau al raportării. [Contractul ciclului de viață](docs/Architecture.md) explică păstrarea cauzei primare.
 
 ## Rapoarte Extent acceptate
 
-Snapshot-urile păstrează revizia testată și dovezile native/de randare alăturate.
-Selecția calificată nu acoperă automat modificările ulterioare ale sursei.
+Instantaneele de catalog păstrează revizia originală, rezultatul nativ și dovada randării.
+Calificarea curentă pornește de la o rulare nouă a selecției.
 
 | Motor | Raport calificat | Detalii |
 |---|---|---|

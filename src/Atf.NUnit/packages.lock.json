@@ -8,6 +8,12 @@
         "resolved": "4.3.2",
         "contentHash": "puVXayXNmEu7MFQSUswGmUjOy3M3baprMbkLl5PAutpeDoGTr+jPv33qAYsqxywi2wJCq8l/O3EhHoLulPE1iQ=="
       },
+      "atf.api": {
+        "type": "Project",
+        "dependencies": {
+          "Atf.Core": "[1.0.0, )"
+        }
+      },
       "atf.core": {
         "type": "Project"
       },
@@ -20,6 +26,7 @@
       "atf.ui": {
         "type": "Project",
         "dependencies": {
+          "Atf.Api": "[1.0.0, )",
           "Atf.Core": "[1.0.0, )"
         }
       }

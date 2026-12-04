@@ -21,9 +21,10 @@ UI observă o singură dată și calculează comparația înaintea transportului
 | Suprafața raportului | Semnificație | Granița acceptanței |
 |---|---|---|
 | SETUP | Achiziția browserului | Eșecul oprește corpul testului |
-| TEST BODY | Observații și verificări de business | Patru comparații independente în exemplul păstrat |
+| TEST BODY | Observații și verificări de business | Valori așteptate și observate independente pentru fiecare caz |
 | Actions | Mecanică finalizată înaintea unei verificări | Atașată o dată; inițial colapsată |
 | Assert | Nume, așteptat, observat, rezultat | Valorile eșuate nu pot deveni PASS |
+| Dovezi API | Operație, metodă, stare, durată și corpuri HTTP limitate | Aparțin invocării originale și au comparații proprii |
 | Screenshot | PNG al întregului viewport configurat | Context, nu verdict |
 | TEARDOWN | Eliberare și reconciliere terminală | Nu poate ascunde eșecul corpului |
 
@@ -52,22 +53,22 @@ Mecanicile finalizate ajung la următorul responsabil al dovezii. Comparația of
 - FAILURE păstrează cauza originală, mecanicile în așteptare și ținta reală.
 - O acțiune finală nevalidată respinge PASS; SKIP intenționat folosește observații fără verdict.
 
-[Regulile semantice](../src/Atf.Governance/ReportEvidenceRules.cs) verifică ruta, identitatea,
-textul acțiunii și ordinea mecanicilor din catalogul păstrat. Sunt un contract specific
-exemplului, nu un oracol universal de business.
+[Regulile semantice](../src/Atf.Governance/ReportEvidenceRules.cs) verifică instantaneul istoric de catalog
+față de contractul său publicat. Verifică fiecare scenariu curent prin observațiile sale denumite.
 
 ## HTML lizibil și recuperabil
 
 | Graniță | Contract păstrat | Protecție |
 |---|---|---|
 | Publicația originală | JAR/POM exacți și stiluri/scripturi originale | [Proveniența bibliotecii](../lib/README.md) |
-| Vedere compactă | Navigator de 220 px la 993–1200 px | Profil geometric propriu; observații nemodificate |
+| Vedere compactă | Aranjarea furnizată de JAR-ul Reporting selectat | HTML-ul curent și hash-ul publicației |
 | Previzualizare | 240 de caractere pentru comparație; valori complete păstrate | Configurația publicației și transportul tipizat |
 | Artefact acceptat | extent-report.html cu PNG-uri inline complete | Rezultat nativ, inspecție de artefact și confirmare a randării |
 
-Eliminarea profilului unic recuperează HTML-ul original și hash-ul înregistrat.
-La 1440 px se păstrează aranjarea publicației; [verificările offline](../tests/Report.RenderChecks/README.md)
-inspectează interacțiunea, sensul comparațiilor și geometria la 1440/1100 px.
+- Rulările curente păstrează HTML-ul original și un JSON de audit indexat după metodă.
+- Graficul claselor din Extent grupează pe fixture. Ecranul Tests și fișierul TRX arată fiecare scenariu.
+- [Verificările offline](../tests/Report.RenderChecks/README.md) inspectează sensul, interacțiunea și geometria.
+- Catalogul istoric păstrează profilul compact și confirmările de execuție și randare.
 
 <details>
 <summary>Admiterea transportului, anularea și eliberarea</summary>

@@ -1,6 +1,7 @@
 using Atf.Core;
 using Atf.Reporting;
-using System.Text.RegularExpressions;
+using System.Security.Cryptography;
+using System.Text.Json;
 namespace Atf.Reporting.Checks;
 
 [NonParallelizable]
@@ -14,17 +15,43 @@ public sealed class ReportAdapterTests
     {
         await using var run = await ReportRun.OpenAsync(Configuration(), "Report contract"); var item = await run.OpenCaseAsync("ComparisonProbe", "Atf.Component", "Full comparison"); await item.ReadyAsync("Recording component port"); var value = string.Concat(Enumerable.Repeat("detail ", 100)); await item.AcceptAsync(Validation("Caller comparison", value, value)); await item.BeginCleanupAsync(Outcome.PASS); Assert.That(await item.FinishAsync(Outcome.PASS), Is.EqualTo(Outcome.PASS)); await run.FlushAsync(); var html = await File.ReadAllTextAsync(run.Path); Assert.That(html, Does.Contain("Caller comparison")); Assert.That(html, Does.Contain("base64")); Assert.That(html, Does.Contain("ASSERTION"));
         Assert.That(System.IO.Path.GetFileName(run.Path), Is.EqualTo("extent-report.html"), "REPORT-NAME: Repair hint: publish an explicit report filename in the bridge and configuration");
-        var css = await File.ReadAllTextAsync(System.IO.Path.Combine(RunConfiguration.FindRoot(), "bridge/src/main/resources/com/atf/bridge/extent-responsive.css"));
-        Assert.That(html, Does.Contain(css));
-        Assert.That(Regex.Matches(html, "id=\"atf-consumer-responsive\""), Has.Count.EqualTo(1), "REPORT-PRESENTATION: Repair hint: append exactly one owned geometry profile");
+        Assert.That(html, Does.Not.Contain("atf-consumer-responsive"), "REPORT-PRESENTATION: Repair hint: use the published renderer's HTML directly");
+        using var audit = JsonDocument.Parse(await File.ReadAllTextAsync(run.AuditPath));
+        Assert.That(audit.RootElement.GetProperty("htmlSha256").GetString(),
+            Is.EqualTo(Convert.ToHexStringLower(SHA256.HashData(await File.ReadAllBytesAsync(run.Path)))));
         var inspection = await run.InspectCandidateAsync(run.Path); var row = inspection.GetProperty("comparisons")[0]; Assert.That(row[1].GetString()!.Length, Is.EqualTo(240)); Assert.That(row[2].GetString(), Is.EqualTo(row[1].GetString())); Assert.That(row[1].GetString(), Does.EndWith("…"));
         var altered = html.Replace("✅", "❌", StringComparison.Ordinal).Replace("&#9989;", "&#10060;", StringComparison.Ordinal); Assert.That(altered, Is.Not.EqualTo(html)); var candidate = run.Path + ".altered.html"; await File.WriteAllTextAsync(candidate, altered); Assert.ThrowsAsync<InvalidOperationException>(async () => await run.InspectCandidateAsync(candidate)); Assert.That((await run.InspectCandidateAsync(run.Path)).GetProperty("inspected").GetBoolean(), Is.True);
-        var changedPresentation = html.Replace("width: 220px", "width: 222px", StringComparison.Ordinal);
+        var changedPresentation = html.Replace("</head>", "<style>body{width:222px}</style></head>", StringComparison.Ordinal);
         Assert.That(changedPresentation, Is.Not.EqualTo(html));
         var presentationCandidate = run.Path + ".presentation.html";
         await File.WriteAllTextAsync(presentationCandidate, changedPresentation);
         Assert.ThrowsAsync<InvalidOperationException>(async () => await run.InspectCandidateAsync(presentationCandidate));
         Assert.That((await run.InspectCandidateAsync(run.Path)).GetProperty("inspected").GetBoolean(), Is.True);
+    }
+
+    [Test]
+    public async Task BrowserExchangeRemainsAttachedToTheSourceMethodAndIndependentVerdict()
+    {
+        await using var run = await ReportRun.OpenAsync(Configuration(), "Browser API evidence");
+        var report = await run.OpenCaseAsync("AuditProbe", "Atf.Component", "Independent exchange verdict", "PublishObservation");
+        await report.ReadyAsync("Recording component port");
+        var exchange = new NetworkExchange(1, "POST", new Uri("https://component.example.invalid/invoices"), 201,
+            "{\"cart_id\":\"cart-a\"}", "{\"invoice_number\":\"INV-A\"}", "application/json", 1000);
+        await report.AcceptAsync(new UiAuditEvent(AuditKind.VALIDATION, "Invoice confirmation", "#invoice",
+            [Comparison.Text("UI invoice", "INV-A", "INV-A")], Png(), 1, null,
+            [new NetworkValidation(exchange, [Comparison.Text("Independent API invoice", "INV-B", "INV-A")])]));
+        await report.BeginCleanupAsync(Outcome.PASS);
+        Assert.That(await report.FinishAsync(Outcome.PASS), Is.EqualTo(Outcome.FAIL));
+        await run.FlushAsync();
+        var html = await File.ReadAllTextAsync(run.Path);
+        Assert.That(html, Does.Contain("Independent API invoice").And.Contain("UI invoice"));
+        using var source = JsonDocument.Parse(await File.ReadAllTextAsync(run.AuditPath));
+        var item = source.RootElement.GetProperty("cases")[0];
+        Assert.That(item.GetProperty("method").GetString(), Is.EqualTo("PublishObservation"));
+        Assert.That(item.GetProperty("outcome").GetString(), Is.EqualTo("FAIL"));
+        var row = item.GetProperty("events")[0].GetProperty("exchanges")[0];
+        Assert.That(row.GetProperty("responseJson").GetString(), Is.EqualTo(exchange.ResponseJson));
+        Assert.That(row.GetProperty("comparisons")[0].GetProperty("passed").GetBoolean(), Is.False);
     }
     [Test]
     public async Task ConcurrentRunDisposalWaitsForTheSameOwnedRelease()
@@ -121,7 +148,11 @@ public sealed class ReportAdapterTests
             Directory.CreateDirectory(System.IO.Path.Combine(target, "lib"));
             File.Copy(System.IO.Path.Combine(root, "bridge", "target", "reporting-bridge-1.0.0.jar"), System.IO.Path.Combine(target, "reporting-bridge-1.0.0.jar"));
             foreach (var dependency in Directory.GetFiles(System.IO.Path.Combine(root, "bridge", "target", "lib"))) File.Copy(dependency, System.IO.Path.Combine(target, "lib", System.IO.Path.GetFileName(dependency)));
-            File.Copy(System.IO.Path.Combine(root, "library-provenance.json"), System.IO.Path.Combine(portable, "library-provenance.json"));
+            Directory.CreateDirectory(System.IO.Path.Combine(portable, "lib"));
+            File.Copy(System.IO.Path.Combine(root, "lib", "library-provenance.json"), System.IO.Path.Combine(portable, "lib", "library-provenance.json"));
+            Directory.CreateDirectory(System.IO.Path.Combine(portable, "config"));
+            File.Copy(System.IO.Path.Combine(root, "config", "atf.yaml"), System.IO.Path.Combine(portable, "config", "atf.yaml"));
+            File.Copy(System.IO.Path.Combine(root, "Atf.slnx"), System.IO.Path.Combine(portable, "Atf.slnx"));
             var previousJavaHome = Environment.GetEnvironmentVariable("JAVA_HOME");
             try
             {

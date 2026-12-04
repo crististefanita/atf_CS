@@ -14,13 +14,18 @@ import atf.reporting.model.ReportObservation;
 import atf.reporting.model.ReportField;
 import java.util.Base64;
 import java.util.ArrayList;
+import java.util.HexFormat;
 import java.util.List;
+import java.util.Map;
+import java.security.MessageDigest;
 
 /** Audits mechanics and comparisons without changing the caller's expectation. */
 public final class ReportCase implements UiAuditSink, AutoCloseable {
     private final UiExtentReportSession.UiScenario scenario;
     private final String testClass;
     private final String title;
+    private final String method;
+    private final List<Map<String,Object>> audit = new ArrayList<>();
     private final List<ReportArtifactProfile.Phase> phases = new ArrayList<>();
     private final List<AtfUiActionRecord> pendingActions = new ArrayList<>();
     private List<ReportArtifactProfile.Evidence> evidence;
@@ -28,25 +33,42 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
     private UiExtentReportSession.UiPhase phase;
     private UiPhaseExecution timing;
     private boolean rejected;
+    private boolean api;
+    private boolean missingApiBody;
     private boolean phaseRejected;
     private boolean closed;
     private int comparisons;
     private int sequence;
     private Outcome finalOutcome;
 
-    ReportCase(UiExtentReportSession.UiScenario scenario, String testClass, String title) {
-        this.scenario = scenario; this.testClass = testClass; this.title = title; startPhase("SETUP");
+    ReportCase(UiExtentReportSession.UiScenario scenario, String testClass, String title, String method) {
+        this.scenario = scenario;
+        this.testClass = testClass;
+        this.title = title;
+        this.method = method;
+        startPhase("SETUP");
     }
 
     public void ready(String browser) {
+        beginPreparation(browser);
+        completePreparation();
+    }
+
+    public void beginPreparation(String browser) {
         recordStep("GIVEN Acquire configured browser", List.of(), AtfReportStatus.INFO);
         phase.step(AtfGherkinKeyword.GIVEN, "Acquire configured browser", browser, "", AtfReportStatus.INFO);
+    }
+
+    public void completePreparation() {
         endPhase(AtfReportStatus.PASS);
         startPhase("TEST BODY");
     }
 
     @Override public void accept(UiAuditEvent event) {
         if (closed) throw new IllegalStateException("Report case is closed");
+        retain(event);
+        api |= !event.exchanges().isEmpty();
+        missingApiBody |= event.exchanges().stream().anyMatch(row -> row.responseJson().contains("\"capture\":\"unavailable\""));
         publish(event);
     }
 
@@ -56,20 +78,39 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
         String png = event.screenshot().length == 0 ? "" : Base64.getEncoder().encodeToString(event.screenshot());
         var assertions = event.comparisons().stream()
                 .map(row -> new AtfAssertion(row.name(), row.expected(), row.actual(), row.passed())).toList();
-        comparisons += assertions.size();
-        boolean failed = event.failure() != null || event.comparisons().stream().anyMatch(row -> !row.passed());
+        if (event.kind() == UiAuditEvent.Kind.VALIDATION)
+            comparisons += assertions.size() + event.exchanges().stream().mapToInt(row -> row.comparisons().size()).sum();
+        boolean failed = event.failure() != null || event.comparisons().stream().anyMatch(row -> !row.passed())
+                || event.exchanges().stream().anyMatch(row -> !row.passed());
         rejected |= failed;
         phaseRejected |= failed;
         if (event.kind() == UiAuditEvent.Kind.VALIDATION) {
-            recordStep("THEN " + event.title(), List.of(new ReportArtifactProfile.Assertions("UI validation",
+            var validations = new ArrayList<ReportArtifactProfile.Assertions>();
+            var uiStatus = event.comparisons().stream().allMatch(row -> row.passed()) ? AtfReportStatus.PASS : AtfReportStatus.FAIL;
+            validations.add(new ReportArtifactProfile.Assertions("UI validation",
                     event.comparisons().stream().map(row -> new ReportArtifactProfile.Comparison(row.name(), row.passed())).toList(),
-                    failed ? AtfReportStatus.FAIL : AtfReportStatus.PASS)), failed ? AtfReportStatus.FAIL : AtfReportStatus.PASS);
+                    uiStatus));
+            if (!event.exchanges().isEmpty()) validations.add(new ReportArtifactProfile.Assertions("API validation",
+                    event.exchanges().stream().flatMap(row -> row.comparisons().stream())
+                            .map(row -> new ReportArtifactProfile.Comparison(row.name(), row.passed())).toList(),
+                    event.exchanges().stream().allMatch(Bridge.BrowserExchange::passed) ? AtfReportStatus.PASS : AtfReportStatus.FAIL));
+            recordStep("THEN " + event.title(), validations, failed ? AtfReportStatus.FAIL : AtfReportStatus.PASS);
             phase.uiValidation(event.title(), event.target(), png, assertions, List.copyOf(pendingActions),
-                    failed ? AtfReportStatus.FAIL : AtfReportStatus.PASS);
+                    BrowserApiEvidence.project(event.exchanges()), atf.reporting.evidence.ReportScreenshotPolicy.CapturePoint.CHECKPOINT, uiStatus);
             pendingActions.clear();
         } else if (event.kind() == UiAuditEvent.Kind.FAILURE) {
-            recordFailure(event.title());
-            phase.failureEvidence(event.title(), event.target(), List.copyOf(pendingActions), event.failure(), png);
+            if (assertions.isEmpty()) {
+                recordFailure(event.title());
+                phase.failureEvidence(event.title(), event.target(), List.copyOf(pendingActions), event.failure(), png);
+            } else {
+                var diagnostics = new ArrayList<>(assertions);
+                diagnostics.add(new AtfAssertion("Failure cause", "no failure", event.failure().getClass().getName(), false));
+                recordStep("THEN " + event.title(), List.of(new ReportArtifactProfile.Assertions("UI validation",
+                        diagnostics.stream().map(row -> new ReportArtifactProfile.Comparison(row.name(), false)).toList(),
+                        AtfReportStatus.FAIL)), AtfReportStatus.FAIL);
+                phase.uiValidation(event.title(), event.target(), png, diagnostics, List.copyOf(pendingActions),
+                        atf.reporting.evidence.ReportScreenshotPolicy.CapturePoint.CHECKPOINT, AtfReportStatus.FAIL);
+            }
             pendingActions.clear();
         } else {
             recordStep("WHEN " + event.title(), List.of(), AtfReportStatus.INFO);
@@ -81,6 +122,8 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
     }
 
     public void failure(String title, Throwable cause, byte[] screenshot) {
+        retain(new UiAuditEvent(UiAuditEvent.Kind.FAILURE, title, "test lifecycle", List.of(),
+                screenshot == null ? new byte[0] : screenshot, 0, cause, List.of()));
         rejected = true;
         phaseRejected = true;
         String png = screenshot == null || screenshot.length == 0 ? "" : Base64.getEncoder().encodeToString(screenshot);
@@ -97,6 +140,11 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
         }
         endPhase(rejected ? AtfReportStatus.FAIL : AtfReportStatus.valueOf(bodyOutcome.name()));
         startPhase("TEARDOWN");
+    }
+
+    public void released(String browser) {
+        recordStep("AND Release configured browser", List.of(), AtfReportStatus.INFO);
+        phase.step(AtfGherkinKeyword.AND, "Release configured browser", browser, "", AtfReportStatus.INFO);
     }
     private void retainSkippedActions() {
         var names = List.of("Sequence", "Operation", "Target", "Expected completion", "Observed completion", "Elapsed", "Business verdict");
@@ -142,6 +190,24 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
     ReportArtifactProfile.Scenario inventory() {
         if (!closed) throw new IllegalStateException("An unfinished invocation has no terminal inventory");
         return new ReportArtifactProfile.Scenario(testClass, title, AtfReportStatus.valueOf(finalOutcome.name()), phases);
+    }
+
+    Map<String,Object> audit() {
+        return Map.of("testClass", testClass, "method", method, "title", title, "outcome", finalOutcome.name(),
+                "events", List.copyOf(audit));
+    }
+
+    boolean hasApi() { return api; }
+    boolean rejectedCaptureGap() { return rejected && missingApiBody; }
+
+    private void retain(UiAuditEvent event) {
+        String screenshotDigest = "";
+        try {
+            if (event.screenshot().length > 0) screenshotDigest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(event.screenshot()));
+        } catch (java.security.NoSuchAlgorithmException unavailable) { throw new IllegalStateException("SHA-256 is required", unavailable); }
+        audit.add(Map.of("phase", phaseName, "kind", event.kind().name(), "title", event.title(), "target", event.target(),
+                "elapsedNanos", event.elapsedNanos(), "comparisons", event.comparisons(), "exchanges", event.exchanges(),
+                "screenshotSha256", screenshotDigest, "failureType", event.failure() == null ? "" : event.failure().getClass().getName()));
     }
     private void startPhase(String title) {
         phaseName = title; evidence = new ArrayList<>(); phaseRejected = false; pendingActions.clear();

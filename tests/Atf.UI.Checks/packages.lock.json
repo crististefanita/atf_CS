@@ -110,12 +110,19 @@
         "resolved": "13.0.1",
         "contentHash": "ppPFpBcvxdsfUonNcvITKqLl3bqxWbDCZIzDWHzjpdAHRFfZe0Dw9HmA0+za13IdyrgJwpkDTDA9fHaxOrt20A=="
       },
+      "atf.api": {
+        "type": "Project",
+        "dependencies": {
+          "Atf.Core": "[1.0.0, )"
+        }
+      },
       "atf.core": {
         "type": "Project"
       },
       "atf.ui": {
         "type": "Project",
         "dependencies": {
+          "Atf.Api": "[1.0.0, )",
           "Atf.Core": "[1.0.0, )"
         }
       }
