@@ -50,7 +50,7 @@ flowchart LR
 
 ## Keep proof levels distinct
 
-- Native component checks own the module contracts. Nested NUnit probes exercise expected faults.
+- Each module owns its component checks in `src/test`. Nested NUnit probes exercise expected faults.
 - The [runner selection](../test.ps1) checks exact case totals and original TRX outcomes.
 - The [reporting contract](Reporting.md) binds evidence to the observed case.
 - [Governance](Governance.md) checks ownership, required evidence modes and parity between provider runs.
@@ -63,7 +63,7 @@ Use the SDK from global.json, Java 21 and Maven. The JAR/POM pairs and NuGet loc
 ```powershell
 ./build.ps1 -Locked
 ./test.ps1
-dotnet run --project src/Atf.Shop -c Release --no-build -- --prepare-fixture
+dotnet run --project atf-shop/src/main -c Release --no-build -- --prepare-fixture
 ./test.ps1 -Engine playwright -IncludeUi
 ./test.ps1 -Engine selenium -IncludeUi
 ```
@@ -79,7 +79,7 @@ Prepare the synthetic existing-account fixture once before the explicit UI run. 
 | Module TRX | Exact selection and native outcome | Runner |
 | Inner probe XML | Expected fault within a passing outer check | Component |
 | Application result | Six named methods and their observed values | Native UI run |
-| Render receipt | Saved HTML, interactions and geometry | [Offline auditor](../tests/Report.RenderChecks/README.md) |
+| Render receipt | Saved HTML, interactions and geometry | [Offline auditor](../atf-reporting/src/test/Report.RenderChecks/README.md) |
 | Accepted snapshot | Exact bytes and tested revision | [Report catalog](../artifacts/reports/README.md) |
 
 The [historical catalog artifacts](../artifacts/README.md) record their original one-case scope.

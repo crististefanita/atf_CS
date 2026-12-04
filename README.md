@@ -23,7 +23,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 | NUnit | 4.3.2 | `runtime / verification` — Invocation lifecycle and native verdicts | [Declaration](Directory.Packages.props) |
 | Playwright | 1.65.1 | `runtime` — Asynchronous Chromium provider | [Declaration](Directory.Packages.props) |
 | Selenium | 4.54.0 | `runtime` — WebDriver Chromium provider | [Declaration](Directory.Packages.props) |
-| Java | 21 | `reporting / verification` — Host the two published Java libraries | [Declaration](bridge/pom.xml) |
+| Java | 21 | `reporting / verification` — Host the two published Java libraries | [Declaration](atf-reporting/bridge/pom.xml) |
 | Reporting | 1.0.0-j31 | `reporting` — Published evidence API and HTML inspection | [Declaration](lib/atf-reporting-1.0.0-j31.pom) |
 | ExtentReports | 5.1.2 | `reporting` — HTML inside the original Java publication | [Declaration](lib/atf-reporting-1.0.0-j31.pom) |
 | Governance Kit | 1.0.0-g8 | `verification` — Shared Markdown navigation rules | [Declaration](lib/governance-provenance.json) |
@@ -57,18 +57,20 @@ flowchart LR
 
 ## Module ownership
 
-| Module | Responsibility | Details |
+Each folder sits at the repository root and owns its README, production sources and checks.
+
+| Folder | Responsibility | Details |
 |---|---|---|
-| Atf.Core | Immutable configuration, comparisons and preserved failures | [Core](src/Atf.Core/README.md) |
-| Atf.Api | Bounded client, redacted HTTP evidence and passive capture | [API](src/Atf.Api/README.md) |
-| Atf.UI | Neutral engine contract and audited operations | [UI](src/Atf.UI/README.md) |
-| Atf.Playwright | Playwright browser acquisition and release | [Playwright](src/Atf.Playwright/README.md) |
-| Atf.Selenium | WebDriver browser acquisition and release | [Selenium](src/Atf.Selenium/README.md) |
-| Atf.Reporting | C# evidence transport to the original Java renderer | [Reporting](src/Atf.Reporting/README.md) |
-| Atf.NUnit | Native invocation outcomes and cleanup ownership | [NUnit](src/Atf.NUnit/README.md) |
-| Atf.Shop | Shop pages, services and the six shared scenarios | [Shop](src/Atf.Shop/README.md) |
-| Atf.Rag | Read-only retrieval with source citations | [RAG](src/Atf.Rag/README.md) |
-| Atf.Governance | Source, document and publication contracts | [Governance](src/Atf.Governance/README.md) |
+| `atf-core` | Immutable configuration, comparisons and preserved failures | [Core](atf-core/README.md) |
+| `atf-api` | Bounded client, redacted HTTP evidence and passive capture | [API](atf-api/README.md) |
+| `atf-ui` | Neutral engine contract and audited operations | [UI](atf-ui/README.md) |
+| `atf-playwright` | Playwright browser acquisition and release | [Playwright](atf-playwright/README.md) |
+| `atf-selenium` | WebDriver browser acquisition and release | [Selenium](atf-selenium/README.md) |
+| `atf-reporting` | C# evidence transport to the original Java renderer | [Reporting](atf-reporting/README.md) |
+| `atf-nunit` | Native invocation outcomes and cleanup ownership | [NUnit](atf-nunit/README.md) |
+| `atf-shop` | Shop pages, services and the six shared scenarios | [Shop](atf-shop/README.md) |
+| `atf-rag` | Read-only retrieval with source citations | [RAG](atf-rag/README.md) |
+| `atf-governance` | Source, document and publication contracts | [Governance](atf-governance/README.md) |
 
 ## Run and understand
 
@@ -104,6 +106,6 @@ The retained catalog snapshots bind their original revision, native outcome and 
 | Playwright | [Extent HTML](artifacts/reports/accepted/playwright/extent-report.html) | [Catalog and refresh](artifacts/reports/README.md) |
 | Selenium | [Extent HTML](artifacts/reports/accepted/selenium/extent-report.html) | Same evidence contract |
 
-- At 1100 px the compact navigator leaves space for evidence; [offline checks](tests/Report.RenderChecks/README.md) inspect tables and interaction.
+- At 1100 px the compact navigator leaves space for evidence; [offline checks](atf-reporting/src/test/Report.RenderChecks/README.md) inspect tables and interaction.
 - [Reporting](docs/Reporting.md) and [semantic governance](docs/Governance.md) retain failure/skip context without invented business success.
 - The [documentation standard](docs/Documentation.md) owns visible orientation, closed inventories and verifiable claims.

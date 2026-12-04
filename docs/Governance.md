@@ -23,8 +23,8 @@ Live declarations support the documented contract. A bounded check rejects drift
 - Reconcile the criterion in feedback after native and paired-edition checks.
 
 The [documentation standard](Documentation.md) owns readable composition.
-[README rules](../src/Atf.Governance/ReadmeRules.cs) protect selected inventories;
-[Markdown rules](../src/Atf.Governance/DocumentationRules.cs) govern all maintained documents.
+[README rules](../atf-governance/src/main/ReadmeRules.cs) protect selected inventories;
+[Markdown rules](../atf-governance/src/main/DocumentationRules.cs) govern all maintained documents.
 
 | Owner | Scope | Native proof |
 |---|---|---|
@@ -39,6 +39,7 @@ The [documentation standard](Documentation.md) owns readable composition.
 | Rule | Rejected condition | Repair direction |
 |---|---|---|
 | SDK-OWNER / PROJECT-EDGE | Provider SDK or dependency in the wrong owner | Use the neutral UI contract |
+| MODULE-LAYOUT | Source or project outside its root module | Use the owner’s `src/main` or `src/test` lane |
 | NAMESPACE-PATH / TEST-SCOPE | Namespace drift or tests in production | Restore module/source ownership |
 | CODE-ENGLISH / GENERIC-NAME | Localized code or numbered framework identity | English identifiers/comments; reusable names |
 | LIBRARY-ORIGIN | Physical or loaded publication differs | Restore the original pair |
@@ -77,9 +78,9 @@ The [documentation standard](Documentation.md) owns readable composition.
 <summary>Audit both actual editions after the locked build</summary>
 
 ```powershell
-dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-editions <english-root> <romanian-root>
-dotnet run --project src/Atf.Governance -c Release --no-build -- --verify-run playwright <report-directory> <Application.trx>
-dotnet run --project src/Atf.Governance -c Release --no-build -- --compare-runs <playwright-report-directory> <playwright-trx> <selenium-report-directory> <selenium-trx>
+dotnet run --project atf-governance/src/main -c Release --no-build -- --audit-editions <english-root> <romanian-root>
+dotnet run --project atf-governance/src/main -c Release --no-build -- --verify-run playwright <report-directory> <Application.trx>
+dotnet run --project atf-governance/src/main -c Release --no-build -- --compare-runs <playwright-report-directory> <playwright-trx> <selenium-report-directory> <selenium-trx>
 ```
 
 </details>

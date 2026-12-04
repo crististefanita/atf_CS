@@ -1,7 +1,7 @@
 # Configuration as a captured contract
 
 Capture the framework properties once, before allocating a browser or report.
-File loading and direct construction share admission in [RunConfiguration](../src/Atf.Core/RunConfiguration.cs).
+File loading and direct construction share admission in [RunConfiguration](../atf-core/src/main/RunConfiguration.cs).
 
 ## How do settings become an invocation?
 
@@ -40,7 +40,7 @@ key=value syntax, without Java property escape processing.
 | reports.directory | artifacts/runs | Captured-root relative; no relative escape |
 
 Direct construction accepts a positive timeout up to 300 seconds; the file parser
-requires whole seconds. The [Core checks](../tests/Atf.Core.Checks/Atf.Core.Checks.csproj)
+requires whole seconds. The [Core checks](../atf-core/src/test/Atf.Core.Checks.csproj)
 protect both admission paths.
 
 </details>

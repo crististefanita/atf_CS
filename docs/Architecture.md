@@ -27,15 +27,31 @@ flowchart LR
 
 | Owner | Production dependencies | Responsibility |
 |---|---|---|
-| [Core](../src/Atf.Core/README.md) | .NET base library | Settings, comparisons, network observations and original causes |
-| [API](../src/Atf.Api/README.md) | Core | Bounded HTTP and passive traffic evidence |
-| [UI](../src/Atf.UI/README.md) | Core, API | Neutral operations, observation and independent comparisons |
-| [Playwright](../src/Atf.Playwright/README.md) / [Selenium](../src/Atf.Selenium/README.md) | Core, API, UI, owned SDK | Browser acquisition, observation and release |
-| [Reporting](../src/Atf.Reporting/README.md) | Core | Typed evidence and owned process transport |
-| [NUnit](../src/Atf.NUnit/README.md) | Core, UI, Reporting, NUnit | Setup, native outcome and cleanup |
-| [Shop](../src/Atf.Shop/README.md) | Core, API, UI | Application pages and services. Native composition stays in checks |
-| [RAG](../src/Atf.Rag/README.md) | .NET base library | Bounded read-only source retrieval |
-| [Governance](../src/Atf.Governance/README.md) | Core, RAG, Roslyn, published verification tool | Source, document and evidence contracts |
+| [Core](../atf-core/README.md) | .NET base library | Settings, comparisons, network observations and original causes |
+| [API](../atf-api/README.md) | Core | Bounded HTTP and passive traffic evidence |
+| [UI](../atf-ui/README.md) | Core, API | Neutral operations, observation and independent comparisons |
+| [Playwright](../atf-playwright/README.md) / [Selenium](../atf-selenium/README.md) | Core, API, UI, owned SDK | Browser acquisition, observation and release |
+| [Reporting](../atf-reporting/README.md) | Core | Typed evidence and owned process transport |
+| [NUnit](../atf-nunit/README.md) | Core, UI, Reporting, NUnit | Setup, native outcome and cleanup |
+| [Shop](../atf-shop/README.md) | Core, API, UI | Application pages and services. Native composition stays in checks |
+| [RAG](../atf-rag/README.md) | .NET base library | Bounded read-only source retrieval |
+| [Governance](../atf-governance/README.md) | Core, RAG, Roslyn, published verification tool | Source, document and evidence contracts |
+
+## Repository layout
+
+The solution collects the root modules. Each module has the same source and test layout.
+
+```text
+atf-<module>/
+├── README.md
+└── src/
+    ├── main/
+    │   └── Atf.<Module>.csproj
+    └── test/
+        └── Atf.<Module>.Checks.csproj
+```
+
+The two Java bridges live under their owners in `atf-reporting/bridge` and `atf-governance/bridge`.
 
 ## How does a Shop expectation reach Extent?
 
@@ -67,18 +83,18 @@ flowchart LR
 - Body failure stays primary; cleanup and reporting issues remain separately observable.
 - A report rejection can fail native success; completed mechanics cannot create business PASS.
 
-The [lifecycle adapter](../src/Atf.NUnit/BaseUiTest.cs) owns orchestration.
+The [lifecycle adapter](../atf-nunit/src/main/BaseUiTest.cs) owns orchestration.
 [Reporting](Reporting.md) explains the separate evidence and transport contracts;
 [testing](Testing.md) identifies the checks that exercise these boundaries.
 
 <details>
 <summary>Java composition and publication boundary</summary>
 
-The [bridge](../bridge/README.md) transports caller evidence to the Reporting JAR.
+The [bridge](../atf-reporting/bridge/README.md) transports caller evidence to the Reporting JAR.
 The publication owns rendering, assets, redaction and artifact inspection.
 The governance bridge loads a separate JAR for shared Markdown checks.
 
-One consumer CSS profile changes compact geometry. Original bytes remain recoverable;
-native execution and offline rendering have separate evidence receipts.
+The historical catalog preserves its compact CSS profile and original bytes.
+Native execution and offline rendering have separate evidence receipts.
 
 </details>

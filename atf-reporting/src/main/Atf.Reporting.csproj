@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup>
+  <ProjectReference Include="../../../atf-core/src/main/Atf.Core.csproj" />
+  <InternalsVisibleTo Include="Atf.Reporting.Checks" />
+
+</ItemGroup></Project>

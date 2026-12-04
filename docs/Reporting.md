@@ -28,8 +28,8 @@ UI observes once and computes the comparison before transport. The bridge maps c
 | Screenshot | Full configured viewport PNG | Context, not a verdict |
 | TEARDOWN | Release and terminal reconciliation | Cannot hide a body failure |
 
-The [NUnit adapter](../src/Atf.NUnit/BaseUiTest.cs) keeps native outcomes authoritative.
-[IReportCase](../src/Atf.Reporting/IReportCase.cs) isolates publication so a diagnostic
+The [NUnit adapter](../atf-nunit/src/main/BaseUiTest.cs) keeps native outcomes authoritative.
+[IReportCase](../atf-reporting/src/main/IReportCase.cs) isolates publication so a diagnostic
 or phase error cannot prevent browser release from being attempted.
 
 ## What happens when a step is interrupted?
@@ -53,7 +53,7 @@ Completed mechanics move to their next evidence owner. Comparison supplies a bus
 - FAILURE retains the original cause, pending mechanics and actual target.
 - An unvalidated trailing action rejects PASS; intentional SKIP uses non-verdict observations.
 
-[Semantic rules](../src/Atf.Governance/ReportEvidenceRules.cs) check the historical catalog snapshot
+[Semantic rules](../atf-governance/src/main/ReportEvidenceRules.cs) check the historical catalog snapshot
 against its own published contract. Check each current scenario against its named observations.
 
 ## Readable, recoverable HTML
@@ -67,15 +67,15 @@ against its own published contract. Check each current scenario against its name
 
 - Current runs retain the original HTML and a separate audit JSON keyed by method.
 - The Extent class chart groups by fixture. The Tests view and TRX show individual scenarios.
-- The [offline checks](../tests/Report.RenderChecks/README.md) inspect meaning, interaction and geometry.
+- The [offline checks](../atf-reporting/src/test/Report.RenderChecks/README.md) inspect meaning, interaction and geometry.
 - The historical catalog keeps its compact profile and native and render receipts.
 
 <details>
 <summary>Transport admission, cancellation and release</summary>
 
 One Java process serves a report run through correlated, serialized JSON-lines.
-Startup verifies the actually loaded publication. The [transport](../src/Atf.Reporting/JavaReportTransport.cs)
-and [bridge](../bridge/README.md) own these operational limits:
+Startup verifies the actually loaded publication. The [transport](../atf-reporting/src/main/JavaReportTransport.cs)
+and [bridge](../atf-reporting/bridge/README.md) own these operational limits:
 
 | Event | Rule | Consequence |
 |---|---|---|

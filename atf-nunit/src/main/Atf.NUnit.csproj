@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk"><ItemGroup>
+  <ProjectReference Include="../../../atf-core/src/main/Atf.Core.csproj" />
+  <ProjectReference Include="../../../atf-ui/src/main/Atf.UI.csproj" />
+  <ProjectReference Include="../../../atf-reporting/src/main/Atf.Reporting.csproj" />
+  <PackageReference Include="NUnit" />
+</ItemGroup></Project>

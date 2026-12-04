@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Atf.Shop.Checks" />
+    <ProjectReference Include="../../../atf-core/src/main/Atf.Core.csproj" />
+    <ProjectReference Include="../../../atf-ui/src/main/Atf.UI.csproj" />
+    <ProjectReference Include="../../../atf-api/src/main/Atf.Api.csproj" />
+  </ItemGroup>
+</Project>

@@ -12,6 +12,6 @@ ATF carries the exact producer artifacts selected for this project. The two Java
 
 ## Verify the producer boundary
 
-- [Reporting checks](../tests/Atf.Reporting.Checks/Atf.Reporting.Checks.csproj) verify the loaded renderer and native transport.
-- [Governance checks](../tests/Atf.Governance.Checks/Atf.Governance.Checks.csproj) verify the selected pair and exercise the shared Markdown mechanism.
+- [Reporting checks](../atf-reporting/src/test/Atf.Reporting.Checks.csproj) verify the loaded renderer and native transport.
+- [Governance checks](../atf-governance/src/test/Atf.Governance.Checks.csproj) verify the selected pair and exercise the shared Markdown mechanism.
 - The [historical report catalog](../artifacts/reports/README.md) binds the original renderer and capture scope.

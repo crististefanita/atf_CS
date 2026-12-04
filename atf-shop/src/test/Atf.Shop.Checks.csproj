@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../main/Atf.Shop.csproj" />
+    <ProjectReference Include="../../../atf-nunit/src/main/Atf.NUnit.csproj" />
+    <ProjectReference Include="../../../atf-playwright/src/main/Atf.Playwright.csproj" />
+    <ProjectReference Include="../../../atf-selenium/src/main/Atf.Selenium.csproj" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+</Project>

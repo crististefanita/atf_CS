@@ -12,7 +12,7 @@ verification. Keep orientation visible, and link to one maintained owner for dee
 - Keep acceptance criteria visible; collapse commands, version inventories and operational rationale.
 
 Stable at-a-glance and technology-stack anchors match between editions.
-The [root README](../README.md) and [Core README](../src/Atf.Core/README.md) are live examples.
+The [root README](../README.md) and [Core README](../atf-core/README.md) are live examples.
 
 ## How does a claim stay trustworthy?
 
@@ -67,8 +67,8 @@ measure rendered column widths or every Mermaid/MSBuild construct.
 
 ## Repair constructively
 
-[README rules](../src/Atf.Governance/ReadmeRules.cs), [Markdown rules](../src/Atf.Governance/DocumentationRules.cs)
-and [negative/repaired controls](../tests/Atf.Governance.Checks/DocumentationLayoutTests.cs)
+[README rules](../atf-governance/src/main/ReadmeRules.cs), [Markdown rules](../atf-governance/src/main/DocumentationRules.cs)
+and [negative/repaired controls](../atf-governance/src/test/DocumentationLayoutTests.cs)
 name the bounded contract, source position and repair direction.
 
 Fix the owned document first, reconcile [feedback](feedback/README.md), rerun checks
