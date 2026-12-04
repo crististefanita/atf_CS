@@ -1,8 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk"><ItemGroup>
-  <InternalsVisibleTo Include="Atf.Selenium.Checks" />
-  <ProjectReference Include="../Atf.Api/Atf.Api.csproj" />
-  <ProjectReference Include="../Atf.Core/Atf.Core.csproj" />
-  <ProjectReference Include="../Atf.UI/Atf.UI.csproj" />
-  <PackageReference Include="Selenium.WebDriver" />
-  <PackageReference Include="Selenium.Support" />
-</ItemGroup></Project>

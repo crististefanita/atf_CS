@@ -13,7 +13,7 @@ menținut pentru detalii.
 - Păstrează vizibile criteriile; colapsează comenzile, inventarele și justificările operaționale.
 
 Ancorele stabile at-a-glance și technology-stack corespund între ediții.
-[README-ul principal](../README.md) și [README-ul Core](../src/Atf.Core/README.md) sunt exemple live.
+[README-ul principal](../README.md) și [README-ul Core](../atf-core/README.md) sunt exemple live.
 
 ## Cum rămâne o afirmație de încredere?
 
@@ -68,8 +68,8 @@ nu măsoară coloanele randate sau toate construcțiile Mermaid/MSBuild.
 
 ## Remediază constructiv
 
-[Regulile README](../src/Atf.Governance/ReadmeRules.cs), [regulile Markdown](../src/Atf.Governance/DocumentationRules.cs)
-și [controalele negative/reparate](../tests/Atf.Governance.Checks/DocumentationLayoutTests.cs)
+[Regulile README](../atf-governance/src/main/ReadmeRules.cs), [regulile Markdown](../atf-governance/src/main/DocumentationRules.cs)
+și [controalele negative/reparate](../atf-governance/src/test/DocumentationLayoutTests.cs)
 indică domeniul contractului, poziția sursei și direcția de remediere.
 
 Repară documentul responsabil, reconciliază [feedback-ul](feedback/README.md), rerulează

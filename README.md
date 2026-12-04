@@ -23,7 +23,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 | NUnit | 4.3.2 | `runtime / verification` — Ciclul invocării și verdicte native | [Declarație](Directory.Packages.props) |
 | Playwright | 1.65.1 | `runtime` — Furnizor Chromium asincron | [Declarație](Directory.Packages.props) |
 | Selenium | 4.54.0 | `runtime` — Furnizor Chromium WebDriver | [Declarație](Directory.Packages.props) |
-| Java | 21 | `reporting / verification` — Găzduiește cele două biblioteci Java publicate | [Declarație](bridge/pom.xml) |
+| Java | 21 | `reporting / verification` — Găzduiește cele două biblioteci Java publicate | [Declarație](atf-reporting/bridge/pom.xml) |
 | Reporting | 1.0.0-j31 | `reporting` — API publicat pentru dovezi și inspecția HTML | [Declarație](lib/atf-reporting-1.0.0-j31.pom) |
 | ExtentReports | 5.1.2 | `reporting` — HTML în publicația Java originală | [Declarație](lib/atf-reporting-1.0.0-j31.pom) |
 | Governance Kit | 1.0.0-g8 | `verification` — Reguli comune de navigare Markdown | [Declarație](lib/governance-provenance.json) |
@@ -57,18 +57,20 @@ flowchart LR
 
 ## Responsabilitatea modulelor
 
-| Modul | Responsabilitate | Detalii |
+Fiecare folder se află la rădăcina repository-ului și include documentația, sursele și verificările modulului.
+
+| Folder | Responsabilitate | Detalii |
 |---|---|---|
-| Atf.Core | Configurație imuabilă, comparații și păstrarea cauzelor | [Core](src/Atf.Core/README.md) |
-| Atf.Api | Client cu limite, date HTTP anonimizate și captură pasivă | [API](src/Atf.Api/README.md) |
-| Atf.UI | Contract neutru pentru motoare și operații auditabile | [UI](src/Atf.UI/README.md) |
-| Atf.Playwright | Alocarea și eliberarea browserului Playwright | [Playwright](src/Atf.Playwright/README.md) |
-| Atf.Selenium | Alocarea și eliberarea browserului WebDriver | [Selenium](src/Atf.Selenium/README.md) |
-| Atf.Reporting | Transportul dovezilor C# către rendererul Java original | [Reporting](src/Atf.Reporting/README.md) |
-| Atf.NUnit | Rezultate native ale invocărilor și responsabilitatea eliberării | [NUnit](src/Atf.NUnit/README.md) |
-| Atf.Shop | Pagini, servicii și cele șase scenarii comune | [Shop](src/Atf.Shop/README.md) |
-| Atf.Rag | Regăsire cu acces de citire și citări din sursă | [RAG](src/Atf.Rag/README.md) |
-| Atf.Governance | Contracte pentru cod, documente și publicație | [Governance](src/Atf.Governance/README.md) |
+| `atf-core` | Configurație imuabilă, comparații și păstrarea cauzelor | [Core](atf-core/README.md) |
+| `atf-api` | Client cu limite, date HTTP anonimizate și captură pasivă | [API](atf-api/README.md) |
+| `atf-ui` | Contract neutru pentru motoare și operații auditabile | [UI](atf-ui/README.md) |
+| `atf-playwright` | Alocarea și eliberarea browserului Playwright | [Playwright](atf-playwright/README.md) |
+| `atf-selenium` | Alocarea și eliberarea browserului WebDriver | [Selenium](atf-selenium/README.md) |
+| `atf-reporting` | Transportul dovezilor C# către rendererul Java original | [Reporting](atf-reporting/README.md) |
+| `atf-nunit` | Rezultate native ale invocărilor și responsabilitatea eliberării | [NUnit](atf-nunit/README.md) |
+| `atf-shop` | Pagini, servicii și cele șase scenarii comune | [Shop](atf-shop/README.md) |
+| `atf-rag` | Regăsire cu acces de citire și citări din sursă | [RAG](atf-rag/README.md) |
+| `atf-governance` | Contracte pentru cod, documente și publicație | [Governance](atf-governance/README.md) |
 
 ## Rulare și înțelegere
 
@@ -105,6 +107,6 @@ Calificarea curentă pornește de la o rulare nouă a selecției.
 | Playwright | [Extent HTML](artifacts/reports/accepted/playwright/extent-report.html) | [Catalog și actualizare](artifacts/reports/README.md) |
 | Selenium | [Extent HTML](artifacts/reports/accepted/selenium/extent-report.html) | Același contract de dovezi |
 
-- La 1100 px, navigatorul compact lasă spațiu dovezilor; [verificările offline](tests/Report.RenderChecks/README.md) inspectează tabelele și interacțiunea.
+- La 1100 px, navigatorul compact lasă spațiu dovezilor; [verificările offline](atf-reporting/src/test/Report.RenderChecks/README.md) inspectează tabelele și interacțiunea.
 - [Raportarea](docs/Reporting.md) și [guvernanța semantică](docs/Governance.md) păstrează contextul erorilor/omiterii fără succes de business inventat.
 - [Standardul documentației](docs/Documentation.md) deține orientarea vizibilă, inventarele închise și afirmațiile verificabile.

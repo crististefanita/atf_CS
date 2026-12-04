@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Lifecycle.Probes/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="Lifecycle.Probes/Lifecycle.Probes.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../main/Atf.NUnit.csproj" />
+    <ProjectReference Include="../../../atf-ui/src/main/Atf.UI.csproj" />
+    <ProjectReference Include="../../../atf-reporting/src/main/Atf.Reporting.csproj" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+</Project>

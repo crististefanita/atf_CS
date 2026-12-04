@@ -20,9 +20,9 @@ try {
     & mvn -B -ntp org.apache.maven.plugins:maven-install-plugin:3.1.3:install-file "-Dfile=$reportingJar" "-DpomFile=$reportingPom" '-DgeneratePom=false'
     if ($LASTEXITCODE -ne 0) { throw 'Reporting publication bootstrap failed' }
 
-    & mvn -B -ntp -f bridge/pom.xml package
+    & mvn -B -ntp -f atf-reporting/bridge/pom.xml package
     if ($LASTEXITCODE -ne 0) { throw 'Java reporting bridge build failed' }
-    & mvn -B -ntp -f bridge/governance/pom.xml package
+    & mvn -B -ntp -f atf-governance/bridge/pom.xml package
     if ($LASTEXITCODE -ne 0) { throw 'Shared governance bridge build failed' }
     $taskRestore = @('restore', 'Atf.slnx')
     if ($Locked) { $taskRestore += '--locked-mode' }

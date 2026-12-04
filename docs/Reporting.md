@@ -28,8 +28,8 @@ UI observă o singură dată și calculează comparația înaintea transportului
 | Screenshot | PNG al întregului viewport configurat | Context, nu verdict |
 | TEARDOWN | Eliberare și reconciliere terminală | Nu poate ascunde eșecul corpului |
 
-[Adaptorul NUnit](../src/Atf.NUnit/BaseUiTest.cs) păstrează autoritatea rezultatelor native.
-[IReportCase](../src/Atf.Reporting/IReportCase.cs) izolează publicarea, astfel încât eroarea
+[Adaptorul NUnit](../atf-nunit/src/main/BaseUiTest.cs) păstrează autoritatea rezultatelor native.
+[IReportCase](../atf-reporting/src/main/IReportCase.cs) izolează publicarea, astfel încât eroarea
 unei diagnoze sau faze să nu oprească încercarea eliberării browserului.
 
 ## Ce se întâmplă când un pas este întrerupt?
@@ -53,7 +53,7 @@ Mecanicile finalizate ajung la următorul responsabil al dovezii. Comparația of
 - FAILURE păstrează cauza originală, mecanicile în așteptare și ținta reală.
 - O acțiune finală nevalidată respinge PASS; SKIP intenționat folosește observații fără verdict.
 
-[Regulile semantice](../src/Atf.Governance/ReportEvidenceRules.cs) verifică instantaneul istoric de catalog
+[Regulile semantice](../atf-governance/src/main/ReportEvidenceRules.cs) verifică instantaneul istoric de catalog
 față de contractul său publicat. Verifică fiecare scenariu curent prin observațiile sale denumite.
 
 ## HTML lizibil și recuperabil
@@ -67,15 +67,15 @@ față de contractul său publicat. Verifică fiecare scenariu curent prin obser
 
 - Rulările curente păstrează HTML-ul original și un JSON de audit indexat după metodă.
 - Graficul claselor din Extent grupează pe fixture. Ecranul Tests și fișierul TRX arată fiecare scenariu.
-- [Verificările offline](../tests/Report.RenderChecks/README.md) inspectează sensul, interacțiunea și geometria.
+- [Verificările offline](../atf-reporting/src/test/Report.RenderChecks/README.md) inspectează sensul, interacțiunea și geometria.
 - Catalogul istoric păstrează profilul compact și confirmările de execuție și randare.
 
 <details>
 <summary>Admiterea transportului, anularea și eliberarea</summary>
 
 Un proces Java deservește o rulare prin JSON-lines corelate și serializate.
-Pornirea verifică publicația încărcată efectiv. [Transportul](../src/Atf.Reporting/JavaReportTransport.cs)
-și [puntea](../bridge/README.md) dețin aceste limite operaționale:
+Pornirea verifică publicația încărcată efectiv. [Transportul](../atf-reporting/src/main/JavaReportTransport.cs)
+și [puntea](../atf-reporting/bridge/README.md) dețin aceste limite operaționale:
 
 | Eveniment | Regulă | Consecință |
 |---|---|---|

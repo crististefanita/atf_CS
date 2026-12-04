@@ -27,15 +27,31 @@ flowchart LR
 
 | Responsabil | Dependențe de producție | Responsabilitate |
 |---|---|---|
-| [Core](../src/Atf.Core/README.md) | Biblioteca .NET de bază | Setări, comparații, observații de rețea și cauze originale |
-| [API](../src/Atf.Api/README.md) | Core | HTTP cu limite explicite și dovezi din trafic pasiv |
-| [UI](../src/Atf.UI/README.md) | Core, API | Operații neutre, observații și comparații independente |
-| [Playwright](../src/Atf.Playwright/README.md) / [Selenium](../src/Atf.Selenium/README.md) | Core, API, UI, SDK propriu | Achiziția, observarea și eliberarea browserului |
-| [Reporting](../src/Atf.Reporting/README.md) | Core | Dovezi tipizate și transport prin proces propriu |
-| [NUnit](../src/Atf.NUnit/README.md) | Core, UI, Reporting, NUnit | Configurare, rezultat nativ și eliberare |
-| [Shop](../src/Atf.Shop/README.md) | Core, API, UI | Pagini și servicii ale aplicației. Compunerea nativă rămâne în verificări |
-| [RAG](../src/Atf.Rag/README.md) | Biblioteca .NET de bază | Regăsire limitată, cu acces de citire |
-| [Governance](../src/Atf.Governance/README.md) | Core, RAG, Roslyn, instrument publicat | Contracte pentru sursă, documente și dovezi |
+| [Core](../atf-core/README.md) | Biblioteca .NET de bază | Setări, comparații, observații de rețea și cauze originale |
+| [API](../atf-api/README.md) | Core | HTTP cu limite explicite și dovezi din trafic pasiv |
+| [UI](../atf-ui/README.md) | Core, API | Operații neutre, observații și comparații independente |
+| [Playwright](../atf-playwright/README.md) / [Selenium](../atf-selenium/README.md) | Core, API, UI, SDK propriu | Achiziția, observarea și eliberarea browserului |
+| [Reporting](../atf-reporting/README.md) | Core | Dovezi tipizate și transport prin proces propriu |
+| [NUnit](../atf-nunit/README.md) | Core, UI, Reporting, NUnit | Configurare, rezultat nativ și eliberare |
+| [Shop](../atf-shop/README.md) | Core, API, UI | Pagini și servicii ale aplicației. Compunerea nativă rămâne în verificări |
+| [RAG](../atf-rag/README.md) | Biblioteca .NET de bază | Regăsire limitată, cu acces de citire |
+| [Governance](../atf-governance/README.md) | Core, RAG, Roslyn, instrument publicat | Contracte pentru sursă, documente și dovezi |
+
+## Structura repository-ului
+
+Soluția grupează modulele de la rădăcină. Fiecare modul are aceeași structură pentru surse și teste.
+
+```text
+atf-<module>/
+├── README.md
+└── src/
+    ├── main/
+    │   └── Atf.<Module>.csproj
+    └── test/
+        └── Atf.<Module>.Checks.csproj
+```
+
+Punțile Java se află în modulele responsabile, la `atf-reporting/bridge` și `atf-governance/bridge`.
 
 ## Cum ajunge o așteptare Shop în Extent?
 
@@ -67,18 +83,18 @@ flowchart LR
 - Eșecul corpului rămâne primar; problemele eliberării și raportării sunt observabile separat.
 - Respingerea raportului poate invalida succesul nativ; mecanica finalizată nu creează PASS de business.
 
-[Adaptorul ciclului de viață](../src/Atf.NUnit/BaseUiTest.cs) deține orchestrarea.
+[Adaptorul ciclului de viață](../atf-nunit/src/main/BaseUiTest.cs) deține orchestrarea.
 [Raportarea](Reporting.md) explică separat dovezile și transportul;
 [testarea](Testing.md) identifică verificările acestor granițe.
 
 <details>
 <summary>Compunerea Java și granița publicării</summary>
 
-[Puntea](../bridge/README.md) transportă dovezile către JAR-ul Reporting.
+[Puntea](../atf-reporting/bridge/README.md) transportă dovezile către JAR-ul Reporting.
 Publicația deține randarea, resursele, anonimizarea datelor și inspecția artefactelor.
 Puntea de guvernanță încarcă un JAR separat pentru verificările Markdown comune.
 
-Un profil CSS al consumatorului schimbă geometria compactă. Octeții originali rămân
-recuperabili; execuția nativă și randarea offline au confirmări separate.
+Catalogul istoric păstrează profilul CSS compact și octeții originali.
+Execuția nativă și randarea offline au confirmări separate.
 
 </details>

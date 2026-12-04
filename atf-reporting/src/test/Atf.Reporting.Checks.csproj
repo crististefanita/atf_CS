@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Report.RenderChecks/**;Transport.Probes/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../main/Atf.Reporting.csproj" />
+    <ProjectReference Include="Transport.Probes/Transport.Probes.csproj" ReferenceOutputAssembly="false" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <Using Include="NUnit.Framework" />
+  </ItemGroup>
+</Project>

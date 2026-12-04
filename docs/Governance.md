@@ -23,8 +23,8 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 - Reconciliază criteriul în feedback după verificările native și ale edițiilor.
 
 [Standardul documentației](Documentation.md) deține compoziția lizibilă.
-[Regulile README](../src/Atf.Governance/ReadmeRules.cs) protejează inventarele selectate;
-[regulile Markdown](../src/Atf.Governance/DocumentationRules.cs) guvernează toate documentele menținute.
+[Regulile README](../atf-governance/src/main/ReadmeRules.cs) protejează inventarele selectate;
+[regulile Markdown](../atf-governance/src/main/DocumentationRules.cs) guvernează toate documentele menținute.
 
 | Responsabil | Domeniu | Dovadă nativă |
 |---|---|---|
@@ -39,6 +39,7 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 | Regulă | Situație respinsă | Direcție de remediere |
 |---|---|---|
 | SDK-OWNER / PROJECT-EDGE | SDK sau dependență în responsabilul greșit | Folosește contractul UI neutru |
+| MODULE-LAYOUT | Sursă sau proiect în afara modulului de la rădăcină | Folosește `src/main` sau `src/test` din modulul responsabil |
 | NAMESPACE-PATH / TEST-SCOPE | Namespace divergent sau teste în producție | Restabilește responsabilitatea modulului/sursei |
 | CODE-ENGLISH / GENERIC-NAME | Cod localizat sau identitate numerotată | Identificatori/comentarii în engleză; nume reutilizabile |
 | LIBRARY-ORIGIN | Publicație fizică sau încărcată diferită | Restaurează perechea originală |
@@ -77,9 +78,9 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 <summary>Auditează edițiile reale după build-ul blocat</summary>
 
 ```powershell
-dotnet run --project src/Atf.Governance -c Release --no-build -- --audit-editions <english-root> <romanian-root>
-dotnet run --project src/Atf.Governance -c Release --no-build -- --verify-run playwright <report-directory> <Application.trx>
-dotnet run --project src/Atf.Governance -c Release --no-build -- --compare-runs <playwright-report-directory> <playwright-trx> <selenium-report-directory> <selenium-trx>
+dotnet run --project atf-governance/src/main -c Release --no-build -- --audit-editions <english-root> <romanian-root>
+dotnet run --project atf-governance/src/main -c Release --no-build -- --verify-run playwright <report-directory> <Application.trx>
+dotnet run --project atf-governance/src/main -c Release --no-build -- --compare-runs <playwright-report-directory> <playwright-trx> <selenium-report-directory> <selenium-trx>
 ```
 
 </details>

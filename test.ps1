@@ -18,7 +18,7 @@ try {
     $taskResults = [Collections.Generic.List[object]]::new()
     foreach ($taskModule in $taskSelection.Keys) {
         $taskOwner = if ($taskModule -eq 'Application') { 'Shop' } else { $taskModule }
-        $taskProject = 'tests/Atf.' + $taskOwner + '.Checks/Atf.' + $taskOwner + '.Checks.csproj'
+        $taskProject = 'atf-' + $taskOwner.ToLowerInvariant() + '/src/test/Atf.' + $taskOwner + '.Checks.csproj'
         $taskTrxName = $taskModule + '.trx'
         $taskFilter = switch ($taskModule) {
             'Shop' { @('--filter', 'TestCategory!=UI') }

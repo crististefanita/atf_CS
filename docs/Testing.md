@@ -50,7 +50,7 @@ flowchart LR
 
 ## Separă nivelurile de dovadă
 
-- Verificările native acoperă contractele modulelor. Probele NUnit interne reproduc erorile așteptate.
+- Fiecare modul își păstrează verificările de componentă în `src/test`. Probele NUnit imbricate exercită eșecuri așteptate.
 - [Selecția runnerului](../test.ps1) verifică totalurile exacte și rezultatele TRX originale.
 - [Contractul raportării](Reporting.md) leagă dovezile de cazul observat.
 - [Guvernanța](Governance.md) verifică responsabilitățile, tipurile de dovezi obligatorii și paritatea dintre motoare.
@@ -63,7 +63,7 @@ Folosește SDK-ul din global.json, Java 21 și Maven. Perechile JAR/POM și fiș
 ```powershell
 ./build.ps1 -Locked
 ./test.ps1
-dotnet run --project src/Atf.Shop -c Release --no-build -- --prepare-fixture
+dotnet run --project atf-shop/src/main -c Release --no-build -- --prepare-fixture
 ./test.ps1 -Engine playwright -IncludeUi
 ./test.ps1 -Engine selenium -IncludeUi
 ```
@@ -79,7 +79,7 @@ Pregătește o singură dată contul sintetic înaintea rulării UI explicite. V
 | TRX de modul | Selecția exactă și rezultatul nativ | Runner |
 | XML al probei interne | Eroarea așteptată într-o verificare exterioară trecută | Componentă |
 | Rezultatul aplicației | Șase metode denumite și valorile observate | Rulare UI nativă |
-| Confirmarea randării | HTML salvat, interacțiuni și geometrie | [Auditorul offline](../tests/Report.RenderChecks/README.md) |
+| Confirmarea randării | HTML salvat, interacțiuni și geometrie | [Auditorul offline](../atf-reporting/src/test/Report.RenderChecks/README.md) |
 | Instantaneu acceptat | Octeți exacți și revizie testată | [Catalogul rapoartelor](../artifacts/reports/README.md) |
 
 [Artefactele istorice de catalog](../artifacts/README.md) păstrează domeniul original de un singur caz.

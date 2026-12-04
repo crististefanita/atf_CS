@@ -1,7 +1,7 @@
 # Configurația ca un contract capturat
 
 Fixează proprietățile frameworkului înaintea alocării browserului sau raportului.
-Încărcarea fișierului și construcția directă folosesc aceeași validare în [RunConfiguration](../src/Atf.Core/RunConfiguration.cs).
+Încărcarea fișierului și construcția directă folosesc aceeași validare în [RunConfiguration](../atf-core/src/main/RunConfiguration.cs).
 
 ## Cum devin setările o invocare?
 
@@ -40,7 +40,7 @@ sintaxa UTF-8 key=value, fără procesarea secvențelor de escape Java.
 | reports.directory | artifacts/runs | Relativ la rădăcina capturată; fără ieșire relativă |
 
 Construcția directă acceptă o durată pozitivă până la 300 de secunde; parserul fișierului
-cere secunde întregi. [Verificările Core](../tests/Atf.Core.Checks/Atf.Core.Checks.csproj)
+cere secunde întregi. [Verificările Core](../atf-core/src/test/Atf.Core.Checks.csproj)
 protejează ambele căi de validare.
 
 </details>

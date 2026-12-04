@@ -1,0 +1,59 @@
+# Atf.Governance
+
+<a id="at-a-glance"></a>
+
+## Pe scurt
+
+Inspectează sursa live, declarațiile proiectelor, documentația și dovezile publicației. Constatările indică responsabilul contractului și direcția de remediere.
+
+- **Responsabilitate:** Analiza granițelor prin Roslyn, contractele documentelor, inventarele și auditul edițiilor pereche.
+- **Graniță:** Verificările statice limitate completează revizia semantică și inspecția vizuală a rapoartelor.
+- **Verificare:** [Verificările native](src/test/Atf.Governance.Checks.csproj) resping defecte independente cu indicații de remediere și acceptă exemplele reparate.
+
+<a id="technology-stack"></a>
+
+<details>
+<summary><strong>Tehnologii — execuție, raportare și verificare</strong></summary>
+
+Selecțiile urmează declarațiile proiectului; `source` indică o referință locală. Domeniile separă execuția, raportarea și verificarea.
+
+| Tehnologie | Selecție | Rol | Declarație |
+|---|---|---|---|
+| .NET SDK | 10.0.404 | `build` — Compilează C# și găzduiește verificările native | [Declarație](../global.json) |
+| Atf.Core | source | `runtime` — Configurație, comparații și păstrarea cauzelor | [Declarație](../atf-core/src/main/Atf.Core.csproj) |
+| Atf.Rag | source | `runtime` — Regăsește citări exacte pentru revizia locală | [Declarație](../atf-rag/src/main/Atf.Rag.csproj) |
+| Microsoft.CodeAnalysis.CSharp | 4.13.0 | `runtime` — Parsează declarațiile C# pentru verificarea granițelor | [Declarație](src/main/Atf.Governance.csproj) |
+| NUnit | 4.3.2 | `verification` — Ciclul invocării și verdicte native | [Declarație](src/test/Atf.Governance.Checks.csproj) |
+| NUnit3TestAdapter | 6.3.1 | `verification` — Descoperă verificările NUnit în runnerul nativ | [Declarație](src/test/Atf.Governance.Checks.csproj) |
+| Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Găzduiește execuția nativă și rezultatele TRX | [Declarație](src/test/Atf.Governance.Checks.csproj) |
+| Java | 21 | `verification` — Rulează puntea Java selectată | [Declarație](bridge/pom.xml) |
+| Governance Kit | 1.0.0-g8 | `verification` — Validează rutele Markdown prin biblioteca comună | [Declarație](../lib/governance-provenance.json) |
+
+</details>
+
+## Flux și responsabilitate
+
+```mermaid
+flowchart LR
+    Source["Source + documents"] -->|inspect| Rules["Owned rules"] -->|explain| Findings["Repair hints"] -->|retest| Repair["Restored contract"]
+```
+
+<details>
+<summary>Legendă — relații și limite</summary>
+
+Regulile transformă sursa în constatări și direcții de remediere. Reverificarea contractului reparat elimină constatarea; succesul static nu demonstrează toate proprietățile semantice sau vizuale.
+
+</details>
+
+Aceste verificări limitate completează revizia semantică și vizuală; nu demonstrează complet limba sau sensul diagramelor.
+
+| Intrare | Scop |
+|---|---|
+| [Proiect](src/main/Atf.Governance.csproj) | Dependențe de producție declarate |
+| [Verificări](src/test/Atf.Governance.Checks.csproj) | Contracte native deținute de modul |
+| [Arhitectură](../docs/Architecture.md) | Granițe și ciclu de viață |
+| [Testare](../docs/Testing.md) | Selecție și limitele dovezilor |
+
+Inventarul testelor vizibil în documentație este verificat față de sursă și script. Calificarea globală a numelor și numele identice de proiecte externe nu trebuie să poată ocoli responsabilitățile. Fiecare refuz include o direcție de remediere.
+
+Vezi [standardul documentației](../docs/Documentation.md).
