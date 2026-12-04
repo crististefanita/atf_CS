@@ -65,3 +65,5 @@ These bounded checks complement semantic and visual review; they are not complet
 The documented visible test inventory is checked against source and script. Global name qualification and matching external project filenames must not bypass ownership. Every refusal includes a repair direction.
 
 See the [documentation standard](../docs/governance/Documentation.md) and [test-change register](../docs/governance/ATF_Test_Changes_Baseline.md).
+
+Keep the original TRX under [test artifacts](../artifacts/README.md). The edition audit uses the shared library for language, structure and diagram identity.

@@ -8,11 +8,11 @@ public static class SharedMarkdownLinks
     private static readonly JsonSerializerOptions Protocol = new(JsonSerializerDefaults.Web);
     private static readonly TimeSpan ProcessTimeout = TimeSpan.FromMinutes(2);
 
-    public static async Task<IReadOnlyList<Finding>> InspectAsync(string owner, string root, IReadOnlyList<string> documents)
+    public static async Task<IReadOnlyList<Finding>> InspectAsync(string owner, string root, IReadOnlyList<string> documents, string? englishRoot = null)
     {
         try
         {
-            var request = JsonSerializer.Serialize(new { root = Path.GetFullPath(root), documents }, Protocol);
+            var request = JsonSerializer.Serialize(new { root = Path.GetFullPath(root), documents, englishRoot = englishRoot is null ? null : Path.GetFullPath(englishRoot) }, Protocol);
             var (exitCode, output, errors) = await SharedGovernanceBridge.RunAsync(
                 owner, "com.atf.governance.bridge.MarkdownLinkAudit", [], ProcessTimeout, request);
             if (exitCode != 0)

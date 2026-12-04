@@ -32,6 +32,7 @@ flowchart LR
 | Directory | Contents | Retention |
 |---|---|---|
 | test-results | Module TRX, nested NUnit XML and process controls | Generated; preserve selected qualification externally |
+| test-results/governance/ | TRX from selected governance checks | Outside the public catalog; use one directory per run |
 | runs | Per-run Extent HTML with inline screenshots | Generated; unique run directory |
 | reports/current | Optional selected exports per engine | Generated; refresh only after qualification |
 | reports/accepted | Two governed snapshots and adjacent receipts | Versioned; older selections recoverable from Git |

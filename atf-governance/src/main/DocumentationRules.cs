@@ -9,12 +9,12 @@ public static class DocumentationRules
 
     public static IReadOnlyList<Finding> Inspect(string path, string text)
     {
-        var content = MarkdownContent.Parse(text); var findings = new List<Finding>();
+        var content = MarkdownContent.VisibleLines(text); var findings = new List<Finding>();
         void Add(string rule, int line, string message, string hint) => findings.Add(new(rule, path, "Line " + line + ": " + message, hint));
         if (path == "README.md" || path.EndsWith("/README.md", StringComparison.Ordinal))
         {
-            var sections = content.Lines.Where(line => line.Text.TrimStart().StartsWith("## ", StringComparison.Ordinal)).ToArray();
-            if (content.Lines.Count(line => line.Text.TrimStart().StartsWith("# ", StringComparison.Ordinal)) != 1 || sections.Length == 0
+            var sections = content.Where(line => line.Text.TrimStart().StartsWith("## ", StringComparison.Ordinal)).ToArray();
+            if (content.Count(line => line.Text.TrimStart().StartsWith("# ", StringComparison.Ordinal)) != 1 || sections.Length == 0
                 || sections[0].Depth != 0 || sections[0].Text.Trim() is not ("## At a glance" or "## Pe scurt"))
                 Add("DOC-README-SHAPE", 1, "Owner README lacks one title and first visible orientation", "Start with one title and a visible At a glance / Pe scurt section before operational detail");
         }
@@ -32,7 +32,7 @@ public static class DocumentationRules
             if (denseRun > MaxDenseParagraphs) Add("DOC-PROSE-RUN", paragraphStart, "Consecutive dense paragraphs", "Keep at most " + MaxDenseParagraphs + " dense paragraphs together; summarize the decision schematically");
             paragraph.Clear();
         }
-        foreach (var line in content.Lines)
+        foreach (var line in content)
         {
             var value = line.Text.Trim();
             if (line.Number != previous + 1) { Flush(); denseRun = 0; }
