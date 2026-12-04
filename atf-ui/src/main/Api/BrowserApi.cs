@@ -1,10 +1,9 @@
 using Atf.Core;
-using Atf.UI;
 
-namespace Atf.Shop.Services;
+namespace Atf.UI.Api;
 
 /// <summary>Matches traffic from the action's request-start fence and refuses a repeated mutation.</summary>
-internal sealed class ShopBrowserApi(UiActions ui, bool includeDiagnostics)
+public sealed class BrowserApi(UiActions ui, bool includeDiagnostics)
 {
     public async Task<NetworkExchange> AwaitAsync(long after, Func<NetworkExchange, bool> matches, string description)
     {

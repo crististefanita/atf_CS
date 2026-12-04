@@ -30,13 +30,13 @@ flowchart LR
 |---|---|---|
 | Core | 11 checks | Admission, root-relative paths and preserved failures |
 | Api | 12 checks | Bounded HTTP, redaction and passive evidence |
-| UI | 12 checks | Observation deadlines, late and blocked reads, independent comparisons |
+| UI | 16 checks | Observations, deadlines and passive traffic diagnostics |
 | Playwright | 5 checks | Configuration, passive capture and ordered release |
 | Selenium | 3 checks | Driver/service release and capture ownership |
 | Reporting | 12 checks | Loaded JAR, transport and terminal evidence |
 | NUnit | 9 checks | Setup, deferred cleanup, skip and native outcomes |
 | ShopContracts | 7 checks | API evidence rules, totals and invoice identifiers |
-| Shop | 10 checks | Flows, exchange capture and observation composition |
+| Shop | 6 checks | Account and checkout flows, preparation and evidence composition |
 | Rag | 4 checks | Source scope, UTF-8 bytes and citation ranges |
 | Governance | 29 checks | Ownership, standalone paths and evidence parity |
 | Local browser | 1 contract per engine | Input, refusal and repair, label selection, first match and release |

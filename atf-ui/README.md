@@ -48,6 +48,7 @@ Exactly one provider must match the requested engine before any browser opens.
 |---|---|
 | [Project](src/main/Atf.UI.csproj) | Declared production dependencies |
 | [Checks](src/test/Atf.UI.Checks.csproj) | Native contracts owned by the module |
+| [Browser API observation](src/main/Api/BrowserApi.cs) | Selects captured exchanges and preserves the failure cause. [Component checks](src/test/Api/BrowserApiTests.cs) |
 | [Architecture](../docs/Architecture.md) | Boundaries and lifecycle |
 | [Testing](../docs/Testing.md) | Selection and proof limits |
 

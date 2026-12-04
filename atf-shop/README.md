@@ -55,7 +55,7 @@ flowchart LR
 | `src/main/Configuration` | Read Shop settings and synthetic account inputs |
 | `src/main/Pages` | Keep catalog and product locators |
 | `src/main/Flows` | Compose account, cart and checkout stages |
-| `src/main/Services` | Prepare the fixture and observe browser HTTP exchanges |
+| `src/main/Services` | Prepares the fixture. The [UI adapter](../atf-ui/README.md) selects observed exchanges |
 | `src/main/Validation` | Attaches comparisons to evidence. [Shop contracts](../atf-shop-contracts/README.md) define the rules |
 | `src/test/Flows` | Verifies the flow components |
 | `src/test/Fixtures` | Supply shared synthetic HTTP exchanges to component checks |

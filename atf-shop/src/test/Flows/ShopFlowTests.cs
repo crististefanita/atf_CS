@@ -2,7 +2,6 @@ using Atf.Api;
 using Atf.Core;
 using Atf.Shop.Configuration;
 using Atf.Shop.Flows;
-using Atf.Shop.Services;
 using Atf.Shop.Validation;
 using Atf.ShopContracts;
 using Atf.UI;
@@ -12,52 +11,6 @@ namespace Atf.Shop.Checks.Flows;
 
 public sealed class ShopFlowTests
 {
-    [Test]
-    public async Task SuccessfulApiWaitDoesNotQueryOrPublishUnrelatedDiagnostics()
-    {
-        var fixture = new Fixture { Rows = [Exchange("POST", "/invoices", 201, "{}", "{}")] };
-        var exchange = await new ShopBrowserApi(fixture.Actions(), true)
-            .SingleMutationAsync(0, row => ShopBrowserApi.Route(row, "POST", "/invoices"), "order");
-        Assert.That(exchange, Is.SameAs(fixture.Rows[0]));
-        Assert.That(fixture.DiagnosticQueries, Is.Zero);
-        Assert.That(fixture.Events, Is.Empty);
-    }
-
-    [Test]
-    public void UiOnlyFailedWaitNeverQueriesCaptureDiagnostics()
-    {
-        var fixture = new Fixture();
-        Assert.ThrowsAsync<BusinessComparisonException>(async () =>
-            await new ShopBrowserApi(fixture.Actions(), false).AwaitAsync(0, _ => false, "UI-only settlement"));
-        Assert.That(fixture.DiagnosticQueries, Is.Zero);
-        Assert.That(fixture.Events.Single().Kind, Is.EqualTo(AuditKind.FAILURE));
-    }
-
-    [Test]
-    public void FailedApiWaitKeepsItsPrimaryFailureAndAddsOnlySafeSourceCodes()
-    {
-        var fixture = new Fixture();
-        var primary = Assert.ThrowsAsync<BusinessComparisonException>(async () =>
-            await new ShopBrowserApi(fixture.Actions(), true).AwaitAsync(0, _ => false, "invoice"))!;
-        Assert.That(primary, Is.SameAs(fixture.Events.Single().Failure));
-        Assert.That(fixture.DiagnosticQueries, Is.EqualTo(1));
-        var diagnostic = ((List<Exception>)primary.Data["Atf.Suppressed"]!).Single();
-        Assert.That(diagnostic.Message, Does.Contain("POST/network-loading-failed").And.Not.Contain("https://"));
-    }
-
-    [Test]
-    public void DiagnosticLookupFailureCannotMaskTheWaitOrExposeProtocolDetails()
-    {
-        var fixture = new Fixture { DiagnosticFailure = true };
-        var primary = Assert.ThrowsAsync<BusinessComparisonException>(async () =>
-            await new ShopBrowserApi(fixture.Actions(), true).AwaitAsync(0, _ => false, "invoice"))!;
-        Assert.That(primary, Is.SameAs(fixture.Events.Single().Failure));
-        var diagnostic = ((List<Exception>)primary.Data["Atf.Suppressed"]!).Single();
-        Assert.That(diagnostic.Message, Is.EqualTo("Passive capture source diagnostics unavailable."));
-        Assert.That(diagnostic.InnerException, Is.Null);
-        Assert.That(diagnostic.ToString(), Does.Not.Contain("private"));
-    }
-
     [Test]
     public void RejectedOrderKeepsTheOriginalExchangeWithoutReplayingConfirmation()
     {
@@ -182,8 +135,6 @@ public sealed class ShopFlowTests
         public List<UiAuditEvent> Events { get; } = [];
         public IReadOnlyList<NetworkExchange> Rows { get; init; } = [];
         public IReadOnlyList<string> AccountHeadings { get; init; } = ["Login"];
-        public bool DiagnosticFailure { get; init; }
-        public int DiagnosticQueries { get; private set; }
         public int CaptureCalls { get; private set; }
         public int Clicks { get; private set; }
         public int AccountHeadingReads { get; private set; }
@@ -203,12 +154,8 @@ public sealed class ShopFlowTests
         public Task CaptureTrafficAsync(Uri origin) { CaptureCalls++; return Task.CompletedTask; }
         public Task<long> TrafficMarkerAsync() => Task.FromResult(0L);
         public Task<IReadOnlyList<NetworkExchange>> TrafficSinceAsync(long marker) => Task.FromResult(Rows);
-        public Task<IReadOnlyList<TrafficJournal.Diagnostic>> TrafficDiagnosticsSinceAsync(long marker)
-        {
-            DiagnosticQueries++;
-            if (DiagnosticFailure) throw new InvalidOperationException("private token and https://private.invalid");
-            return Task.FromResult<IReadOnlyList<TrafficJournal.Diagnostic>>([new(1, "POST", "network-loading-failed")]);
-        }
+        public Task<IReadOnlyList<TrafficJournal.Diagnostic>> TrafficDiagnosticsSinceAsync(long marker) =>
+            Task.FromResult<IReadOnlyList<TrafficJournal.Diagnostic>>([new(1, "POST", "network-loading-failed")]);
 
         public Task AcceptAsync(UiAuditEvent observation) { Events.Add(observation); return Task.CompletedTask; }
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;
