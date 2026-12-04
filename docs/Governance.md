@@ -40,7 +40,7 @@ Declarațiile live susțin contractul documentat. Verificarea limitată respinge
 |---|---|---|
 | SDK-OWNER / PROJECT-EDGE | SDK sau dependență în responsabilul greșit | Folosește contractul UI neutru |
 | MODULE-LAYOUT | Sursă sau proiect în afara modulului de la rădăcină | Folosește `src/main` sau `src/test` din modulul responsabil |
-| BUILD-POLICY | Fișiere `.props` în rădăcină sau setări comune lipsă | Folosește calea relativă la proiect și ordinea standard a importurilor SDK |
+| BUILD-POLICY | Fișiere duplicate la rădăcină sau setări diferite de compilare și restaurare | Folosește proprietățile comune și ordinea standard a importurilor SDK |
 | NAMESPACE-PATH / TEST-SCOPE | Namespace divergent sau teste în producție | Restabilește responsabilitatea modulului/sursei |
 | CODE-ENGLISH / GENERIC-NAME | Cod localizat sau identitate numerotată | Identificatori/comentarii în engleză; nume reutilizabile |
 | LIBRARY-ORIGIN | Publicație fizică sau încărcată diferită | Restaurează perechea originală |

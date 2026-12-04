@@ -9,11 +9,13 @@ Fiecare proiect .NET încarcă setările comune de compilare printr-un import cu
 
 | Fișier | Responsabilitate |
 |---|---|
-| [Build.props](../config/dotnet/Build.props) | Platforma țintă și setările de compilare și restaurare |
+| [Build.props](../config/dotnet/Build.props) | Platforma țintă, compilarea, restaurarea și sursa pachetelor |
 | [Packages.props](../config/dotnet/Packages.props) | Versiunile centralizate ale pachetelor, importate de configurația comună de compilare |
 | [Atf.slnx](../Atf.slnx) | Punctul de intrare al soluției pentru CLI și IDE |
 | [global.json](../global.json) | Selectarea SDK-ului pentru comenzile lansate în copia locală |
-| [NuGet.Config](../NuGet.Config) | Politica surselor de pachete pentru restaurările din repository |
+
+Restaurarea proiectelor folosește sursa publică `nuget.org` declarată în `Build.props`.
+Administrarea surselor NuGet urmează configurația locală NuGet.
 
 ## Cum devin setările o invocare?
 
