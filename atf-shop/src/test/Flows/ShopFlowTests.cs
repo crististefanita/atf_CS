@@ -187,7 +187,7 @@ public sealed class ShopFlowTests
         public int Clicks { get; private set; }
         public int AccountHeadingReads { get; private set; }
 
-        public UiActions Actions(TimeSpan? timeout = null) => new(this, this, timeout ?? TimeSpan.FromMilliseconds(20));
+        public UiActions Actions(TimeSpan? timeout = null) => new(this, this, timeout ?? TimeSpan.FromSeconds(1));
         public Task NavigateAsync(Uri url) => Task.CompletedTask;
         public Task ClickAsync(string selector) { Clicks++; return Task.CompletedTask; }
         public Task FillAsync(string selector, string value) => Task.CompletedTask;

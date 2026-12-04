@@ -20,6 +20,7 @@ flowchart LR
 - Setup captures settings, opens the selected browser and admits the test body.
 - Setup and body failures reach the same release path.
 - NUnit records the native outcome. The report retains the original error and its context.
+- If a timed-out browser read remains active, the lifecycle records deferred release and closes the browser when the read exits.
 
 </details>
 

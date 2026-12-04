@@ -13,6 +13,7 @@ public abstract class BaseUiTest
     private IReportCase? report;
     private IUiEngine? engine;
     private UiActions? actions;
+    private string? browserDescription;
     protected RunConfiguration Configuration { get; private set; } = null!;
     protected UiActions UI => actions ?? throw new InvalidOperationException("No active UI invocation; execute through NUnit");
     protected Uri BaseUrl => Configuration.BaseUrl;
@@ -42,7 +43,8 @@ public abstract class BaseUiTest
         try
         {
             engine = await OpenEngineAsync(Configuration); actions = new(engine, report, Configuration.Timeout);
-            await report.BeginPreparationAsync(engine.Description);
+            browserDescription = engine.Description;
+            await report.BeginPreparationAsync(browserDescription);
             preparedBrowser = true;
             await PrepareScenarioAsync();
             await report.CompletePreparationAsync();
@@ -50,11 +52,12 @@ public abstract class BaseUiTest
         catch (Exception primary)
         {
             var failure = preparedBrowser ? "Scenario preparation failed; test body was not executed" : "Browser setup failed; test body was not executed";
-            try { await report.FailureAsync(failure, primary); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
+            if (!ReferenceEquals(actions?.ReportedReadinessDeadlineFailure, primary))
+                try { await report.FailureAsync(failure, primary); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
             try { await report.BeginCleanupAsync(Outcome.FAIL); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
-            if (engine != null) try { await engine.DisposeAsync(); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
+            if (engine is not null) try { await ReleaseInvocationBrowserAsync(); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
             try { await report.FinishAsync(Outcome.FAIL); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
-            engine = null; actions = null; report = null; throw;
+            engine = null; actions = null; browserDescription = null; report = null; throw;
         }
     }
     [TearDown]
@@ -78,21 +81,24 @@ public abstract class BaseUiTest
         try
         {
             if (body == Outcome.SKIP) await Attempt(() => current.SkippedAsync(native.Message ?? "NUnit skipped the invocation"));
-            if (body == Outcome.FAIL)
+            if (body == Outcome.FAIL && !IsReportedDeadline(native.Message))
             {
                 byte[]? image = null;
-                try { if (engine != null) image = await engine.ScreenshotAsync(); }
+                try
+                {
+                    if (engine != null && actions?.CanCaptureBrowserEvidence != false)
+                        image = await engine.ScreenshotAsync();
+                }
                 catch (Exception next) { Preserve(next); }
                 await Attempt(() => current.FailureAsync("Test failure diagnostic", new InvalidOperationException(native.Message + "\n" + native.StackTrace), image));
             }
             await Attempt(() => current.BeginCleanupAsync(body));
-            if (engine != null)
+            if (engine is not null)
             {
                 try
                 {
-                    var browser = engine.Description;
-                    await engine.DisposeAsync();
-                    await Attempt(() => current.ReleasedAsync(browser));
+                    if (await ReleaseInvocationBrowserAsync())
+                        await Attempt(() => current.ReleasedAsync(browserDescription ?? "Browser"));
                 }
                 catch (Exception next)
                 {
@@ -110,10 +116,25 @@ public abstract class BaseUiTest
         finally
         {
             await Attempt(() => current.DisposeAsync().AsTask());
-            report = null; engine = null; actions = null;
+            report = null; engine = null; actions = null; browserDescription = null;
         }
         if (secondary != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(secondary).Throw();
     }
+
+    private bool IsReportedDeadline(string? nativeMessage)
+    {
+        if (actions?.ReportedReadinessDeadlineFailure is not { } failure || nativeMessage is null) return false;
+        var firstLine = nativeMessage.Split('\n', 2)[0].TrimEnd('\r');
+        return firstLine == failure.Message || firstLine == failure.GetType().FullName + " : " + failure.Message;
+    }
+
+    private async Task<bool> ReleaseInvocationBrowserAsync()
+    {
+        if (actions is not null) return await actions.ReleaseBrowserAsync();
+        await engine!.DisposeAsync();
+        return true;
+    }
+
     [OneTimeTearDown]
     public async Task CloseReportAsync()
     {

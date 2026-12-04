@@ -1,6 +1,7 @@
 using Atf.Core;
 using Atf.NUnit;
 using System.Diagnostics;
+using System.Text.Json;
 using System.Xml.Linq;
 namespace Atf.NUnit.Checks;
 
@@ -32,8 +33,29 @@ public sealed class LifecycleTests
         Assert.That(result.Xml, Does.Contain("Injected cleanup publication failure"));
         Assert.That(result.Closed, Is.EqualTo(1), "CLEANUP-OWNER: Repair hint: release the browser even when the report phase cannot start");
     }
-    private sealed record ProbeResult(int Exit, string Result, string Xml, int Closed);
-    private static async Task<ProbeResult> Execute(string fixture)
+
+    [Test]
+    public async Task BlockedReadinessKeepsOneNativeFailureAndReleasesOnlyAfterTheReadEnds()
+    {
+        var result = await Execute("BlockedReadinessProbe", "2");
+        Assert.That(result.Exit, Is.Not.Zero);
+        Assert.That(result.Result, Is.EqualTo("Failed"));
+        Assert.That(result.Xml, Does.Contain("Blocked component read: required observation exceeded the configured budget"));
+        Assert.That(result.Closed, Is.EqualTo(1));
+        Assert.That(File.Exists(Path.Combine(result.Directory, "read-drained.txt")), Is.True);
+
+        var path = Directory.GetFiles(result.Directory, "audit.json", SearchOption.AllDirectories).Single();
+        using var audit = JsonDocument.Parse(await File.ReadAllTextAsync(path));
+        var events = audit.RootElement.GetProperty("cases").EnumerateArray().Single().GetProperty("events");
+        var failure = events.EnumerateArray().Single(row => row.GetProperty("kind").GetString() == "FAILURE");
+        Assert.That(failure.GetProperty("title").GetString(), Is.EqualTo("Blocked component read"));
+        Assert.That(failure.GetProperty("screenshotSha256").GetString(), Is.Empty);
+        Assert.That(failure.GetProperty("comparisons").EnumerateArray().Single().GetProperty("actual").GetString(),
+            Does.Contain("browser release waits for active read"));
+    }
+
+    private sealed record ProbeResult(int Exit, string Result, string Xml, int Closed, string Directory);
+    private static async Task<ProbeResult> Execute(string fixture, string? timeout = null)
     {
         var root = RunConfiguration.FindRoot(); var directory = Path.Combine(root, "artifacts/test-results/lifecycle", Guid.NewGuid().ToString("N")); Directory.CreateDirectory(directory);
         var configuration = typeof(LifecycleTests).Assembly.Location.Contains(Path.DirectorySeparatorChar + "Release" + Path.DirectorySeparatorChar, StringComparison.Ordinal) ? "Release" : "Debug";
@@ -41,11 +63,12 @@ public sealed class LifecycleTests
         var executable = Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet"; var start = new ProcessStartInfo(executable) { WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
         foreach (var arg in new[] { probe, "--test=Atf.Lifecycle.Probes." + fixture, "--result=" + output, "--workers=0", "--noheader" }) start.ArgumentList.Add(arg);
         start.Environment["ATF_PROJECT_ROOT"] = root; start.Environment["ATF_REPORTS_DIRECTORY"] = directory; start.Environment["ATF_APP_BASE_URL"] = "https://component.example.invalid";
+        if (timeout is not null) start.Environment["ATF_UI_TIMEOUT_SECONDS"] = timeout;
         using var process = Process.Start(start)!; var stdout = process.StandardOutput.ReadToEndAsync(); var stderr = process.StandardError.ReadToEndAsync(); using var deadline = new CancellationTokenSource(TimeSpan.FromMinutes(3));
         try { await process.WaitForExitAsync(deadline.Token); } catch { process.Kill(true); throw; }
         await File.WriteAllTextAsync(Path.Combine(directory, "stdout.log"), await stdout); await File.WriteAllTextAsync(Path.Combine(directory, "stderr.log"), await stderr);
         Assert.That(File.Exists(output), Is.True, "The actual NUnit runner must execute and publish its native XML"); var xml = await File.ReadAllTextAsync(output); var parsed = XDocument.Parse(xml); var cases = parsed.Descendants("test-case").ToArray(); Assert.That(cases, Has.Length.EqualTo(1)); Assert.That(Directory.GetFiles(directory, Atf.Reporting.ReportRun.FileName, SearchOption.AllDirectories), Has.Length.EqualTo(1));
-        return new(process.ExitCode, (string)cases[0].Attribute("result")!, xml, File.Exists(Path.Combine(directory, "closed.txt")) ? File.ReadAllLines(Path.Combine(directory, "closed.txt")).Length : 0);
+        return new(process.ExitCode, (string)cases[0].Attribute("result")!, xml, File.Exists(Path.Combine(directory, "closed.txt")) ? File.ReadAllLines(Path.Combine(directory, "closed.txt")).Length : 0, directory);
     }
     [Parallelizable] private sealed class ParallelFixture;
     private sealed class ParallelMethodFixture { [Parallelizable] public void Example() { } }

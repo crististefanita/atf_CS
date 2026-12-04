@@ -4,7 +4,7 @@
 
 ## At a glance
 
-Pages call one neutral asynchronous contract. Each expectation observes state once and publishes an independently computed verdict.
+Pages call one neutral asynchronous contract. Each comparison publishes an independently computed verdict.
 
 - **Owns:** Engine selection, audited operations and expected/actual comparisons.
 - **Boundary:** Providers own browser mechanics; completed actions alone cannot prove acceptance.
@@ -52,5 +52,31 @@ Exactly one provider must match the requested engine before any browser opens.
 | [Testing](../docs/Testing.md) | Selection and proof limits |
 
 Failed URL observations publish exactly once through the same failure boundary as text observations. Original causes survive capture and publication issues.
+
+## Readiness deadline
+
+```mermaid
+flowchart LR
+    Wait["Readiness wait"] -->|shares| Deadline["One deadline"]
+    Deadline -->|admits| Ready["Timely result"]
+    Deadline -->|rejects| Failure["Failure evidence"]
+    Failure -->|active read| Release["Deferred release"]
+```
+
+<details>
+<summary>Legend — deadline and release</summary>
+
+- One monotonic deadline covers polling, each read and the readiness decision.
+- Expiry records one failure. A late observation cannot satisfy the wait.
+- An active read keeps browser ownership until it exits. The invocation rejects further browser work.
+
+</details>
+
+<details>
+<summary>References — implementation and component proof</summary>
+
+[Wait implementation](src/main/UiActions.cs) · [Component checks](src/test/UiContractTests.cs)
+
+</details>
 
 See the [documentation standard](../docs/Documentation.md).
