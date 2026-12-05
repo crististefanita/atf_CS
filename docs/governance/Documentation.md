@@ -72,9 +72,9 @@ Reporting numește suplimentar publicația Java.
 | Tabele | 2–4 coloane; celule de cel mult 240 de caractere | Lățimi utile echilibrate și încadrare naturală |
 | Inventar responsabil | Elemente de cel mult 240; celule de cel mult 160 de caractere | Versiunile sunt secundare, scopul rămâne vizibil |
 
-Folosește Markdown semantic în locul fonturilor locale sau HTML-ului de prezentare.
-Limitele de caractere sunt conservatoare, cu marcaje incluse pentru celulele inventarului;
-nu măsoară coloanele randate sau toate construcțiile Mermaid/MSBuild.
+Folosește titluri, liste și tabele în Markdown semantic.
+
+Verificările de sursă numără marcajele din celulele inventarului. Lățimea coloanelor randate și comportamentul Mermaid sau MSBuild au verificări proprii.
 
 ## Păstrează ediții engleză și română echivalente
 
@@ -95,4 +95,6 @@ controlului negativ urmărit și a documentului reparat.
 
 ## Documentează operațiile din UI
 
-Păstrează câte un rând pentru fiecare operație publică din `UiActions` în [catalogul UI](../../atf-ui/README.md#ui-interactions). Notează scopul și păstrează mecanica specifică în README-ul adaptorului. `DOC-UI-OPERATIONS` semnalează metodele lipsă, duplicate sau fără corespondent în cod.
+Păstrează câte un rând pentru fiecare operație publică din `UiActions` în [catalogul UI](../../atf-ui/README.md#ui-interactions). Notează scopul și păstrează mecanica specifică în README-ul adaptorului.
+
+`DOC-UI-OPERATIONS` semnalează metodele lipsă, duplicate sau fără corespondent în cod.

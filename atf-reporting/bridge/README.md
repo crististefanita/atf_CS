@@ -45,10 +45,9 @@ flowchart LR
 | cleanup / finish | Dovezi terminale | Eliberarea precede rezultatul reconciliat |
 | flush / audit / close | Inventar închis și artefact | Respinge dovezi nefinalizate sau contradictorii |
 
-Versiunea protocolului este 1. [Transportul C#](../src/main/JavaReportTransport.cs)
-și [admiterea Java](src/main/java/com/atf/reporting/bridge/Bridge.java) limitează o linie la
-16,777,216 unități de cod UTF-16 prin verificarea lungimii șirului. Nu este o limită de
-octeți UTF-8; diagnoza existentă păstrează formularea istorică 16 MiB.
+Versiunea protocolului este 1. [Transportul C#](../src/main/JavaReportTransport.cs) și [admiterea Java](src/main/java/com/atf/reporting/bridge/Bridge.java) limitează o linie la 16,777,216 unități de cod UTF-16 prin verificarea lungimii șirului.
+
+Nu este o limită de octeți UTF-8; diagnoza existentă păstrează formularea istorică 16 MiB.
 
 </details>
 

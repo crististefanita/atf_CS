@@ -22,6 +22,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 | .NET SDK | 10.0.404 | `build` — Compilează C# și găzduiește verificările native | [Declarație](../global.json) |
 | Atf.Core | source | `runtime` — Configurație, comparații și păstrarea cauzelor | [Declarație](../atf-core/src/main/Atf.Core.csproj) |
 | Atf.Rag | source | `runtime` — Regăsește citări exacte pentru revizia locală | [Declarație](../atf-rag/src/main/Atf.Rag.csproj) |
+| Atf.UI | source | `verification` — Compilează exemplele documentate cu API-ul UI | [Declarație](src/test/Atf.Governance.Checks.csproj) |
 | Microsoft.CodeAnalysis.CSharp | 4.13.0 | `runtime` — Parsează declarațiile C# pentru verificarea granițelor | [Declarație](src/main/Atf.Governance.csproj) |
 | NUnit | 4.3.2 | `verification` — Ciclul invocării și verdicte native | [Declarație](src/test/Atf.Governance.Checks.csproj) |
 | NUnit3TestAdapter | 6.3.1 | `verification` — Descoperă verificările NUnit în runnerul nativ | [Declarație](src/test/Atf.Governance.Checks.csproj) |
@@ -64,7 +65,9 @@ Aceste verificări limitate completează revizia semantică și vizuală; nu dem
 | [Arhitectură](../docs/Architecture.md) | Granițe și ciclu de viață |
 | [Testare](../docs/Testing.md) | Selecție și limitele dovezilor |
 
-Inventarul testelor vizibil în documentație este verificat față de sursă și script. Calificarea globală a numelor și numele identice de proiecte externe nu trebuie să poată ocoli responsabilitățile. Fiecare refuz include o direcție de remediere.
+Inventarul testelor vizibil în documentație este verificat față de sursă și script. Calificarea globală a numelor și numele identice de proiecte externe nu trebuie să poată ocoli responsabilitățile.
+
+Fiecare refuz include o direcție de remediere.
 
 Vezi [standardul documentației](../docs/governance/Documentation.md) și [registrul de modificări ale testelor](../docs/governance/ATF_Test_Changes_Baseline.md).
 

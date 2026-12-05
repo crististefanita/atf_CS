@@ -80,7 +80,9 @@ Când acțiunea a reușit, dar interfața încă se actualizează, așteaptă o 
 | [Arhitectură](../docs/Architecture.md) | Granițe și ciclu de viață |
 | [Testare](../docs/Testing.md) | Selecție și limitele dovezilor |
 
-Contextul, browserul și runtime-ul sunt eliberate în ordine, chiar dacă o etapă eșuează. Eșecul runtime-ului nu înlocuiește prima cauză. Controalele interfețelor SDK verifică ordinea și idempotenta fără alocarea unui browser.
+Contextul, browserul și runtime-ul sunt eliberate în ordine, chiar dacă o etapă eșuează. Eșecul runtime-ului nu înlocuiește prima cauză.
+
+Controalele interfețelor SDK verifică ordinea și idempotenta fără alocarea unui browser.
 
 - Mutațiile HTTP finalizate declanșează citirea imediată a răspunsului original.
 - Captura păstrează identitatea cererii și semnalează pierderea dovezii când corpul original lipsește.

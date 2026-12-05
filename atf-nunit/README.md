@@ -66,6 +66,8 @@ NUnit păstrează problemele corpului și teardown-ului. Probele interne sunt ex
 | [Arhitectură](../docs/Architecture.md) | Granițe și ciclu de viață |
 | [Testare](../docs/Testing.md) | Selecție și limitele dovezilor |
 
-IReportCase separă publicarea invocării de responsabilitatea browserului. Controalele native verifică erori de diagnostic și de început al fazei de eliberare peste publicația Java reală. În ambele situații runnerul respinge succesul, iar portul resursei se închide o singură dată.
+IReportCase separă publicarea invocării de responsabilitatea browserului. Controalele native verifică erori de diagnostic și de început al fazei de eliberare peste publicația Java reală.
+
+În ambele situații runnerul respinge succesul, iar portul resursei se închide o singură dată.
 
 Vezi [standardul documentației](../docs/governance/Documentation.md).

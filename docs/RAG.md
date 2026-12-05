@@ -103,6 +103,8 @@ dotnet run --project atf-governance/src/main -c Release --no-build -- --compare-
 
 </details>
 
+<a id="langgraph-review"></a>
+
 ## Pilot LangGraph
 
 Pilotul opțional se oprește după căutarea nativă și se reia într-un proces nou. Verifică dovezile originale cu comanda proiectului și trimite un rezultat acceptat către revizia umană.
@@ -110,7 +112,9 @@ Pilotul opțional se oprește după căutarea nativă și se reia într-un proce
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Inputs["Intrări fixate"] -->|caută| Cite["Referințe native"] -->|reia| Verify["Verificare nativă"]
+    Inputs["Intrări fixate"] -->|caută| Cite["Referințe native"]
+    Cite -->|salvează| State["Checkpoint"]
+    State -->|reia| Verify["Verificare nativă"]
     Verify -->|acceptă| Human["Revizie umană"]
     Verify -->|respinge| Stop["Refuz"]
 ```

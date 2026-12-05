@@ -108,15 +108,17 @@ Pornirea verifică publicația încărcată efectiv. [Transportul](../atf-report
 | Eliberare concurentă | Fiecare apelant așteaptă aceeași operație de închidere | Fără revenire înaintea finalizării responsabilului |
 | Oprire | 15 secunde normal; cel mult 5 secunde pentru confirmarea opririi forțate | Oprește lucrul nou și așteaptă procesul propriu |
 
-Argumentele relative de classpath păstrează rădăcinile Unicode relocate. Candidații se
-rezolvă față de rădăcina capturată; schimbarea directorului curent nu redirecționează
-inspecția. Controalele native de componentă verifică granițele prin JAR-ul real.
+Argumentele relative de classpath păstrează rădăcinile Unicode relocate. Candidații se rezolvă față de rădăcina capturată; schimbarea directorului curent nu redirecționează inspecția.
+
+Controalele native de componentă verifică granițele prin JAR-ul real.
 
 </details>
 
 ## Admiterea rulării Shop
 
-Auditul păstrează identitatea sesiunii și SHA-256 pentru HTML-ul original. Fiecare caz NUnit scrie aceeași identitate în TRX. Verificarea refuză un TRX din altă sesiune și un nume de produs contradictoriu chiar dacă verdictul publicat indică trecerea.
+Auditul păstrează identitatea sesiunii și SHA-256 pentru HTML-ul original. Fiecare caz NUnit scrie aceeași identitate în TRX.
+
+Verificarea refuză un TRX din altă sesiune și un nume de produs contradictoriu chiar dacă verdictul publicat indică trecerea.
 
 Cu `-IncludeUi`, runnerul identifică raportul direct din TRX și verifică auditul înainte să salveze acceptanța și câmpul `reportRunId` în `execution.json`. Pentru paritatea motoarelor, compară selecțiile admise prin `--compare-runs`.
 

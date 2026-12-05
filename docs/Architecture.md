@@ -1,18 +1,20 @@
 # Arhitectură și responsabilități
 
-Fiecare invocare NUnit folosește un flux Shop și un singur furnizor de browser.
-Testul stabilește rezultatul așteptat. Interfața UI și nivelul API livrează valorile observate,
-iar rendererul publică dovezile rezultate.
+NUnit orchestrează fiecare invocare Shop cu un singur adaptor de browser. Scenariul stabilește așteptarea, iar UI și API furnizează valorile observate.
+
+[Module](#architecture-modules) · [Ciclul de viață](#architecture-lifecycle) · [Revizia LangGraph](RAG.md#langgraph-review)
+
+<a id="architecture-lifecycle"></a>
 
 ## Când poate rula corpul testului?
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Setup["Setup"] -->|admits| Body["Business body"]
-    Setup -->|on failure| Release["Release resources"]
-    Body -->|always| Release
-    Release -->|reconciles| Outcome["Native + report"]
+    Setup["Configurare"] -->|admite| Body["Corp de business"]
+    Setup -->|la eșec| Release["Eliberare resurse"]
+    Body -->|întotdeauna| Release
+    Release -->|reconciliază| Outcome["Nativ și raport"]
 ```
 
 <details>
@@ -32,6 +34,8 @@ flowchart LR
 - [Raportare](Reporting.md)
 
 </details>
+
+<a id="architecture-modules"></a>
 
 ## Cine deține fiecare graniță?
 
@@ -103,18 +107,11 @@ flowchart LR
 - Eșecul corpului rămâne primar; problemele eliberării și raportării sunt observabile separat.
 - Respingerea raportului poate invalida succesul nativ; mecanica finalizată nu creează PASS de business.
 
-[Adaptorul ciclului de viață](../atf-nunit/src/main/BaseUiTest.cs) deține orchestrarea.
-[Raportarea](Reporting.md) explică separat dovezile și transportul;
-[testarea](Testing.md) identifică verificările acestor granițe.
+| Graniță | Responsabil |
+|---|---|
+| Configurare și eliberare | [Adaptorul NUnit](../atf-nunit/src/main/BaseUiTest.cs) coordonează invocarea |
+| Publicare | [Puntea Reporting](../atf-reporting/bridge/README.md) transportă observațiile. JAR-ul deține randarea, resursele, anonimizarea și inspecția |
+| Guvernanța documentației | Puntea de guvernanță încarcă JAR-ul separat pentru verificările Markdown |
+| Rapoarte originale și revizie | [Reporting](Reporting.md) explică transportul și catalogul. [RAG](RAG.md#langgraph-review) revizuiește un rezultat existent |
 
-<details>
-<summary><strong>Compunerea Java și granița publicării</strong></summary>
-
-[Puntea](../atf-reporting/bridge/README.md) transportă dovezile către JAR-ul Reporting.
-Publicația deține randarea, resursele, anonimizarea datelor și inspecția artefactelor.
-Puntea de guvernanță încarcă un JAR separat pentru verificările Markdown comune.
-
-Catalogul istoric păstrează profilul CSS compact și octeții originali.
-Execuția nativă și randarea offline au confirmări separate.
-
-</details>
+Catalogul istoric păstrează octeții originali și profilul CSS. [Ghidul de testare](Testing.md) separă rezultatul nativ de verificarea randării.

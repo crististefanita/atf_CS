@@ -53,7 +53,7 @@ flowchart LR
 | ShopContracts | 7 verificări |
 | Shop | 6 verificări |
 | Rag | 4 verificări |
-| Governance | 25 verificări |
+| Governance | 27 verificări |
 | Browser local | 1 contract pe motor |
 | Aplicație | 6 cazuri |
 

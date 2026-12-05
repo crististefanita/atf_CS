@@ -114,6 +114,8 @@ await ui.AwaitAsync("Country option is selected", countryCss,
     () => ui.ObserveAsync(countryCss), state => state.SelectedText == countryLabel);
 ```
 
+Verificarea de [guvernanță a exemplelor](../atf-governance/src/test/UiCatalogExamplesTests.cs) compilează fragmentele cu biblioteca UI construită din acest checkout. Corectează apelurile aici când se schimbă API-ul.
+
 Pentru diferențele de execuție, vezi [Playwright](../atf-playwright/README.md#ui-provider-behavior) și [Selenium](../atf-selenium/README.md#ui-provider-behavior).
 
 Exact un furnizor trebuie să corespundă motorului cerut înainte de deschiderea browserului.

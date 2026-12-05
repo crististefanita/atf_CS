@@ -98,10 +98,9 @@ $env:ATF_UI_DRIVER_BINARY='<matching-driver-path>'
 
 ## Setările raportării au alt responsabil
 
-[atf.yaml](../config/atf.yaml) configurează publicația Java, inclusiv extent-report.html și
-previzualizarea de 240 de caractere pentru comparații. Este separat de cele nouă
-proprietăți C#. Inspecția candidaților folosește rădăcina capturată; vezi [raportarea](Reporting.md)
-și granițele calificate în [testare](Testing.md).
+[atf.yaml](../config/atf.yaml) configurează publicația Java, inclusiv extent-report.html și previzualizarea de 240 de caractere pentru comparații. Este separat de cele nouă proprietăți C#.
+
+Inspecția candidaților folosește rădăcina capturată; vezi [raportarea](Reporting.md) și granițele calificate în [testare](Testing.md).
 
 ## Setările Shop și responsabilitatea contului
 

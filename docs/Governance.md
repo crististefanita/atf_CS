@@ -33,9 +33,9 @@ flowchart LR
 - Păstrează controlul eșuat original și demonstrează cazul reparat.
 - Reconciliază criteriul în feedback după verificările native și ale edițiilor.
 
-[Standardul documentației](governance/Documentation.md) deține compoziția lizibilă.
-[Regulile README](../atf-governance/src/main/ReadmeRules.cs) protejează inventarele selectate;
-[Profilul Markdown CS](../atf-governance/src/main/DocumentationRules.cs) verifică orientarea și limitele de proză. [Puntea comună](../atf-governance/src/main/SharedMarkdownLinks.cs) aplică regulile bibliotecii pentru structură, diagrame și legături.
+[Standardul documentației](governance/Documentation.md) deține compoziția lizibilă. [Regulile README](../atf-governance/src/main/ReadmeRules.cs) protejează inventarele selectate; [Profilul Markdown CS](../atf-governance/src/main/DocumentationRules.cs) verifică orientarea și limitele de proză.
+
+[Puntea comună](../atf-governance/src/main/SharedMarkdownLinks.cs) aplică regulile bibliotecii pentru structură, diagrame și legături.
 
 | Responsabil | Domeniu | Dovadă nativă |
 |---|---|---|
