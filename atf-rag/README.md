@@ -45,6 +45,7 @@ flowchart LR
 
 <details>
 <summary>References</summary>
+- [RAG and evidence review](../docs/RAG.md)
 
 - [Governance](../docs/Governance.md)
 - [atf-governance](../atf-governance/README.md)
