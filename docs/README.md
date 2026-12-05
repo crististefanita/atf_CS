@@ -2,12 +2,11 @@
 
 ## At a glance
 
-Project guides connect architecture and execution to verified evidence.
+Choose the guide that answers your question.
 
-- [Governance](governance/README.md)
-- [Architecture](Architecture.md)
-- [Configuration](Configuration.md)
-- [Testing](Testing.md)
-- [Reporting](Reporting.md)
-- [RAG and evidence review](RAG.md)
-- [Feedback](feedback/README.md)
+| What do you need to know? | Where to start |
+|---|---|
+| Who owns the UI contract? | [Architecture](Architecture.md) · [Configuration](Configuration.md) |
+| Which check should I run? | [Testing strategy](Testing.md) |
+| How do I read the verdict and its explanation? | [Reporting](Reporting.md) · [LangGraph review](RAG.md#langgraph-review) |
+| How do I change a contract? | [Governance](governance/README.md) · [Feedback](feedback/README.md) |

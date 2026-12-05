@@ -40,5 +40,56 @@ public sealed class DocumentationLayoutTests
             File.Delete(guide);
             fixture.Delete();
         }
+        await CheckOpeningDiagramAsync();
+    }
+
+    private static async Task CheckOpeningDiagramAsync()
+    {
+        const string header = """
+            ```mermaid
+            %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+            flowchart LR
+            A["Runner"] -->|starts| B["Shop case"] -->|collects| C["UI state"]
+            C -->|feeds| D["Comparison"] -->|records| E["Native result"]
+            """;
+        const string support = """
+            ```
+
+            <details>
+            <summary>Legend</summary>
+
+            - The case observes a value.
+            - A comparison explains the outcome.
+
+            </details>
+
+            <details>
+            <summary>References</summary>
+
+            [Local owner](owner.md)
+
+            </details>
+            """;
+        var fixture = Directory.CreateDirectory(Path.Combine(AppContext.BaseDirectory, "opening-flow-" + Guid.NewGuid().ToString("N")));
+        var guide = Path.Combine(fixture.FullName, "README.md");
+        var owner = Path.Combine(fixture.FullName, "owner.md");
+        try
+        {
+            File.WriteAllText(owner, "# Owner");
+            var root = RunConfiguration.FindRoot();
+            File.WriteAllText(guide, header + "\nE -->|publishes| F[\"Extent HTML\"]\n" + support);
+            var findings = await SharedMarkdownLinks.InspectAsync(root, fixture.FullName, ["README.md"]);
+            Assert.That(findings.Any(finding => finding.Rule == "DOC-DIAGRAM-OVERVIEW" &&
+                finding.Hint.Contains("five left-to-right stages", StringComparison.Ordinal)), Is.True, string.Join("\n", findings));
+            File.WriteAllText(guide, header + "\nD -->|explains| F[\"Extent HTML\"]\n" + support);
+            var repaired = await SharedMarkdownLinks.InspectAsync(root, fixture.FullName, ["README.md"]);
+            Assert.That(repaired, Is.Empty, string.Join("\n", repaired));
+        }
+        finally
+        {
+            File.Delete(owner);
+            File.Delete(guide);
+            fixture.Delete();
+        }
     }
 }

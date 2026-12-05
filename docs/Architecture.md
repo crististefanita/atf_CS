@@ -2,7 +2,58 @@
 
 NUnit runs each Shop invocation with one browser adapter. The scenario sets the expectation, and UI and API supply the observed values.
 
-[Modules](#architecture-modules) · [Invocation lifecycle](#architecture-lifecycle) · [LangGraph review](RAG.md#langgraph-review)
+[Modules](#architecture-modules) · [Invocation lifecycle](#architecture-lifecycle) · [Comparisons](#architecture-evidence) · [LangGraph review](RAG.md#langgraph-review)
+
+<a id="architecture-modules"></a>
+
+## Who owns each boundary?
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    Checks["Shop checks"] -.->|compose| Shop["Shop module"]
+    Checks -.->|select| Providers["UI providers"]
+    Checks -.->|use| Runtime["NUnit adapter"]
+    Shop -->|uses| Port["UI contract"]
+    Providers -->|implement| Port
+    Runtime -->|publishes via| Reporting["Reporting"]
+    Port -->|uses| Api["HTTP evidence"]
+```
+
+<details>
+<summary><strong>Legend — dependencies and test composition</strong></summary>
+
+- Dashed arrows show test composition. The fixture selects the configured adapter.
+- Solid arrows show production dependencies. Both providers implement the shared UI contract.
+- The map follows Shop execution modules. The inventory also covers supporting responsibilities.
+
+</details>
+
+<details>
+<summary><strong>References — project declarations</strong></summary>
+
+- [Shop checks](../atf-shop/src/test/Atf.Shop.Checks.csproj)
+- [UI](../atf-ui/src/main/Atf.UI.csproj) · [NUnit](../atf-nunit/src/main/Atf.NUnit.csproj) · [Playwright](../atf-playwright/src/main/Atf.Playwright.csproj) · [Selenium](../atf-selenium/src/main/Atf.Selenium.csproj)
+
+</details>
+
+<details>
+<summary><strong>Full module inventory</strong></summary>
+
+| Owner | Production dependencies | Responsibility |
+|---|---|---|
+| [Core](../atf-core/README.md) | .NET base library | Settings, comparisons, network observations and original causes |
+| [API](../atf-api/README.md) | Core | Bounded HTTP and passive traffic evidence |
+| [UI](../atf-ui/README.md) | Core, API | Neutral operations, observation and independent comparisons |
+| [Playwright](../atf-playwright/README.md) / [Selenium](../atf-selenium/README.md) | Core, API, UI, owned SDK | Browser acquisition, observation and release |
+| [Reporting](../atf-reporting/README.md) | Core | Typed evidence and owned process transport |
+| [NUnit](../atf-nunit/README.md) | Core, UI, Reporting, NUnit | Setup, native outcome and cleanup |
+| [Shop contracts](../atf-shop-contracts/README.md) | Core | API comparisons and order expectations |
+| [Shop](../atf-shop/README.md) | Core, API, UI, ShopContracts | Application pages and services. Native composition stays in checks |
+| [RAG](../atf-rag/README.md) | .NET base library | Bounded read-only source retrieval |
+| [Governance](../atf-governance/README.md) | Core, RAG, Roslyn, published verification tool | Source, document and evidence contracts |
+
+</details>
 
 <a id="architecture-lifecycle"></a>
 
@@ -11,7 +62,7 @@ NUnit runs each Shop invocation with one browser adapter. The scenario sets the 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Setup["Setup"] -->|admits| Body["Business body"]
+    Setup["Setup"] -->|admits| Body["Shop scenario"]
     Setup -->|on failure| Release["Release resources"]
     Body -->|always| Release
     Release -->|reconciles| Outcome["Native + report"]
@@ -35,22 +86,17 @@ flowchart LR
 
 </details>
 
-<a id="architecture-modules"></a>
+<a id="architecture-evidence"></a>
 
-## Who owns each boundary?
+## What reaches a comparison?
 
-| Owner | Production dependencies | Responsibility |
+| Input | Owner | What it supplies |
 |---|---|---|
-| [Core](../atf-core/README.md) | .NET base library | Settings, comparisons, network observations and original causes |
-| [API](../atf-api/README.md) | Core | Bounded HTTP and passive traffic evidence |
-| [UI](../atf-ui/README.md) | Core, API | Neutral operations, observation and independent comparisons |
-| [Playwright](../atf-playwright/README.md) / [Selenium](../atf-selenium/README.md) | Core, API, UI, owned SDK | Browser acquisition, observation and release |
-| [Reporting](../atf-reporting/README.md) | Core | Typed evidence and owned process transport |
-| [NUnit](../atf-nunit/README.md) | Core, UI, Reporting, NUnit | Setup, native outcome and cleanup |
-| [Shop contracts](../atf-shop-contracts/README.md) | Core | API comparisons and order expectations |
-| [Shop](../atf-shop/README.md) | Core, API, UI, ShopContracts | Application pages and services. Native composition stays in checks |
-| [RAG](../atf-rag/README.md) | .NET base library | Bounded read-only source retrieval |
-| [Governance](../atf-governance/README.md) | Core, RAG, Roslyn, published verification tool | Source, document and evidence contracts |
+| Expectation | [Shop](../atf-shop/README.md) | Expected value independent of the observation |
+| UI state | [UI contract](../atf-ui/README.md) | Value observed in the invocation browser |
+| HTTP evidence | [API contract](../atf-api/README.md) | Direct response or correlated passive traffic when the case requires it |
+
+[Reporting](Reporting.md) preserves the comparison name and the expected and observed values.
 
 ## Repository layout
 
@@ -67,38 +113,6 @@ atf-<module>/
 ```
 
 The two Java bridges live under their owners in `atf-reporting/bridge` and `atf-governance/bridge`.
-
-## How does a Shop expectation reach Extent?
-
-```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
-flowchart LR
-    Scenario["Shop scenario"] -->|uses| Port["UI port"]
-    Port -->|drives| Browser["Browser"]
-    Browser -->|observes| Traffic["Passive HTTP"]
-    Scenario -->|queries| Api["Owned API"]
-    Traffic -->|informs| Check["Comparisons"]
-    Api -->|informs| Check
-    Port -->|informs| Check
-    Check -->|records| Report["Extent evidence"]
-```
-
-<details>
-<summary><strong>Legend — expectations and observations</strong></summary>
-
-- The scenario supplies independent expectations for UI and API results.
-- Traffic belongs to the provider and the observed invocation.
-- Reporting preserves each comparison with its name, expected value and actual value.
-
-</details>
-
-<details>
-<summary>References</summary>
-
-- [atf-ui](../atf-ui/README.md)
-- [atf-shop](../atf-shop/README.md)
-
-</details>
 
 ## Failure and publication
 

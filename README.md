@@ -33,18 +33,16 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 
 ## From expectation to evidence
 
+The same Shop case produces a verdict and an explanation in the report.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Runner["NUnit"] -->|runs| Case["Shop case"]
-    Runner -->|selects| Engine["Browser engine"]
-    Case -->|uses| Engine
-    Engine -->|observes| State["UI state"]
-    Case -->|when needed| Api["API evidence"]
-    State -->|feeds| Compare["Comparison"]
-    Api -->|adds proof| Compare
-    Compare -->|supports| Native["Native result"]
-    Compare -->|explains| Extent["Extent HTML"]
+    Case -->|collects| Observed["Observations"]
+    Observed -->|feed| Check["Comparison"]
+    Check -->|supports| Native["Native verdict"]
+    Check -->|explains| Report["Extent HTML"]
 ```
 
 <details>
