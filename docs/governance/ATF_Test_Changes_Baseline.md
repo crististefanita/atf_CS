@@ -310,3 +310,32 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Compact prose governance</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-READ-EN
+    status: VERIFIED
+    evidenceSha256: 7f2e2efda3e9a5dbd2d323951962ed6d09f2f3e93133738028ef9410caca3ba0
+    base: 9e9a74d592f1e6d687bf9f6bf92f7ca9798df3a4
+    expires: 2027-01-03
+    reason: "Bound visible prose and explain how to repair a dense paragraph."
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.DocumentationLayoutTests.WrappedParagraphsAndConsecutiveDenseProseCannotBypassReadableLimits"'
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-governance/src/test/DocumentationLayoutTests.cs
+  - id: DOC-READ-RO
+    status: VERIFIED
+    evidenceSha256: 98d49f6b19eba198bf751938d692ed42cc2b06bb73c32f18da8e3771b6a32a6d
+    base: 1c04a812421fd3a245079346297361fb09258432
+    expires: 2027-01-03
+    reason: "Limitează proza vizibilă și explică remedierea potrivită pentru fiecare paragraf dens."
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.DocumentationLayoutTests.WrappedParagraphsAndConsecutiveDenseProseCannotBypassReadableLimits"'
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-governance/src/test/DocumentationLayoutTests.cs
+```
+
+</details>
