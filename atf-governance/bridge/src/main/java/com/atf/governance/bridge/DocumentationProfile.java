@@ -6,6 +6,8 @@ import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownChecks.Check;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.markdown.MermaidGraph;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,6 +27,13 @@ final class DocumentationProfile {
             2, 5, 200, true, true);
     private static final Set<String> LITERAL_LANGUAGES = Set.of("markdown", "md", "html", "mermaid", "json", "xml", "yaml", "cs", "csharp", "java");
 
+    private static final String UI_GUIDE = "atf-ui/README.md";
+    private static final EvidenceTableRules.Profile UI_OPERATIONS = new EvidenceTableRules.Profile(
+            List.of(List.of("Task", "UiActions", "When to use it"), List.of("Acțiune", "UiActions", "Când o folosești")),
+            1, List.of(), List.of(0, 2));
+    private static final Pattern UI_METHOD = Pattern.compile(
+            "(?m)^    public\\h+(?:async\\h+|<[^>]+>\\h+)?[\\w.<>,?\\h]+?\\h+(\\w+)(?:<[^>]+>)?\\h*\\(");
+
     private static final java.util.Map<String, Path> RAG_TESTS = java.util.Map.of(
             "node --test pilot.test.mjs", Path.of("atf-rag/pilot/pilot.test.mjs"),
             "SourceRetrievalTests", Path.of("atf-rag/src/test/SourceRetrievalTests.cs"),
@@ -41,6 +50,7 @@ final class DocumentationProfile {
         findings.addAll(MarkdownChecks.typedFences(source));
         findings.addAll(MarkdownChecks.disclosures(source));
         findings.addAll(MarkdownChecks.tables(source));
+        if (relative.equals(UI_GUIDE)) findings.addAll(uiOperations(root, source));
         if (relative.equals("docs/RAG.md")) findings.addAll(ragSelection(root, relative, source));
         findings.addAll(MarkdownChecks.presentation(source, PRESENTATION));
         findings.addAll(MarkdownChecks.collapsedCommands(source, COMMAND, LITERAL_LANGUAGES));
@@ -61,6 +71,34 @@ final class DocumentationProfile {
             var graph = MermaidGraph.parse(block.body());
             if (Set.of("flowchart", "graph").contains(graph.type()))
                 diagramBudgets(relative, block, graph, findings);
+        }
+        return List.copyOf(findings);
+    }
+
+    private static List<Check> uiOperations(Path root, MarkdownSource source) {
+        String hint = "List each public page operation from UiActions once in the visible UI catalog.";
+        Set<String> methods;
+        try {
+            methods = UI_METHOD.matcher(Files.readString(root.resolve("atf-ui/src/main/UiActions.cs")))
+                    .results().map(match -> match.group(1)).filter(method -> !Set.of("ReleaseBrowserAsync").contains(method))
+                    .collect(java.util.stream.Collectors.toUnmodifiableSet());
+        } catch (IOException error) {
+            methods = Set.of();
+        }
+        if (methods.isEmpty()) return List.of(new Check("DOC-UI-OPERATIONS", 1,
+                "Cannot read the public UiActions operation declarations", "Check the UiActions source path and declarations."));
+        var findings = new ArrayList<Check>();
+        for (var finding : EvidenceTableRules.inspect(root, UI_GUIDE, source, UI_OPERATIONS, methods))
+            findings.add(new Check("DOC-UI-OPERATIONS", finding.line(), finding.kind() + " " + finding.keys(), hint));
+        var methodCells = methods.stream().map(method -> "`" + method + "`").collect(java.util.stream.Collectors.toSet());
+        for (var table : source.tables()) {
+            if (!UI_OPERATIONS.headings().contains(table.rows().getFirst())) continue;
+            for (int row = 2; row < table.rows().size(); row++) {
+                var cells = table.rows().get(row);
+                if (cells.size() == 3 && !methodCells.contains(cells.get(1)))
+                    findings.add(new Check("DOC-UI-OPERATIONS", table.start() + row,
+                            "Unsupported or combined operation " + cells.get(1), hint));
+            }
         }
         return List.copyOf(findings);
     }

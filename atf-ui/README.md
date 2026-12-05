@@ -33,14 +33,18 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Operation["UI operation"] -->|observes| State["State"] -->|compares| Verdict["Verdict"] -->|publishes| Sink["Evidence sink"]
+    Page["Obiect de pagină"] -->|apelează| Actions["UiActions"]
+    Actions -->|delegă| Engine["Contract UI"]
+    Engine -->|folosește| Playwright["Playwright"]
+    Engine -->|folosește| Selenium["Selenium"]
 ```
 
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-- Etichetele separă observarea, comparația și publicarea.
-- Furnizorii execută operațiile. Comparația independentă decide acceptanța de business.
+- Obiectul de pagină exprimă intenția prin operații comune și selectori CSS.
+- Configurația selectează un singur adaptor pentru rulare.
+- Adaptorul execută acțiunea. Comparația decide dacă rezultatul este cel așteptat.
 
 </details>
 
@@ -51,6 +55,46 @@ flowchart LR
 - [Raportare](../docs/Reporting.md)
 
 </details>
+
+<a id="ui-interactions"></a>
+
+## Interacțiuni UI
+
+Folosește `UiActions` în obiectele de pagină. Alege motorul la pornire și păstrează aceleași acțiuni și așteptări în scenariu.
+
+| Acțiune | UiActions | Când o folosești |
+|---|---|---|
+| Deschide pagina | `OpenAsync` | Navighează la un URI. Verifică separat când pagina este pregătită pentru acțiune. |
+| Apasă un control | `ClickAsync` | Apasă prima potrivire CSS când permite interacțiunea. Alege un selector care identifică precis controlul. |
+| Completează un câmp | `FillAsync` | Înlocuiește valoarea într-un câmp vizibil, activ și editabil. |
+| Alege o opțiune | `SelectAsync` | Selectează o opțiune HTML nativă după eticheta vizibilă. |
+| Citește textul vizibil | `ReadTextAsync` | Citește prima potrivire când devine vizibilă și elimină spațiile de la capete. |
+| Inspectează starea DOM | `ObserveAsync` | Citește prima potrivire și numărul total. Poți verifica vizibilitatea, starea activă, valoarea sau textul selectat. |
+| Așteaptă starea dorită | `AwaitAsync` | Repetă citirea stării într-un singur termen până când condiția este îndeplinită. |
+| Verifică textul exact | `ExpectTextAsync` | Compară textul observat cu valoarea așteptată. |
+| Verifică prezența textului | `ExpectNonBlankAsync` | Cere o valoare completată când textul concret poate varia. |
+| Verifică navigarea | `ExpectPathPrefixAsync` | Compară calea URL curentă cu prefixul așteptat. |
+| Verifică un rezultat de business | `CheckpointAsync` | Evaluează comparațiile pregătite și, unde este cazul, rezultatele API capturate. |
+| Pornește captura pasivă | `CaptureTrafficAsync` | Observă schimburile browserului pentru originea configurată. |
+| Marchează începutul acțiunii | `TrafficMarkerAsync` | Ia un reper imediat înainte de acțiunea UI asociată cererii așteptate. |
+| Citește schimburile capturate | `TrafficSinceAsync` | Citește schimburile originale apărute după reper. |
+| Inspectează lipsurile din captură | `TrafficDiagnosticsSinceAsync` | Citește diagnosticul capturii pornind de la același reper. |
+
+Disponibilitatea browserului, capturile de ecran și închiderea resurselor țin de ciclul de viață al rulării. Pentru trafic, consultă [contractul API](../atf-api/README.md).
+
+### Exemplu de căutare în catalog
+
+Exemplul primește un `ui` pregătit și un selector `productCss` pentru produsul așteptat. Căutarea apasă butonul o singură dată. Așteptarea repetă citirea rezultatului.
+
+```csharp
+await ui.OpenAsync(catalogUri);
+await ui.FillAsync("Enter product name", "input#search-query", productName);
+await ui.ClickAsync("Submit product search", "button[data-test='search-submit']");
+await ui.AwaitAsync("Product result appears", productCss,
+    () => ui.ObserveAsync(productCss), state => state.Visible);
+```
+
+Pentru diferențele de execuție, vezi [Playwright](../atf-playwright/README.md#ui-provider-behavior) și [Selenium](../atf-selenium/README.md#ui-provider-behavior).
 
 Exact un furnizor trebuie să corespundă motorului cerut înainte de deschiderea browserului.
 

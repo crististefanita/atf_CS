@@ -54,6 +54,20 @@ flowchart LR
 
 </details>
 
+<a id="ui-provider-behavior"></a>
+
+## Comportamentul adaptorului UI
+
+Scenariile folosesc [catalogul comun de interacțiuni](../atf-ui/README.md#ui-interactions). Adaptorul de mai jos execută acțiunile în browser.
+
+| Operație | Comportament în browser |
+|---|---|
+| Navigare | Așteaptă `DOMContentLoaded`. Folosește o observație DOM ca să verifici când aplicația este pregătită. |
+| Click și scriere | Playwright așteaptă ca prima potrivire CSS să permită acțiunea cerută. |
+| Citire și selecție | Citirea textului așteaptă vizibilitatea. Selecția folosește eticheta opțiunii. O observație DOM poate indica lipsa primei potriviri. |
+
+[Implementarea adaptorului](src/main/PlaywrightEngine.cs).
+
 | Intrare | Scop |
 |---|---|
 | [Proiect](src/main/Atf.Playwright.csproj) | Dependențe de producție declarate |

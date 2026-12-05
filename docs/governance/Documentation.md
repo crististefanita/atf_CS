@@ -92,3 +92,7 @@ indică domeniul contractului, poziția sursei și direcția de remediere.
 Repară documentul responsabil, reconciliază [feedback-ul](../feedback/README.md), rerulează
 verificările și [auditul edițiilor](../Governance.md). Închide criteriul doar după observarea
 controlului negativ urmărit și a documentului reparat.
+
+## Documentează operațiile din UI
+
+Păstrează câte un rând pentru fiecare operație publică din `UiActions` în [catalogul UI](../../atf-ui/README.md#ui-interactions). Notează scopul și păstrează mecanica specifică în README-ul adaptorului. `DOC-UI-OPERATIONS` semnalează metodele lipsă, duplicate sau fără corespondent în cod.

@@ -55,6 +55,20 @@ flowchart LR
 
 </details>
 
+<a id="ui-provider-behavior"></a>
+
+## Comportamentul adaptorului UI
+
+Scenariile folosesc [catalogul comun de interacțiuni](../atf-ui/README.md#ui-interactions). Adaptorul de mai jos execută acțiunile în browser.
+
+| Operație | Comportament în browser |
+|---|---|
+| Navigare | WebDriver deschide URI-ul. Folosește o observație DOM ca să verifici când aplicația este pregătită. |
+| Click și scriere | Așteptările explicite verifică vizibilitatea și starea activă. Completarea cere și un câmp editabil. |
+| Citire și selecție | Citirea textului așteaptă vizibilitatea. Selecția nativă folosește eticheta opțiunii. Observația DOM inspectează prima potrivire. |
+
+[Implementarea adaptorului](src/main/SeleniumEngine.cs).
+
 | Intrare | Scop |
 |---|---|
 | [Proiect](src/main/Atf.Selenium.csproj) | Dependențe de producție declarate |
