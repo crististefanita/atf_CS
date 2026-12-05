@@ -69,14 +69,14 @@ Punțile Java se află în modulele responsabile, la `atf-reporting/bridge` și 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Scenario["Shop scenario"] -->|acts through| Port["UI port"]
-    Port -->|opens| Browser["Selected browser"]
-    Browser -->|observes| Traffic["Passive HTTP traffic"]
-    Scenario -->|queries| Api["Owned HTTP API"]
-    Traffic -->|supplies| Check["Named comparisons"]
-    Api -->|supplies| Check
-    Port -->|supplies| Check
-    Check -->|records| Report["Extent evidence"]
+    Scenario["Scenariu Shop"] -->|folosește| Port["Port UI"]
+    Port -->|conduce| Browser["Browser"]
+    Browser -->|observă| Traffic["HTTP pasiv"]
+    Scenario -->|interoghează| Api["API propriu"]
+    Traffic -->|susține| Check["Comparații"]
+    Api -->|susține| Check
+    Port -->|susține| Check
+    Check -->|salvează| Report["Dovezi Extent"]
 ```
 
 <details>

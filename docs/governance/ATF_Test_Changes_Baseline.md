@@ -15,6 +15,7 @@ Registrul identifică verificările deținute de proiect. [Registrul bibliotecil
 
 | Stare | Acțiunea responsabilului | Dovada cerută |
 |---|---|---|
+| [`DRAFT`](#pending-native-evidence) | Păstrează baza originală, căile și selecția nativă | Obține dovezile originale de refuz și remediere |
 | `ACTIVE` | Alege baza Git completă, termenul, motivul, filtrul nativ și căile schimbate exact | O decizie explicită pentru fiecare control care include ștergeri |
 | `VERIFIED` | Mută în registru controlul revizuit, cu hash-ul pachetului de dovezi | Rezultate TRX originale de acceptare și refuz, legate de sursa revizuită |
 | Expirat | Păstrează istoricul și deschide un control nou pentru lucrările următoare | Bază, selecție și dovezi noi |
@@ -50,6 +51,52 @@ Rularea obișnuită de componente verifică integrarea locală. Variabila
 Poți indica o arhivă existentă cu `ATF_TEST_CHANGE_EVIDENCE_DIRECTORY`.
 
 [Feedback activ](../feedback/README.md) · [Guvernanța bibliotecilor](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md).
+
+<a id="pending-native-evidence"></a>
+
+## Controale în așteptarea dovezilor native
+
+Pentru calificarea unui domeniu istoric, restaurează-l într-o copie de lucru izolată și obține aprobarea explicită a responsabilului pentru declarația `ACTIVE`.
+O schimbare ulterioară cere propria bază și aprobare.
+
+<details>
+<summary><strong>Declarații preliminare — domeniul și selecțiile originale</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-038-EN
+    status: DRAFT
+    base: acd1859a32c3fd228f33b0d423413752fda9a645
+    expires: 2027-01-03
+    reason: Delegate paired Markdown to the pinned shared library and retain the supported NUnit adapter check.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/MarkdownLinkAudit.java
+      - atf-governance/src/main/DocumentationRules.cs
+      - atf-governance/src/main/EditionAudit.cs
+      - atf-governance/src/main/MarkdownContent.cs
+      - atf-governance/src/main/ReadmeRules.cs
+      - atf-governance/src/main/SharedMarkdownLinks.cs
+      - atf-governance/src/main/TestInventoryRules.cs
+      - atf-governance/src/test/GovernanceRulesTests.cs
+  - id: F-038-RO
+    status: DRAFT
+    base: 079d0088e40546121a39e46c5c8d0b5c91259c8b
+    expires: 2027-01-03
+    reason: Delegate paired Markdown to the pinned shared library and retain the supported NUnit adapter check.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/MarkdownLinkAudit.java
+      - atf-governance/src/main/DocumentationRules.cs
+      - atf-governance/src/main/EditionAudit.cs
+      - atf-governance/src/main/MarkdownContent.cs
+      - atf-governance/src/main/ReadmeRules.cs
+      - atf-governance/src/main/SharedMarkdownLinks.cs
+      - atf-governance/src/main/TestInventoryRules.cs
+      - atf-governance/src/test/GovernanceRulesTests.cs
+```
+
+</details>
 
 ## Controale verificate
 
