@@ -27,6 +27,7 @@ atf-playwright/src/main/packages.lock.json
 atf-playwright/src/test/
 atf-rag/src/main/Atf.Rag.csproj
 atf-rag/src/main/packages.lock.json
+atf-rag/pilot/
 atf-rag/src/test/
 atf-reporting/bridge/pom.xml
 atf-reporting/bridge/src/

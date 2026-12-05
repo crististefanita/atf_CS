@@ -26,6 +26,7 @@ final class DocumentationProfile {
     private static final Set<String> LITERAL_LANGUAGES = Set.of("markdown", "md", "html", "mermaid", "json", "xml", "yaml", "cs", "csharp", "java");
 
     private static final java.util.Map<String, Path> RAG_TESTS = java.util.Map.of(
+            "node --test pilot.test.mjs", Path.of("atf-rag/pilot/pilot.test.mjs"),
             "SourceRetrievalTests", Path.of("atf-rag/src/test/SourceRetrievalTests.cs"),
             "NativeRunEvidenceTests", Path.of("atf-governance/src/test/NativeRunEvidenceTests.cs"),
             "ProjectGovernanceTests", Path.of("atf-governance/src/test/ProjectGovernanceTests.cs"));
