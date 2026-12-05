@@ -33,14 +33,18 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Operation["UI operation"] -->|observes| State["State"] -->|compares| Verdict["Verdict"] -->|publishes| Sink["Evidence sink"]
+    Page["Page object"] -->|calls| Actions["UiActions"]
+    Actions -->|delegates to| Engine["UI contract"]
+    Engine -->|uses| Playwright["Playwright"]
+    Engine -->|uses| Selenium["Selenium"]
 ```
 
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-- Labels distinguish observation, comparison and publication.
-- Providers supply mechanics. The independent comparison decides business acceptance.
+- The page object expresses intent through shared operations and CSS selectors.
+- Configuration selects one adapter for the run.
+- The adapter performs the action. The comparison decides whether the result meets the expectation.
 
 </details>
 
@@ -51,6 +55,46 @@ flowchart LR
 - [Reporting](../docs/Reporting.md)
 
 </details>
+
+<a id="ui-interactions"></a>
+
+## UI interactions
+
+Use `UiActions` in page objects. Select the engine at startup and keep the same actions and expectations in the scenario.
+
+| Task | UiActions | When to use it |
+|---|---|---|
+| Open a page | `OpenAsync` | Navigate to a URI. Wait for business readiness separately. |
+| Click a control | `ClickAsync` | Click the first CSS match when actionable. Use a selector that identifies the intended control. |
+| Set an input | `FillAsync` | Replace the value in a visible, enabled and editable input. |
+| Choose an option | `SelectAsync` | Select a native HTML option by its visible label. |
+| Read visible text | `ReadTextAsync` | Read the first matching element once visible and trim outer whitespace. |
+| Inspect DOM state | `ObserveAsync` | Read the first match and total match count. Use visibility, enablement, value or selected text in a check. |
+| Wait for readiness | `AwaitAsync` | Repeat a state read within one deadline until a predicate succeeds. |
+| Check exact text | `ExpectTextAsync` | Compare the observed text with the supplied expectation. |
+| Check presence of text | `ExpectNonBlankAsync` | Require a populated value when the specific text can vary. |
+| Check navigation | `ExpectPathPrefixAsync` | Compare the current URL path with the expected prefix. |
+| Check a business outcome | `CheckpointAsync` | Evaluate prepared comparisons and, where needed, captured API results. |
+| Start passive capture | `CaptureTrafficAsync` | Observe browser exchanges for the configured origin. |
+| Mark an action boundary | `TrafficMarkerAsync` | Take a marker just before the UI action associated with the expected request. |
+| Read captured exchanges | `TrafficSinceAsync` | Read original exchanges after that marker. |
+| Inspect capture gaps | `TrafficDiagnosticsSinceAsync` | Read capture diagnostics from the same boundary. |
+
+Browser availability, screenshots and resource release belong to the run lifecycle. For traffic, see the [API contract](../atf-api/README.md).
+
+### Catalog search example
+
+The example receives a prepared `ui` and a `productCss` selector for the expected product. The search clicks once. The wait repeats the result observation.
+
+```csharp
+await ui.OpenAsync(catalogUri);
+await ui.FillAsync("Enter product name", "input#search-query", productName);
+await ui.ClickAsync("Submit product search", "button[data-test='search-submit']");
+await ui.AwaitAsync("Product result appears", productCss,
+    () => ui.ObserveAsync(productCss), state => state.Visible);
+```
+
+For execution details, see [Playwright](../atf-playwright/README.md#ui-provider-behavior) and [Selenium](../atf-selenium/README.md#ui-provider-behavior).
 
 Exactly one provider must match the requested engine before any browser opens.
 
