@@ -11,3 +11,21 @@ Track pending work with an owner and an observable closure criterion. Stable rul
 | F-039 | P2 | [Governance](../Governance.md) | Retain native refusal and repair evidence for the matrix routes and NUnit selections. [Review scope](Testing_Selection_Review.md) |
 | F-040 | P2 | [Governance](../Governance.md) | Retain the native refusal and repair for the shared RAG selector profile. [Review scope](Testing_Selection_Review.md#rag-selection-scope) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
+
+<details>
+<summary><strong>Reading budget review</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-READ-EN
+    status: ACTIVE
+    base: 9e9a74d592f1e6d687bf9f6bf92f7ca9798df3a4
+    expires: 2027-01-03
+    reason: "Bound visible prose and explain how to repair a dense paragraph."
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.DocumentationLayoutTests.WrappedParagraphsAndConsecutiveDenseProseCannotBypassReadableLimits"'
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-governance/src/test/DocumentationLayoutTests.cs
+```
+
+</details>

@@ -9,9 +9,9 @@ These reports retain the catalog product identity check at revision `2c17624` fo
 | Playwright | [Extent report](accepted/playwright/extent-report.html) | Native TRX and render receipt |
 | Selenium | [Extent report](accepted/selenium/extent-report.html) | Native TRX and render receipt |
 
-The [manifest](accepted/manifest.json) binds the tested revision, original publication,
-presentation profile and exact HTML/native/render hashes. Both editions retain identical
-snapshots; a later source change is not automatically covered by an older receipt.
+The [manifest](accepted/manifest.json) binds the tested revision, original publication, presentation profile and exact HTML/native/render hashes.
+
+Both editions retain identical snapshots; a later source change is not automatically covered by an older receipt.
 
 ## Qualify a current selection
 

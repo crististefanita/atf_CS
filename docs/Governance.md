@@ -1,8 +1,11 @@
 # Constructive governance
 
-A finding names the source owner, line or artifact contract, and a repair direction.
-Independent negative controls must fail for their intended defect; a restored example
-must pass without weakening the rule.
+A finding points to an owner, a source line or artifact contract, and a repair.
+
+| Check | Expected result |
+|---|---|
+| Negative control | Fails for the intended defect |
+| Repaired example | Passes under the same rule |
 
 ## How do we treat a finding?
 

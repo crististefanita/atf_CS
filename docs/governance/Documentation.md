@@ -64,7 +64,7 @@ also names its Java publication.
 
 | Area | Source guard | Reader review |
 |---|---|---|
-| Prose | At most 3 sentences / 500 characters; no 3 consecutive dense paragraphs | Is the decision easier as bullets or a table? |
+| Prose | At most 3 sentences / 224 characters without link destinations; no 3 consecutive dense paragraphs | Is the decision easier as bullets or a table? |
 | Flowchart | 3–8 concepts; labels at most 24 characters, 18 in root README | One question, readable at a glance |
 | Relationships | Named arrow labels at most 16 characters | Verb matches the real dependency or flow |
 | Legend | Immediately adjacent, closed by default | Explain arrows, owners and proof limits |
@@ -97,3 +97,11 @@ negative control and repaired document have both been observed.
 Keep one row per public page operation on `UiActions` in the [UI catalog](../../atf-ui/README.md#ui-interactions). Explain the purpose and keep provider mechanics in the adapter README.
 
 `DOC-UI-OPERATIONS` flags missing, duplicate or unsupported method entries.
+
+## Keep prose easy to scan
+
+`DOC-READING` flags paragraphs above 224 characters after excluding link destinations.
+
+- Use a table for comparisons and ownership.
+- Put steps in a list.
+- Show a flow in a horizontal diagram with a legend.

@@ -19,6 +19,8 @@ final class DocumentationProfile {
     private static final String COMPACT_FLOW = "%%{init: {\"theme\":\"neutral\",\"themeVariables\":{\"fontSize\":\"15px\"},\"flowchart\":{\"curve\":\"linear\",\"nodeSpacing\":24,\"rankSpacing\":20,\"padding\":8}}}%%";
     private static final Pattern COMMAND = Pattern.compile(
             "^\\s*(?:&\\s+)?(?:dotnet|mvn|\\.[/\\\\](?:build|test)\\.ps1)(?:\\s|$)", Pattern.CASE_INSENSITIVE);
+    private static final int COMPACT_PROSE_CHARACTERS = 224;
+    private static final Pattern READING_LINK = Pattern.compile("\\[([^\\]]+)\\]\\([^\\n)]+\\)");
     private static final Pattern PRESENTATION = Pattern.compile("(?i)<(?:style|font|div)\\b|<[^>]*\\bstyle\\s*=");
     private static final DiagramSupportRules.FlowProfile FLOW = new DiagramSupportRules.FlowProfile(
             Set.of("flowchart", "graph"), Set.of("LR"), 3, 2, 3, true);
@@ -55,9 +57,7 @@ final class DocumentationProfile {
         findings.addAll(MarkdownChecks.presentation(source, PRESENTATION));
         findings.addAll(MarkdownChecks.collapsedCommands(source, COMMAND, LITERAL_LANGUAGES));
         findings.addAll(DiagramSupportRules.inspect(source, FLOW, SUPPORT));
-        var visible = source.lines().stream()
-                .map(line -> line.depth() == 0 ? line : new MarkdownSource.Line(line.number(), "", 0)).toList();
-        findings.addAll(MarkdownChecks.prose(new MarkdownSource(visible, List.of(), List.of(), List.of()), 500));
+        findings.addAll(compactProse(source));
         for (var table : source.tables()) {
             var header = table.rows().getFirst();
             int maximum = isTestLevelMatrix(relative, header) ? 6 : 4;
@@ -73,6 +73,15 @@ final class DocumentationProfile {
                 diagramBudgets(relative, block, graph, findings);
         }
         return List.copyOf(findings);
+    }
+
+    private static List<Check> compactProse(MarkdownSource source) {
+        var lines = source.lines().stream().map(line -> new MarkdownSource.Line(line.number(),
+                line.text().stripLeading().startsWith(">") ? "" : READING_LINK.matcher(line.text()).replaceAll("$1"),
+                line.depth())).toList();
+        return MarkdownChecks.prose(new MarkdownSource(lines, List.of(), List.of(), List.of()), COMPACT_PROSE_CHARACTERS).stream()
+                .map(check -> new Check(check.code(), check.line(), check.observed(),
+                        "Keep one decision per paragraph. Use a table for comparisons, a list for steps, and a horizontal diagram with a legend for flow.")).toList();
     }
 
     private static List<Check> uiOperations(Path root, MarkdownSource source) {

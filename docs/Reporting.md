@@ -120,6 +120,8 @@ The audit retains the session identity and SHA-256 of the original HTML. Each NU
 
 Admission rejects a TRX from another session and contradictory product names even when the reported verdict passes.
 
-With `-IncludeUi`, the runner resolves the report from the TRX and checks its audit before saving acceptance and `reportRunId` in `execution.json`. Compare the admitted selections across engines with `--compare-runs`.
+With `-IncludeUi`, the runner resolves the report from the TRX and checks its audit before saving acceptance and `reportRunId` in `execution.json`.
+
+Compare the admitted selections across engines with `--compare-runs`.
 
 [Test selections](testing/ATF_TestingGuide.md) · [Historical catalog](../artifacts/reports/README.md).
