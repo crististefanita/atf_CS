@@ -277,3 +277,36 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>UI example compilation</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-API-EN
+    status: VERIFIED
+    evidenceSha256: 2217b6f916587370594bf935b1695e270b5ec0f8434d58c8494804dc2ef8c021
+    base: 276a5cead6c8d0b686e07b741fe065a75edeec3f
+    expires: 2027-01-03
+    reason: "Compile the documented examples against the current UI API and reject invalid calls."
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.UiCatalogExamplesTests.DocumentedExamplesCompileAgainstTheLiveNeutralUi|FullyQualifiedName=Atf.Governance.Checks.UiCatalogExamplesTests.BothProvidersRouteReadersToTheSharedExamples"'
+    paths:
+      - atf-governance/src/test/Atf.Governance.Checks.csproj
+      - atf-governance/src/test/UiCatalogExamplesTests.cs
+      - atf-governance/src/test/packages.lock.json
+      - test.ps1
+  - id: UI-API-RO
+    status: VERIFIED
+    evidenceSha256: 35497810d943b88dcbe4f5e5b39160acaf70ed9e6793e4d6d5bf0f1c82316a69
+    base: cbbcd408590cd7a3ee46a5c6090f89e1d68ceae7
+    expires: 2027-01-03
+    reason: "Compilează exemplele documentate cu API-ul UI curent și respinge apelurile invalide."
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.UiCatalogExamplesTests.DocumentedExamplesCompileAgainstTheLiveNeutralUi|FullyQualifiedName=Atf.Governance.Checks.UiCatalogExamplesTests.BothProvidersRouteReadersToTheSharedExamples"'
+    paths:
+      - atf-governance/src/test/Atf.Governance.Checks.csproj
+      - atf-governance/src/test/UiCatalogExamplesTests.cs
+      - atf-governance/src/test/packages.lock.json
+      - test.ps1
+```
+
+</details>
