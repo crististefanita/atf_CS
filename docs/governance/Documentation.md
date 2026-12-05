@@ -91,3 +91,7 @@ name the bounded contract, source position and repair direction.
 Fix the owned document first, reconcile [feedback](../feedback/README.md), rerun checks
 and the [paired-edition audit](../Governance.md). Close a criterion only after its intended
 negative control and repaired document have both been observed.
+
+## Document the UI operations
+
+Keep one row per public page operation on `UiActions` in the [UI catalog](../../atf-ui/README.md#ui-interactions). Explain the purpose and keep provider mechanics in the adapter README. `DOC-UI-OPERATIONS` flags missing, duplicate or unsupported method entries.
