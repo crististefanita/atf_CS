@@ -10,4 +10,21 @@ Track pending work with an owner and an observable closure criterion. Stable rul
 | F-034 | P2 | [Reporting](../../atf-reporting/README.md) | Qualify all six existing cases on both engines. Retain the runner-verified TRX, audit and Extent, then compare both selections. Reject a foreign TRX and contradictory product names |
 | F-039 | P2 | [Governance](../Governance.md) | Retain native refusal and repair evidence for the matrix routes and NUnit selections. [Review scope](Testing_Selection_Review.md) |
 | F-040 | P2 | [Governance](../Governance.md) | Retain the native refusal and repair for the shared RAG selector profile. [Review scope](Testing_Selection_Review.md#rag-selection-scope) |
+| F-041 | P2 | [RAG](../../atf-rag/README.md) | Cite only committed Git sources and bind the native reader to the same commit as the pilot. [Acceptance](#rag-source-admission) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
+
+<a id="rag-source-admission"></a>
+
+## F-041 · Git source admission
+
+The native reader can cite an ignored Markdown file under `docs/` while the pilot's Git status command reports a clean checkout. Use the reviewed commit as the source inventory and read its regular Git blobs.
+
+| Check | Acceptance |
+| --- | --- |
+| Native retrieval | Keep an eligible committed document. Exclude an ignored file, an untracked file, a staged addition and a Git link. |
+| Explicit source selection | Reject paths absent from the reviewed commit and name the rejected path in the diagnostic. |
+| Replay | Bind citations to bytes from the same commit used by the pilot. A local edit cannot alter excerpts. Advancing the commit requires a new capture. |
+
+Keep the existing pilot evidence inventory and retained verdict. Apply F-036 to UTF-8 decoding of admitted blobs.
+
+[Native reader](../../atf-rag/src/main/SourceRetrieval.cs) · [Pilot](../../atf-rag/pilot/pilot.mjs) · [Source checks](../../atf-rag/src/test/SourceRetrievalTests.cs)
