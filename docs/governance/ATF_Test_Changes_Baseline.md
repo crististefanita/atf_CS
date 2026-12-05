@@ -169,3 +169,36 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Rularea nativă și dovezile Extent originale</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-034-EN-RUN
+    status: VERIFIED
+    evidenceSha256: bbafb4db3b03adbc1c1647d5d0ac98ece3d64c2dbfb62975d5ad7ef94a58e1ac
+    base: 7741f2926bfb3d70b02010b63807057dd3f37e96
+    expires: 2027-01-03
+    reason: Require normal NUnit application selection to admit the matching original Extent run and its authored audit.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/src/main/NativeRunEvidence.cs
+      - atf-governance/src/main/Program.cs
+      - atf-governance/src/test/NativeRunEvidenceTests.cs
+      - test.ps1
+  - id: F-034-RO-RUN
+    status: VERIFIED
+    evidenceSha256: 081d243fe2fc96043381edfdeed596133a5d1418b07ebec9c33b63b573d9883c
+    base: d958287c154aac22c725c118dfabb0b7a12dcdf1
+    expires: 2027-01-03
+    reason: Require normal NUnit application selection to admit the matching original Extent run and its authored audit.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/src/main/NativeRunEvidence.cs
+      - atf-governance/src/main/Program.cs
+      - atf-governance/src/test/NativeRunEvidenceTests.cs
+      - test.ps1
+```
+
+</details>
