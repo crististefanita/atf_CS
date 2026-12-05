@@ -8,5 +8,6 @@ Urmărește lucrările deschise, cu responsabil și criteriu observabil de înch
 |---|---|---|---|
 | F-032 | P2 | [NUnit](../../atf-nunit/README.md) | Păstrează duratele măsurate la pornire, pregătire, eliberare și închiderea raportului și verifică prezența etapelor așteptate |
 | F-034 | P2 | [Raportare](../../atf-reporting/README.md) | Califică cele șase cazuri existente pe ambele motoare. Păstrează TRX, audit și Extent validate de runner și compară selecțiile. Respinge un TRX străin și nume de produs contradictorii |
-| F-039 | P2 | [Guvernanță](../Governance.md) | Păstrează refuzul și remedierea native pentru trimiterile matricei și selecțiile NUnit.. [Domeniul reviziei](Testing_Selection_Review.md) |
+| F-039 | P2 | [Guvernanță](../Governance.md) | Păstrează refuzul și remedierea native pentru trimiterile matricei și selecțiile NUnit. [Domeniul reviziei](Testing_Selection_Review.md) |
+| F-040 | P2 | [Guvernanță](../Governance.md) | Păstrează refuzul și remedierea native pentru profilul comun al selectorilor RAG. [Domeniul reviziei](Testing_Selection_Review.md#rag-selection-scope) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Indică fișierul cu UTF-8 invalid. Un test cu surse mixte trebuie să păstreze citările valide și să respingă sursele invalide selectate explicit |

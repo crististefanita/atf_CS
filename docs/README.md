@@ -9,4 +9,5 @@ Ghidurile proiectului leagă arhitectura și execuția de dovezile verificate.
 - [Configurare](Configuration.md)
 - [Testare](Testing.md)
 - [Raportare](Reporting.md)
+- [RAG și revizia dovezilor](RAG.md)
 - [Feedback](feedback/README.md)

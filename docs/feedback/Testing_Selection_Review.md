@@ -27,3 +27,32 @@ testChanges:
 ```
 
 </details>
+
+<a id="rag-selection-scope"></a>
+
+<details>
+<summary><strong>Domeniul selecțiilor RAG</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-040-EN
+    status: ACTIVE
+    base: f9225e93d728813e583413280378bd4176c49fdb
+    expires: 2027-01-03
+    reason: Bind the local RAG selection table to the shared Markdown rule and exact test sources.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.DocumentsKeepOwnerRoutesLegendsAndCollapsedRecipes"'
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/MarkdownLinkAudit.java
+  - id: F-040-RO
+    status: ACTIVE
+    base: 8d795d770505eafd7df1eaa5ab6ba819bbd94fa3
+    expires: 2027-01-03
+    reason: Bind the local RAG selection table to the shared Markdown rule and exact test sources.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.DocumentsKeepOwnerRoutesLegendsAndCollapsedRecipes"'
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/MarkdownLinkAudit.java
+```
+
+</details>

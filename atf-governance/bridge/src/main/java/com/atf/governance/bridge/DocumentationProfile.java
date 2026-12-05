@@ -1,10 +1,12 @@
 package com.atf.governance.bridge;
 
 import atf.governance.documentation.profiled.DiagramSupportRules;
+import atf.governance.documentation.tables.EvidenceTableRules;
 import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownChecks.Check;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.markdown.MermaidGraph;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -23,13 +25,22 @@ final class DocumentationProfile {
             2, 5, 200, true, true);
     private static final Set<String> LITERAL_LANGUAGES = Set.of("markdown", "md", "html", "mermaid", "json", "xml", "yaml", "cs", "csharp", "java");
 
+    private static final java.util.Map<String, Path> RAG_TESTS = java.util.Map.of(
+            "SourceRetrievalTests", Path.of("atf-rag/src/test/SourceRetrievalTests.cs"),
+            "NativeRunEvidenceTests", Path.of("atf-governance/src/test/NativeRunEvidenceTests.cs"),
+            "ProjectGovernanceTests", Path.of("atf-governance/src/test/ProjectGovernanceTests.cs"));
+    private static final List<List<String>> RAG_HEADINGS = List.of(
+            List.of("Review need", "Native selector", "Test source"),
+            List.of("Ce verifici", "Selector nativ", "Sursa testului"));
+
     private DocumentationProfile() { }
 
-    static List<Check> inspect(String relative, MarkdownSource source) {
+    static List<Check> inspect(Path root, String relative, MarkdownSource source) {
         var findings = new ArrayList<Check>();
         findings.addAll(MarkdownChecks.typedFences(source));
         findings.addAll(MarkdownChecks.disclosures(source));
         findings.addAll(MarkdownChecks.tables(source));
+        if (relative.equals("docs/RAG.md")) findings.addAll(ragSelection(root, relative, source));
         findings.addAll(MarkdownChecks.presentation(source, PRESENTATION));
         findings.addAll(MarkdownChecks.collapsedCommands(source, COMMAND, LITERAL_LANGUAGES));
         findings.addAll(DiagramSupportRules.inspect(source, FLOW, SUPPORT));
@@ -51,6 +62,16 @@ final class DocumentationProfile {
                 diagramBudgets(relative, block, graph, findings);
         }
         return List.copyOf(findings);
+    }
+
+    private static List<Check> ragSelection(Path root, String path, MarkdownSource source) {
+        return RAG_TESTS.keySet().stream().sorted().flatMap(selector -> {
+            var selected = new EvidenceTableRules.Profile(RAG_HEADINGS, 1,
+                    List.of(new EvidenceTableRules.LinkColumn(2, RAG_TESTS.get(selector)::equals)), List.of(0));
+            return EvidenceTableRules.inspect(root, path, source, selected, Set.of(selector)).stream();
+        }).distinct().map(finding -> new Check("DOC-RAG-SELECTION", finding.line(),
+                "RAG selection table has " + finding.kind() + " for " + finding.keys(),
+                "Keep one visible row for each native selector and link its defining test source.")).toList();
     }
 
     private static boolean isTestLevelMatrix(String relative, List<String> header) {

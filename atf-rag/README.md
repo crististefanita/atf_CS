@@ -45,6 +45,7 @@ flowchart LR
 
 <details>
 <summary>Referințe</summary>
+- [RAG și revizia dovezilor](../docs/RAG.md)
 
 - [Guvernanță](../docs/Governance.md)
 - [atf-governance](../atf-governance/README.md)

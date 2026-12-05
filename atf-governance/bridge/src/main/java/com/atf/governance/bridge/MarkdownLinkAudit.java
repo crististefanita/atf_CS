@@ -48,7 +48,7 @@ public final class MarkdownLinkAudit {
             var source = MarkdownSource.parse(text);
             String relative = root.relativize(file).toString().replace('\\', '/');
             if (request.englishRoot() != null) translated.put(relative, text);
-            DocumentationProfile.inspect(relative, source).forEach(check -> findings.add(new Finding(check.code(), relative,
+            DocumentationProfile.inspect(root, relative, source).forEach(check -> findings.add(new Finding(check.code(), relative,
                     "Line " + check.line() + ": " + check.observed(), check.hint())));
             var links = new ArrayList<Violation>();
             DocumentationLocalLinks.validate(file, root, source.visibleLines(), DocumentationLocalLinks.Profile.references(), links);
