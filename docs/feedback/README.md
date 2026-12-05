@@ -7,6 +7,26 @@ Track pending work with an owner and an observable closure criterion. Stable rul
 | ID | Priority | Owner | ToDo and closure criterion |
 |---|---|---|---|
 | F-032 | P2 | [NUnit](../../atf-nunit/README.md) | Retain measured acquisition, preparation, release and report shutdown durations per run and verify expected phase coverage |
-| F-034 | P2 | [Reporting](../../atf-reporting/README.md) | Qualify the six existing Shop cases on both engines with the current publication. Bind Extent, audit and TRX to one run. Reject swapped TRX and passing comparisons with conflicting product titles |
+| F-034 | P2 | [Reporting](../../atf-reporting/README.md) | Qualify all six existing cases on both engines. Retain the runner-verified TRX, audit and Extent, then compare both selections. Reject a foreign TRX and contradictory product names |
 | F-039 | P2 | [Governance](../Governance.md) | Retain native refusal and repair evidence for the matrix routes and NUnit selections.. [Review scope](Testing_Selection_Review.md) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
+
+<details>
+<summary><strong>Protected change review for run evidence</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-034-EN-RUN
+    status: ACTIVE
+    base: 7741f2926bfb3d70b02010b63807057dd3f37e96
+    expires: 2027-01-03
+    reason: Require normal NUnit application selection to admit the matching original Extent run and its authored audit.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/src/main/NativeRunEvidence.cs
+      - atf-governance/src/main/Program.cs
+      - atf-governance/src/test/NativeRunEvidenceTests.cs
+      - test.ps1
+```
+
+</details>

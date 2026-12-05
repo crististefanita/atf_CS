@@ -17,6 +17,12 @@ internal static class Program
         if (args is ["--verify-run", var engine, var report, var native])
             return EvidenceResult(NativeRunEvidence.Inspect(engine, report, native),
                 "PASSED: original Shop application evidence");
+        if (args is ["--verify-selection", var selectionEngine, var selectionTrx])
+        {
+            var admission = NativeRunEvidence.InspectSelection(selectionEngine, RunConfiguration.Load().ReportDirectory,
+                selectionTrx, out var runId);
+            return EvidenceResult(admission, runId ?? "");
+        }
         if (args is ["--compare-runs", var playwrightReport, var playwrightTrx, var seleniumReport, var seleniumTrx])
             return EvidenceResult(EngineRunParity.Inspect(playwrightReport, playwrightTrx, seleniumReport, seleniumTrx),
                 "PASSED: same ordered business evidence on both providers");
@@ -42,7 +48,7 @@ internal static class Program
         }
         if (args is not ["--audit-editions", var en, var ro])
         {
-            Console.Error.WriteLine("Usage: Atf.Governance --audit-editions EN_ROOT RO_ROOT | --test-changes MODE BASE EVIDENCE_DIRECTORY [PROOF_ARGUMENTS] | --test-inventory | --retrieve QUERY | --verify-run ENGINE REPORT_DIRECTORY NATIVE_TRX | --compare-runs PLAYWRIGHT_REPORT PLAYWRIGHT_TRX SELENIUM_REPORT SELENIUM_TRX");
+            Console.Error.WriteLine("Usage: Atf.Governance --audit-editions EN_ROOT RO_ROOT | --test-changes MODE BASE EVIDENCE_DIRECTORY [PROOF_ARGUMENTS] | --test-inventory | --retrieve QUERY | --verify-run ENGINE REPORT_DIRECTORY NATIVE_TRX | --verify-selection ENGINE NATIVE_TRX | --compare-runs PLAYWRIGHT_REPORT PLAYWRIGHT_TRX SELENIUM_REPORT SELENIUM_TRX");
             return 2;
         }
         var findings = await EditionAudit.CompareAsync(Path.GetFullPath(en), Path.GetFullPath(ro));

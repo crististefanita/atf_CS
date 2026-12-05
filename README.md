@@ -36,23 +36,23 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Test["Shop case"] -->|uses| UI["UI contract"]
-    UI -->|selects| Engine{"Engine"}
-    Engine -->|runs| PW["Playwright"]
-    Engine -->|runs| SE["Selenium"]
-    PW -->|observes| Evidence["UI + API proof"]
-    SE -->|observes| Evidence
-    UI -->|compares| Evidence
-    Evidence -->|sends| Bridge["Java bridge"]
-    Bridge -->|publishes| Report["Extent HTML"]
+    Runner["NUnit"] -->|runs| Case["Shop case"]
+    Runner -->|selects| Engine["Browser engine"]
+    Case -->|uses| Engine
+    Engine -->|observes| State["UI state"]
+    Case -->|when needed| Api["API evidence"]
+    State -->|feeds| Compare["Comparison"]
+    Api -->|adds proof| Compare
+    Compare -->|supports| Native["Native result"]
+    Compare -->|explains| Extent["Extent HTML"]
 ```
 
 <details>
 <summary><strong>Legend — execution and evidence ownership</strong></summary>
 
-- The Shop fixture supplies expected outcomes and selects the provider once.
-- The UI port and API lane capture observations. Named comparisons record what matched.
-- The Java bridge publishes those values and the original evidence in Extent.
+- NUnit starts the configured Playwright or Selenium engine. The Shop case uses the shared UI contract.
+- The Shop case owns expected values and attaches API evidence only when the scenario requires it.
+- The native result records the verdict. The run ID binds the original Extent HTML and audit to that selection.
 
 </details>
 
