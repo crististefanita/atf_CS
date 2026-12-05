@@ -170,6 +170,12 @@ public sealed class ProjectGovernanceTests
         var docs = EditionAudit.Files(Root).Where(f => f.EndsWith(".md", StringComparison.Ordinal)).ToArray();
         const string guide = "docs/testing/ATF_TestingGuide.md";
         Assert.That(docs, Does.Contain(guide), "Repair hint: publish the module matrix in the maintained Markdown guide");
+        var guideSource = File.ReadAllText(Path.Combine(Root, guide));
+        var runner = File.ReadAllText(Path.Combine(Root, "test.ps1"));
+        Assert.That(TestInventoryRules.InspectGuide(guideSource, runner), Is.Empty);
+        var drift = guideSource.Replace("[Shop](#native-selections)", "Shop", StringComparison.Ordinal);
+        Assert.That(TestInventoryRules.InspectGuide(drift, runner), Has.Some.Matches<Finding>(finding =>
+            finding.Rule == "TEST-GUIDE-SELECTION" && finding.Message.Contains("atf-shop", StringComparison.Ordinal)));
         var inventory = File.ReadLines(Path.Combine(Root, guide)).Where(line => line.StartsWith("| [atf-", StringComparison.Ordinal))
             .Select(line => line[3..line.IndexOf(']')]).ToArray();
         Assert.That(inventory, Is.EquivalentTo(BoundaryRules.Modules.Select(BoundaryRules.ModuleDirectory)),
