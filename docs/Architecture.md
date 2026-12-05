@@ -69,13 +69,13 @@ The two Java bridges live under their owners in `atf-reporting/bridge` and `atf-
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Scenario["Shop scenario"] -->|acts through| Port["UI port"]
-    Port -->|opens| Browser["Selected browser"]
-    Browser -->|observes| Traffic["Passive HTTP traffic"]
-    Scenario -->|queries| Api["Owned HTTP API"]
-    Traffic -->|supplies| Check["Named comparisons"]
-    Api -->|supplies| Check
-    Port -->|supplies| Check
+    Scenario["Shop scenario"] -->|uses| Port["UI port"]
+    Port -->|drives| Browser["Browser"]
+    Browser -->|observes| Traffic["Passive HTTP"]
+    Scenario -->|queries| Api["Owned API"]
+    Traffic -->|informs| Check["Comparisons"]
+    Api -->|informs| Check
+    Port -->|informs| Check
     Check -->|records| Report["Extent evidence"]
 ```
 

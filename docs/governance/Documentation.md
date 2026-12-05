@@ -20,6 +20,8 @@ The [root README](../../README.md) and [Core README](../../atf-core/README.md) a
 - Keep the flow left to right with 3–8 concepts and relationship labels of 2–16 characters.
 - Use two to five direct bullets in the closed legend, up to 200 characters each.
 
+- Check the rendered text in wide and compact document columns. Shorten labels or group runtime steps when the diagram scales them down.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
