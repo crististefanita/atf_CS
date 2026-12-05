@@ -35,16 +35,17 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 flowchart LR
     Page["Page object"] -->|calls| Actions["UiActions"]
     Actions -->|delegates to| Engine["UI contract"]
-    Engine -->|uses| Playwright["Playwright"]
-    Engine -->|uses| Selenium["Selenium"]
+    Engine -->|implemented by| Playwright["Playwright"]
+    Engine -->|implemented by| Selenium["Selenium"]
+    Actions -->|compares| Result["Expected and actual"]
 ```
 
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-- The page object expresses intent through shared operations and CSS selectors.
-- Configuration selects one adapter for the run.
-- The adapter performs the action. The comparison decides whether the result meets the expectation.
+- The page object uses shared operations and CSS selectors.
+- Configuration selects one adapter for the run. The two engine arrows show the available implementations.
+- The comparison branch checks the observed value against the scenario expectation.
 
 </details>
 
@@ -82,16 +83,35 @@ Use `UiActions` in page objects. Select the engine at startup and keep the same 
 
 Browser availability, screenshots and resource release belong to the run lifecycle. For traffic, see the [API contract](../atf-api/README.md).
 
-### Catalog search example
+<a id="ui-catalog-example"></a>
 
-The example receives a prepared `ui` and a `productCss` selector for the expected product. The search clicks once. The wait repeats the result observation.
+### Search and check the product name
+
+Start with prepared `ui`, the catalog URI, the product ID and the expected name from scenario data. The selector identifies the product by ID. The comparison reads the displayed name separately.
 
 ```csharp
+var resultCss = "a[data-test='product-" + productId + "'] [data-test='product-name']";
 await ui.OpenAsync(catalogUri);
-await ui.FillAsync("Enter product name", "input#search-query", productName);
+await ui.FillAsync("Enter product name", "input#search-query", expectedName);
 await ui.ClickAsync("Submit product search", "button[data-test='search-submit']");
-await ui.AwaitAsync("Product result appears", productCss,
-    () => ui.ObserveAsync(productCss), state => state.Visible);
+await ui.AwaitAsync("Product result is ready", resultCss,
+    () => ui.ObserveAsync(resultCss), state => state.Count == 1 && state.Visible);
+await ui.ExpectTextAsync("Check product name", resultCss, expectedName);
+```
+
+The wait requires one visible match and repeats only the read. The example checks the visible card name. To verify the filter, wait for the application’s results update and check the resulting list.
+
+<a id="ui-select-example"></a>
+
+### Choose an option in a native control
+
+On the registration form, `countryLabel` is the visible country label. Choose the option once and check the selected text.
+
+```csharp
+const string countryCss = "select#country";
+await ui.SelectAsync("Select registration country", countryCss, countryLabel);
+await ui.AwaitAsync("Country option is selected", countryCss,
+    () => ui.ObserveAsync(countryCss), state => state.SelectedText == countryLabel);
 ```
 
 For execution details, see [Playwright](../atf-playwright/README.md#ui-provider-behavior) and [Selenium](../atf-selenium/README.md#ui-provider-behavior).
