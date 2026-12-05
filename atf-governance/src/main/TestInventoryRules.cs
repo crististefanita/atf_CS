@@ -90,6 +90,42 @@ public static class TestInventoryRules
     public static IReadOnlyList<Finding> Inspect(string root) => Inspect(File.ReadAllText(Path.Combine(root, "test.ps1")),
         File.ReadAllText(Path.Combine(root, "docs", "Testing.md")), Selected(root));
 
+    public static IReadOnlyList<Finding> InspectGuide(string guide, string script)
+    {
+        const string file = "docs/testing/ATF_TestingGuide.md";
+        const string laneAnchor = "(#native-selections)";
+        var rows = MarkdownContent.VisibleLines(guide).Where(line => line.Depth == 0 && line.Text.StartsWith('|'))
+            .Select(line => line.Text.Split('|', StringSplitOptions.TrimEntries)).ToArray();
+        var findings = new List<Finding>();
+        void Add(string issue) => findings.Add(new("TEST-GUIDE-SELECTION", file, issue,
+            "Route the matrix to the native selection table and link the runner and provider sources"));
+        foreach (var (module, column, label) in new[] {
+                     ("atf-playwright", 4, "Local"), ("atf-selenium", 4, "Local"), ("atf-shop", 5, "Shop") })
+        {
+            var owner = rows.Where(cells => cells.Length == 8 && cells[1].StartsWith("[" + module + "]", StringComparison.Ordinal)).ToArray();
+            if (owner.Length != 1 || owner[0][column] != "[" + label + "]" + laneAnchor)
+                Add($"Link {module} {label} to the native selections");
+        }
+        foreach (var (selection, declared) in new[] {
+                     ("test.ps1", "$taskSelection"), ("-ProviderBrowser", "$ProviderBrowser"), ("-IncludeUi", "$IncludeUi") })
+        {
+            var link = "[\u0060" + selection + "\u0060](../../test.ps1)";
+            var routed = rows.Count(cells => cells.Length == 5 && cells[2] == link);
+            if (routed != 1 || !script.Contains(declared, StringComparison.Ordinal))
+                Add($"Link the declared {selection} selection exactly once");
+        }
+        var providers = new[]
+        {
+            "../../atf-playwright/src/test/BrowserComponentTests.cs",
+            "../../atf-selenium/src/test/BrowserComponentTests.cs"
+        };
+        var local = rows.Where(cells => cells.Length == 5 &&
+            cells[2] == "[\u0060-ProviderBrowser\u0060](../../test.ps1)").ToArray();
+        if (local.Length != 1 || providers.Any(path => !local[0][3].Contains("(" + path + ")", StringComparison.Ordinal)))
+            Add("Link both native provider checks in the local browser row");
+        return findings;
+    }
+
     public static IReadOnlyList<Finding> InspectShop(string source)
     {
         var cases = Cases(source).ToArray();
