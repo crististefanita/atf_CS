@@ -202,3 +202,30 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Guvernanța catalogului UI</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-DOC-EN
+    status: VERIFIED
+    evidenceSha256: 6621dbf82502400b7c68ee596d0750aa3e58420c28323d576402b1e9e488ee21
+    base: 83b5d1dbcb0c48c41f56b59978cb74943782df84
+    expires: 2027-01-03
+    reason: "Check that the UI catalog reflects the public methods on UiActions."
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+  - id: UI-DOC-RO
+    status: VERIFIED
+    evidenceSha256: 499ea4a5154fed614544871809d017b2c9b550404997047cbebe08691ce93523
+    base: dfb881fee8e8cf5c941645971d421e9b6ce0e519
+    expires: 2027-01-03
+    reason: "Verifică dacă documentația UI reflectă metodele publice din UiActions."
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+```
+
+</details>
