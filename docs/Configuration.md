@@ -98,10 +98,9 @@ $env:ATF_UI_DRIVER_BINARY='<matching-driver-path>'
 
 ## Reporting settings have a separate owner
 
-[atf.yaml](../config/atf.yaml) configures the Java publication, including extent-report.html
-and the 240-character assertion preview. It is separate from the nine C# properties.
-Candidate inspection resolves paths against the captured root; see [reporting](Reporting.md)
-and the qualified boundaries in [testing](Testing.md).
+[atf.yaml](../config/atf.yaml) configures the Java publication, including extent-report.html and the 240-character assertion preview. It is separate from the nine C# properties.
+
+Candidate inspection resolves paths against the captured root; see [reporting](Reporting.md) and the qualified boundaries in [testing](Testing.md).
 
 ## Shop settings and account ownership
 

@@ -45,10 +45,9 @@ flowchart LR
 | cleanup / finish | Terminal evidence | Cleanup precedes reconciled outcome |
 | flush / audit / close | Closed inventory and artifact | Reject unfinished or contradicted evidence |
 
-Protocol version is 1. Both [C# transport](../src/main/JavaReportTransport.cs)
-and [Java admission](src/main/java/com/atf/reporting/bridge/Bridge.java) cap a line at
-16,777,216 UTF-16 code units through string length checks. This is not a UTF-8 byte cap;
-the existing diagnostic uses the historical wording 16 MiB.
+Protocol version is 1. Both [C# transport](../src/main/JavaReportTransport.cs) and [Java admission](src/main/java/com/atf/reporting/bridge/Bridge.java) cap a line at 16,777,216 UTF-16 code units through string length checks.
+
+This is not a UTF-8 byte cap; the existing diagnostic uses the historical wording 16 MiB.
 
 </details>
 

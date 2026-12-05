@@ -71,9 +71,9 @@ also names its Java publication.
 | Tables | 2–4 columns; cells at most 240 characters | Balanced useful widths and natural wrapping |
 | Owner inventory | Bullets at most 240; cells at most 160 characters | Keep versions secondary and purpose visible |
 
-Use semantic Markdown rather than local fonts or presentation HTML. Source character
-bounds are conservative checks, including markup for inventory cells; they do not
-measure rendered column widths or every Mermaid/MSBuild construct.
+Use headings, lists and tables in semantic Markdown.
+
+The source checks count markup in inventory cells. Rendered column widths and Mermaid or MSBuild behavior need their own checks.
 
 ## Preserve equivalent English and Romanian editions
 
@@ -94,4 +94,6 @@ negative control and repaired document have both been observed.
 
 ## Document the UI operations
 
-Keep one row per public page operation on `UiActions` in the [UI catalog](../../atf-ui/README.md#ui-interactions). Explain the purpose and keep provider mechanics in the adapter README. `DOC-UI-OPERATIONS` flags missing, duplicate or unsupported method entries.
+Keep one row per public page operation on `UiActions` in the [UI catalog](../../atf-ui/README.md#ui-interactions). Explain the purpose and keep provider mechanics in the adapter README.
+
+`DOC-UI-OPERATIONS` flags missing, duplicate or unsupported method entries.

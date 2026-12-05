@@ -108,15 +108,17 @@ and [bridge](../atf-reporting/bridge/README.md) own these operational limits:
 | Concurrent disposal | Every caller awaits one release task | No early return before its owner completes |
 | Shutdown | 15 seconds graceful; up to 5 seconds confirming abort | Stop new work and await the owned process |
 
-Relative classpath arguments preserve relocated Unicode roots. Candidate paths
-resolve against the captured root; a later working-directory change cannot redirect
-inspection. Native component controls exercise these boundaries against the real JAR.
+Relative classpath arguments preserve relocated Unicode roots. Candidate paths resolve against the captured root; a later working-directory change cannot redirect inspection.
+
+Native component controls exercise these boundaries against the real JAR.
 
 </details>
 
 ## Shop run admission
 
-The audit retains the session identity and SHA-256 of the original HTML. Each NUnit case writes that identity to TRX. Admission rejects a TRX from another session and contradictory product names even when the reported verdict passes.
+The audit retains the session identity and SHA-256 of the original HTML. Each NUnit case writes that identity to TRX.
+
+Admission rejects a TRX from another session and contradictory product names even when the reported verdict passes.
 
 With `-IncludeUi`, the runner resolves the report from the TRX and checks its audit before saving acceptance and `reportRunId` in `execution.json`. Compare the admitted selections across engines with `--compare-runs`.
 

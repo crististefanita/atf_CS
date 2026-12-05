@@ -80,7 +80,9 @@ When an action succeeds while the UI is still updating, wait on a state observat
 | [Architecture](../docs/Architecture.md) | Boundaries and lifecycle |
 | [Testing](../docs/Testing.md) | Selection and proof limits |
 
-Context, browser and runtime release are attempted in order even when an earlier step fails. Runtime disposal cannot replace the first cause. SDK-interface controls check order and idempotence without allocating a browser.
+Context, browser and runtime release are attempted in order even when an earlier step fails. Runtime disposal cannot replace the first cause.
+
+SDK-interface controls check order and idempotence without allocating a browser.
 
 - Completed HTTP mutations trigger an immediate read of the original response.
 - Capture retains the same request identity and reports evidence loss when the original body is unavailable.

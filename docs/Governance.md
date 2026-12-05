@@ -33,9 +33,9 @@ flowchart LR
 - Preserve the original failed control and demonstrate the repaired case.
 - Reconcile the criterion in feedback after native and paired-edition checks.
 
-The [documentation standard](governance/Documentation.md) owns readable composition.
-[README rules](../atf-governance/src/main/ReadmeRules.cs) protect selected inventories;
-The [CS Markdown profile](../atf-governance/src/main/DocumentationRules.cs) checks orientation and sentence budgets. The [shared bridge](../atf-governance/src/main/SharedMarkdownLinks.cs) applies the library rules for structure, diagrams and links.
+The [documentation standard](governance/Documentation.md) owns readable composition. [README rules](../atf-governance/src/main/ReadmeRules.cs) protect selected inventories; The [CS Markdown profile](../atf-governance/src/main/DocumentationRules.cs) checks orientation and sentence budgets.
+
+The [shared bridge](../atf-governance/src/main/SharedMarkdownLinks.cs) applies the library rules for structure, diagrams and links.
 
 | Owner | Scope | Native proof |
 |---|---|---|

@@ -1,8 +1,10 @@
 # Architecture and ownership
 
-Each NUnit invocation uses a Shop workflow and one selected browser provider.
-The test owns the expected result. The UI port and API layer return the observed values
-used by the report, and the renderer publishes the resulting evidence.
+NUnit runs each Shop invocation with one browser adapter. The scenario sets the expectation, and UI and API supply the observed values.
+
+[Modules](#architecture-modules) · [Invocation lifecycle](#architecture-lifecycle) · [LangGraph review](RAG.md#langgraph-review)
+
+<a id="architecture-lifecycle"></a>
 
 ## When can the test body run?
 
@@ -32,6 +34,8 @@ flowchart LR
 - [Reporting](Reporting.md)
 
 </details>
+
+<a id="architecture-modules"></a>
 
 ## Who owns each boundary?
 
@@ -103,18 +107,11 @@ flowchart LR
 - Body failure stays primary; cleanup and reporting issues remain separately observable.
 - A report rejection can fail native success; completed mechanics cannot create business PASS.
 
-The [lifecycle adapter](../atf-nunit/src/main/BaseUiTest.cs) owns orchestration.
-[Reporting](Reporting.md) explains the separate evidence and transport contracts;
-[testing](Testing.md) identifies the checks that exercise these boundaries.
+| Boundary | Owner |
+|---|---|
+| Setup and release | [NUnit adapter](../atf-nunit/src/main/BaseUiTest.cs) orchestrates the invocation |
+| Publication | [Reporting bridge](../atf-reporting/bridge/README.md) transports the observations. The JAR owns rendering, assets, redaction and inspection |
+| Documentation governance | The governance bridge loads a separate JAR for shared Markdown checks |
+| Original reports and review | [Reporting](Reporting.md) explains transport and the catalog. [RAG](RAG.md#langgraph-review) reviews an existing result |
 
-<details>
-<summary><strong>Java composition and publication boundary</strong></summary>
-
-The [bridge](../atf-reporting/bridge/README.md) transports caller evidence to the Reporting JAR.
-The publication owns rendering, assets, redaction and artifact inspection.
-The governance bridge loads a separate JAR for shared Markdown checks.
-
-The historical catalog preserves its compact CSS profile and original bytes.
-Native execution and offline rendering have separate evidence receipts.
-
-</details>
+The historical catalog keeps its original bytes and CSS profile. [Testing](Testing.md) separates the native outcome from rendering verification.

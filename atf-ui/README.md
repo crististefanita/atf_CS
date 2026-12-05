@@ -114,6 +114,8 @@ await ui.AwaitAsync("Country option is selected", countryCss,
     () => ui.ObserveAsync(countryCss), state => state.SelectedText == countryLabel);
 ```
 
+The [example governance check](../atf-governance/src/test/UiCatalogExamplesTests.cs) compiles these snippets against the UI assembly built from this checkout. Update the calls here when the API changes.
+
 For execution details, see [Playwright](../atf-playwright/README.md#ui-provider-behavior) and [Selenium](../atf-selenium/README.md#ui-provider-behavior).
 
 Exactly one provider must match the requested engine before any browser opens.

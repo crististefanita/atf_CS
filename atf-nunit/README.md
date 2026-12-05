@@ -66,6 +66,8 @@ Native NUnit preserves body and teardown issues. Inner component probes are sepa
 | [Architecture](../docs/Architecture.md) | Boundaries and lifecycle |
 | [Testing](../docs/Testing.md) | Selection and proof limits |
 
-IReportCase separates invocation publication from browser ownership. Native controls exercise diagnostic and cleanup-transition errors around the actual Java publication. In both cases the runner rejects success and the resource port closes exactly once.
+IReportCase separates invocation publication from browser ownership. Native controls exercise diagnostic and cleanup-transition errors around the actual Java publication.
+
+In both cases the runner rejects success and the resource port closes exactly once.
 
 See the [documentation standard](../docs/governance/Documentation.md).

@@ -22,6 +22,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 | .NET SDK | 10.0.404 | `build` — Compile C# and host native checks | [Declaration](../global.json) |
 | Atf.Core | source | `runtime` — Configuration, comparisons and failure ownership | [Declaration](../atf-core/src/main/Atf.Core.csproj) |
 | Atf.Rag | source | `runtime` — Retrieve exact source citations for local review | [Declaration](../atf-rag/src/main/Atf.Rag.csproj) |
+| Atf.UI | source | `verification` — Compile documented examples against the UI API | [Declaration](src/test/Atf.Governance.Checks.csproj) |
 | Microsoft.CodeAnalysis.CSharp | 4.13.0 | `runtime` — Parse C# declarations for ownership checks | [Declaration](src/main/Atf.Governance.csproj) |
 | NUnit | 4.3.2 | `verification` — Invocation lifecycle and native verdicts | [Declaration](src/test/Atf.Governance.Checks.csproj) |
 | NUnit3TestAdapter | 6.3.1 | `verification` — Discover NUnit checks in the native runner | [Declaration](src/test/Atf.Governance.Checks.csproj) |
@@ -64,7 +65,9 @@ These bounded checks complement semantic and visual review; they are not complet
 | [Architecture](../docs/Architecture.md) | Boundaries and lifecycle |
 | [Testing](../docs/Testing.md) | Selection and proof limits |
 
-The documented visible test inventory is checked against source and script. Global name qualification and matching external project filenames must not bypass ownership. Every refusal includes a repair direction.
+The documented visible test inventory is checked against source and script. Global name qualification and matching external project filenames must not bypass ownership.
+
+Every refusal includes a repair direction.
 
 See the [documentation standard](../docs/governance/Documentation.md) and [test-change register](../docs/governance/ATF_Test_Changes_Baseline.md).
 

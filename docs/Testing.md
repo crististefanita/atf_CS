@@ -53,7 +53,7 @@ The [testing guide](testing/ATF_TestingGuide.md) maps each module to its test le
 | ShopContracts | 7 checks |
 | Shop | 6 checks |
 | Rag | 4 checks |
-| Governance | 25 checks |
+| Governance | 27 checks |
 | Local browser | 1 contract per engine |
 | Application | 6 cases |
 
