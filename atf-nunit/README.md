@@ -33,6 +33,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 ## Flow and ownership
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Setup["Setup"] -->|admits| Body["Test body"]
     Setup -->|on failure| Cleanup["Cleanup"]
@@ -43,7 +44,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-- Only successful setup admits the body. Both normal execution and setup failure attempt cleanup; native outcome and report acceptance remain separate authorities.
+- Successful setup admits the test body. A failed setup still attempts cleanup.
+- The native runner owns the test outcome. Report acceptance uses its own evidence.
 
 </details>
 

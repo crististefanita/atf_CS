@@ -12,6 +12,7 @@ owned process using argument-list APIs, then exchanges UTF-8 JSON-lines.
 ## Who owns the request and result?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Request["Typed request"] -->|correlates| Channel["Owned channel"] -->|calls| Jar["Original Java JAR"] -->|renders| HTML["Extent HTML"]
 ```

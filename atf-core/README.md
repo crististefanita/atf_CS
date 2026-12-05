@@ -29,6 +29,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 ## Flow and ownership
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Input["Declared settings"] -->|validates| Admission["Admission"] -->|captures| Snapshot["Immutable values"]
 ```
@@ -36,7 +37,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-- Admission validates caller settings before creating immutable values. Resource allocation stays with consumers; Core preserves comparisons and primary causes.
+- Admission validates caller settings before creating immutable values.
+- Consumers allocate resources. Core preserves comparisons and primary causes.
 
 </details>
 

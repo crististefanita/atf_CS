@@ -20,6 +20,7 @@ NuGet source administration follows the local NuGet configuration.
 ## How do settings become an invocation?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Input["File + overrides"] -->|validates| Admission["Admission"] -->|captures| Snapshot["Root + settings"] -->|configures| Resources["Resource setup"]
 ```
@@ -27,7 +28,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — admission before allocation</strong></summary>
 
-- The properties file and environment overrides form one input. Admission validates values and paths, then captures the root and settings; later working-directory changes do not redirect resources.
+- The properties file and environment overrides form one input.
+- Admission validates paths and values and captures the root. Later working-directory changes leave resources at that root.
 
 </details>
 

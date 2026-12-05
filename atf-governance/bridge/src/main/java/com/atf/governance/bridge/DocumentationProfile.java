@@ -12,16 +12,15 @@ import java.util.regex.Pattern;
 
 /** The CS reading limits and command vocabulary, applied to shared Markdown and Mermaid facts. */
 final class DocumentationProfile {
+    private static final String COMPACT_FLOW = "%%{init: {\"theme\":\"neutral\",\"themeVariables\":{\"fontSize\":\"15px\"},\"flowchart\":{\"curve\":\"linear\",\"nodeSpacing\":24,\"rankSpacing\":20,\"padding\":8}}}%%";
     private static final Pattern COMMAND = Pattern.compile(
             "^\\s*(?:&\\s+)?(?:dotnet|mvn|\\.[/\\\\](?:build|test)\\.ps1)(?:\\s|$)", Pattern.CASE_INSENSITIVE);
     private static final Pattern PRESENTATION = Pattern.compile("(?i)<(?:style|font|div)\\b|<[^>]*\\bstyle\\s*=");
-    private static final Pattern NODE_LABEL = Pattern.compile(
-            "\\b([A-Za-z][A-Za-z0-9_]*)\\s*[\\[({]\\s*(?:\"([^\"]*)\"|([^\\]})]+))\\s*[\\]})]");
     private static final DiagramSupportRules.FlowProfile FLOW = new DiagramSupportRules.FlowProfile(
-            Set.of("flowchart", "graph"), Set.of("LR", "RL"), 3, 2, 3, true);
+            Set.of("flowchart", "graph"), Set.of("LR"), 3, 2, 3, true);
     private static final DiagramSupportRules.SupportProfile SUPPORT = new DiagramSupportRules.SupportProfile(
             Pattern.compile("(?i)^Legend(?:ă)?\\b"), Pattern.compile("(?i)^(?:References|Referințe)\\b"),
-            1, 6, 220, true, true);
+            2, 5, 200, true, true);
     private static final Set<String> LITERAL_LANGUAGES = Set.of("markdown", "md", "html", "mermaid", "json", "xml", "yaml", "cs", "csharp", "java");
 
     private DocumentationProfile() { }
@@ -60,19 +59,24 @@ final class DocumentationProfile {
                 || header.equals(List.of("Modul", "Unitar", "Componentă", "Integrare", "E2E", "Granița verificată")));
     }
 
+    private static boolean usesCompactFlow(String body) {
+        return body.lines().findFirst().orElse("").strip().equals(COMPACT_FLOW)
+                && body.lines().filter(line -> line.stripLeading().startsWith("%%{")).count() == 1;
+    }
+
     private static void diagramBudgets(String relative, MarkdownSource.Block block, MermaidGraph graph, List<Check> findings) {
         if (graph.nodes().size() > 8)
             findings.add(new Check("DOC-DIAGRAM-SIZE", block.start(), "Flowchart exceeds eight named concepts",
                     "Split independent questions or use a table."));
         int maximum = relative.equals("README.md") ? 18 : 24;
-        for (var line : MermaidGraph.statements(block.body())) {
-            var node = NODE_LABEL.matcher(line.text());
-            while (node.find()) {
-                var label = (node.group(2) == null ? node.group(3) : node.group(2)).strip();
-                if (label.codePointCount(0, label.length()) > maximum || label.toLowerCase(java.util.Locale.ROOT).contains("<br"))
-                    findings.add(new Check("DOC-DIAGRAM-LABEL", block.start() + line.line(),
-                            "Oversized node " + node.group(1), "Use one concept of at most " + maximum + " characters; move detail to the legend."));
-            }
+        if (!usesCompactFlow(block.body()))
+            findings.add(new Check("DOC-DIAGRAM-STYLE", block.start(), "Flowchart lacks the compact Mermaid profile or overrides it",
+                    "Use the compact init shown in the authoring guide as the first line below the Mermaid fence."));
+        for (var node : MermaidGraph.quotedNodeLabels(block.body())) {
+            String label = node.label();
+            if (label.codePointCount(0, label.length()) > maximum || label.toLowerCase(java.util.Locale.ROOT).contains("<br"))
+                findings.add(new Check("DOC-DIAGRAM-LABEL", block.start() + node.line(),
+                        "Oversized node " + node.id(), "Use one concept of at most " + maximum + " characters; move detail to the legend."));
         }
         if (graph.edges().stream().anyMatch(edge -> edge.label().length() == 1 || edge.label().length() > 16))
             findings.add(new Check("DOC-DIAGRAM-EDGE", block.start(), "Relationship label exceeds the CS reading budget",

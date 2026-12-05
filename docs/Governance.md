@@ -7,6 +7,7 @@ must pass without weakening the rule.
 ## How do we treat a finding?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Source["Owned source"] -->|supports| Contract["Declared contract"] -->|rejects drift| Finding["Repair hint"] -->|recheck| Repair["Restored example"]
 ```
@@ -58,6 +59,7 @@ The [CS Markdown profile](../atf-governance/src/main/DocumentationRules.cs) chec
 | DOC-README-STACK / ANCHOR / TABLE | Open or malformed selected inventory | Closed disclosure and stable owner anchors |
 | DOC-TECHNOLOGY | Missing/stale selection or wrong scope | Follow physical declarations |
 | DOC-DIRECTION / DIAGRAM-SIZE / LABEL / EDGE | Oversized or unexplained flow | Compact horizontal concepts with named relationships |
+| DOC-DIAGRAM-STYLE / DOC-LEGEND-BULLETS | Layout profile or readable legend is missing | Use the documented compact init and two to five direct legend bullets |
 | DOC-LEGEND | Legend borrowed from a later section | Immediate closed legend for that diagram |
 | DOC-PROSE / PROSE-RUN | Wrapped dense prose or repeated paragraphs | Bullets, compact tables or explained diagrams |
 | DOC-TABLE / STYLE | Malformed table or injected presentation | Semantic Markdown and bounded cells |

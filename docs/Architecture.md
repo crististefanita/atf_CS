@@ -7,6 +7,7 @@ used by the report, and the renderer publishes the resulting evidence.
 ## When can the test body run?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Setup["Setup"] -->|admits| Body["Business body"]
     Setup -->|on failure| Release["Release resources"]
@@ -66,6 +67,7 @@ The two Java bridges live under their owners in `atf-reporting/bridge` and `atf-
 ## How does a Shop expectation reach Extent?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Scenario["Shop scenario"] -->|acts through| Port["UI port"]
     Port -->|opens| Browser["Selected browser"]

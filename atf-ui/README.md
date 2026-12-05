@@ -31,6 +31,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 ## Flow and ownership
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Operation["UI operation"] -->|observes| State["State"] -->|compares| Verdict["Verdict"] -->|publishes| Sink["Evidence sink"]
 ```
@@ -38,7 +39,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-- Labels distinguish observation, comparison and publication. Providers supply mechanics; only the independent comparison decides business acceptance.
+- Labels distinguish observation, comparison and publication.
+- Providers supply mechanics. The independent comparison decides business acceptance.
 
 </details>
 
@@ -65,6 +67,7 @@ Failed URL observations publish exactly once through the same failure boundary a
 ## Readiness deadline
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Wait["Readiness wait"] -->|shares| Deadline["One deadline"]
     Deadline -->|admits| Ready["Timely result"]

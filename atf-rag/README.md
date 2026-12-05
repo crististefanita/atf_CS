@@ -29,6 +29,7 @@ Selections follow the project declarations. `source` identifies a local project 
 ## Flow and ownership
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     A["Public source"] -->|bounds| B["Source inventory"] -->|matches| C["Focused terms"] -->|cites| D["Exact excerpt"]
 ```

@@ -8,6 +8,7 @@ Chromium process. This tool audits the artifact, without executing application U
 ## What does the auditor inspect?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     HTML["Saved Extent HTML"] -->|opens offline| Browser["Desktop Chromium"] -->|inspects| Audit["Meaning + geometry"] -->|records| Receipt["Receipt + views"]
 ```

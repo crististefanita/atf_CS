@@ -30,6 +30,7 @@ Selections follow the project declarations. `source` identifies a local project 
 ## Flow and ownership
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     A["Request"] -->|admit| B["HTTP operation"] -->|observes| C["Response"] -->|records| D["HTTP evidence"]
 ```

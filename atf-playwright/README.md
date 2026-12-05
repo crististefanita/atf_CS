@@ -33,6 +33,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 ## Flow and ownership
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Config["Captured settings"] -->|starts| Runtime["Playwright runtime"] -->|launches| Browser["Chromium"] -->|creates| Context["Browser context"] -->|exposes| Page["Neutral page"]
 ```
@@ -40,7 +41,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-- The provider acquires runtime, browser and context before exposing the neutral page. It attempts every release in reverse ownership order and retains the first cause.
+- The provider acquires runtime, browser and context before exposing the neutral page.
+- Release follows reverse ownership order and preserves the first cause.
 
 </details>
 

@@ -34,6 +34,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 ## Flow and ownership
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Evidence["Typed observations"] -->|serializes| Protocol["JSON-lines"] -->|calls| Publication["Original Java JAR"] -->|renders| HTML["Extent HTML"]
 ```
@@ -41,7 +42,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-- Serialization transports caller-owned observations. The original Java publication renders HTML; transport acknowledgement alone does not prove a business verdict.
+- Serialization carries the caller’s observations to the original Java renderer.
+- A transport acknowledgement confirms receipt. Business proof remains in the comparison.
 
 </details>
 

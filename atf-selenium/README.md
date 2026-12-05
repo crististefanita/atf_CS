@@ -34,6 +34,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 ## Flow and ownership
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Config["Browser settings"] -->|starts| Service["Driver service"] -->|creates| Driver["WebDriver"] -->|observes| Viewport["Configured viewport"]
 ```
@@ -41,7 +42,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-- Configured binaries start an owned service and driver. Bounded explicit waits precede observations; release still attempts the service if driver shutdown fails.
+- Configured binaries start the owned service and driver. Explicit waits bound observations.
+- Release attempts to stop the service even when driver shutdown fails.
 
 </details>
 

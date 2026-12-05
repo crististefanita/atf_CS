@@ -16,7 +16,12 @@ The [root README](../../README.md) and [Core README](../../atf-core/README.md) a
 
 ## How does a claim stay trustworthy?
 
+Use the compact init as the first line of every Mermaid flowchart. Keep the
+flow left to right with 3–8 concepts. Label each relationship with 2–16 characters.
+Use two to five direct bullets in the closed legend, up to 200 characters each.
+
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Source["Source + declarations"] -->|supports| Claim["Scoped claim"] -->|protects| Guard["Negative + repair"] -->|calibrates| Review["Reader review"]
 ```

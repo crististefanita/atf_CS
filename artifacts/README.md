@@ -8,6 +8,7 @@ Generated output and selected versioned snapshots have different lifecycles.
 ## When does generated output become accepted?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Run["Execution"] -->|produces| Evidence["Run evidence"] -->|qualifies| Review["Acceptance gate"] -->|selects| Snapshot["Accepted snapshot"]
 ```

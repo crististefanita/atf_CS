@@ -7,6 +7,7 @@ and composes caller evidence.
 ## How does an observation become evidence?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     UI["UI observations"] -->|compares| Checkpoint["Owned checkpoint"] -->|transports| Bridge["Java bridge"] -->|renders| HTML["Extent evidence"]
 ```
@@ -45,6 +46,7 @@ or phase error cannot prevent browser release from being attempted.
 ## What happens when a step is interrupted?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Mechanics["Completed mechanics"] -->|next step| Owner{"Evidence owner"}
     Owner -->|compared| Check["Expected / actual"]

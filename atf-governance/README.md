@@ -34,6 +34,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 ## Flow and ownership
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Source["Source + documents"] -->|inspect| Rules["Owned rules"] -->|explain| Findings["Repair hints"] -->|retest| Repair["Restored contract"]
 ```
@@ -41,7 +42,8 @@ flowchart LR
 <details>
 <summary><strong>Legend — relationships and limits</strong></summary>
 
-- Rules turn source evidence into owned findings and repair directions. Rechecking a restored contract removes the finding; passing a static check does not prove every semantic or visual property.
+- Rules turn source evidence into owned findings and repair directions.
+- Recheck a restored contract to clear its finding. Semantic and visual review have their own acceptance.
 
 </details>
 

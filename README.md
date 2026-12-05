@@ -34,7 +34,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 ## From expectation to evidence
 
 ```mermaid
-%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Test["Shop case"] -->|uses| UI["UI contract"]
     UI -->|selects| Engine{"Engine"}
