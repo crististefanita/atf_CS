@@ -15,7 +15,7 @@ The [declared paths](../../config/test-change-paths.txt) cover test sources, run
 
 | State | Owner action | Required evidence |
 |---|---|---|
-| [`DRAFT`](#pending-native-evidence) | Preserve the original base, paths and native selection | Obtain the original refusal and repair evidence |
+| `DRAFT` | Preserve the original base, paths and native selection | Obtain the original refusal and repair evidence |
 | `ACTIVE` | Select the full Git base, expiry, reason, native filter and exact changed paths | An explicit deletion decision for each control with removals |
 | `VERIFIED` | Move the reviewed record to this register with the receipt digest | Passing and rejected original TRX results bound to the reviewed source |
 | Expired | Preserve history and open a fresh control for new work | A new base, selection and evidence |
@@ -26,6 +26,8 @@ the local control for native NUnit evidence.
 
 ## Record and verify native proof
 
+- Before compiling, check the literal base and exact changed paths. Confirm
+  the gate selection for the refusal and the declared selection for the pass.
 - Build the verified Java bridge and NUnit projects with the locked build.
 - Supply the exact base SHA and keep the receipt archive and native TRX files outside the checkout.
 - Set `$control` to the active ID and `$scope` to a new external file. Use the same prepared stamp for both native runs.
@@ -52,20 +54,26 @@ An existing archive can be supplied through `ATF_TEST_CHANGE_EVIDENCE_DIRECTORY`
 
 [Active feedback](../feedback/README.md) · [Shared library governance](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md).
 
-<a id="pending-native-evidence"></a>
+## Verified controls
 
-## Controls awaiting native evidence
+The archived refusal and repaired pass cover each exact Git scope.
 
-To qualify a historical scope, restore it in an isolated worktree and obtain explicit owner approval for its `ACTIVE` declaration.
-A later change needs its own base and approval.
+| Control | Tested Git commit | Receipt |
+|---|---|---|
+| F-038-EN | [7b6af72559c7](https://github.com/crististefanita/atf_CS/tree/7b6af72559c75d256c52557cb72f9c11668aa8c9) | `1696510c53dc` |
+| F-038-RO | [c9b00a006d25](https://github.com/crististefanita/atf_CS/tree/c9b00a006d25d95df2568c2a2b479704f2befdf9) | `53ed25ee2476` |
+
+- Open `receipts/<evidenceSha256>/receipt.properties` in the external archive using the full digest below.
+- The manifest identifies `scope.properties` and the original `rejected-*.trx` and `passing-*.trx` reports.
 
 <details>
-<summary><strong>Draft declarations — original scope and selectors</strong></summary>
+<summary><strong>TRX refusal and repair receipts</strong></summary>
 
 ```yaml
 testChanges:
   - id: F-038-EN
-    status: DRAFT
+    status: VERIFIED
+    evidenceSha256: 1696510c53dc14e4d685193cd01b90542b3061b5b2cfbd8cfb8ecaf2d349eace
     base: acd1859a32c3fd228f33b0d423413752fda9a645
     expires: 2027-01-03
     reason: Delegate paired Markdown to the pinned shared library and retain the supported NUnit adapter check.
@@ -80,7 +88,8 @@ testChanges:
       - atf-governance/src/main/TestInventoryRules.cs
       - atf-governance/src/test/GovernanceRulesTests.cs
   - id: F-038-RO
-    status: DRAFT
+    status: VERIFIED
+    evidenceSha256: 53ed25ee2476ff29a2c35bf082131574bb290460eb3e951b3014a5465d7c9498
     base: 079d0088e40546121a39e46c5c8d0b5c91259c8b
     expires: 2027-01-03
     reason: Delegate paired Markdown to the pinned shared library and retain the supported NUnit adapter check.
@@ -97,8 +106,6 @@ testChanges:
 ```
 
 </details>
-
-## Verified controls
 
 F-037 retained one original NUnit refusal and its repaired pass for each Git base. The receipt digest resolves the two original reports and the exact source scope.
 
