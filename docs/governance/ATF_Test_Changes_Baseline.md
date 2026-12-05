@@ -1,41 +1,56 @@
-# Registrul local al modificărilor testelor
+# Registrul schimbărilor de teste
 
 ## Pe scurt
 
-Registrul identifică verificările deținute de proiect. [Registrul bibliotecilor comune](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) stabilește controalele la producător.
+Schimbările la testele protejate cer un motiv clar, un domeniu agreat și rezultate originale. Pagina ghidează revizia și păstrează dovezile deciziilor încheiate.
 
-## Controale locale
+## Ce intră în revizie
 
-- [Guvernanța proiectului C# și a documentației](../../atf-governance/src/test/ProjectGovernanceTests.cs). Păstrați regulile NUnit, inventarele proiectelor .NET și admiterea dovezilor la responsabilii C#. Puntea Java păstrează contractul publicat.
-- [Contractul documentelor](../../atf-governance/src/test/DocumentationLayoutTests.cs). Controlul păstrează probele de respingere și de remediere.
+- Surse și date de test. Revizuiește aserțiunile, selecția, acoperirea și așteptările pe care le exprimă.
+- Configurația de compilare și rulare. Revizuiește efectele asupra execuției, raportării și dovezilor păstrate.
+- La mutare, declară ambele căi și aprobă eliminarea celei inițiale.
 
-[Căile declarate](../../config/test-change-paths.txt) acoperă sursele de test, configurarea rulării și compilării, datele Shop și cele două punți Java. Profilul omite ieșirile de compilare ignorate de Git doar în directoarele declarate. Intrările urmărite acolo rămân sub control.
+[Profilul căilor protejate](../../config/test-change-paths.txt) definește domeniul local. Include sursele de test, setările de compilare, datele Shop și cele două punți Java.
 
-## Dovada unei modificări
+## De la schimbare la dovadă
 
-| Stare | Acțiunea responsabilului | Dovada cerută |
-|---|---|---|
-| `DRAFT` | Păstrează baza originală, căile și selecția nativă | Obține dovezile originale de refuz și remediere |
-| `ACTIVE` | Alege baza Git completă, termenul, motivul, filtrul nativ și căile schimbate exact | O decizie explicită pentru fiecare control care include ștergeri |
-| `VERIFIED` | Mută în registru controlul revizuit, cu hash-ul pachetului de dovezi | Rezultate TRX originale de acceptare și refuz, legate de sursa revizuită |
-| Expirat | Păstrează istoricul și deschide un control nou pentru lucrările următoare | Bază, selecție și dovezi noi |
-
-Responsabilul modulului verifică modificările exacte. Responsabilul
-guvernanței verifică refuzul independent, remedierea și dovezile înainte de
-promovare. Acesta este controlul local pentru dovezile native NUnit.
-
-## Înregistrează și verifică dovada nativă
-
-- Înainte de compilare, verifică baza literală și lista exactă a căilor modificate.
-  Confirmă selecția controlului pentru refuz și selecția declarată pentru acceptare.
-- Compilează puntea Java verificată și proiectele NUnit cu dependențele fixate.
-- Specifică hash-ul complet al bazei și păstrează arhiva și rezultatele TRX native în afara copiei de lucru.
-- Setează `$control` la ID-ul activ și `$scope` la un fișier extern nou. Folosește același identificator pregătit pentru ambele rulări native.
-- Retrage temporar aprobarea activă pentru a demonstra refuzul. Rulează același filtru într-un director separat, apoi restabilește aprobarea înainte de arhivare.
-- Folosește căile TRX originale pentru `$acceptedReport` și `$rejectedReport`. Curăță variabilele temporare de mediu după revizie.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    Scope["Domeniu"] -->|trimite| Owner["Aprobare"]
+    Owner -->|aprobă| Proof["Dovadă"]
+    Proof -->|verifică| Record["Registru"]
+```
 
 <details>
-<summary>Comenzi pentru revizia Git exactă și dovada nativă</summary>
+<summary><strong>Legendă — roluri și dovezi</strong></summary>
+
+- **Domeniu.** Stabilește baza Git completă și căile protejate exacte. Starea `DRAFT` consemnează propunerea.
+- **Aprobare.** Responsabilul modulului explică schimbarea și aprobă declarația `ACTIVE` în [feedback](../feedback/README.md). Verifică termenul și selecția nativă.
+- **Dovadă.** Într-o copie de lucru izolată, folosește aceeași sursă pentru refuzul așteptat și rularea după remediere. Păstrează rezultatul original `TEST-CHANGE-REQUIRED` cu calea și baza.
+- **Registru.** Responsabilul de guvernanță verifică rezultatele native și dovada asociată înainte de a marca intrarea `VERIFIED`.
+
+</details>
+
+<details>
+<summary><strong>Referințe — politică și punct de intrare nativ</strong></summary>
+
+- [Politica proiectului](../Governance.md)
+- [Punctul de intrare pentru revizie](../../atf-governance/src/test/ProjectGovernanceTests.cs)
+- [Registrul bibliotecii comune](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
+
+</details>
+
+## Rularea reviziei
+
+Înainte de compilare, compară căile declarate cu diferența protejată și confirmă selecția nativă pentru fiecare rulare. Păstrează rezultatele originale în afara copiei de lucru.
+
+<details>
+<summary><strong>Comenzi native și păstrarea dovezii</strong></summary>
+
+- Compilează puntea fixată și proiectele NUnit cu `./build.ps1 -Locked`. Indică baza, arhiva, ID-ul controlului, fișierul de domeniu și directorul de rezultate al reviziei.
+- Retrage temporar aprobarea și rulează același filtru NUnit într-un director separat pentru refuz. Restabilește aprobarea pentru rularea reușită și folosește același identificator al domeniului.
+- Indică fișierele TRX originale în `$acceptedReport` și `$rejectedReport`. Curăță variabilele de revizie la final.
 
 ```powershell
 dotnet run --project atf-governance/src/main -c Release --no-build -- --test-changes check $base -
@@ -48,26 +63,21 @@ dotnet run --project atf-governance/src/main -c Release --no-build -- --test-cha
 
 </details>
 
-Rularea obișnuită de componente verifică integrarea locală. Variabila
-`ATF_TEST_CHANGE_BASE_REF` activează explicit controlul Git în testul nativ.
-Poți indica o arhivă existentă cu `ATF_TEST_CHANGE_EVIDENCE_DIRECTORY`.
-
-[Feedback activ](../feedback/README.md) · [Guvernanța bibliotecilor](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md).
-
 ## Controale verificate
 
-Refuzul și rularea după remediere au fost arhivate pentru fiecare domeniu Git exact.
-
-| Control | Commit Git testat | Dovadă |
-|---|---|---|
-| F-038-EN | [7b6af72559c7](https://github.com/crististefanita/atf_CS/tree/7b6af72559c75d256c52557cb72f9c11668aa8c9) | `1696510c53dc` |
-| F-038-RO | [c9b00a006d25](https://github.com/crististefanita/atf_CS/tree/c9b00a006d25d95df2568c2a2b479704f2befdf9) | `53ed25ee2476` |
-
-- Deschide `receipts/<evidenceSha256>/receipt.properties` în arhiva externă, folosind hash-ul complet de mai jos.
-- Manifestul identifică `scope.properties` și rapoartele originale `rejected-*.trx` și `passing-*.trx`.
+Fiecare intrare consemnează o revizie încheiată. O revizie nouă folosește propria bază Git și aprobare, cu dovezi pentru domeniul modificat.
 
 <details>
-<summary><strong>Dovezile TRX de refuz și remediere</strong></summary>
+<summary><strong>Cum găsești rapoartele originale</strong></summary>
+
+- Caută controlul după ID și deschide `receipts/<evidenceSha256>/receipt.properties` în arhiva externă.
+- `scope.properties` identifică domeniul Git și sursa testată.
+- Compară rapoartele originale `rejected-*.trx` și `passing-*.trx` enumerate în manifest.
+
+</details>
+
+<details>
+<summary><strong>Revizia Markdown și integrarea NUnit</strong></summary>
 
 ```yaml
 testChanges:
@@ -107,10 +117,8 @@ testChanges:
 
 </details>
 
-F-037 păstrează refuzul NUnit original și acceptarea după remediere pentru fiecare bază Git. Hash-ul identifică cele două rapoarte originale și domeniul exact al sursei.
-
 <details>
-<summary>Controale verificate — NUnit și domeniul exact</summary>
+<summary><strong>Adoptarea inițială a controlului comun</strong></summary>
 
 ```yaml
 testChanges:
