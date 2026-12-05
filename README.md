@@ -36,23 +36,23 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Test["Shop case"] -->|uses| UI["UI contract"]
-    UI -->|selects| Engine{"Engine"}
-    Engine -->|runs| PW["Playwright"]
-    Engine -->|runs| SE["Selenium"]
-    PW -->|observes| Evidence["UI + API proof"]
-    SE -->|observes| Evidence
-    UI -->|compares| Evidence
-    Evidence -->|sends| Bridge["Java bridge"]
-    Bridge -->|publishes| Report["Extent HTML"]
+    Runner["NUnit"] -->|rulează| Case["Caz Shop"]
+    Runner -->|selectează| Engine["Motor UI"]
+    Case -->|folosește| Engine
+    Engine -->|observă| State["Stare UI"]
+    Case -->|când e cerut| Api["Dovadă API"]
+    State -->|alimentează| Compare["Comparație"]
+    Api -->|completează| Compare
+    Compare -->|susține| Native["Rezultat nativ"]
+    Compare -->|explică| Extent["Extent HTML"]
 ```
 
 <details>
 <summary><strong>Legendă — execuție și responsabilitatea dovezilor</strong></summary>
 
-- Suita Shop declară rezultatele așteptate și selectează furnizorul o singură dată.
-- Interfața UI și nivelul API culeg observațiile. Comparațiile consemnează ce s-a potrivit.
-- Puntea Java publică valorile și dovezile originale în Extent.
+- NUnit pornește motorul Playwright sau Selenium din configurație. Cazul Shop folosește contractul UI comun.
+- Cazul Shop deține valorile așteptate și adaugă dovezi API doar când scenariul le cere.
+- Rezultatul nativ consemnează verdictul. Identificatorul rulării leagă auditul și HTML-ul Extent de aceeași selecție.
 
 </details>
 

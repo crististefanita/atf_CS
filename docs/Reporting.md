@@ -118,4 +118,6 @@ inspecția. Controalele native de componentă verifică granițele prin JAR-ul r
 
 Auditul păstrează identitatea sesiunii și SHA-256 pentru HTML-ul original. Fiecare caz NUnit scrie aceeași identitate în TRX. Verificarea refuză un TRX din altă sesiune și un nume de produs contradictoriu chiar dacă verdictul publicat indică trecerea.
 
+Cu `-IncludeUi`, runnerul identifică raportul direct din TRX și verifică auditul înainte să salveze acceptanța și câmpul `reportRunId` în `execution.json`. Pentru paritatea motoarelor, compară selecțiile admise prin `--compare-runs`.
+
 [Selecții de testare](testing/ATF_TestingGuide.md) · [Catalog istoric](../artifacts/reports/README.md).

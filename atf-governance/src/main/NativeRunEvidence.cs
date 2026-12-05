@@ -26,27 +26,19 @@ public static class NativeRunEvidence
         Inspect(engine, reportDirectory, nativeTrx, captureAudit: null);
 
     internal static IReadOnlyList<Finding> Inspect(string engine, string reportDirectory, string nativeTrx,
-        Action<JsonElement>? captureAudit)
+        Action<JsonElement>? captureAudit) => Inspect(engine, reportDirectory, nativeTrx, false, captureAudit, out _);
+
+    public static IReadOnlyList<Finding> InspectSelection(string engine, string reportRoot, string nativeTrx, out string? runId) =>
+        Inspect(engine, reportRoot, nativeTrx, true, null, out runId);
+
+    private static IReadOnlyList<Finding> Inspect(string engine, string directory, string nativeTrx,
+        bool resolveSelection, Action<JsonElement>? captureAudit, out string? runId)
     {
+        runId = null;
         if (engine is not ("playwright" or "selenium"))
             return [new("RUN-ENGINE", "audit.json", "Choose a supported engine", "Use playwright or selenium from the original application run")];
 
         var findings = new List<Finding>();
-        string? runId = null;
-        try
-        {
-            using var auditSource = Open(Path.Combine(reportDirectory, "audit.json"), AuditLimit);
-            using var html = Open(Path.Combine(reportDirectory, "extent-report.html"), HtmlLimit);
-            using var audit = JsonDocument.Parse(auditSource, new JsonDocumentOptions { MaxDepth = 24, AllowDuplicateProperties = false });
-            runId = audit.RootElement.GetProperty("runId").GetString();
-            CheckAudit(engine, audit.RootElement, Convert.ToHexStringLower(SHA256.HashData(html)), findings);
-            if (findings.Count == 0) captureAudit?.Invoke(audit.RootElement);
-        }
-        catch (Exception failure) when (failure is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException or KeyNotFoundException or FormatException or ArgumentException)
-        {
-            AddAudit(findings, "Original report and audit must be present, bounded and well formed");
-        }
-
         try
         {
             using var source = Open(nativeTrx, TrxLimit);
@@ -56,21 +48,44 @@ public static class NativeRunEvidence
                 XmlResolver = null,
                 MaxCharactersInDocument = TrxLimit
             });
-            if (!NativePassed(XDocument.Load(safeXml), runId))
-                AddNative(findings);
+            runId = NativeRunId(XDocument.Load(safeXml));
         }
         catch (Exception failure) when (failure is IOException or UnauthorizedAccessException or XmlException or InvalidOperationException or ArgumentException)
         {
-            AddNative(findings);
+            // An unreadable or ambiguous result has no run identity.
         }
+        if (runId is null || resolveSelection && !ValidRunId(engine, runId))
+        {
+            AddNative(findings);
+            if (resolveSelection) return findings;
+        }
+        var reportDirectory = resolveSelection ? Path.Combine(directory, runId!) : directory;
+        try
+        {
+            using var auditSource = Open(Path.Combine(reportDirectory, "audit.json"), AuditLimit);
+            using var html = Open(Path.Combine(reportDirectory, "extent-report.html"), HtmlLimit);
+            using var audit = JsonDocument.Parse(auditSource, new JsonDocumentOptions { MaxDepth = 24, AllowDuplicateProperties = false });
+            var auditRunId = audit.RootElement.GetProperty("runId").GetString();
+            CheckAudit(engine, audit.RootElement, Convert.ToHexStringLower(SHA256.HashData(html)), findings);
+            if (runId is not null && runId != auditRunId) AddNative(findings);
+            if (findings.Count == 0) captureAudit?.Invoke(audit.RootElement);
+        }
+        catch (Exception failure) when (failure is IOException or UnauthorizedAccessException or JsonException or InvalidOperationException or KeyNotFoundException or FormatException or ArgumentException)
+        {
+            AddAudit(findings, "Original report and audit must be present, bounded and well formed");
+        }
+
         return findings;
     }
+
+    private static bool ValidRunId(string engine, string? runId) =>
+        Regex.IsMatch(runId ?? "", @"\A" + engine + @"-[0-9]{8}-[0-9]{9}-[0-9a-f]{8}\z", RegexOptions.CultureInvariant);
 
     private static void CheckAudit(string engine, JsonElement root, string htmlHash, List<Finding> findings)
     {
         if (root.GetProperty("schemaVersion").GetInt32() != 1
             || root.GetProperty("engine").GetString() != engine
-            || !Regex.IsMatch(root.GetProperty("runId").GetString() ?? "", @"\A" + engine + @"-[0-9]{8}-[0-9]{9}-[0-9a-f]{8}\z", RegexOptions.CultureInvariant)
+            || !ValidRunId(engine, root.GetProperty("runId").GetString())
             || root.GetProperty("htmlSha256").GetString() != htmlHash
             || root.GetProperty("viewportWidth").GetInt32() <= 0
             || root.GetProperty("viewportHeight").GetInt32() <= 0)
@@ -227,13 +242,13 @@ public static class NativeRunEvidence
         && row.GetProperty("expected").ValueKind == JsonValueKind.String
         && row.GetProperty("actual").ValueKind == JsonValueKind.String
         && row.GetProperty("passed").ValueKind == JsonValueKind.True
-        && (row.GetProperty("name").GetString() is not ("Selected product name is preserved" or "API product name")
+        && (row.GetProperty("name").GetString() is not ("Selected product name is preserved" or "Configured product name" or "API product name")
             || row.GetProperty("expected").GetString() == row.GetProperty("actual").GetString()));
 
-    private static bool NativePassed(XDocument document, string? runId)
+    private static string? NativeRunId(XDocument document)
     {
         var root = document.Root;
-        if (root?.Name != Trx + "TestRun") return false;
+        if (root?.Name != Trx + "TestRun") return null;
         var results = root.Elements(Trx + "Results").SingleOrDefault()?.Elements().ToArray() ?? [];
         var definitions = root.Elements(Trx + "TestDefinitions").SingleOrDefault()?.Elements().ToArray() ?? [];
         var summary = root.Elements(Trx + "ResultSummary").SingleOrDefault();
@@ -244,7 +259,7 @@ public static class NativeRunEvidence
             || new[] { "total", "executed", "passed" }.Any(name => (int?)counters?.Attribute(name) != count)
             || new[] { "failed", "error", "timeout", "aborted", "inconclusive", "notRunnable", "notExecuted" }
                 .Any(name => (int?)counters?.Attribute(name) != 0))
-            return false;
+            return null;
 
         var identity = new Dictionary<(Guid Test, Guid Execution), string?>();
         foreach (var definition in definitions)
@@ -254,28 +269,32 @@ public static class NativeRunEvidence
                 || !Guid.TryParse((string?)definition.Attribute("id"), out var testId)
                 || !Guid.TryParse((string?)definition.Elements(Trx + "Execution").SingleOrDefault()?.Attribute("id"), out var executionId)
                 || !identity.TryAdd((testId, executionId), (string?)method?.Attribute("name")))
-                return false;
+                return null;
         }
-        if (!SameSelection(identity.Values)) return false;
+        if (!SameSelection(identity.Values)) return null;
+        string? runId = null;
         foreach (var result in results)
         {
             if (result.Name != Trx + "UnitTestResult" || (string?)result.Attribute("outcome") != "Passed"
                 || !Guid.TryParse((string?)result.Attribute("testId"), out var testId)
                 || !Guid.TryParse((string?)result.Attribute("executionId"), out var executionId)
                 || !identity.Remove((testId, executionId), out var method)
-                || (string?)result.Attribute("testName") != method
-                || runId is not null && !HasRunStamp(result, runId))
-                return false;
+                || (string?)result.Attribute("testName") != method)
+                return null;
+            var stamp = ReadRunStamp(result);
+            if (stamp is null || runId is not null && runId != stamp) return null;
+            runId = stamp;
         }
-        return identity.Count == 0;
+        return identity.Count == 0 ? runId : null;
     }
 
-    private static bool HasRunStamp(XElement result, string runId)
+    private static string? ReadRunStamp(XElement result)
     {
         var stdout = result.Elements(Trx + "Output").SingleOrDefault()?.Elements(Trx + "StdOut").SingleOrDefault();
         var stamps = (stdout?.Value ?? "").Split('\n').Select(line => line.Trim())
-            .Where(line => line.StartsWith("ATF_REPORT_RUN ", StringComparison.Ordinal)).ToArray();
-        return stamps is [var stamp] && stamp == "ATF_REPORT_RUN " + runId;
+            .Where(line => line.StartsWith("ATF_REPORT_RUN", StringComparison.Ordinal)).ToArray();
+        const string prefix = "ATF_REPORT_RUN ";
+        return stamps is [var stamp] && stamp.StartsWith(prefix, StringComparison.Ordinal) ? stamp[prefix.Length..] : null;
     }
 
     private static bool SameSelection(IEnumerable<string?> methods) =>

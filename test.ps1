@@ -25,6 +25,7 @@ try {
         $taskSelection['Application'] = $taskUiSelection
     }
     $taskResults = [Collections.Generic.List[object]]::new()
+    $taskReportRunId = $null
     foreach ($taskModule in $taskSelection.Keys) {
         $taskOwner = if ($taskModule -eq 'Application') { 'Shop' } else { $taskModule }
         $taskDirectory = if ($taskOwner -eq 'ShopContracts') { 'atf-shop-contracts' } else { 'atf-' + $taskOwner.ToLowerInvariant() }
@@ -51,8 +52,12 @@ try {
         $taskRow = [pscustomobject]@{module=$taskModule; total=[int]$taskCounters.total; passed=[int]$taskCounters.passed; failed=[int]$taskCounters.failed; notExecuted=[int]$taskCounters.notExecuted; native=$taskTrxName; exit=$taskExit}
         $taskResults.Add($taskRow)
         if ($taskExit -ne 0 -or $taskRow.total -ne $taskSelection[$taskModule] -or $taskRow.passed -ne $taskRow.total -or $taskRow.failed -ne 0 -or $taskRow.notExecuted -ne 0) { throw "Native acceptance rejected $taskModule; inspect $taskTrx" }
+        if ($taskModule -eq 'Application') {
+            $taskReportRunId = & dotnet run --project atf-governance/src/main -c Release --no-build --no-restore -- --verify-selection $Engine $taskTrx
+            if ($LASTEXITCODE -ne 0) { throw "Extent evidence does not reconcile with $taskTrx" }
+        }
     }
-    [pscustomobject]@{status='PASSED'; engine=$Engine; includeUi=[bool]$IncludeUi; providerBrowser=[bool]$ProviderBrowser; total=($taskResults | Measure-Object total -Sum).Sum; rows=@($taskResults)} |
+    [pscustomobject]@{status='PASSED'; engine=$Engine; includeUi=[bool]$IncludeUi; providerBrowser=[bool]$ProviderBrowser; reportRunId=$taskReportRunId; total=($taskResults | Measure-Object total -Sum).Sum; rows=@($taskResults)} |
         ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $taskResultRoot 'execution.json') -Encoding utf8
     Write-Output "PASSED: original native acceptance retained in $taskResultRoot"
 } finally {

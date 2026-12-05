@@ -24,6 +24,20 @@ public sealed class NativeRunEvidenceTests
         using var run = new Fixture();
         Assert.That(run.Inspect(), Is.Empty);
         Assert.That(run.Inspect("selenium").Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-AUDIT" }));
+        var reportRoot = Path.Combine(run.ReportDirectory, "reports");
+        var selected = Directory.CreateDirectory(Path.Combine(reportRoot, run.RunId)).FullName;
+        File.Copy(run.Html, Path.Combine(selected, "extent-report.html"));
+        File.Copy(Path.Combine(run.ReportDirectory, "audit.json"), Path.Combine(selected, "audit.json"));
+        Assert.That(NativeRunEvidence.InspectSelection("playwright", reportRoot, run.NativePath, out var admitted), Is.Empty);
+        Assert.That(admitted, Is.EqualTo(run.RunId));
+
+        using var foreign = new Fixture();
+        var wrongRun = Directory.CreateDirectory(Path.Combine(reportRoot, foreign.RunId)).FullName;
+        File.Copy(run.Html, Path.Combine(wrongRun, "extent-report.html"));
+        File.Copy(Path.Combine(run.ReportDirectory, "audit.json"), Path.Combine(wrongRun, "audit.json"));
+        Assert.That(NativeRunEvidence.InspectSelection("playwright", reportRoot, foreign.NativePath, out _)
+            .Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-NATIVE" }));
+
         File.AppendAllText(run.Html, "<!-- entered after publication -->");
         Assert.That(run.Inspect().Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-AUDIT" }));
     }
@@ -62,6 +76,11 @@ public sealed class NativeRunEvidenceTests
         run.WriteAudit();
         Assert.That(run.Inspect().Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-AUDIT" }));
         firstStep["comparisons"]![0]!["actual"] = "Combination Pliers";
+        var body = run.Case("ConfiguredGuestCanCompletePurchase")["events"]![0]!["comparisons"]!.AsArray();
+        body.Add(MakeRow("Configured product name", "Combination Pliers", "Unrelated product", true));
+        run.WriteAudit();
+        Assert.That(run.Inspect().Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-AUDIT" }));
+        body.RemoveAt(body.Count - 1);
         firstStep["exchanges"] = new JsonArray(new JsonObject { ["comparisons"] = new JsonArray(MakeRow("HTTP status", "200", "503", false)) });
         run.WriteAudit();
         Assert.That(run.Inspect().Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-AUDIT" }));
