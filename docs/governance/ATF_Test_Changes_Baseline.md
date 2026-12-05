@@ -15,7 +15,7 @@ Registrul identifică verificările deținute de proiect. [Registrul bibliotecil
 
 | Stare | Acțiunea responsabilului | Dovada cerută |
 |---|---|---|
-| [`DRAFT`](#pending-native-evidence) | Păstrează baza originală, căile și selecția nativă | Obține dovezile originale de refuz și remediere |
+| `DRAFT` | Păstrează baza originală, căile și selecția nativă | Obține dovezile originale de refuz și remediere |
 | `ACTIVE` | Alege baza Git completă, termenul, motivul, filtrul nativ și căile schimbate exact | O decizie explicită pentru fiecare control care include ștergeri |
 | `VERIFIED` | Mută în registru controlul revizuit, cu hash-ul pachetului de dovezi | Rezultate TRX originale de acceptare și refuz, legate de sursa revizuită |
 | Expirat | Păstrează istoricul și deschide un control nou pentru lucrările următoare | Bază, selecție și dovezi noi |
@@ -26,6 +26,8 @@ promovare. Acesta este controlul local pentru dovezile native NUnit.
 
 ## Înregistrează și verifică dovada nativă
 
+- Înainte de compilare, verifică baza literală și lista exactă a căilor modificate.
+  Confirmă selecția controlului pentru refuz și selecția declarată pentru acceptare.
 - Compilează puntea Java verificată și proiectele NUnit cu dependențele fixate.
 - Specifică hash-ul complet al bazei și păstrează arhiva și rezultatele TRX native în afara copiei de lucru.
 - Setează `$control` la ID-ul activ și `$scope` la un fișier extern nou. Folosește același identificator pregătit pentru ambele rulări native.
@@ -52,20 +54,26 @@ Poți indica o arhivă existentă cu `ATF_TEST_CHANGE_EVIDENCE_DIRECTORY`.
 
 [Feedback activ](../feedback/README.md) · [Guvernanța bibliotecilor](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md).
 
-<a id="pending-native-evidence"></a>
+## Controale verificate
 
-## Controale în așteptarea dovezilor native
+Refuzul și rularea după remediere au fost arhivate pentru fiecare domeniu Git exact.
 
-Pentru calificarea unui domeniu istoric, restaurează-l într-o copie de lucru izolată și obține aprobarea explicită a responsabilului pentru declarația `ACTIVE`.
-O schimbare ulterioară cere propria bază și aprobare.
+| Control | Commit Git testat | Dovadă |
+|---|---|---|
+| F-038-EN | [7b6af72559c7](https://github.com/crististefanita/atf_CS/tree/7b6af72559c75d256c52557cb72f9c11668aa8c9) | `1696510c53dc` |
+| F-038-RO | [c9b00a006d25](https://github.com/crististefanita/atf_CS/tree/c9b00a006d25d95df2568c2a2b479704f2befdf9) | `53ed25ee2476` |
+
+- Deschide `receipts/<evidenceSha256>/receipt.properties` în arhiva externă, folosind hash-ul complet de mai jos.
+- Manifestul identifică `scope.properties` și rapoartele originale `rejected-*.trx` și `passing-*.trx`.
 
 <details>
-<summary><strong>Declarații preliminare — domeniul și selecțiile originale</strong></summary>
+<summary><strong>Dovezile TRX de refuz și remediere</strong></summary>
 
 ```yaml
 testChanges:
   - id: F-038-EN
-    status: DRAFT
+    status: VERIFIED
+    evidenceSha256: 1696510c53dc14e4d685193cd01b90542b3061b5b2cfbd8cfb8ecaf2d349eace
     base: acd1859a32c3fd228f33b0d423413752fda9a645
     expires: 2027-01-03
     reason: Delegate paired Markdown to the pinned shared library and retain the supported NUnit adapter check.
@@ -80,7 +88,8 @@ testChanges:
       - atf-governance/src/main/TestInventoryRules.cs
       - atf-governance/src/test/GovernanceRulesTests.cs
   - id: F-038-RO
-    status: DRAFT
+    status: VERIFIED
+    evidenceSha256: 53ed25ee2476ff29a2c35bf082131574bb290460eb3e951b3014a5465d7c9498
     base: 079d0088e40546121a39e46c5c8d0b5c91259c8b
     expires: 2027-01-03
     reason: Delegate paired Markdown to the pinned shared library and retain the supported NUnit adapter check.
@@ -97,8 +106,6 @@ testChanges:
 ```
 
 </details>
-
-## Controale verificate
 
 F-037 păstrează refuzul NUnit original și acceptarea după remediere pentru fiecare bază Git. Hash-ul identifică cele două rapoarte originale și domeniul exact al sursei.
 
