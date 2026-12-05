@@ -339,3 +339,32 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Compact prose governance</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-DIAGRAM-EN
+    status: VERIFIED
+    evidenceSha256: e37944d344412ec6717406bb0837afe99a49337f5b749927802791d785577aeb
+    base: 4e64ac91fc4395e0ed59552d6baf0e60f187d2c8
+    expires: 2027-01-03
+    reason: "Keep the opening diagram focused on one question and explain how to repair it."
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.DocumentationLayoutTests.WrappedParagraphsAndConsecutiveDenseProseCannotBypassReadableLimits"'
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-governance/src/test/DocumentationLayoutTests.cs
+  - id: DOC-DIAGRAM-RO
+    status: VERIFIED
+    evidenceSha256: 4f07ce7bf2e2a0da45c6870bd5a94d254b977a6f8ba533beffec4cbacf5abf82
+    base: 3b19a45f7a0339488e7f03acdbdb78bbccb4d983
+    expires: 2027-01-03
+    reason: "Păstrează diagrama de intrare orientată pe o singură întrebare și explică remedierea."
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.DocumentationLayoutTests.WrappedParagraphsAndConsecutiveDenseProseCannotBypassReadableLimits"'
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-governance/src/test/DocumentationLayoutTests.cs
+```
+
+</details>
