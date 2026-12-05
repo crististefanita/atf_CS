@@ -34,6 +34,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 ## Flux și responsabilitate
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Source["Source + documents"] -->|inspect| Rules["Owned rules"] -->|explain| Findings["Repair hints"] -->|retest| Repair["Restored contract"]
 ```
@@ -41,7 +42,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-- Regulile transformă sursa în constatări și direcții de remediere. Reverificarea contractului reparat elimină constatarea; succesul static nu demonstrează toate proprietățile semantice sau vizuale.
+- Regulile leagă dovezile din sursă de constatări și remedieri.
+- Reverifică contractul reparat pentru a elimina constatarea. Revizia semantică și vizuală are criterii proprii.
 
 </details>
 

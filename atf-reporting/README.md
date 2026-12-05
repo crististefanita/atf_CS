@@ -34,6 +34,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 ## Flux și responsabilitate
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Evidence["Typed observations"] -->|serializes| Protocol["JSON-lines"] -->|calls| Publication["Original Java JAR"] -->|renders| HTML["Extent HTML"]
 ```
@@ -41,7 +42,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-- Serializarea transportă observații deținute de apelant. Publicația Java originală generează HTML; confirmarea transportului nu demonstrează un verdict de business.
+- Serializarea transmite observațiile apelantului către generatorul Java original.
+- Confirmarea transportului atestă primirea. Comparația păstrează dovada de business.
 
 </details>
 

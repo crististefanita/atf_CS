@@ -20,6 +20,7 @@ Administrarea surselor NuGet urmează configurația locală NuGet.
 ## Cum devin setările o invocare?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Input["File + overrides"] -->|validates| Admission["Admission"] -->|captures| Snapshot["Root + settings"] -->|configures| Resources["Resource setup"]
 ```
@@ -27,7 +28,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — validare înaintea alocării</strong></summary>
 
-- Fișierul și suprascrierile de mediu formează o singură intrare. Validarea verifică valorile și căile, apoi capturează rădăcina și setările; schimbările ulterioare ale directorului curent nu redirecționează resursele.
+- Fișierul și suprascrierile de mediu formează o singură intrare.
+- Validarea confirmă valorile și căile și fixează rădăcina. Schimbarea directorului curent păstrează resursele la acea rădăcină.
 
 </details>
 

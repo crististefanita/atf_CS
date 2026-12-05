@@ -12,6 +12,7 @@ propriu prin API-uri cu listă de argumente, apoi schimbă mesaje JSON-lines UTF
 ## Cine deține cererea și rezultatul?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Request["Typed request"] -->|correlates| Channel["Owned channel"] -->|calls| Jar["Original Java JAR"] -->|renders| HTML["Extent HTML"]
 ```

@@ -179,9 +179,64 @@ public sealed class ProjectGovernanceTests
         var findings = docs.SelectMany(f => DocumentationRules.Inspect(f, File.ReadAllText(Path.Combine(Root, f))))
             .Concat(await SharedMarkdownLinks.InspectAsync(Root, Root, docs)).ToArray();
         Assert.That(findings, Is.Empty, string.Join("\n", findings.Select(f => f.ToString())));
+        await AssertDiagramProfileAsync();
         Assert.That(File.Exists(Path.Combine(Root, "AGENTS.md")), Is.False); Assert.That(Directory.Exists(Path.Combine(Root, "atf-atlas")), Is.False);
         var readme = File.ReadAllText(Path.Combine(Root, "README.md")); Assert.That(readme, Does.Not.Contain("main_RO")); Assert.That(readme, Does.Not.Contain("main_ro"));
     }
+    private static async Task AssertDiagramProfileAsync()
+    {
+        const string invalidPath = "docs/InvalidDiagram.md";
+        const string repairedPath = "docs/RepairedDiagram.md";
+        var profile = File.ReadLines(Path.Combine(Root, "docs", "Governance.md"))
+            .Single(line => line.StartsWith("%%{init:", StringComparison.Ordinal));
+        var fixture = Directory.CreateTempSubdirectory("atf-diagram-");
+        var documents = Directory.CreateDirectory(Path.Combine(fixture.FullName, "docs"));
+        try
+        {
+            const string flow = """
+                flowchart LR
+                    Source["Source"] -->|feeds| Rule["Rule"] -->|guides| Repair["Repair"]
+                ```
+
+                <details>
+                <summary>Legend</summary>
+
+                - Source facts feed the rule.
+                - The rule guides the repair.
+
+                </details>
+
+                <details>
+                <summary>References</summary>
+
+                - [Contract](#contract)
+
+                </details>
+
+                ## Contract
+                """;
+            var valid = "# Governed diagram\n\n```mermaid\n" + profile + "\n" + flow;
+            var invalid = valid.Replace(profile, "%% Missing profile").Replace("-->|feeds|", "-->")
+                .Replace("- The rule guides the repair.\n", "");
+            await File.WriteAllTextAsync(Path.Combine(fixture.FullName, invalidPath), invalid);
+            await File.WriteAllTextAsync(Path.Combine(fixture.FullName, repairedPath), valid);
+            var results = await SharedMarkdownLinks.InspectAsync(Root, fixture.FullName, [invalidPath, repairedPath]);
+            Assert.That(results.Select(finding => finding.Rule), Is.EquivalentTo(
+                new[] { "DOC-DIAGRAM-STYLE", "DOC-DIAGRAM-EDGE", "DOC-LEGEND-BULLETS" }),
+                string.Join("\n", results));
+            Assert.That(results.All(finding => finding.Path == invalidPath
+                && finding.Message.StartsWith("Line ", StringComparison.Ordinal) && !string.IsNullOrWhiteSpace(finding.Hint)),
+                Is.True, string.Join("\n", results));
+        }
+        finally
+        {
+            File.Delete(Path.Combine(fixture.FullName, invalidPath));
+            File.Delete(Path.Combine(fixture.FullName, repairedPath));
+            documents.Delete();
+            fixture.Delete();
+        }
+    }
+
     [Test]
     public void PublicTechnologySummaryFollowsSelectedModels()
     {

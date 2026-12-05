@@ -33,6 +33,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 ## Flux și responsabilitate
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Config["Captured settings"] -->|starts| Runtime["Playwright runtime"] -->|launches| Browser["Chromium"] -->|creates| Context["Browser context"] -->|exposes| Page["Neutral page"]
 ```
@@ -40,7 +41,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-- Furnizorul achiziționează runtime-ul, browserul și contextul înaintea paginii neutre. Încearcă fiecare eliberare în ordinea inversă a responsabilității și păstrează prima cauză.
+- Furnizorul pregătește runtime-ul, browserul și contextul înaintea paginii neutre.
+- Eliberarea urmează ordinea inversă a achiziției și păstrează prima cauză.
 
 </details>
 

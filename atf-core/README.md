@@ -29,6 +29,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 ## Flux și responsabilitate
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Input["Declared settings"] -->|validates| Admission["Admission"] -->|captures| Snapshot["Immutable values"]
 ```
@@ -36,7 +37,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-- Admiterea validează setările înaintea construirii valorilor imuabile. Consumatorii alocă resursele; Core păstrează comparațiile și cauzele primare.
+- Admiterea validează setările înaintea construirii valorilor imuabile.
+- Consumatorii alocă resursele. Core păstrează comparațiile și cauzele primare.
 
 </details>
 

@@ -33,6 +33,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 ## Flux și responsabilitate
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Setup["Setup"] -->|admits| Body["Test body"]
     Setup -->|on failure| Cleanup["Cleanup"]
@@ -43,7 +44,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-- Doar configurarea reușită admite corpul testului. Execuția normală și configurarea eșuată încearcă eliberarea; rezultatul nativ și acceptanța raportului rămân autorități distincte.
+- Configurarea reușită admite corpul testului. Configurarea eșuată încearcă eliberarea.
+- Runnerul nativ decide rezultatul testului. Acceptanța raportului folosește propriile dovezi.
 
 </details>
 

@@ -17,7 +17,13 @@ Ancorele stabile at-a-glance și technology-stack corespund între ediții.
 
 ## Cum rămâne o afirmație de încredere?
 
+Pune profilul compact pe primul rând al fiecărei diagrame Mermaid. Păstrează
+fluxul de la stânga la dreapta, cu 3–8 concepte. Etichetează relațiile cu 2–16
+caractere. Folosește două până la cinci puncte în legenda închisă, până la 200
+de caractere fiecare.
+
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Source["Source + declarations"] -->|supports| Claim["Scoped claim"] -->|protects| Guard["Negative + repair"] -->|calibrates| Review["Reader review"]
 ```

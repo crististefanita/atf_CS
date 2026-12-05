@@ -34,6 +34,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 ## Flux și responsabilitate
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Config["Browser settings"] -->|starts| Service["Driver service"] -->|creates| Driver["WebDriver"] -->|observes| Viewport["Configured viewport"]
 ```
@@ -41,7 +42,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-- Binarele configurate pornesc un serviciu și un driver proprii. Așteptările explicite limitate preced observațiile; serviciul este eliberat și când oprirea driverului eșuează.
+- Binarele configurate pornesc serviciul și driverul. Așteptările explicite delimitează observațiile.
+- Eliberarea încearcă să oprească serviciul chiar dacă oprirea driverului eșuează.
 
 </details>
 

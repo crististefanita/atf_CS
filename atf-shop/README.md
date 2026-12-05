@@ -36,6 +36,7 @@ Selecțiile urmează declarațiile proiectului. `source` indică o referință l
 ## Flux și responsabilități
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     A["Catalog"] -->|selects| B["Account and cart"] -->|proceeds to| C["Checkout"] -->|reports| D["Order evidence"]
 ```

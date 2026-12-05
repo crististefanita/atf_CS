@@ -31,6 +31,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 ## Flux și responsabilitate
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Operation["UI operation"] -->|observes| State["State"] -->|compares| Verdict["Verdict"] -->|publishes| Sink["Evidence sink"]
 ```
@@ -38,7 +39,8 @@ flowchart LR
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-- Etichetele separă observarea, comparația și publicarea. Furnizorii execută mecanica; doar comparația independentă decide acceptanța de business.
+- Etichetele separă observarea, comparația și publicarea.
+- Furnizorii execută operațiile. Comparația independentă decide acceptanța de business.
 
 </details>
 
@@ -65,6 +67,7 @@ Observațiile URL eșuate sunt publicate o singură dată prin aceeași graniț�
 ## Termenul așteptării
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Wait["Readiness wait"] -->|shares| Deadline["One deadline"]
     Deadline -->|admits| Ready["Timely result"]

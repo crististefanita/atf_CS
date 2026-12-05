@@ -7,6 +7,7 @@ originală deține HTML-ul Extent, redactarea datelor și interacțiunea; puntea
 ## Cum devine o observație dovadă?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     UI["UI observations"] -->|compares| Checkpoint["Owned checkpoint"] -->|transports| Bridge["Java bridge"] -->|renders| HTML["Extent evidence"]
 ```
@@ -45,6 +46,7 @@ unei diagnoze sau faze să nu oprească încercarea eliberării browserului.
 ## Ce se întâmplă când un pas este întrerupt?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Mechanics["Completed mechanics"] -->|next step| Owner{"Evidence owner"}
     Owner -->|compared| Check["Expected / actual"]

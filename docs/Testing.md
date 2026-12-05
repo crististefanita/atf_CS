@@ -5,7 +5,7 @@ Selecția implicită verifică contractele locale. Rularea în browser local tes
 ## Ce demonstrează fiecare nivel?
 
 ```mermaid
-%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Run["Test selection"] -->|default| Components["Local contracts"]
     Run -->|provider opt-in| Browser["Local browser"]

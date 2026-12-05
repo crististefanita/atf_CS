@@ -7,6 +7,7 @@ iar rendererul publică dovezile rezultate.
 ## Când poate rula corpul testului?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Setup["Setup"] -->|admits| Body["Business body"]
     Setup -->|on failure| Release["Release resources"]
@@ -66,6 +67,7 @@ Punțile Java se află în modulele responsabile, la `atf-reporting/bridge` și 
 ## Cum ajunge o așteptare Shop în Extent?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Scenario["Shop scenario"] -->|acts through| Port["UI port"]
     Port -->|opens| Browser["Selected browser"]

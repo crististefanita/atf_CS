@@ -7,6 +7,7 @@ reparat trebuie să treacă fără slăbirea regulii.
 ## Cum tratăm o constatare?
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Source["Owned source"] -->|supports| Contract["Declared contract"] -->|rejects drift| Finding["Repair hint"] -->|recheck| Repair["Restored example"]
 ```
@@ -58,6 +59,7 @@ flowchart LR
 | DOC-README-STACK / ANCHOR / TABLE | Inventar deschis sau incorect | Secțiune închisă și ancore stabile |
 | DOC-TECHNOLOGY | Selecție absentă/veche sau domeniu greșit | Urmează declarațiile fizice |
 | DOC-DIRECTION / DIAGRAM-SIZE / LABEL / EDGE | Flux prea mare sau neexplicat | Concepte orizontale compacte și relații numite |
+| DOC-DIAGRAM-STYLE / DOC-LEGEND-BULLETS | Lipsește profilul de așezare sau legenda lizibilă | Folosește profilul compact documentat și două până la cinci puncte în legendă |
 | DOC-LEGEND | Legendă împrumutată din altă secțiune | Legendă imediată închisă pentru diagrama respectivă |
 | DOC-PROSE / PROSE-RUN | Text dens împărțit pe linii sau paragrafe repetate | Liste, tabele compacte sau diagrame explicate |
 | DOC-TABLE / STYLE | Tabel incorect sau prezentare injectată | Markdown semantic și celule limitate |
