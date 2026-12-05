@@ -202,3 +202,51 @@ testChanges:
 ```
 
 </details>
+
+<a id="langgraph-pilot-evidence"></a>
+
+<details>
+<summary><strong>Pilotul LangGraph și aprobarea nativă</strong></summary>
+
+- [Ghidul RAG](../RAG.md) arată cum se rulează pilotul opțional.
+- Dovezile native leagă fiecare schimbare aprobată de refuzul și remedierea originale pe baza Git exactă.
+- Deschide manifestul pilotului la `pilot/7c19fc6bab6dced1289d24a5c9cd03cb704e16d9af11b1b646cc673b818055f2/manifest.json` în aceeași arhivă externă. Manifestul leagă dovezile native de rulările reluate și de amprentele fișierelor.
+- Dovezile de reluare acoperă un verdict nativ pozitiv, un refuz nativ și refuzul dovezilor schimbate înainte de verificare.
+
+```yaml
+testChanges:
+  - id: F-041-EN
+    status: VERIFIED
+    evidenceSha256: 27b5491a1ff16b91d6f0a8b2291864931b09d273084d4460f151ed4a7492a476
+    base: 5bf18463c4ba62fa76d6cfc6b6819b13c920dcb8
+    expires: 2027-01-03
+    reason: Bind the local LangGraph pilot, dependency lock, native adapter and replay tests to the protected scope.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.DocumentsKeepOwnerRoutesLegendsAndCollapsedRecipes"'
+    paths:
+      - config/test-change-paths.txt
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-rag/pilot/native-review.mjs
+      - atf-rag/pilot/package-lock.json
+      - atf-rag/pilot/package.json
+      - atf-rag/pilot/pilot.mjs
+      - atf-rag/pilot/pilot.test.mjs
+      - atf-rag/pilot/review-inputs.mjs
+  - id: F-041-RO
+    status: VERIFIED
+    evidenceSha256: 7df7818fd14490d6b91c97cd63f67cd8a793fb285c54e7474bdbe88b4ca9ea51
+    base: 3170ac1d7b25451b9c25e090a3fc200148310f3c
+    expires: 2027-01-03
+    reason: Bind the local LangGraph pilot, dependency lock, native adapter and replay tests to the protected scope.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.DocumentsKeepOwnerRoutesLegendsAndCollapsedRecipes"'
+    paths:
+      - config/test-change-paths.txt
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-rag/pilot/native-review.mjs
+      - atf-rag/pilot/package-lock.json
+      - atf-rag/pilot/package.json
+      - atf-rag/pilot/pilot.mjs
+      - atf-rag/pilot/pilot.test.mjs
+      - atf-rag/pilot/review-inputs.mjs
+```
+
+</details>
