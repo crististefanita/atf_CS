@@ -2,7 +2,58 @@
 
 NUnit orchestrează fiecare invocare Shop cu un singur adaptor de browser. Scenariul stabilește așteptarea, iar UI și API furnizează valorile observate.
 
-[Module](#architecture-modules) · [Ciclul de viață](#architecture-lifecycle) · [Revizia LangGraph](RAG.md#langgraph-review)
+[Module](#architecture-modules) · [Ciclul de viață](#architecture-lifecycle) · [Comparații](#architecture-evidence) · [Revizia LangGraph](RAG.md#langgraph-review)
+
+<a id="architecture-modules"></a>
+
+## Cine deține fiecare graniță?
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    Checks["Verificări Shop"] -.->|compun| Shop["Modul Shop"]
+    Checks -.->|selectează| Providers["Adaptoare UI"]
+    Checks -.->|folosesc| Runtime["Adaptor NUnit"]
+    Shop -->|folosește| Port["Contract UI"]
+    Providers -->|implementează| Port
+    Runtime -->|publică prin| Reporting["Reporting"]
+    Port -->|folosește| Api["Dovezi HTTP"]
+```
+
+<details>
+<summary><strong>Legendă — dependențe și compunerea verificărilor</strong></summary>
+
+- Săgețile punctate arată compunerea verificărilor. Scenariul alege adaptorul configurat.
+- Săgețile continue arată dependențe de producție. Ambii furnizori implementează același contract UI.
+- Harta urmărește modulele folosite de cazurile Shop. Inventarul descrie și responsabilitățile auxiliare.
+
+</details>
+
+<details>
+<summary><strong>Referințe — declarații de proiect</strong></summary>
+
+- [Verificări Shop](../atf-shop/src/test/Atf.Shop.Checks.csproj)
+- [Contractul UI](../atf-ui/src/main/Atf.UI.csproj) · [Ciclul NUnit](../atf-nunit/src/main/Atf.NUnit.csproj) · [Adaptorul Playwright](../atf-playwright/src/main/Atf.Playwright.csproj) · [Adaptorul Selenium](../atf-selenium/src/main/Atf.Selenium.csproj)
+
+</details>
+
+<details>
+<summary><strong>Inventar complet al modulelor</strong></summary>
+
+| Responsabil | Dependențe de producție | Responsabilitate |
+|---|---|---|
+| [Core](../atf-core/README.md) | Biblioteca .NET de bază | Setări, comparații, observații de rețea și cauze originale |
+| [API](../atf-api/README.md) | Core | HTTP cu limite explicite și dovezi din trafic pasiv |
+| [UI](../atf-ui/README.md) | Core, API | Operații neutre, observații și comparații independente |
+| [Playwright](../atf-playwright/README.md) / [Selenium](../atf-selenium/README.md) | Core, API, UI, SDK propriu | Achiziția, observarea și eliberarea browserului |
+| [Reporting](../atf-reporting/README.md) | Core | Dovezi tipizate și transport prin proces propriu |
+| [NUnit](../atf-nunit/README.md) | Core, UI, Reporting, NUnit | Configurare, rezultat nativ și eliberare |
+| [Contracte Shop](../atf-shop-contracts/README.md) | Core | Comparații API și așteptări pentru comandă |
+| [Shop](../atf-shop/README.md) | Core, API, UI, ShopContracts | Pagini și servicii ale aplicației. Compunerea nativă rămâne în verificări |
+| [RAG](../atf-rag/README.md) | Biblioteca .NET de bază | Regăsire limitată, cu acces de citire |
+| [Governance](../atf-governance/README.md) | Core, RAG, Roslyn, instrument publicat | Contracte pentru sursă, documente și dovezi |
+
+</details>
 
 <a id="architecture-lifecycle"></a>
 
@@ -11,7 +62,7 @@ NUnit orchestrează fiecare invocare Shop cu un singur adaptor de browser. Scena
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Setup["Configurare"] -->|admite| Body["Corp de business"]
+    Setup["Configurare"] -->|admite| Body["Scenariu Shop"]
     Setup -->|la eșec| Release["Eliberare resurse"]
     Body -->|întotdeauna| Release
     Release -->|reconciliază| Outcome["Nativ și raport"]
@@ -35,22 +86,17 @@ flowchart LR
 
 </details>
 
-<a id="architecture-modules"></a>
+<a id="architecture-evidence"></a>
 
-## Cine deține fiecare graniță?
+## Ce ajunge la comparație?
 
-| Responsabil | Dependențe de producție | Responsabilitate |
+| Intrare | Responsabil | Ce furnizează |
 |---|---|---|
-| [Core](../atf-core/README.md) | Biblioteca .NET de bază | Setări, comparații, observații de rețea și cauze originale |
-| [API](../atf-api/README.md) | Core | HTTP cu limite explicite și dovezi din trafic pasiv |
-| [UI](../atf-ui/README.md) | Core, API | Operații neutre, observații și comparații independente |
-| [Playwright](../atf-playwright/README.md) / [Selenium](../atf-selenium/README.md) | Core, API, UI, SDK propriu | Achiziția, observarea și eliberarea browserului |
-| [Reporting](../atf-reporting/README.md) | Core | Dovezi tipizate și transport prin proces propriu |
-| [NUnit](../atf-nunit/README.md) | Core, UI, Reporting, NUnit | Configurare, rezultat nativ și eliberare |
-| [Contracte Shop](../atf-shop-contracts/README.md) | Core | Comparații API și așteptări pentru comandă |
-| [Shop](../atf-shop/README.md) | Core, API, UI, ShopContracts | Pagini și servicii ale aplicației. Compunerea nativă rămâne în verificări |
-| [RAG](../atf-rag/README.md) | Biblioteca .NET de bază | Regăsire limitată, cu acces de citire |
-| [Governance](../atf-governance/README.md) | Core, RAG, Roslyn, instrument publicat | Contracte pentru sursă, documente și dovezi |
+| Așteptare | [Shop](../atf-shop/README.md) | Valoare stabilită independent de observație |
+| Stare UI | [Contract UI](../atf-ui/README.md) | Valoare observată în browserul invocării |
+| Dovadă HTTP | [Contract API](../atf-api/README.md) | Răspuns direct sau trafic pasiv corelat, când scenariul îl cere |
+
+[Raportarea](Reporting.md) păstrează numele comparației și valorile așteptată și observată.
 
 ## Structura repository-ului
 
@@ -67,38 +113,6 @@ atf-<module>/
 ```
 
 Punțile Java se află în modulele responsabile, la `atf-reporting/bridge` și `atf-governance/bridge`.
-
-## Cum ajunge o așteptare Shop în Extent?
-
-```mermaid
-%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
-flowchart LR
-    Scenario["Scenariu Shop"] -->|folosește| Port["Port UI"]
-    Port -->|conduce| Browser["Browser"]
-    Browser -->|observă| Traffic["HTTP pasiv"]
-    Scenario -->|interoghează| Api["API propriu"]
-    Traffic -->|susține| Check["Comparații"]
-    Api -->|susține| Check
-    Port -->|susține| Check
-    Check -->|salvează| Report["Dovezi Extent"]
-```
-
-<details>
-<summary><strong>Legendă — așteptări și observații</strong></summary>
-
-- Scenariul definește așteptări independente pentru rezultatele UI și API.
-- Traficul aparține furnizorului și invocării observate.
-- Raportarea păstrează numele, valoarea așteptată și valoarea observată ale fiecărei comparații.
-
-</details>
-
-<details>
-<summary>Referințe</summary>
-
-- [atf-ui](../atf-ui/README.md)
-- [atf-shop](../atf-shop/README.md)
-
-</details>
 
 ## Eșec și publicare
 

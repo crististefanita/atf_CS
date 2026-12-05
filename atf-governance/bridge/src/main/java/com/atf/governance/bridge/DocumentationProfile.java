@@ -57,6 +57,7 @@ final class DocumentationProfile {
         findings.addAll(MarkdownChecks.presentation(source, PRESENTATION));
         findings.addAll(MarkdownChecks.collapsedCommands(source, COMMAND, LITERAL_LANGUAGES));
         findings.addAll(DiagramSupportRules.inspect(source, FLOW, SUPPORT));
+        if (relative.equals("README.md")) findings.addAll(openingFlow(source));
         findings.addAll(compactProse(source));
         for (var table : source.tables()) {
             var header = table.rows().getFirst();
@@ -126,6 +127,29 @@ final class DocumentationProfile {
         return relative.equals("docs/testing/ATF_TestingGuide.md")
                 && (header.equals(List.of("Module", "Unit", "Component", "Integration", "E2E", "Main verification boundary"))
                 || header.equals(List.of("Modul", "Unitar", "Componentă", "Integrare", "E2E", "Granița verificată")));
+    }
+
+    private static List<Check> openingFlow(MarkdownSource source) {
+        return source.blocks().stream().filter(block -> block.language().equals("mermaid")).findFirst()
+                .filter(block -> {
+                    var graph = MermaidGraph.parse(block.body());
+                    return Set.of("flowchart", "graph").contains(graph.type())
+                            && (graph.nodes().size() > 6 || hasSixStageWalk(graph));
+                }).map(block -> List.of(new Check("DOC-DIAGRAM-OVERVIEW", block.start(),
+                        "Opening flow has more than six nodes or spans six stages",
+                        "Keep one question and at most five left-to-right stages. Combine sibling details in the legend; split a second question into its own diagram.")))
+                .orElseGet(List::of);
+    }
+
+    private static boolean hasSixStageWalk(MermaidGraph graph) {
+        var destinations = graph.nodes();
+        for (int link = 0; link < 5; link++) {
+            var previous = destinations;
+            destinations = graph.edges().stream().filter(edge -> previous.contains(edge.from()))
+                    .map(MermaidGraph.Edge::to).collect(java.util.stream.Collectors.toUnmodifiableSet());
+            if (destinations.isEmpty()) return false;
+        }
+        return true;
     }
 
     private static boolean usesCompactFlow(String body) {

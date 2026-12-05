@@ -2,12 +2,11 @@
 
 ## Pe scurt
 
-Ghidurile proiectului leagă arhitectura și execuția de dovezile verificate.
+Alege ghidul după întrebarea pe care o ai.
 
-- [Guvernanță](governance/README.md)
-- [Arhitectură](Architecture.md)
-- [Configurare](Configuration.md)
-- [Testare](Testing.md)
-- [Raportare](Reporting.md)
-- [RAG și revizia dovezilor](RAG.md)
-- [Feedback](feedback/README.md)
+| Ce vrei să afli? | De unde începi |
+|---|---|
+| Cine deține contractul de UI? | [Arhitectură](Architecture.md) · [Configurare](Configuration.md) |
+| Ce verificare aleg? | [Strategia de testare](Testing.md) |
+| Cum citesc verdictul și explicația? | [Raportare](Reporting.md) · [Revizia LangGraph](RAG.md#langgraph-review) |
+| Cum modific un contract? | [Guvernanță](governance/README.md) · [Feedback](feedback/README.md) |

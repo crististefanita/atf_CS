@@ -33,18 +33,16 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 
 ## De la așteptare la dovadă
 
+Același caz Shop produce un verdict și o explicație în raport.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Runner["NUnit"] -->|rulează| Case["Caz Shop"]
-    Runner -->|selectează| Engine["Motor UI"]
-    Case -->|folosește| Engine
-    Engine -->|observă| State["Stare UI"]
-    Case -->|când e cerut| Api["Dovadă API"]
-    State -->|alimentează| Compare["Comparație"]
-    Api -->|completează| Compare
-    Compare -->|susține| Native["Rezultat nativ"]
-    Compare -->|explică| Extent["Extent HTML"]
+    Case -->|colectează| Observed["Observații"]
+    Observed -->|intră în| Check["Comparație"]
+    Check -->|susține| Native["Verdict nativ"]
+    Check -->|explică| Report["Extent HTML"]
 ```
 
 <details>
