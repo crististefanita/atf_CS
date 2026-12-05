@@ -1,41 +1,56 @@
-# Local test change register
+# Test-change register
 
 ## At a glance
 
-This register identifies the project-owned checks. The [shared library register](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) records controls held by the producer.
+Changes to protected tests need a clear reason, an agreed scope and original test results. This page guides the review and keeps the evidence for completed decisions.
 
-## Local checks
+## What needs review
 
-- [C# project and documentation governance](../../atf-governance/src/test/ProjectGovernanceTests.cs). Keep NUnit rules, .NET project inventories, and evidence admission with the C# owners. The Java bridge retains its published contract.
-- [Documentation contract](../../atf-governance/src/test/DocumentationLayoutTests.cs). The checks retain refusal and repair evidence.
+- Test sources and fixtures. Review assertions, selection, coverage and the expectations they encode.
+- Build and runner settings. Review effects on execution, reporting and the evidence retained.
+- For moves, declare both paths and approve removal of the original.
 
-The [declared paths](../../config/test-change-paths.txt) cover test sources, runner and build declarations, Shop fixtures and both Java bridges. The profile omits Git-ignored build outputs in the declared output directories. Tracked inputs there remain under review.
+The [protected path profile](../../config/test-change-paths.txt) defines the local scope. It covers test sources, build settings, Shop fixtures and both Java bridges.
 
-## Evidence for a change
+## From change to evidence
 
-| State | Owner action | Required evidence |
-|---|---|---|
-| `DRAFT` | Preserve the original base, paths and native selection | Obtain the original refusal and repair evidence |
-| `ACTIVE` | Select the full Git base, expiry, reason, native filter and exact changed paths | An explicit deletion decision for each control with removals |
-| `VERIFIED` | Move the reviewed record to this register with the receipt digest | Passing and rejected original TRX results bound to the reviewed source |
-| Expired | Preserve history and open a fresh control for new work | A new base, selection and evidence |
-
-The owning module reviews the precise delta. The governance reviewer checks the
-independent refusal, the repaired case and the receipt before promotion. This is
-the local control for native NUnit evidence.
-
-## Record and verify native proof
-
-- Before compiling, check the literal base and exact changed paths. Confirm
-  the gate selection for the refusal and the declared selection for the pass.
-- Build the verified Java bridge and NUnit projects with the locked build.
-- Supply the exact base SHA and keep the receipt archive and native TRX files outside the checkout.
-- Set `$control` to the active ID and `$scope` to a new external file. Use the same prepared stamp for both native runs.
-- Temporarily withdraw the active approval for the rejected run. Run the same filter into a separate directory, then restore the approval before recording.
-- Use the original TRX paths for `$acceptedReport` and `$rejectedReport`. Clear the temporary environment variables after the review.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    Scope["Scope"] -->|submit| Owner["Approval"]
+    Owner -->|approve| Proof["Evidence"]
+    Proof -->|verify| Record["Register"]
+```
 
 <details>
-<summary>Exact Git review and native proof commands</summary>
+<summary><strong>Legend — roles and evidence</strong></summary>
+
+- **Scope.** Resolve the full Git base and exact protected paths. A `DRAFT` captures the proposal.
+- **Approval.** The module owner explains the change and approves the `ACTIVE` declaration in [feedback](../feedback/README.md). Check its expiry and native selection.
+- **Evidence.** In an isolated worktree, use the same tested source for the expected refusal and repaired pass. Keep the original `TEST-CHANGE-REQUIRED` result with its path and base.
+- **Record.** The governance reviewer checks the native results and the receipt before marking the record `VERIFIED`.
+
+</details>
+
+<details>
+<summary><strong>References — policy and native entry point</strong></summary>
+
+- [Project policy](../Governance.md)
+- [Native review entry point](../../atf-governance/src/test/ProjectGovernanceTests.cs)
+- [Shared library register](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
+
+</details>
+
+## Run the review
+
+Before building, compare the declared paths with the protected diff and confirm the native selection for each run. Retain the original results outside the worktree.
+
+<details>
+<summary><strong>Native commands and evidence capture</strong></summary>
+
+- Build the pinned bridge and NUnit projects with `./build.ps1 -Locked`. Set the base, archive, control ID, scope file and output directory for the reviewed change.
+- Temporarily withdraw approval and run the same NUnit filter to a separate directory for the refusal. Restore approval for the passing run and keep the same scope stamp.
+- Point `$acceptedReport` and `$rejectedReport` to the original TRX files. Clear the review variables when finished.
 
 ```powershell
 dotnet run --project atf-governance/src/main -c Release --no-build -- --test-changes check $base -
@@ -48,26 +63,21 @@ dotnet run --project atf-governance/src/main -c Release --no-build -- --test-cha
 
 </details>
 
-The ordinary component run checks the local integration. Supplying
-`ATF_TEST_CHANGE_BASE_REF` explicitly enables Git review in the native test.
-An existing archive can be supplied through `ATF_TEST_CHANGE_EVIDENCE_DIRECTORY`.
-
-[Active feedback](../feedback/README.md) · [Shared library governance](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md).
-
 ## Verified controls
 
-The archived refusal and repaired pass cover each exact Git scope.
-
-| Control | Tested Git commit | Receipt |
-|---|---|---|
-| F-038-EN | [7b6af72559c7](https://github.com/crististefanita/atf_CS/tree/7b6af72559c75d256c52557cb72f9c11668aa8c9) | `1696510c53dc` |
-| F-038-RO | [c9b00a006d25](https://github.com/crististefanita/atf_CS/tree/c9b00a006d25d95df2568c2a2b479704f2befdf9) | `53ed25ee2476` |
-
-- Open `receipts/<evidenceSha256>/receipt.properties` in the external archive using the full digest below.
-- The manifest identifies `scope.properties` and the original `rejected-*.trx` and `passing-*.trx` reports.
+Each entry records a past review. A new review uses its own Git base and approval, with fresh evidence for the changed scope.
 
 <details>
-<summary><strong>TRX refusal and repair receipts</strong></summary>
+<summary><strong>Find the original reports</strong></summary>
+
+- Find the control by ID and open `receipts/<evidenceSha256>/receipt.properties` in the external archive.
+- `scope.properties` identifies the Git scope and tested source.
+- Compare the original `rejected-*.trx` and `passing-*.trx` reports listed in the manifest.
+
+</details>
+
+<details>
+<summary><strong>Markdown review and NUnit integration</strong></summary>
 
 ```yaml
 testChanges:
@@ -107,10 +117,8 @@ testChanges:
 
 </details>
 
-F-037 retained one original NUnit refusal and its repaired pass for each Git base. The receipt digest resolves the two original reports and the exact source scope.
-
 <details>
-<summary>Verified controls — NUnit and exact scope</summary>
+<summary><strong>Initial adoption of the shared gate</strong></summary>
 
 ```yaml
 testChanges:
