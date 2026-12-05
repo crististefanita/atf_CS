@@ -65,7 +65,7 @@ Reporting numește suplimentar publicația Java.
 
 | Zonă | Verificare de sursă | Revizia cititorului |
 |---|---|---|
-| Proză | Cel mult 3 propoziții / 500 de caractere; fără 3 paragrafe dense consecutive | Decizia este mai clară prin liste sau tabel? |
+| Proză | Cel mult 3 propoziții / 224 de caractere fără destinațiile linkurilor; fără 3 paragrafe dense consecutive | Decizia este mai clară prin liste sau tabel? |
 | Flux | 3–8 concepte; etichete de cel mult 24 de caractere, 18 în README-ul principal | O întrebare, lizibilă dintr-o privire |
 | Relații | Săgeți numite cu cel mult 16 caractere | Verbul corespunde dependenței sau fluxului real |
 | Legendă | Imediat alăturată, implicit închisă | Explică săgeți, responsabili și limitele dovezii |
@@ -98,3 +98,11 @@ controlului negativ urmărit și a documentului reparat.
 Păstrează câte un rând pentru fiecare operație publică din `UiActions` în [catalogul UI](../../atf-ui/README.md#ui-interactions). Notează scopul și păstrează mecanica specifică în README-ul adaptorului.
 
 `DOC-UI-OPERATIONS` semnalează metodele lipsă, duplicate sau fără corespondent în cod.
+
+## Păstrează proza ușor de parcurs
+
+`DOC-READING` semnalează paragrafele care depășesc 224 de caractere după eliminarea destinațiilor din linkuri.
+
+- Folosește un tabel pentru comparații și responsabilități.
+- Scrie pașii într-o listă.
+- Arată fluxul într-o diagramă orizontală cu legendă.

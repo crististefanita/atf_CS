@@ -1,8 +1,11 @@
 # Guvernanță constructivă
 
-O constatare indică responsabilul sursei, linia sau contractul artefactului și remedierea.
-Controalele negative independente trebuie să eșueze pentru defectul urmărit; exemplul
-reparat trebuie să treacă fără slăbirea regulii.
+O constatare indică responsabilul, linia sursei sau contractul artefactului și remedierea.
+
+| Verificare | Rezultat așteptat |
+|---|---|
+| Control negativ | Eșuează pentru defectul urmărit |
+| Exemplu reparat | Trece sub aceeași regulă |
 
 ## Cum tratăm o constatare?
 

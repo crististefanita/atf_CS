@@ -9,9 +9,9 @@ Aceste rapoarte păstrează verificarea identității produsului din catalog, pe
 | Playwright | [Raport Extent](accepted/playwright/extent-report.html) | TRX nativ și confirmarea randării |
 | Selenium | [Raport Extent](accepted/selenium/extent-report.html) | TRX nativ și confirmarea randării |
 
-[Manifestul](accepted/manifest.json) leagă revizia testată, publicația originală, profilul
-de prezentare și hash-urile exacte HTML/nativ/randare. Edițiile păstrează snapshot-uri
-identice; schimbarea ulterioară a sursei nu este acoperită automat de confirmarea veche.
+[Manifestul](accepted/manifest.json) leagă revizia testată, publicația originală, profilul de prezentare și hash-urile exacte HTML/nativ/randare.
+
+Edițiile păstrează snapshot-uri identice; schimbarea ulterioară a sursei nu este acoperită automat de confirmarea veche.
 
 ## Califică o selecție curentă
 
