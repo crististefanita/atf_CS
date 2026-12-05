@@ -36,14 +36,17 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Config["Browser settings"] -->|starts| Service["Driver service"] -->|creates| Driver["WebDriver"] -->|observes| Viewport["Configured viewport"]
+    Action["Click sau scriere"] -->|localizează| Match["Prima potrivire CSS"]
+    Match -->|verifică| Ready["Așteptare explicită"]
+    Ready -->|execută în| Browser["Chrome"]
 ```
 
 <details>
 <summary><strong>Legendă — relații și limite</strong></summary>
 
-- Binarele configurate pornesc serviciul și driverul. Așteptările explicite delimitează observațiile.
-- Eliberarea încearcă să oprească serviciul chiar dacă oprirea driverului eșuează.
+- WebDriver folosește prima potrivire CSS. Așteptarea verifică vizibilitatea și starea activă. Completarea cere și un câmp editabil.
+- Adaptorul deține driverul și eliberează sesiunea. Limita acțiunii UI este separată de transportul driverului.
+- După acțiune, scenariul așteaptă starea aplicației și face comparația.
 
 </details>
 
@@ -59,13 +62,15 @@ flowchart LR
 
 ## Comportamentul adaptorului UI
 
-Scenariile folosesc [catalogul comun de interacțiuni](../atf-ui/README.md#ui-interactions). Adaptorul de mai jos execută acțiunile în browser.
+Pornește din [catalogul comun](../atf-ui/README.md#ui-interactions). Urmărește [căutarea unui produs](../atf-ui/README.md#ui-catalog-example) pentru click și verificarea rezultatului sau [selecția nativă](../atf-ui/README.md#ui-select-example) pentru alegerea după etichetă.
 
 | Operație | Comportament în browser |
 |---|---|
 | Navigare | WebDriver deschide URI-ul. Folosește o observație DOM ca să verifici când aplicația este pregătită. |
 | Click și scriere | Așteptările explicite verifică vizibilitatea și starea activă. Completarea cere și un câmp editabil. |
 | Citire și selecție | Citirea textului așteaptă vizibilitatea. Selecția nativă folosește eticheta opțiunii. Observația DOM inspectează prima potrivire. |
+
+Când elementul rămâne ascuns sau inactiv, verifică starea pe care o așteaptă scenariul. Dacă WebDriver a găsit elementul, dar clickul eșuează, inspectează ce se află deasupra țintei.
 
 [Implementarea adaptorului](src/main/SeleniumEngine.cs).
 
