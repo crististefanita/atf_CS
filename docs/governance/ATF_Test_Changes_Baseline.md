@@ -374,6 +374,19 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: DOC-STRATEGY-EN
+    status: VERIFIED
+    evidenceSha256: 9c06635177cd64da6f12ddc7e4611a93188b61da52ec9cbb4fcace08d86f2b5a
+    base: 8274722676b3d64b96580dd2d3e7405fb66d42f1
+    expires: 2026-12-21
+    reason: Check the canonical strategy and navigation from the README and existing guide.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.DocumentsKeepOwnerRoutesLegendsAndCollapsedRecipes"'
+    paths:
+      - atf-governance/src/test/ProjectGovernanceTests.cs
+```
+
+```yaml
+testChanges:
   - id: DOC-STRATEGY-RO
     status: VERIFIED
     evidenceSha256: 960b40d141050bb0edf5db813117011101491bd35cfcad3e578f066079f5852f
