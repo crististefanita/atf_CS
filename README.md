@@ -26,7 +26,7 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 | Java | 21 | `reporting / verification` — Găzduiește cele două biblioteci Java publicate | [Declarație](atf-reporting/bridge/pom.xml) |
 | Reporting | 1.0.0-j31 | `reporting` — API publicat pentru dovezi și inspecția HTML | [Declarație](lib/atf-reporting-1.0.0-j31.pom) |
 | ExtentReports | 5.1.2 | `reporting` — HTML în publicația Java originală | [Declarație](lib/atf-reporting-1.0.0-j31.pom) |
-| Governance Kit | 1.0.0-g12 | `verification` — Legături Markdown și guvernanța modificării testelor | [Declarație](lib/governance-provenance.json) |
+| Governance Kit | 1.0.0-g19 | `verification` — Legături Markdown și guvernanța modificării testelor | [Declarație](lib/governance-provenance.json) |
 | Mermaid | Markdown | `documentation` — Diagrame de arhitectură și dovezi | [Declarație](docs/Architecture.md) |
 
 </details>

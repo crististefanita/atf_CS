@@ -56,3 +56,24 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Controlul publicării Governance Kit</strong></summary>
+```yaml
+testChanges:
+  - id: CS-GOVERNANCE-KIT-G19
+    status: ACTIVE
+    base: f34e589446dcdb9668f3da367f8d8501621c198c
+    expires: 2027-01-03
+    reason: Selectează perechea calificată de producător și păstrează guvernanța locală și admiterea binarelor.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/bridge/pom.xml
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/GovernancePublication.java
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/TestChangeAudit.java
+      - atf-governance/src/main/SharedMarkdownLinks.cs
+      - lib/governance-provenance.json
+
+```
+
+</details>
