@@ -58,7 +58,7 @@ flowchart LR
 <summary>References</summary>
 
 - [Architecture](docs/Architecture.md)
-- [Test strategy](docs/Testing.md)
+- [Testing strategy](docs/testing/ATF_TestingStrategy.md) · [Test selections and evidence](docs/Testing.md)
 
 </details>
 

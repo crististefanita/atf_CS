@@ -1,5 +1,7 @@
 # Test strategy and acceptance boundaries
 
+[Testing strategy](testing/ATF_TestingStrategy.md) defines selection and evidence boundaries. This guide keeps the available selections, commands and report reading steps.
+
 Default checks verify local contracts. Browser opt-in proves provider operations on a controlled page. Application opt-in requires a prepared browser, fixture and demo service.
 
 ## Which lane proves what?

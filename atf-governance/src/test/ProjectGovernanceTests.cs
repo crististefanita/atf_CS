@@ -8,6 +8,7 @@ namespace Atf.Governance.Checks;
 public sealed class ProjectGovernanceTests
 {
     private static string Root => RunConfiguration.FindRoot();
+    private const string StrategyPath = "docs/testing/ATF_TestingStrategy.md";
 
     [Test]
     public async Task ExplicitTestChangeScopeUsesSharedGate()
@@ -168,6 +169,9 @@ public sealed class ProjectGovernanceTests
         foreach (var module in BoundaryRules.Modules)
             Assert.That(File.Exists(Path.Combine(Root, BoundaryRules.ModuleDirectory(module), "README.md")), Is.True, "Repair hint: document the responsible module");
         var docs = EditionAudit.Files(Root).Where(f => f.EndsWith(".md", StringComparison.Ordinal)).ToArray();
+        Assert.That(docs, Does.Contain(StrategyPath), "DOC-STRATEGY: include the canonical Markdown document in the governed inventory");
+        AssertTestingStrategyRoute(Root);
+        AssertMissingStrategyIsRejected();
         const string guide = "docs/testing/ATF_TestingGuide.md";
         Assert.That(docs, Does.Contain(guide), "Repair hint: publish the module matrix in the maintained Markdown guide");
         var guideSource = File.ReadAllText(Path.Combine(Root, guide));
@@ -189,6 +193,42 @@ public sealed class ProjectGovernanceTests
         Assert.That(File.Exists(Path.Combine(Root, "AGENTS.md")), Is.False); Assert.That(Directory.Exists(Path.Combine(Root, "atf-atlas")), Is.False);
         var readme = File.ReadAllText(Path.Combine(Root, "README.md")); Assert.That(readme, Does.Not.Contain("main_RO")); Assert.That(readme, Does.Not.Contain("main_ro"));
     }
+    private static void AssertTestingStrategyRoute(string root)
+    {
+        Assert.That(File.Exists(Path.Combine(root, StrategyPath)), Is.True, "DOC-STRATEGY: restore " + StrategyPath);
+        Assert.That(File.ReadAllText(Path.Combine(root, "README.md")), Does.Contain("](" + StrategyPath + ")"),
+            "DOC-STRATEGY: link the canonical strategy from the project README");
+        Assert.That(File.ReadAllText(Path.Combine(root, "docs/Testing.md")), Does.Contain("](testing/ATF_TestingStrategy.md)"),
+            "DOC-STRATEGY: keep the old guide as a route to the canonical strategy");
+    }
+
+    private static void AssertMissingStrategyIsRejected()
+    {
+        var fixture = Directory.CreateTempSubdirectory("atf-strategy-");
+        var docs = Directory.CreateDirectory(Path.Combine(fixture.FullName, "docs"));
+        var testing = Directory.CreateDirectory(Path.Combine(docs.FullName, "testing"));
+        var readme = Path.Combine(fixture.FullName, "README.md");
+        var guide = Path.Combine(docs.FullName, "Testing.md");
+        var strategy = Path.Combine(fixture.FullName, StrategyPath);
+        try
+        {
+            File.WriteAllText(readme, "[Strategy](" + StrategyPath + ")");
+            File.WriteAllText(guide, "[Strategy](testing/ATF_TestingStrategy.md)");
+            Assert.Throws<AssertionException>(() => AssertTestingStrategyRoute(fixture.FullName));
+            File.WriteAllText(strategy, "# Testing strategy");
+            AssertTestingStrategyRoute(fixture.FullName);
+        }
+        finally
+        {
+            File.Delete(strategy);
+            File.Delete(guide);
+            File.Delete(readme);
+            testing.Delete();
+            docs.Delete();
+            fixture.Delete();
+        }
+    }
+
     private static async Task AssertDiagramProfileAsync()
     {
         const string invalidPath = "docs/InvalidDiagram.md";
