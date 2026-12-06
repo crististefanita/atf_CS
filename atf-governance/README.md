@@ -28,7 +28,7 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 | NUnit3TestAdapter | 6.3.1 | `verification` — Discover NUnit checks in the native runner | [Declaration](src/test/Atf.Governance.Checks.csproj) |
 | Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Host native execution and TRX results | [Declaration](src/test/Atf.Governance.Checks.csproj) |
 | Java | 21 | `verification` — Run the selected Java bridge | [Declaration](bridge/pom.xml) |
-| Governance Kit | 1.0.0-g12 | `verification` — Validate Markdown structure, diagrams and recorded test changes | [Declaration](../lib/governance-provenance.json) |
+| Governance Kit | 1.0.0-g19 | `verification` — Validate Markdown structure, diagrams and recorded test changes | [Declaration](../lib/governance-provenance.json) |
 
 </details>
 

@@ -4,7 +4,7 @@ namespace Atf.Governance;
 /// <summary>Adapt the qualified library to a single bounded audit of Markdown structure, diagrams and links.</summary>
 public static class SharedMarkdownLinks
 {
-    private const string Coordinate = "atf.api:atf-governance-kit:1.0.0-g12";
+    private const string Coordinate = "atf.api:atf-governance-kit:1.0.0-g19";
     private static readonly JsonSerializerOptions Protocol = new(JsonSerializerDefaults.Web);
     private static readonly TimeSpan ProcessTimeout = TimeSpan.FromMinutes(2);
 

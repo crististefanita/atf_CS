@@ -56,3 +56,24 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Governance Kit publication control</strong></summary>
+```yaml
+testChanges:
+  - id: CS-GOVERNANCE-KIT-G19
+    status: ACTIVE
+    base: 2599bc4f3d9d20564b6d9df4150f6ecf7b63d10a
+    expires: 2027-01-03
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/bridge/pom.xml
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/GovernancePublication.java
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/TestChangeAudit.java
+      - atf-governance/src/main/SharedMarkdownLinks.cs
+      - lib/governance-provenance.json
+
+```
+
+</details>
