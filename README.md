@@ -58,7 +58,7 @@ flowchart LR
 <summary>Referințe</summary>
 
 - [Arhitectură](docs/Architecture.md)
-- [Strategia de testare](docs/Testing.md)
+- [Strategia de testare](docs/testing/ATF_TestingStrategy.md) · [Selecții și dovezi](docs/Testing.md)
 
 </details>
 

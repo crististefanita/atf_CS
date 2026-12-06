@@ -1,5 +1,7 @@
 # Strategia de testare și granițele acceptanței
 
+[Strategia de testare](testing/ATF_TestingStrategy.md) stabilește selecția și limitele dovezii. Ghidul păstrează selecțiile disponibile, comenzile și pașii de audit.
+
 Selecția implicită verifică contractele locale. Rularea în browser local testează operațiile furnizorului pe o pagină controlată. Rularea aplicației cere browser, cont de test și serviciu demonstrativ pregătite.
 
 ## Ce demonstrează fiecare nivel?
