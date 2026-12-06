@@ -385,4 +385,17 @@ testChanges:
       - atf-governance/src/test/ProjectGovernanceTests.cs
 ```
 
+```yaml
+testChanges:
+  - id: DOC-STRATEGY-RO
+    status: VERIFIED
+    evidenceSha256: 960b40d141050bb0edf5db813117011101491bd35cfcad3e578f066079f5852f
+    base: 69b5497db23dae4c2f8d066a060f5cb8f6217735
+    expires: 2026-12-21
+    reason: Verifică documentul canonic și navigarea din README și din ghidul anterior.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter "FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate|FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.DocumentsKeepOwnerRoutesLegendsAndCollapsedRecipes"'
+    paths:
+      - atf-governance/src/test/ProjectGovernanceTests.cs
+```
+
 </details>
