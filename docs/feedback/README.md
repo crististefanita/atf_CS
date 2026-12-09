@@ -31,4 +31,6 @@ Keep the existing pilot evidence inventory and retained verdict. Apply F-036 to 
 
 ## F-034 · Full Shop evidence
 
-Closed on December 9, 2026. Each engine passed the six existing NUnit scenarios. The native comparison admitted the same ordered business evidence, and the admission tests cover foreign TRX files and conflicting product names. [Cohort manifest](../../artifacts/reports/shop-pliers-20261209/manifest.json) · [Native admission tests](../../atf-governance/src/test/NativeRunEvidenceTests.cs)
+Closed on December 9, 2026. Each engine passed the six existing NUnit scenarios with the same ordered business evidence. [Cohort manifest](../../artifacts/reports/shop-pliers-20261209/manifest.json)
+
+The admission tests reject foreign TRX files and conflicting product names. [Native admission tests](../../atf-governance/src/test/NativeRunEvidenceTests.cs)
