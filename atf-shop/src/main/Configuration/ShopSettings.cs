@@ -13,7 +13,8 @@ public sealed record ShopSettings(Uri Api, string Product, int Quantity, string 
         var root = Path.GetFullPath(projectRoot);
         var settings = ShopProperties.Read(Path.Combine(root, "config", "practice-shop.properties"));
         string Value(string key) => ShopProperties.Require(settings, "shop." + key);
-        if (!Uri.TryCreate(Value("api.url"), UriKind.Absolute, out var api) || api.Scheme != Uri.UriSchemeHttps
+        string Override(string name, string key) => Environment.GetEnvironmentVariable(name)?.Trim() ?? Value(key);
+        if (!Uri.TryCreate(Override("ATF_SHOP_API_URL", "api.url"), UriKind.Absolute, out var api) || api.Scheme != Uri.UriSchemeHttps
             || api.UserInfo.Length != 0 || api.Query.Length != 0 || api.Fragment.Length != 0 || api.AbsolutePath != "/")
             throw new InvalidDataException("Shop API must be a credential-free HTTPS origin.");
         if (!int.TryParse(Value("quantity"), NumberStyles.None, CultureInfo.InvariantCulture, out var quantity) || quantity is < 1 or > 99)
@@ -21,7 +22,7 @@ public sealed record ShopSettings(Uri Api, string Product, int Quantity, string 
         var payment = Value("payment.method");
         if (!payment.Equals("Cash on Delivery", StringComparison.Ordinal))
             throw new InvalidDataException("Use the configured Cash on Delivery demo payment method.");
-        var account = Value("account.file");
+        var account = Override("ATF_SHOP_ACCOUNT_FILE", "account.file");
         if (Path.IsPathRooted(account) || account.Split(['/', '\\']).Any(part => part is "." or ".." or ""))
             throw new InvalidDataException("Shop account file must use a relative project path without traversal.");
         var accountPath = Path.GetFullPath(account, root);
