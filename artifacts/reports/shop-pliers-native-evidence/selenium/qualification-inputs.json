@@ -1,0 +1,20 @@
+{
+  "repo": "atf_CS",
+  "engine": "selenium",
+  "sourceRevision": "80016e90629db7dd34c550a8560f4fc55f041141",
+  "appBase": "http://localhost:4200",
+  "apiOrigin": "https://localhost:8445",
+  "product": "Pliers",
+  "productId": "01M9DFEMFZQ3JA8A4S6QE3ZKS9",
+  "price": 12.01,
+  "expectedQuantity": 2,
+  "chrome": "159.0.8154.59",
+  "viewportWidth": 1440,
+  "viewportHeight": 900,
+  "uiCommandTimeoutSeconds": 150,
+  "uiIndexSha256": "ba9aec0a4d3d03e382df94e9bfbeb4320fdeafbab6cd1172cefe3a8075f006e1",
+  "accountIdentitySha256": "9a36349a1791aa68cb1b3f26aeac1b58817e1abc7e819d1de7efc897ea3a8a8b",
+  "freshAccount": true,
+  "javaReference": "a882c8b259c78d0e6d89efcdff9ac72455c714e7",
+  "localPasswordHashCost": "6"
+}
