@@ -6,7 +6,9 @@
 
 Conectează rezultatele NUnit native la un browser și un caz de raportare deținute de fiecare invocare. Configurarea, corpul și eliberarea păstrează cauzele originale.
 
-Fiecare fixture atașează `lifecycle.json` lângă Extent și audit. Fișierul măsoară cu un ceas monoton achiziția, pregătirea și eliberarea browserului per invocare și deschiderea și închiderea raportului. NUnit tratează omiterea cerută în setup ca eșec și păstrează cauza originală.
+Fiecare fixture atașează `lifecycle.json` lângă Extent și audit. Fișierul măsoară achiziția, pregătirea și eliberarea per invocare și timpul pentru deschiderea și închiderea raportului.
+
+NUnit tratează omiterea cerută în setup ca eșec și păstrează cauza originală.
 
 - **Responsabilitate:** Rapoartele fixture-ului, admiterea secvențială, resursele invocării și reconcilierea verdictului.
 - **Graniță:** Furnizorii oferă mecanica; omiterea intenționată rămâne distinctă de succes și eșec.
