@@ -31,4 +31,6 @@ Păstrează inventarul de dovezi și verdictul reținut de pilot. Aplică F-036 
 
 ## F-034 · Dovezile complete Shop
 
-Închis la 9 decembrie 2026. Cele șase scenarii NUnit existente au trecut pe fiecare motor. Comparația nativă a admis aceleași dovezi de business în aceeași ordine. Testele de admitere acoperă fișierele TRX străine și numele de produs contradictorii. [Manifestul cohortei](../../artifacts/reports/shop-pliers-20261209/manifest.json) · [Testele native de admitere](../../atf-governance/src/test/NativeRunEvidenceTests.cs)
+Închis la 9 decembrie 2026. Cele șase scenarii NUnit existente au trecut pe fiecare motor cu aceleași dovezi de business, în aceeași ordine. [Manifestul cohortei](../../artifacts/reports/shop-pliers-20261209/manifest.json)
+
+Testele de admitere resping fișierele TRX străine și numele de produs contradictorii. [Testele native de admitere](../../atf-governance/src/test/NativeRunEvidenceTests.cs)
