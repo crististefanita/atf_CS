@@ -52,7 +52,7 @@ The [testing guide](testing/ATF_TestingGuide.md) maps each module to its test le
 | Selenium | 3 checks |
 | Reporting | 12 checks |
 | NUnit | 9 checks |
-| ShopContracts | 7 checks |
+| ShopContracts | 8 checks |
 | Shop | 6 checks |
 | Rag | 4 checks |
 | Governance | 27 checks |
