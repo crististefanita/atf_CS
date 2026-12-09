@@ -1,4 +1,4 @@
-namespace Atf.Governance;
+namespace Atf.Governance.Policy;
 
 /// <summary>Supply local paths and keep the test-change decision in the published governance kit.</summary>
 public static class TestChangeReview

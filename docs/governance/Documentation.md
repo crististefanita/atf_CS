@@ -84,7 +84,7 @@ The source checks count markup in inventory cells. Rendered column widths and Me
 
 ## Repair constructively
 
-[README rules](../../atf-governance/src/main/ReadmeRules.cs), [Markdown rules](../../atf-governance/src/main/DocumentationRules.cs) and the [shared bridge](../../atf-governance/src/main/SharedMarkdownLinks.cs)
+[README rules](../../atf-governance/src/main/Documentation/ReadmeRules.cs), [Markdown rules](../../atf-governance/src/main/Documentation/DocumentationRules.cs) and the [shared bridge](../../atf-governance/src/main/Documentation/SharedMarkdownLinks.cs)
 and [negative/repaired controls](../../atf-governance/src/test/DocumentationLayoutTests.cs)
 name the bounded contract, source position and repair direction.
 

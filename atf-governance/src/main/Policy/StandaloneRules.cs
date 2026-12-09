@@ -1,6 +1,7 @@
+using Atf.Governance.Documentation;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-namespace Atf.Governance;
+namespace Atf.Governance.Policy;
 
 /// <summary>Keep authored references and physical build inputs owned by this checkout.</summary>
 public static class StandaloneRules

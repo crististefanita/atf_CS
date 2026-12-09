@@ -1,8 +1,9 @@
+using Atf.Governance.Policy;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace Atf.Governance;
+namespace Atf.Governance.Evidence;
 
 /// <summary>Checks an admitted Shop archive against its original source and native verdicts.</summary>
 public static class QualifiedShopCohort

@@ -399,3 +399,121 @@ testChanges:
 ```
 
 </details>
+
+## Shared budget for directories
+
+```yaml
+testChanges:
+  - id: CS-DIRECTORY-COHESION-20261209-EN
+    status: VERIFIED
+    evidenceSha256: c185c1c7ecf8d8e139937a3218866a4ea2573931a40e65fbc2e4a084bf8be6f1
+    base: 82d850fe56de65d82b578000f223d8290498cc54
+    expires: 2027-03-09
+    reason: Apply the shared limit to indexed documents and authored CSharp directories through NUnit.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    allowDelete: true
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DirectoryCohesion.java
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/MarkdownLinkAudit.java
+      - atf-governance/src/main/ArtifactRules.cs
+      - atf-governance/src/main/BoundaryRules.cs
+      - atf-governance/src/main/Documentation/DocumentationRules.cs
+      - atf-governance/src/main/Documentation/EditionAudit.cs
+      - atf-governance/src/main/Documentation/MarkdownContent.cs
+      - atf-governance/src/main/Documentation/ReadmeRules.cs
+      - atf-governance/src/main/Documentation/SharedMarkdownLinks.cs
+      - atf-governance/src/main/Documentation/TechnologyRules.cs
+      - atf-governance/src/main/DocumentationRules.cs
+      - atf-governance/src/main/EditionAudit.cs
+      - atf-governance/src/main/EngineRunParity.cs
+      - atf-governance/src/main/Evidence/ArtifactRules.cs
+      - atf-governance/src/main/Evidence/EngineRunParity.cs
+      - atf-governance/src/main/Evidence/ExecutionSource.cs
+      - atf-governance/src/main/Evidence/NativeRunEvidence.cs
+      - atf-governance/src/main/Evidence/QualifiedShopCohort.cs
+      - atf-governance/src/main/Evidence/ReportEvidenceRules.cs
+      - atf-governance/src/main/ExecutionSource.cs
+      - atf-governance/src/main/GenericNamingRules.cs
+      - atf-governance/src/main/MarkdownContent.cs
+      - atf-governance/src/main/NativeRunEvidence.cs
+      - atf-governance/src/main/Policy/BoundaryRules.cs
+      - atf-governance/src/main/Policy/GenericNamingRules.cs
+      - atf-governance/src/main/Policy/StandaloneRules.cs
+      - atf-governance/src/main/Policy/TestChangeReview.cs
+      - atf-governance/src/main/Policy/TestInventoryRules.cs
+      - atf-governance/src/main/Program.cs
+      - atf-governance/src/main/QualifiedShopCohort.cs
+      - atf-governance/src/main/ReadmeRules.cs
+      - atf-governance/src/main/ReportEvidenceRules.cs
+      - atf-governance/src/main/SharedMarkdownLinks.cs
+      - atf-governance/src/main/StandaloneRules.cs
+      - atf-governance/src/main/TechnologyRules.cs
+      - atf-governance/src/main/TestChangeReview.cs
+      - atf-governance/src/main/TestInventoryRules.cs
+      - atf-governance/src/test/DocumentationLayoutTests.cs
+      - atf-governance/src/test/GovernanceRulesTests.cs
+      - atf-governance/src/test/NativeRunEvidenceTests.cs
+      - atf-governance/src/test/ProjectGovernanceTests.cs
+      - atf-governance/src/test/ReadmeRulesTests.cs
+      - atf-governance/src/test/TechnologyRulesTests.cs
+      - atf-reporting/src/test/Report.RenderChecks/Program.cs
+      - atf-reporting/src/test/Report.RenderChecks/README.md
+      - atf-shop/src/test/ShopReportSession.cs
+  - id: CS-DIRECTORY-COHESION-20261209-RO
+    status: VERIFIED
+    evidenceSha256: a0b995a0e036dcc0561a3a68288a3158c1bc9bf3f0e5e34dfdb9fab07963a7e4
+    base: 653b4c365303d62b8bd4a63453949e7ca82d94ce
+    expires: 2027-03-09
+    reason: Aplică pragul comun în NUnit pentru directoarele CSharp și documentele cu index.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    allowDelete: true
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DirectoryCohesion.java
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/MarkdownLinkAudit.java
+      - atf-governance/src/main/ArtifactRules.cs
+      - atf-governance/src/main/BoundaryRules.cs
+      - atf-governance/src/main/Documentation/DocumentationRules.cs
+      - atf-governance/src/main/Documentation/EditionAudit.cs
+      - atf-governance/src/main/Documentation/MarkdownContent.cs
+      - atf-governance/src/main/Documentation/ReadmeRules.cs
+      - atf-governance/src/main/Documentation/SharedMarkdownLinks.cs
+      - atf-governance/src/main/Documentation/TechnologyRules.cs
+      - atf-governance/src/main/DocumentationRules.cs
+      - atf-governance/src/main/EditionAudit.cs
+      - atf-governance/src/main/EngineRunParity.cs
+      - atf-governance/src/main/Evidence/ArtifactRules.cs
+      - atf-governance/src/main/Evidence/EngineRunParity.cs
+      - atf-governance/src/main/Evidence/ExecutionSource.cs
+      - atf-governance/src/main/Evidence/NativeRunEvidence.cs
+      - atf-governance/src/main/Evidence/QualifiedShopCohort.cs
+      - atf-governance/src/main/Evidence/ReportEvidenceRules.cs
+      - atf-governance/src/main/ExecutionSource.cs
+      - atf-governance/src/main/GenericNamingRules.cs
+      - atf-governance/src/main/MarkdownContent.cs
+      - atf-governance/src/main/NativeRunEvidence.cs
+      - atf-governance/src/main/Policy/BoundaryRules.cs
+      - atf-governance/src/main/Policy/GenericNamingRules.cs
+      - atf-governance/src/main/Policy/StandaloneRules.cs
+      - atf-governance/src/main/Policy/TestChangeReview.cs
+      - atf-governance/src/main/Policy/TestInventoryRules.cs
+      - atf-governance/src/main/Program.cs
+      - atf-governance/src/main/QualifiedShopCohort.cs
+      - atf-governance/src/main/ReadmeRules.cs
+      - atf-governance/src/main/ReportEvidenceRules.cs
+      - atf-governance/src/main/SharedMarkdownLinks.cs
+      - atf-governance/src/main/StandaloneRules.cs
+      - atf-governance/src/main/TechnologyRules.cs
+      - atf-governance/src/main/TestChangeReview.cs
+      - atf-governance/src/main/TestInventoryRules.cs
+      - atf-governance/src/test/DocumentationLayoutTests.cs
+      - atf-governance/src/test/GovernanceRulesTests.cs
+      - atf-governance/src/test/NativeRunEvidenceTests.cs
+      - atf-governance/src/test/ProjectGovernanceTests.cs
+      - atf-governance/src/test/ReadmeRulesTests.cs
+      - atf-governance/src/test/TechnologyRulesTests.cs
+      - atf-reporting/src/test/Report.RenderChecks/Program.cs
+      - atf-reporting/src/test/Report.RenderChecks/README.md
+      - atf-shop/src/test/ShopReportSession.cs
+```

@@ -1,5 +1,5 @@
 using System.Text.RegularExpressions;
-namespace Atf.Governance;
+namespace Atf.Governance.Policy;
 
 public static class GenericNamingRules
 {

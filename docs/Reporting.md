@@ -75,7 +75,7 @@ flowchart LR
 - FAILURE retains the original cause, pending mechanics and actual target.
 - An unvalidated trailing action rejects PASS; intentional SKIP uses non-verdict observations.
 
-[Semantic rules](../atf-governance/src/main/ReportEvidenceRules.cs) check the historical catalog snapshot
+[Semantic rules](../atf-governance/src/main/Evidence/ReportEvidenceRules.cs) check the historical catalog snapshot
 against its own published contract. Check each current scenario against its named observations.
 
 ## Readable, recoverable HTML

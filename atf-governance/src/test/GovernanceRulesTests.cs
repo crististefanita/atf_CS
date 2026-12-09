@@ -1,5 +1,7 @@
 using Atf.Core;
 using Atf.Governance;
+using Atf.Governance.Documentation;
+using Atf.Governance.Policy;
 namespace Atf.Governance.Checks;
 
 public sealed class GovernanceRulesTests

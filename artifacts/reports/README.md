@@ -14,10 +14,10 @@ Each Shop selection retains one Extent report, its original NUnit TRX and the li
 
 Source verification confirmed that the result came from the recorded code and runtime. [Run manifest](shop-pliers-native-evidence/manifest.json)
 
-| Engine | Extent | Original evidence |
-| --- | --- | --- |
-| Playwright | [Extent](shop-pliers-native-evidence/playwright/playwright-20261209-191951968-5353f134/extent-report.html) | [TRX](shop-pliers-native-evidence/playwright/playwright-20261209-191951968-5353f134/Shop.trx) · [Lifecycle](shop-pliers-native-evidence/playwright/playwright-20261209-191951968-5353f134/lifecycle.json) · [Source](shop-pliers-native-evidence/playwright/playwright-20261209-191951968-5353f134/source-receipt.json) |
-| Selenium | [Extent](shop-pliers-native-evidence/selenium/selenium-20261209-195811166-f41ea6ae/extent-report.html) | [TRX](shop-pliers-native-evidence/selenium/selenium-20261209-195811166-f41ea6ae/Shop.trx) · [Lifecycle](shop-pliers-native-evidence/selenium/selenium-20261209-195811166-f41ea6ae/lifecycle.json) · [Source](shop-pliers-native-evidence/selenium/selenium-20261209-195811166-f41ea6ae/source-receipt.json) |
+| Engine | Extent | NUnit result | Lifecycle and source |
+| --- | --- | --- | --- |
+| Playwright | [Extent](shop-pliers-native-evidence/playwright/playwright-20261209-191951968-5353f134/extent-report.html) | [TRX](shop-pliers-native-evidence/playwright/playwright-20261209-191951968-5353f134/Shop.trx) | [Lifecycle](shop-pliers-native-evidence/playwright/playwright-20261209-191951968-5353f134/lifecycle.json) · [Source](shop-pliers-native-evidence/playwright/playwright-20261209-191951968-5353f134/source-receipt.json) |
+| Selenium | [Extent](shop-pliers-native-evidence/selenium/selenium-20261209-195811166-f41ea6ae/extent-report.html) | [TRX](shop-pliers-native-evidence/selenium/selenium-20261209-195811166-f41ea6ae/Shop.trx) | [Lifecycle](shop-pliers-native-evidence/selenium/selenium-20261209-195811166-f41ea6ae/lifecycle.json) · [Source](shop-pliers-native-evidence/selenium/selenium-20261209-195811166-f41ea6ae/source-receipt.json) |
 
 <a id="shop-pliers-current-source-20261209"></a>
 

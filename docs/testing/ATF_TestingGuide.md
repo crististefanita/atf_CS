@@ -37,6 +37,6 @@ Read the [native selection declarations](#native-selections) to choose the requi
 | Browser integration | [`-ProviderBrowser`](../../test.ps1) | [Playwright](../../atf-playwright/src/test/BrowserComponentTests.cs) · [Selenium](../../atf-selenium/src/test/BrowserComponentTests.cs) |
 | Shop application | [`-IncludeUi`](../../test.ps1) | Native result, audit and Extent report for the engine |
 
-The [selection check](../../atf-governance/src/main/TestInventoryRules.cs) verifies the module inventory and the routes to these declarations.
+The [selection check](../../atf-governance/src/main/Policy/TestInventoryRules.cs) verifies the module inventory and the routes to these declarations.
 
 [Test strategy](../Testing.md) · [Evidence admission](../Reporting.md) · [Test change register](../governance/ATF_Test_Changes_Baseline.md).

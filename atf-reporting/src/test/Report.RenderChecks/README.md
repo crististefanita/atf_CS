@@ -38,7 +38,7 @@ flowchart LR
 | Portability | Explicit inputs and an empty output directory | Use project-relative commands and unique result paths |
 | Publication | Inline PNGs; no page errors or external requests | Restore the complete original artifact |
 
-The tool consumes [pure semantic rules](../../../../atf-governance/src/main/ReportEvidenceRules.cs)
+The tool consumes [pure semantic rules](../../../../atf-governance/src/main/Evidence/ReportEvidenceRules.cs)
 for the existing catalog route, selected identity and ordered actions. Four green
 badges do not replace the actual expected/observed values.
 

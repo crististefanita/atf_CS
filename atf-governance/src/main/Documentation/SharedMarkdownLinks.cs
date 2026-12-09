@@ -1,5 +1,5 @@
 using System.Text.Json;
-namespace Atf.Governance;
+namespace Atf.Governance.Documentation;
 
 /// <summary>Adapt the qualified library to a single bounded audit of Markdown structure, diagrams and links.</summary>
 public static class SharedMarkdownLinks
@@ -8,11 +8,11 @@ public static class SharedMarkdownLinks
     private static readonly JsonSerializerOptions Protocol = new(JsonSerializerDefaults.Web);
     private static readonly TimeSpan ProcessTimeout = TimeSpan.FromMinutes(2);
 
-    public static async Task<IReadOnlyList<Finding>> InspectAsync(string owner, string root, IReadOnlyList<string> documents, string? englishRoot = null)
+    public static async Task<IReadOnlyList<Finding>> InspectAsync(string owner, string root, IReadOnlyList<string> documents, string? englishRoot = null, IReadOnlyList<string>? cohesionSources = null)
     {
         try
         {
-            var request = JsonSerializer.Serialize(new { root = Path.GetFullPath(root), documents, englishRoot = englishRoot is null ? null : Path.GetFullPath(englishRoot) }, Protocol);
+            var request = JsonSerializer.Serialize(new { root = Path.GetFullPath(root), documents, englishRoot = englishRoot is null ? null : Path.GetFullPath(englishRoot), cohesionSources }, Protocol);
             var (exitCode, output, errors) = await SharedGovernanceBridge.RunAsync(
                 owner, "com.atf.governance.bridge.MarkdownLinkAudit", [], ProcessTimeout, request);
             if (exitCode != 0)

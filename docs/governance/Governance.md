@@ -36,9 +36,11 @@ flowchart LR
 - Preserve the original failed control and demonstrate the repaired case.
 - Reconcile the criterion in feedback after native and paired-edition checks.
 
-The [documentation standard](Documentation.md) owns readable composition. [README rules](../../atf-governance/src/main/ReadmeRules.cs) protect selected inventories; The [CS Markdown profile](../../atf-governance/src/main/DocumentationRules.cs) checks orientation and sentence budgets.
+The [documentation standard](Documentation.md) owns readable composition. [README rules](../../atf-governance/src/main/Documentation/ReadmeRules.cs) protect selected inventories; The [CS Markdown profile](../../atf-governance/src/main/Documentation/DocumentationRules.cs) checks orientation and sentence budgets.
 
-The [shared bridge](../../atf-governance/src/main/SharedMarkdownLinks.cs) applies the library rules for structure, diagrams and links.
+The [shared bridge](../../atf-governance/src/main/Documentation/SharedMarkdownLinks.cs) applies the library rules for structure, diagrams and links.
+
+The NUnit selection also applies the J0 limit of eight C# files per directory. Markdown groups require an index and at most eight immediate entries.
 
 | Owner | Scope | Native proof |
 |---|---|---|

@@ -1,6 +1,7 @@
+using Atf.Governance.Policy;
 using System.Text.Json;
 using System.Xml.Linq;
-namespace Atf.Governance;
+namespace Atf.Governance.Documentation;
 
 public sealed record TechnologySelection(string Version, string Owner, string Scope);
 

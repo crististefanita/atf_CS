@@ -1,10 +1,11 @@
+using Atf.Governance.Policy;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
-namespace Atf.Governance;
+namespace Atf.Governance.Evidence;
 
 /// <summary>Qualifies the active Shop run using its original runner result and source-owned evidence.</summary>
 public static class NativeRunEvidence

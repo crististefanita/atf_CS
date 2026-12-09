@@ -1,4 +1,6 @@
-namespace Atf.Governance;
+using Atf.Governance.Evidence;
+using Atf.Governance.Policy;
+namespace Atf.Governance.Documentation;
 
 public static class EditionAudit
 {

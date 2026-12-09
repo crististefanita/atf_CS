@@ -1,5 +1,5 @@
 using System.Text.RegularExpressions;
-namespace Atf.Governance;
+namespace Atf.Governance.Documentation;
 
 internal sealed record MarkdownLine(int Number, string Text, int Depth);
 internal static class MarkdownContent

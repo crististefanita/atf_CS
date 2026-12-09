@@ -1,8 +1,9 @@
+using Atf.Governance.Policy;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-namespace Atf.Governance;
+namespace Atf.Governance.Evidence;
 
 public static class ArtifactRules
 {
