@@ -1,17 +1,23 @@
 # Report catalog
 
+## At a glance
+
+Open the original reports for the six qualified Shop scenarios or the historical catalog identity check.
+
 <a id="shop-pliers-20261209"></a>
 
 ## Six Shop scenarios on Playwright and Selenium
 
-The December 9, 2026 cohort passed 6/6 on each engine at revision `c934bb4`. The isolated Toolshop Sprint 5 deployment used in-stock Pliers, a quantity of two and a fresh synthetic account for each run. The [manifest](shop-pliers-20261209/manifest.json) binds the original files, revision and execution inputs.
+The December 9, 2026 cohort passed 6/6 on each engine at revision `c934bb4`. Runs used two in-stock Pliers and a fresh synthetic account in the isolated Toolshop Sprint 5 deployment.
+
+The [manifest](shop-pliers-20261209/manifest.json) binds the original files, revision and execution inputs.
 
 | Engine | Extent report | Comparisons | Native result |
 | --- | --- | --- | --- |
 | Playwright | [Extent](shop-pliers-20261209/playwright/extent-report.html) | [Audit](shop-pliers-20261209/playwright/audit.json) | [6/6](shop-pliers-20261209/playwright/Shop.trx) |
 | Selenium | [Extent](shop-pliers-20261209/selenium/extent-report.html) | [Audit](shop-pliers-20261209/selenium/audit.json) | [6/6](shop-pliers-20261209/selenium/Shop.trx) |
 
-## At a glance
+## Historical catalog identity check
 
 These reports retain the catalog product identity check at revision `2c17624` for each engine. The [test strategy](../../docs/Testing.md) also describes the full application selection.
 

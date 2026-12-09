@@ -6,7 +6,9 @@
 
 Connect native NUnit outcomes to one owned browser and report case per invocation. Setup, body and cleanup retain their original causes.
 
-Each fixture attaches `lifecycle.json` beside Extent and its audit. It records monotonic acquisition, preparation and release durations per invocation, plus the elapsed time to open and close its report. NUnit treats an ignore requested during setup as a failure and keeps the original cause.
+Each fixture attaches `lifecycle.json` beside Extent and its audit. It measures acquisition, preparation and release per invocation and the elapsed time to open and close its report.
+
+NUnit treats an ignore requested during setup as a failure and keeps the original cause.
 
 - **Owns:** Fixture reports, sequential admission, invocation resources and verdict reconciliation.
 - **Boundary:** Providers supply mechanics; intentional skip stays distinct from pass and failure.
