@@ -74,9 +74,9 @@ public sealed class ShopApiRulesTests
         Assert.That(fixture.RootElement.GetProperty("schemaVersion").GetInt32(), Is.EqualTo(1));
         foreach (var cart in fixture.RootElement.GetProperty("cart").EnumerateArray())
         {
-            var line = $"""{"product_id":{{cart.GetProperty("product").GetRawText()}},"quantity":{{cart.GetProperty("quantity").GetString()}}}""";
+            var line = "{\"product_id\":" + cart.GetProperty("product").GetRawText() + ",\"quantity\":" + cart.GetProperty("quantity").GetString() + "}";
             var request = Exchange("POST", "/carts/cart-a", 200, line, "{}");
-            var state = Exchange("GET", "/carts/cart-a", 200, "", $"""{"cart_items":[{{line}}]}""");
+            var state = Exchange("GET", "/carts/cart-a", 200, "", "{\"cart_items\":[" + line + "]}");
             var accepted = cart.GetProperty("accepted").GetBoolean();
             Assert.That(ShopApiRules.CartAddition(request, "product-a", 1).Passed, Is.EqualTo(accepted), line);
             Assert.That(ShopApiRules.CartState(state, "product-a", 1).Passed, Is.EqualTo(accepted), line);
