@@ -76,7 +76,7 @@ flowchart LR
 - [Selecția runnerului](../test.ps1) verifică totalurile exacte și rezultatele TRX originale.
 - [Contractul raportării](Reporting.md) leagă dovezile de cazul observat.
 - [Registrul de modificări ale testelor](governance/ATF_Test_Changes_Baseline.md) descrie revizia cu bază exactă și dovada nativă pentru căile protejate.
-- [Guvernanța](Governance.md) verifică responsabilitățile, tipurile de dovezi obligatorii și paritatea dintre motoare.
+- [Guvernanța](governance/Governance.md) verifică responsabilitățile, tipurile de dovezi obligatorii și paritatea dintre motoare.
 
 <details>
 <summary><strong>Prerechizite și comenzi reproductibile</strong></summary>

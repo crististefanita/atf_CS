@@ -2,7 +2,7 @@
 
 NUnit orchestrează fiecare invocare Shop cu un singur adaptor de browser. Scenariul stabilește așteptarea, iar UI și API furnizează valorile observate.
 
-[Module](#architecture-modules) · [Ciclul de viață](#architecture-lifecycle) · [Comparații](#architecture-evidence) · [Revizia LangGraph](RAG.md#langgraph-review)
+[Module](#architecture-modules) · [Ciclul de viață](#architecture-lifecycle) · [Comparații](#architecture-evidence) · [Revizia LangGraph](governance/RAG.md#langgraph-review)
 
 <a id="architecture-modules"></a>
 
@@ -126,6 +126,6 @@ Punțile Java se află în modulele responsabile, la `atf-reporting/bridge` și 
 | Configurare și eliberare | [Adaptorul NUnit](../atf-nunit/src/main/BaseUiTest.cs) coordonează invocarea |
 | Publicare | [Puntea Reporting](../atf-reporting/bridge/README.md) transportă observațiile. JAR-ul deține randarea, resursele, anonimizarea și inspecția |
 | Guvernanța documentației | Puntea de guvernanță încarcă JAR-ul separat pentru verificările Markdown |
-| Rapoarte originale și revizie | [Reporting](Reporting.md) explică transportul și catalogul. [RAG](RAG.md#langgraph-review) revizuiește un rezultat existent |
+| Rapoarte originale și revizie | [Reporting](Reporting.md) explică transportul și catalogul. [RAG](governance/RAG.md#langgraph-review) revizuiește un rezultat existent |
 
 Catalogul istoric păstrează octeții originali și profilul CSS. [Ghidul de testare](Testing.md) separă rezultatul nativ de verificarea randării.

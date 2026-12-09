@@ -116,5 +116,5 @@ Calificarea curentă pornește de la o rulare nouă a selecției.
 | Selenium | [Extent HTML](artifacts/reports/accepted/selenium/extent-report.html) | Același contract de dovezi |
 
 - La 1100 px, navigatorul compact lasă spațiu dovezilor; [verificările offline](atf-reporting/src/test/Report.RenderChecks/README.md) inspectează tabelele și interacțiunea.
-- [Raportarea](docs/Reporting.md) și [guvernanța semantică](docs/Governance.md) păstrează contextul erorilor/omiterii fără succes de business inventat.
+- [Raportarea](docs/Reporting.md) și [guvernanța semantică](docs/governance/Governance.md) păstrează contextul erorilor/omiterii fără succes de business inventat.
 - [Standardul documentației](docs/governance/Documentation.md) deține orientarea vizibilă, inventarele închise și afirmațiile verificabile.

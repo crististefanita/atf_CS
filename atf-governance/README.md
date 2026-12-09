@@ -51,7 +51,7 @@ flowchart LR
 <details>
 <summary>Referințe</summary>
 
-- [Guvernanță](../docs/Governance.md)
+- [Guvernanță](../docs/governance/Governance.md)
 - [Politica documentației](../docs/governance/Documentation.md)
 
 </details>

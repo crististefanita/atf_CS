@@ -45,14 +45,14 @@ flowchart LR
 
 <details>
 <summary>Referințe</summary>
-- [RAG și revizia dovezilor](../docs/RAG.md)
+- [RAG și revizia dovezilor](../docs/governance/RAG.md)
 
-- [Guvernanță](../docs/Governance.md)
+- [Guvernanță](../docs/governance/Governance.md)
 - [atf-governance](../atf-governance/README.md)
 
 </details>
 
-[Guvernanța](../docs/Governance.md) stabilește ce alte dovezi sunt necesare unui verdict.
+[Guvernanța](../docs/governance/Governance.md) stabilește ce alte dovezi sunt necesare unui verdict.
 
 <details>
 <summary><strong>Regăsește citări pentru revizia locală</strong></summary>

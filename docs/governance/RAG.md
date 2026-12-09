@@ -24,9 +24,9 @@ flowchart LR
 <details>
 <summary><strong>Referințe — surse, revizie și publicare</strong></summary>
 
-- [Extragerea citărilor](../atf-rag/README.md)
+- [Extragerea citărilor](../../atf-rag/README.md)
 - [Guvernanța dovezilor](Governance.md)
-- [Catalogul de rapoarte](../artifacts/README.md)
+- [Catalogul de rapoarte](../../artifacts/README.md)
 
 </details>
 
@@ -53,20 +53,20 @@ flowchart LR
 
 Pentru un scor de revizie, consemnează verdictul, motivarea și limitele alături de citări. Reverifică octeții fișierului și intervalul înainte de a folosi o citare dintr-o revizie anterioară.
 
-[Feedback activ](feedback/README.md)
+[Feedback activ](../feedback/README.md)
 
 ## Rulează verificările potrivite
 
 Alege rândul care acoperă comportamentul modificat. Revizuiește schimbările la testele protejate pe baza Git exactă și cu dovezile native originale.
 
-[Registrul schimbărilor de teste](governance/ATF_Test_Changes_Baseline.md)
+[Registrul schimbărilor de teste](ATF_Test_Changes_Baseline.md)
 
 | Ce verifici | Selector nativ | Sursa testului |
 |---|---|---|
-| Schimbări în căutare, domeniu sau intervalele citărilor | `SourceRetrievalTests` | [Sursă](../atf-rag/src/test/SourceRetrievalTests.cs) |
-| Schimbări în admiterea TRX, motor sau comparații | `NativeRunEvidenceTests` | [Sursă](../atf-governance/src/test/NativeRunEvidenceTests.cs) |
-| Schimbări în ghid, legături sau diagrame | `ProjectGovernanceTests` | [Sursă](../atf-governance/src/test/ProjectGovernanceTests.cs) |
-| Schimbări în rutarea grafului, checkpoint sau paritatea nativă | `node --test pilot.test.mjs` | [Sursă](../atf-rag/pilot/pilot.test.mjs) |
+| Schimbări în căutare, domeniu sau intervalele citărilor | `SourceRetrievalTests` | [Sursă](../../atf-rag/src/test/SourceRetrievalTests.cs) |
+| Schimbări în admiterea TRX, motor sau comparații | `NativeRunEvidenceTests` | [Sursă](../../atf-governance/src/test/NativeRunEvidenceTests.cs) |
+| Schimbări în ghid, legături sau diagrame | `ProjectGovernanceTests` | [Sursă](../../atf-governance/src/test/ProjectGovernanceTests.cs) |
+| Schimbări în rutarea grafului, checkpoint sau paritatea nativă | `node --test pilot.test.mjs` | [Sursă](../../atf-rag/pilot/pilot.test.mjs) |
 
 <details>
 <summary><strong>Selecții native de teste</strong></summary>
@@ -132,8 +132,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — implementare și modelul de checkpoint</strong></summary>
 
-- [Implementarea pilotului](../atf-rag/pilot/pilot.mjs)
-- [Verificări de componentă și reluare nativă](../atf-rag/pilot/pilot.test.mjs)
+- [Implementarea pilotului](../../atf-rag/pilot/pilot.mjs)
+- [Verificări de componentă și reluare nativă](../../atf-rag/pilot/pilot.test.mjs)
 - [LangGraph](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
 </details>

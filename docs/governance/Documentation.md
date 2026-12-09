@@ -42,7 +42,7 @@ flowchart LR
 <summary>Referințe</summary>
 
 - [atf-governance](../../atf-governance/README.md)
-- [Guvernanță](../Governance.md)
+- [Guvernanță](Governance.md)
 
 </details>
 
@@ -90,7 +90,7 @@ Verificările de sursă numără marcajele din celulele inventarului. Lățimea 
 indică domeniul contractului, poziția sursei și direcția de remediere.
 
 Repară documentul responsabil, reconciliază [feedback-ul](../feedback/README.md), rerulează
-verificările și [auditul edițiilor](../Governance.md). Închide criteriul doar după observarea
+verificările și [auditul edițiilor](Governance.md). Închide criteriul doar după observarea
 controlului negativ urmărit și a documentului reparat.
 
 ## Documentează operațiile din UI

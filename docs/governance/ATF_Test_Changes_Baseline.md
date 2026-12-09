@@ -35,7 +35,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — politică și punct de intrare nativ</strong></summary>
 
-- [Politica proiectului](../Governance.md)
+- [Politica proiectului](Governance.md)
 - [Punctul de intrare pentru revizie](../../atf-governance/src/test/ProjectGovernanceTests.cs)
 - [Registrul bibliotecii comune](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
 
@@ -235,7 +235,7 @@ testChanges:
 <details>
 <summary><strong>Pilotul LangGraph și aprobarea nativă</strong></summary>
 
-- [Ghidul RAG](../RAG.md) arată cum se rulează pilotul opțional.
+- [Ghidul RAG](RAG.md) arată cum se rulează pilotul opțional.
 - Dovezile native leagă fiecare schimbare aprobată de refuzul și remedierea originale pe baza Git exactă.
 - Deschide manifestul pilotului la `pilot/7c19fc6bab6dced1289d24a5c9cd03cb704e16d9af11b1b646cc673b818055f2/manifest.json` în aceeași arhivă externă. Manifestul leagă dovezile native de rulările reluate și de amprentele fișierelor.
 - Dovezile de reluare acoperă un verdict nativ pozitiv, un refuz nativ și refuzul dovezilor schimbate înainte de verificare.

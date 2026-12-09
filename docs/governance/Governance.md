@@ -27,8 +27,8 @@ flowchart LR
 <details>
 <summary>Referințe</summary>
 
-- [atf-governance](../atf-governance/README.md)
-- [Politica documentației](governance/Documentation.md)
+- [atf-governance](../../atf-governance/README.md)
+- [Politica documentației](Documentation.md)
 
 </details>
 
@@ -36,9 +36,9 @@ flowchart LR
 - Păstrează controlul eșuat original și demonstrează cazul reparat.
 - Reconciliază criteriul în feedback după verificările native și ale edițiilor.
 
-[Standardul documentației](governance/Documentation.md) deține compoziția lizibilă. [Regulile README](../atf-governance/src/main/ReadmeRules.cs) protejează inventarele selectate; [Profilul Markdown CS](../atf-governance/src/main/DocumentationRules.cs) verifică orientarea și limitele de proză.
+[Standardul documentației](Documentation.md) deține compoziția lizibilă. [Regulile README](../../atf-governance/src/main/ReadmeRules.cs) protejează inventarele selectate; [Profilul Markdown CS](../../atf-governance/src/main/DocumentationRules.cs) verifică orientarea și limitele de proză.
 
-[Puntea comună](../atf-governance/src/main/SharedMarkdownLinks.cs) aplică regulile bibliotecii pentru structură, diagrame și legături.
+[Puntea comună](../../atf-governance/src/main/SharedMarkdownLinks.cs) aplică regulile bibliotecii pentru structură, diagrame și legături.
 
 | Responsabil | Domeniu | Dovadă nativă |
 |---|---|---|
@@ -70,7 +70,7 @@ flowchart LR
 | DOC-LINK | Trimitere absentă sau specifică stației | Legătură relativă către responsabil |
 | EDITION-STRUCTURE / LANGUAGE / CODE | Secțiuni lipsă, cod diferit sau narațiune netradusă | Ierarhie, secțiuni, legături și octeți pereche |
 | TEST-INVENTORY | Sursa, scriptul și numerele vizibile diferă | Reconciliază selecția executabilă |
-| TEST-CHANGE / TEST-PROOF | Cale protejată fără control curent sau dovadă originală | Urmează [registrul de modificări ale testelor](governance/ATF_Test_Changes_Baseline.md) |
+| TEST-CHANGE / TEST-PROOF | Cale protejată fără control curent sau dovadă originală | Urmează [registrul de modificări ale testelor](ATF_Test_Changes_Baseline.md) |
 | ARTIFACT-SNAPSHOT / RENDER-READABILITY | Snapshot schimbat sau confirmare de randare invalidă | Recalifică octeții și geometria |
 | REPORT-EVIDENCE | Insignele verzi contrazic valori/acțiuni | Restabilește sensul comparațiilor și ordinea |
 
@@ -90,7 +90,7 @@ flowchart LR
 - Roslyn distinge referințele SDK de șirurile din datele de test.
 - Verificările Markdown inspectează paragrafele complete, ambii delimitatori și legenda de lângă fiecare diagramă.
 - Puntea Java verificată alocă două minute auditului Markdown și șase minute reviziei Git a testelor. Biblioteca limitează fiecare operație Git.
-- [Registrul de modificări ale testelor](governance/ATF_Test_Changes_Baseline.md) păstrează modificările Git revizuite și dovezile lor native.
+- [Registrul de modificări ale testelor](ATF_Test_Changes_Baseline.md) păstrează modificările Git revizuite și dovezile lor native.
 
 <details>
 <summary><strong>Auditează edițiile reale după build-ul blocat</strong></summary>
@@ -112,4 +112,4 @@ dotnet run --project atf-governance/src/main -c Release --no-build -- --compare-
 - Verificarea motoarelor compară în ordine înregistrările din rapoartele originale calificate independent.
 - Interacțiunea secțiunilor și geometria 1440/1100 px aparțin unei confirmări separate.
 
-[Registrul modificărilor testelor](governance/ATF_Test_Changes_Baseline.md) leagă verificările locale de dovada nativă.
+[Registrul modificărilor testelor](ATF_Test_Changes_Baseline.md) leagă verificările locale de dovada nativă.

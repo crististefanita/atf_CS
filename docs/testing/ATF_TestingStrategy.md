@@ -21,4 +21,4 @@ Alege cea mai mică probă care poate observa defectul. Rulează aplicația pe f
 - Extent păstrează cazul, comportamentul așteptat și observat și comparațiile originale.
 - Verifică HTML-ul salvat și auditul lui față de revizia și rularea arhivate.
 
-Consultă [regulile de guvernanță](../Governance.md) și [catalogul rapoartelor](../../artifacts/reports/README.md) pentru admiterea și păstrarea dovezilor.
+Consultă [regulile de guvernanță](../governance/Governance.md) și [catalogul rapoartelor](../../artifacts/reports/README.md) pentru admiterea și păstrarea dovezilor.
