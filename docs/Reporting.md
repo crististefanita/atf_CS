@@ -132,9 +132,13 @@ Compare the admitted selections across engines with `--compare-runs`.
 
 Add `--current-source` to `--verify-run` or `--compare-runs` to recheck the complete inventory with GovernanceKit. The original commands also verify historical reports.
 
+### Isolated Toolshop
+
 Use `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` and `ATF_SHOP_ACCOUNT_FILE` for isolated Toolshop. Give each run its own `config/*.local.properties` account file.
 
 To verify an archived run against its source, use the producing commit from the manifest and materialize the runtime inputs declared by its receipt. Keep the archived report under the recorded run ID.
+
+### Published Shop evidence
 
 The NUnit governance suite admits the published Shop cohort. It checks the closed file inventory, SHA-256 digests, producing revision, lifecycle and the original TRX against Extent.
 
