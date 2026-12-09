@@ -14,6 +14,7 @@ public sealed class UiActions
     private readonly TimeProvider clock;
     private readonly AsyncLocal<ObservationLease?> observationLease = new();
     private readonly object releaseGate = new();
+    private readonly HashSet<Task> activeBrowserOperations = [];
     private ExpiredObservation? expiredObservation;
     private BusinessComparisonException? reportedReadinessDeadlineFailure;
     private Task<bool>? browserRelease;
@@ -29,8 +30,14 @@ public sealed class UiActions
     }
 
     public BusinessComparisonException? ReportedReadinessDeadlineFailure => Volatile.Read(ref reportedReadinessDeadlineFailure);
-    public bool CanCaptureBrowserEvidence => Volatile.Read(ref expiredObservation)?.Read is null &&
-        Volatile.Read(ref browserRelease) is null;
+    public bool CanCaptureBrowserEvidence
+    {
+        get
+        {
+            lock (releaseGate) return activeBrowserOperations.Count == 0
+                && Volatile.Read(ref expiredObservation)?.Read is null && browserRelease is null;
+        }
+    }
 
     /// <summary>Returns true if release completed now, or false if ownership was handed off until an active read ends.</summary>
     public Task<bool> ReleaseBrowserAsync()
@@ -50,7 +57,7 @@ public sealed class UiActions
     public Task CaptureTrafficAsync(Uri origin)
     {
         RequireBrowserAction();
-        return engine.CaptureTrafficAsync(origin);
+        return TrackBrowserOperationAsync(async () => { await engine.CaptureTrafficAsync(origin); return true; });
     }
     public Task<long> TrafficMarkerAsync() => ReadEngineAsync(engine.TrafficMarkerAsync);
     public Task<IReadOnlyList<NetworkExchange>> TrafficSinceAsync(long marker) => ReadEngineAsync(() => engine.TrafficSinceAsync(marker));
@@ -159,7 +166,7 @@ public sealed class UiActions
     {
         RequireBrowserAction();
         var started = Stopwatch.GetTimestamp(); string actual;
-        try { actual = await engine.TextAsync(css); } catch (Exception failure) { await FailureAsync(title, css, started, failure); throw; }
+        try { actual = await TrackBrowserOperationAsync(() => engine.TextAsync(css)); } catch (Exception failure) { await FailureAsync(title, css, started, failure); throw; }
         await ValidateAsync(Comparison.Text(title, expected, actual), css, started);
     }
     public async Task ExpectPathPrefixAsync(string title, string prefix)
@@ -174,7 +181,7 @@ public sealed class UiActions
     {
         RequireBrowserAction();
         var started = Stopwatch.GetTimestamp(); T value;
-        try { value = await operation(); } catch (Exception failure) { await FailureAsync(title, target, started, failure); throw; }
+        try { value = await TrackBrowserOperationAsync(operation); } catch (Exception failure) { await FailureAsync(title, target, started, failure); throw; }
         await sink.AcceptAsync(new(AuditKind.ACTION, title, target, [], null, Nanos(started), null)); return value;
     }
     private async Task ValidateAsync(Comparison comparison, string target, long started)
@@ -189,7 +196,7 @@ public sealed class UiActions
     private async Task<byte[]> CaptureAsync(Exception? primary)
     {
         if (!CanCaptureBrowserEvidence) return [];
-        try { RequireBrowserAction(); return await sink.CaptureAsync(engine.ScreenshotAsync); }
+        try { RequireBrowserAction(); return await TrackBrowserOperationAsync(() => sink.CaptureAsync(engine.ScreenshotAsync)); }
         catch (Exception next) { if (primary == null) throw; FailurePreservation.Suppress(primary, next); return []; }
     }
     private async Task<bool> EmitAsync(UiAuditEvent observation, Exception? primary)
@@ -212,18 +219,42 @@ public sealed class UiActions
 
     private Task<T> ReadEngineAsync<T>(Func<Task<T>> read)
     {
-        if (observationLease.Value is { } lease) return lease.ReadAsync(read);
+        if (observationLease.Value is { } lease) return lease.ReadAsync(() => TrackBrowserOperationAsync(read));
         RequireBrowserAction();
-        return read();
+        return TrackBrowserOperationAsync(read);
+    }
+
+    private async Task<T> TrackBrowserOperationAsync<T>(Func<Task<T>> operation)
+    {
+        var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        lock (releaseGate)
+        {
+            RequireBrowserAvailable();
+            activeBrowserOperations.Add(completion.Task);
+        }
+        try { return await operation(); }
+        finally
+        {
+            lock (releaseGate)
+            {
+                activeBrowserOperations.Remove(completion.Task);
+                completion.SetResult();
+            }
+        }
     }
 
     private void RequireBrowserAction()
+    {
+        RequireOutsideObservation();
+        RequireBrowserAvailable();
+    }
+
+    private void RequireBrowserAvailable()
     {
         if (Volatile.Read(ref expiredObservation) is { Read: not null, Failure: var failure })
             throw new InvalidOperationException("The browser is unavailable after the readiness deadline.", failure);
         if (Volatile.Read(ref browserRelease) is not null)
             throw new ObjectDisposedException(nameof(UiActions));
-        RequireOutsideObservation();
     }
 
     private void RequireOutsideObservation()
@@ -234,9 +265,11 @@ public sealed class UiActions
 
     private async Task<bool> ReleaseOwnedBrowserAsync()
     {
-        if (Volatile.Read(ref expiredObservation)?.Read is { IsCompleted: false } read)
+        var pending = activeBrowserOperations.ToList();
+        if (Volatile.Read(ref expiredObservation)?.Read is { IsCompleted: false } read) pending.Add(read);
+        if (pending.Count > 0)
         {
-            _ = Task.Run(() => ReleaseWhenIdleAsync(read));
+            _ = Task.Run(() => ReleaseWhenIdleAsync(Task.WhenAll(pending)));
             return false;
         }
         await engine.DisposeAsync();

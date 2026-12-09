@@ -129,6 +129,12 @@ public abstract class BaseUiTest
                 {
                     if (await ReleaseInvocationBrowserAsync())
                         await Attempt(() => current.ReleasedAsync(browserDescription ?? "Browser"));
+                    else if (body != Outcome.FAIL)
+                    {
+                        var failure = new InvalidOperationException("Browser release is waiting for an active operation");
+                        Preserve(failure);
+                        await Attempt(() => current.FailureAsync("Browser cleanup is incomplete", failure));
+                    }
                 }
                 catch (Exception next)
                 {

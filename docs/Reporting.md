@@ -136,4 +136,8 @@ Pentru Toolshop izolat, setează `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` și `ATF
 
 Pentru a verifica sursa unei rulări arhivate, folosește commitul producător din manifest și reconstruiește artefactele de execuție declarate. Păstrează raportul sub identificatorul de rulare consemnat.
 
+Suita NUnit de guvernanță admite cohorta Shop publicată. Verifică inventarul complet, amprentele SHA-256, revizia producătoare, ciclul de viață și concordanța dintre TRX și Extent.
+
+O invocare cu eliberare amânată a browserului produce un eșec nativ dacă testul a trecut sau a fost omis.
+
 [Selecții de testare](testing/ATF_TestingGuide.md) · [Catalog istoric](../artifacts/reports/README.md).
