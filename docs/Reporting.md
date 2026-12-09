@@ -124,4 +124,10 @@ Cu `-IncludeUi`, runnerul identifică raportul direct din TRX și verifică audi
 
 Pentru paritatea motoarelor, compară selecțiile admise prin `--compare-runs`.
 
+`test.ps1 -IncludeUi` verifică sursele din commit înainte să reconstruiască Shop. După build consemnează DLL-urile, manifestul dependențelor și puntea de raportare. [Profilul de sursă](../config/execution-owners.json)
+
+Fiecare verdict NUnit poartă SHA-256 pentru inventarul de dinaintea rulării. Dovada leagă inventarul de TRX, HTML, audit și măsurători în `source-inputs.json` și `source-receipt.json`.
+
+Adaugă `--current-source` la `--verify-run` sau `--compare-runs` pentru reverificarea inventarului cu GovernanceKit. Rapoartele istorice se pot verifica prin comenzile originale.
+
 [Selecții de testare](testing/ATF_TestingGuide.md) · [Catalog istoric](../artifacts/reports/README.md).
