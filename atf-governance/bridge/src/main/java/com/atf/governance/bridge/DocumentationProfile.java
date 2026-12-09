@@ -53,7 +53,7 @@ final class DocumentationProfile {
         findings.addAll(MarkdownChecks.disclosures(source));
         findings.addAll(MarkdownChecks.tables(source));
         if (relative.equals(UI_GUIDE)) findings.addAll(uiOperations(root, source));
-        if (relative.equals("docs/RAG.md")) findings.addAll(ragSelection(root, relative, source));
+        if (relative.equals("docs/governance/RAG.md")) findings.addAll(ragSelection(root, relative, source));
         findings.addAll(MarkdownChecks.presentation(source, PRESENTATION));
         findings.addAll(MarkdownChecks.collapsedCommands(source, COMMAND, LITERAL_LANGUAGES));
         findings.addAll(DiagramSupportRules.inspect(source, FLOW, SUPPORT));

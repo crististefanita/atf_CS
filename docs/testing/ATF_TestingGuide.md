@@ -37,6 +37,6 @@ Consultă [selecțiile native](#native-selections) pentru a alege dovada necesar
 | Integrare browser | [`-ProviderBrowser`](../../test.ps1) | [Playwright](../../atf-playwright/src/test/BrowserComponentTests.cs) · [Selenium](../../atf-selenium/src/test/BrowserComponentTests.cs) |
 | Aplicația Shop | [`-IncludeUi`](../../test.ps1) | Rezultatul nativ, auditul și raportul Extent al motorului |
 
-[Verificarea selecțiilor](../../atf-governance/src/main/TestInventoryRules.cs) controlează inventarul modulelor și trimiterile către aceste declarații.
+[Verificarea selecțiilor](../../atf-governance/src/main/Policy/TestInventoryRules.cs) controlează inventarul modulelor și trimiterile către aceste declarații.
 
 [Strategia de testare](../Testing.md) · [Admiterea dovezilor](../Reporting.md) · [Registrul testelor](../governance/ATF_Test_Changes_Baseline.md).

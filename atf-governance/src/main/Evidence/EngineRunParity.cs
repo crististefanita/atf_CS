@@ -1,7 +1,8 @@
+using Atf.Governance.Policy;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace Atf.Governance;
+namespace Atf.Governance.Evidence;
 
 /// <summary>Compares the ordered business evidence of two independently qualified providers.</summary>
 public static partial class EngineRunParity

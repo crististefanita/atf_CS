@@ -1,5 +1,6 @@
+using Atf.Governance.Policy;
 using System.Text.RegularExpressions;
-namespace Atf.Governance;
+namespace Atf.Governance.Documentation;
 
 /// <summary>Protect the orientation and secondary technology inventory of each owner README.</summary>
 public static class ReadmeRules

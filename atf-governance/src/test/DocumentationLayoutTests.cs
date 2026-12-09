@@ -1,4 +1,5 @@
 using Atf.Governance;
+using Atf.Governance.Documentation;
 using Atf.Core;
 namespace Atf.Governance.Checks;
 

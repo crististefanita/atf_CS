@@ -1,8 +1,9 @@
+using Atf.Governance.Documentation;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System.Xml.Linq;
-namespace Atf.Governance;
+namespace Atf.Governance.Policy;
 
 public static class BoundaryRules
 {

@@ -1,5 +1,6 @@
 using Atf.Core;
 using Atf.Governance;
+using Atf.Governance.Documentation;
 namespace Atf.Governance.Checks;
 
 public sealed class TechnologyRulesTests

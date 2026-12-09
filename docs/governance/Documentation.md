@@ -85,7 +85,7 @@ Verificările de sursă numără marcajele din celulele inventarului. Lățimea 
 
 ## Remediază constructiv
 
-[Regulile README](../../atf-governance/src/main/ReadmeRules.cs), [regulile Markdown](../../atf-governance/src/main/DocumentationRules.cs) și [puntea comună](../../atf-governance/src/main/SharedMarkdownLinks.cs)
+[Regulile README](../../atf-governance/src/main/Documentation/ReadmeRules.cs), [regulile Markdown](../../atf-governance/src/main/Documentation/DocumentationRules.cs) și [puntea comună](../../atf-governance/src/main/Documentation/SharedMarkdownLinks.cs)
 și [controalele negative/reparate](../../atf-governance/src/test/DocumentationLayoutTests.cs)
 indică domeniul contractului, poziția sursei și direcția de remediere.
 

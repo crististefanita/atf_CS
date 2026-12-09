@@ -36,9 +36,11 @@ flowchart LR
 - Păstrează controlul eșuat original și demonstrează cazul reparat.
 - Reconciliază criteriul în feedback după verificările native și ale edițiilor.
 
-[Standardul documentației](Documentation.md) deține compoziția lizibilă. [Regulile README](../../atf-governance/src/main/ReadmeRules.cs) protejează inventarele selectate; [Profilul Markdown CS](../../atf-governance/src/main/DocumentationRules.cs) verifică orientarea și limitele de proză.
+[Standardul documentației](Documentation.md) deține compoziția lizibilă. [Regulile README](../../atf-governance/src/main/Documentation/ReadmeRules.cs) protejează inventarele selectate; [Profilul Markdown CS](../../atf-governance/src/main/Documentation/DocumentationRules.cs) verifică orientarea și limitele de proză.
 
-[Puntea comună](../../atf-governance/src/main/SharedMarkdownLinks.cs) aplică regulile bibliotecii pentru structură, diagrame și legături.
+[Puntea comună](../../atf-governance/src/main/Documentation/SharedMarkdownLinks.cs) aplică regulile bibliotecii pentru structură, diagrame și legături.
+
+Selecția NUnit aplică și pragul J0 de opt fișiere C# pe director. Grupurile Markdown au index și cel mult opt intrări directe.
 
 | Responsabil | Domeniu | Dovadă nativă |
 |---|---|---|

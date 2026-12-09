@@ -1,7 +1,8 @@
+using Atf.Governance.Documentation;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System.Text.RegularExpressions;
-namespace Atf.Governance;
+namespace Atf.Governance.Policy;
 
 /// <summary>Bind the native selections to the runner and the visible strategy table.</summary>
 public static class TestInventoryRules

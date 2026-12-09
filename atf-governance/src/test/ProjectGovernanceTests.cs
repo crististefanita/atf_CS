@@ -1,5 +1,8 @@
 using Atf.Core;
 using Atf.Governance;
+using Atf.Governance.Documentation;
+using Atf.Governance.Evidence;
+using Atf.Governance.Policy;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -183,7 +186,10 @@ public sealed class ProjectGovernanceTests
         Assert.That(TestInventoryRules.Inspect(Root), Is.Empty, "TEST-INVENTORY: Repair hint: align native test selection and visible strategy counts");
         foreach (var module in BoundaryRules.Modules)
             Assert.That(File.Exists(Path.Combine(Root, BoundaryRules.ModuleDirectory(module), "README.md")), Is.True, "Repair hint: document the responsible module");
-        var docs = EditionAudit.Files(Root).Where(f => f.EndsWith(".md", StringComparison.Ordinal)).ToArray();
+        var inventoryPaths = EditionAudit.Files(Root);
+        var docs = inventoryPaths.Where(path => path.EndsWith(".md", StringComparison.Ordinal)).ToArray();
+        var sources = inventoryPaths.Where(path => path.StartsWith("atf-", StringComparison.Ordinal)
+            && path.Contains("/src/", StringComparison.Ordinal) && path.EndsWith(".cs", StringComparison.Ordinal)).ToArray();
         Assert.That(docs, Does.Contain(StrategyPath), "DOC-STRATEGY: include the canonical Markdown document in the governed inventory");
         AssertTestingStrategyRoute(Root);
         AssertMissingStrategyIsRejected();
@@ -202,12 +208,51 @@ public sealed class ProjectGovernanceTests
         Assert.That(File.Exists(Path.Combine(Root, "docs/testing/ATF_TestingGuide.html")), Is.False,
             "Repair hint: publish the testing guide in Markdown and keep HTML for Extent evidence");
         var findings = docs.SelectMany(f => DocumentationRules.Inspect(f, File.ReadAllText(Path.Combine(Root, f))))
-            .Concat(await SharedMarkdownLinks.InspectAsync(Root, Root, docs)).ToArray();
+            .Concat(await SharedMarkdownLinks.InspectAsync(Root, Root, docs, cohesionSources: sources)).ToArray();
         Assert.That(findings, Is.Empty, string.Join("\n", findings.Select(f => f.ToString())));
         await AssertDiagramProfileAsync();
+        await AssertDirectoryCohesionAsync();
         Assert.That(File.Exists(Path.Combine(Root, "AGENTS.md")), Is.False); Assert.That(Directory.Exists(Path.Combine(Root, "atf-atlas")), Is.False);
         var readme = File.ReadAllText(Path.Combine(Root, "README.md")); Assert.That(readme, Does.Not.Contain("main_RO")); Assert.That(readme, Does.Not.Contain("main_ro"));
     }
+    private static async Task AssertDirectoryCohesionAsync()
+    {
+        var fixture = Directory.CreateTempSubdirectory("atf-cohesion-");
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(fixture.FullName, "docs"));
+            Directory.CreateDirectory(Path.Combine(fixture.FullName, "src"));
+            string[] documents = ["docs/README.md", .. Enumerable.Range(1, 7).Select(i => $"docs/Guide{i}.md")];
+            var sources = Enumerable.Range(1, 8).Select(i => $"src/Example{i}.cs").ToArray();
+            foreach (var path in documents)
+                File.WriteAllText(Path.Combine(fixture.FullName, path), "# Contract\n\n## Overview\n\nKeep this contract readable.\n");
+            foreach (var path in sources)
+                File.WriteAllText(Path.Combine(fixture.FullName, path), "namespace Example;");
+            var addedSource = "src/Example9.cs";
+            var addedGuide = "docs/Guide8.md";
+            File.WriteAllText(Path.Combine(fixture.FullName, addedSource), "namespace Example;");
+            File.WriteAllText(Path.Combine(fixture.FullName, addedGuide), "# Guide\n\n## Overview\n\nRun the selected check.\n");
+            var oversized = await SharedMarkdownLinks.InspectAsync(Root, fixture.FullName,
+                [.. documents, addedGuide], cohesionSources: [.. sources, addedSource]);
+            Assert.That(oversized.Select(finding => finding.Rule), Does.Contain("GOV-COHESION").And.Contain("DOC-DIRECTORY-SIZE"));
+
+            Directory.CreateDirectory(Path.Combine(fixture.FullName, "docs", "examples"));
+            Directory.CreateDirectory(Path.Combine(fixture.FullName, "src", "features"));
+            File.Move(Path.Combine(fixture.FullName, addedSource), Path.Combine(fixture.FullName, "src/features/Example9.cs"));
+            File.Move(Path.Combine(fixture.FullName, addedGuide), Path.Combine(fixture.FullName, "docs/examples/README.md"));
+            File.Move(Path.Combine(fixture.FullName, documents[^1]), Path.Combine(fixture.FullName, "docs/examples/Guide7.md"));
+            var repaired = await SharedMarkdownLinks.InspectAsync(Root, fixture.FullName,
+                [.. documents[..^1], "docs/examples/README.md", "docs/examples/Guide7.md"],
+                cohesionSources: [.. sources, "src/features/Example9.cs"]);
+            Assert.That(repaired.Where(finding => finding.Rule is "GOV-COHESION" or "DOC-DIRECTORY-SIZE"
+                or "DOC-DIRECTORY-INDEX" or "GOV-DOC-BRIDGE"), Is.Empty);
+        }
+        finally
+        {
+            fixture.Delete(recursive: true);
+        }
+    }
+
     private static void AssertTestingStrategyRoute(string root)
     {
         Assert.That(File.Exists(Path.Combine(root, StrategyPath)), Is.True, "DOC-STRATEGY: restore " + StrategyPath);
@@ -248,7 +293,7 @@ public sealed class ProjectGovernanceTests
     {
         const string invalidPath = "docs/InvalidDiagram.md";
         const string repairedPath = "docs/RepairedDiagram.md";
-        var profile = File.ReadLines(Path.Combine(Root, "docs", "Governance.md"))
+        var profile = File.ReadLines(Path.Combine(Root, "docs", "governance", "Governance.md"))
             .Single(line => line.StartsWith("%%{init:", StringComparison.Ordinal));
         var fixture = Directory.CreateTempSubdirectory("atf-diagram-");
         var documents = Directory.CreateDirectory(Path.Combine(fixture.FullName, "docs"));

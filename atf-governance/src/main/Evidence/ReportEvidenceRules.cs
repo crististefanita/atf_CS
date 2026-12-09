@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
-namespace Atf.Governance;
+namespace Atf.Governance.Evidence;
 
 /// <summary>Independent semantic oracle for the retained catalog report, separate from browser geometry.</summary>
 public static class ReportEvidenceRules

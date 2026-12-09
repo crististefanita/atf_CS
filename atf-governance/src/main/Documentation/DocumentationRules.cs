@@ -1,5 +1,5 @@
 using System.Text.RegularExpressions;
-namespace Atf.Governance;
+namespace Atf.Governance.Documentation;
 
 /// <summary>CS README orientation and visible sentence budgets supplement the shared documentation rules.</summary>
 public static class DocumentationRules

@@ -38,7 +38,7 @@ flowchart LR
 | Portabilitate | Intrări explicite și director de ieșire gol | Folosește comenzi relative la proiect și căi unice |
 | Publicare | PNG-uri inline; fără erori de pagină sau cereri externe | Restabilește artefactul original complet |
 
-Instrumentul consumă [reguli semantice pure](../../../../atf-governance/src/main/ReportEvidenceRules.cs)
+Instrumentul consumă [reguli semantice pure](../../../../atf-governance/src/main/Evidence/ReportEvidenceRules.cs)
 pentru ruta, identitatea și acțiunile ordonate ale catalogului existent. Patru insigne
 verzi nu înlocuiesc valorile așteptate/observate reale.
 

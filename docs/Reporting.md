@@ -75,7 +75,7 @@ flowchart LR
 - FAILURE păstrează cauza originală, mecanicile în așteptare și ținta reală.
 - O acțiune finală nevalidată respinge PASS; SKIP intenționat folosește observații fără verdict.
 
-[Regulile semantice](../atf-governance/src/main/ReportEvidenceRules.cs) verifică instantaneul istoric de catalog
+[Regulile semantice](../atf-governance/src/main/Evidence/ReportEvidenceRules.cs) verifică instantaneul istoric de catalog
 față de contractul său publicat. Verifică fiecare scenariu curent prin observațiile sale denumite.
 
 ## HTML lizibil și recuperabil
