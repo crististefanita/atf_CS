@@ -51,11 +51,11 @@ The [testing guide](testing/ATF_TestingGuide.md) maps each module to its test le
 | Playwright | 5 checks |
 | Selenium | 3 checks |
 | Reporting | 12 checks |
-| NUnit | 9 checks |
+| NUnit | 10 checks |
 | ShopContracts | 8 checks |
 | Shop | 6 checks |
 | Rag | 4 checks |
-| Governance | 27 checks |
+| Governance | 28 checks |
 | Local browser | 1 contract per engine |
 | Application | 6 cases |
 
