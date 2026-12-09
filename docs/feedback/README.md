@@ -7,7 +7,6 @@ Urmărește lucrările deschise, cu responsabil și criteriu observabil de înch
 | ID | Prioritate | Responsabil | Acțiune și criteriu de închidere |
 |---|---|---|---|
 | F-032 | P2 | [NUnit](../../atf-nunit/README.md) | Păstrează duratele măsurate la pornire, pregătire, eliberare și închiderea raportului și verifică prezența etapelor așteptate |
-| F-034 | P2 | [Raportare](../../atf-reporting/README.md) | Califică cele șase cazuri existente pe ambele motoare. Păstrează TRX, audit și Extent validate de runner și compară selecțiile. Respinge un TRX străin și nume de produs contradictorii |
 | F-039 | P2 | [Guvernanță](../Governance.md) | Păstrează refuzul și remedierea native pentru trimiterile matricei și selecțiile NUnit. [Domeniul reviziei](Testing_Selection_Review.md) |
 | F-040 | P2 | [Guvernanță](../Governance.md) | Păstrează refuzul și remedierea native pentru profilul comun al selectorilor RAG. [Domeniul reviziei](Testing_Selection_Review.md#rag-selection-scope) |
 | F-041 | P2 | [RAG](../../atf-rag/README.md) | Citează doar surse din commitul Git și aliniază cititorul nativ cu revizia folosită de pilot. [Acceptanță](#rag-source-admission) |
@@ -28,3 +27,7 @@ Cititorul nativ poate cita un Markdown ignorat din `docs/` chiar dacă starea Gi
 Păstrează inventarul de dovezi și verdictul reținut de pilot. Aplică F-036 la decodarea UTF-8 a fișierelor admise.
 
 [Cititorul nativ](../../atf-rag/src/main/SourceRetrieval.cs) · [Pilotul](../../atf-rag/pilot/pilot.mjs) · [Verificările surselor](../../atf-rag/src/test/SourceRetrievalTests.cs)
+
+## F-034 · Dovezile complete Shop
+
+Închis la 9 decembrie 2026. Cele șase scenarii NUnit existente au trecut pe fiecare motor. Comparația nativă a admis aceleași dovezi de business în aceeași ordine. Testele de admitere acoperă fișierele TRX străine și numele de produs contradictorii. [Manifestul cohortei](../../artifacts/reports/shop-pliers-20261209/manifest.json) · [Testele native de admitere](../../atf-governance/src/test/NativeRunEvidenceTests.cs)
