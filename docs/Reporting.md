@@ -124,10 +124,12 @@ With `-IncludeUi`, the runner resolves the report from the TRX and checks its au
 
 Compare the admitted selections across engines with `--compare-runs`.
 
-`test.ps1 -IncludeUi` checks the committed owners before rebuilding Shop. After the build it records the DLLs, dependency manifest and reporting bridge in the execution snapshot. [Owner profile](../config/execution-owners.json)
+| Stage | Source proof |
+|---|---|
+| Before and after the build | `test.ps1 -IncludeUi` verifies committed owners and records the DLLs, dependency manifest and reporting bridge. [Owner profile](../config/execution-owners.json) |
+| Native result | Each NUnit result carries the SHA-256 of the pre-run snapshot. |
+| Admission | `source-inputs.json` and `source-receipt.json` bind the snapshot to the TRX, HTML, audit and lifecycle. |
 
-Each NUnit verdict carries the SHA-256 of the pre-run snapshot. The final receipt binds that snapshot to the TRX, HTML, audit and lifecycle. The two files are `source-inputs.json` and `source-receipt.json`.
-
-Add `--current-source` to `--verify-run` or `--compare-runs` to recheck the complete inventory with the pinned GovernanceKit. Historical reports remain readable through the original commands.
+Add `--current-source` to `--verify-run` or `--compare-runs` to recheck the complete inventory with GovernanceKit. The original commands also verify historical reports.
 
 [Test selections](testing/ATF_TestingGuide.md) · [Historical catalog](../artifacts/reports/README.md).
