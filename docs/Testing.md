@@ -51,11 +51,11 @@ flowchart LR
 | Playwright | 5 verificări |
 | Selenium | 3 verificări |
 | Reporting | 12 verificări |
-| NUnit | 9 verificări |
+| NUnit | 10 verificări |
 | ShopContracts | 8 verificări |
 | Shop | 6 verificări |
 | Rag | 4 verificări |
-| Governance | 27 verificări |
+| Governance | 28 verificări |
 | Browser local | 1 contract pe motor |
 | Aplicație | 6 cazuri |
 
