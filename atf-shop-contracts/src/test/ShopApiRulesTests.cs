@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Atf.ShopContracts;
 using Atf.Core;
 
@@ -63,6 +64,31 @@ public sealed class ShopApiRulesTests
         Assert.That(ShopApiRules.Product(detail, "Pliers", "p2").Passed, Is.False);
         Assert.That(ShopApiRules.Payment(payment, "Cash on Delivery").Passed, Is.True);
         Assert.That(ShopApiRules.Payment(payment, "Other method").Passed, Is.False);
+    }
+
+    [Test]
+    public void SharedShopAcceptanceMatchesTheReferenceVerdicts()
+    {
+        var path = Path.Combine(RunConfiguration.FindRoot(), "atf-shop-contracts", "src", "test", "shop-acceptance.json");
+        using var fixture = JsonDocument.Parse(File.ReadAllText(path));
+        Assert.That(fixture.RootElement.GetProperty("schemaVersion").GetInt32(), Is.EqualTo(1));
+        foreach (var cart in fixture.RootElement.GetProperty("cart").EnumerateArray())
+        {
+            var line = "{\"product_id\":" + cart.GetProperty("product").GetRawText() + ",\"quantity\":" + cart.GetProperty("quantity").GetString() + "}";
+            var request = Exchange("POST", "/carts/cart-a", 200, line, "{}");
+            var state = Exchange("GET", "/carts/cart-a", 200, "", "{\"cart_items\":[" + line + "]}");
+            var accepted = cart.GetProperty("accepted").GetBoolean();
+            Assert.That(ShopApiRules.CartAddition(request, "product-a", 1).Passed, Is.EqualTo(accepted), line);
+            Assert.That(ShopApiRules.CartState(state, "product-a", 1).Passed, Is.EqualTo(accepted), line);
+        }
+        foreach (var order in fixture.RootElement.GetProperty("orders").EnumerateArray())
+        {
+            var request = JsonSerializer.Serialize(new { cart_id = order.GetProperty("cart") });
+            var response = JsonSerializer.Serialize(new { id = order.GetProperty("orderId"), invoice_number = order.GetProperty("invoice"), total = 10 });
+            var observed = Exchange("POST", "/invoices", 201, request, response);
+            var result = ShopApiRules.Order(observed, "Thanks for your order! INV-123", OrderExpectation.FromUi("10.00", 1), "cart-a");
+            Assert.That(result.Passed, Is.EqualTo(order.GetProperty("accepted").GetBoolean()), response);
+        }
     }
 
     private static NetworkExchange Exchange(string method, string target, int status, string request, string response) =>
