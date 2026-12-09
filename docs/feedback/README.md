@@ -6,11 +6,12 @@ Track pending work with an owner and an observable closure criterion. Stable rul
 
 | ID | Priority | Owner | ToDo and closure criterion |
 |---|---|---|---|
-| F-032 | P2 | [NUnit](../../atf-nunit/README.md) | Retain measured acquisition, preparation, release and report shutdown durations per run and verify expected phase coverage |
 | F-039 | P2 | [Governance](../Governance.md) | Retain native refusal and repair evidence for the matrix routes and NUnit selections. [Review scope](Testing_Selection_Review.md) |
 | F-040 | P2 | [Governance](../Governance.md) | Retain the native refusal and repair for the shared RAG selector profile. [Review scope](Testing_Selection_Review.md#rag-selection-scope) |
 | F-041 | P2 | [RAG](../../atf-rag/README.md) | Cite only committed Git sources and bind the native reader to the same commit as the pilot. [Acceptance](#rag-source-admission) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
+
+F-032 closed. Reconcile the measured browser phases and report open and close with the native [NUnit component checks](../../atf-nunit/src/test/LifecycleTests.cs).
 
 <a id="rag-source-admission"></a>
 

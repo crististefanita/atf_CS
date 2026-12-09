@@ -1,3 +1,6 @@
+using System.Diagnostics;
+using System.Runtime.ExceptionServices;
+using System.Text.Json;
 using Atf.Core;
 using Atf.Reporting;
 using Atf.UI;
@@ -14,6 +17,9 @@ public abstract class BaseUiTest
     private IUiEngine? engine;
     private UiActions? actions;
     private string? browserDescription;
+    private readonly List<InvocationTiming> timings = [];
+    private InvocationTiming? timing;
+    private double reportOpenMillis;
     protected RunConfiguration Configuration { get; private set; } = null!;
     protected UiActions UI => actions ?? throw new InvalidOperationException("No active UI invocation; execute through NUnit");
     protected Uri BaseUrl => Configuration.BaseUrl;
@@ -30,7 +36,9 @@ public abstract class BaseUiTest
     public async Task OpenReportAsync()
     {
         RequireSequential(GetType()); Configuration = RunConfiguration.Load();
+        var started = Stopwatch.GetTimestamp();
         run = await ReportRun.OpenAsync(Configuration, GetType().Name);
+        reportOpenMillis = Elapsed(started);
     }
     [SetUp]
     public async Task AcquireBrowserAsync()
@@ -40,25 +48,44 @@ public abstract class BaseUiTest
         TestContext.Out.WriteLine("ATF_REPORT_RUN " + run!.RunId);
         report = AdaptReportCase(await run!.OpenCaseAsync(GetType().Name, GetType().Namespace ?? "Atf",
             string.IsNullOrWhiteSpace(title) ? test.Name : title, test.MethodName ?? test.Name));
+        timing = new($"{GetType().FullName}#{test.MethodName ?? test.Name}");
+        timings.Add(timing);
         var preparedBrowser = false;
+        var started = Stopwatch.GetTimestamp();
         try
         {
-            engine = await OpenEngineAsync(Configuration); actions = new(engine, report, Configuration.Timeout);
-            browserDescription = engine.Description;
-            await report.BeginPreparationAsync(browserDescription);
+            try { engine = await OpenEngineAsync(Configuration); }
+            finally { timing.AcquireMillis = Elapsed(started); }
             preparedBrowser = true;
-            await PrepareScenarioAsync();
-            await report.CompletePreparationAsync();
+            started = Stopwatch.GetTimestamp();
+            try
+            {
+                actions = new(engine, report, Configuration.Timeout);
+                browserDescription = engine.Description;
+                await report.BeginPreparationAsync(browserDescription);
+                await PrepareScenarioAsync();
+                await report.CompletePreparationAsync();
+            }
+            finally { timing.PrepareMillis = Elapsed(started); }
         }
-        catch (Exception primary)
+        catch (Exception original)
         {
+            var primary = original is IgnoreException
+                ? new InvalidOperationException("Setup cannot skip the NUnit invocation", original) : original;
             var failure = preparedBrowser ? "Scenario preparation failed; test body was not executed" : "Browser setup failed; test body was not executed";
             if (!ReferenceEquals(actions?.ReportedReadinessDeadlineFailure, primary))
                 try { await report.FailureAsync(failure, primary); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
             try { await report.BeginCleanupAsync(Outcome.FAIL); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
-            if (engine is not null) try { await ReleaseInvocationBrowserAsync(); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
+            if (engine is not null)
+                try
+                {
+                    if (await ReleaseInvocationBrowserAsync())
+                        await report.ReleasedAsync(browserDescription ?? "Browser");
+                }
+                catch (Exception next) { FailurePreservation.Suppress(primary, next); }
             try { await report.FinishAsync(Outcome.FAIL); } catch (Exception next) { FailurePreservation.Suppress(primary, next); }
-            engine = null; actions = null; browserDescription = null; report = null; throw;
+            engine = null; actions = null; browserDescription = null; report = null; timing = null;
+            ExceptionDispatchInfo.Capture(primary).Throw();
         }
     }
     [TearDown]
@@ -117,9 +144,9 @@ public abstract class BaseUiTest
         finally
         {
             await Attempt(() => current.DisposeAsync().AsTask());
-            report = null; engine = null; actions = null; browserDescription = null;
+            report = null; engine = null; actions = null; browserDescription = null; timing = null;
         }
-        if (secondary != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(secondary).Throw();
+        if (secondary != null) ExceptionDispatchInfo.Capture(secondary).Throw();
     }
 
     private bool IsReportedDeadline(string? nativeMessage)
@@ -131,9 +158,22 @@ public abstract class BaseUiTest
 
     private async Task<bool> ReleaseInvocationBrowserAsync()
     {
-        if (actions is not null) return await actions.ReleaseBrowserAsync();
-        await engine!.DisposeAsync();
-        return true;
+        var current = timing!;
+        var started = Stopwatch.GetTimestamp();
+        try
+        {
+            bool released = true;
+            if (actions is not null) released = await actions.ReleaseBrowserAsync();
+            else await engine!.DisposeAsync();
+            current.ReleaseStatus = released ? "RELEASED" : "DEFERRED";
+            return released;
+        }
+        catch
+        {
+            current.ReleaseStatus = "FAILED";
+            throw;
+        }
+        finally { current.ReleaseMillis = Elapsed(started); }
     }
 
     [OneTimeTearDown]
@@ -141,9 +181,33 @@ public abstract class BaseUiTest
     {
         if (run == null) return;
         var current = run;
+        run = null;
+        var started = Stopwatch.GetTimestamp();
         await current.DisposeAsync();
+        var receipt = JsonSerializer.SerializeToUtf8Bytes(new
+        {
+            SchemaVersion = 2,
+            Engine = Configuration.Engine.ToString().ToLowerInvariant(),
+            Clock = "Stopwatch.GetTimestamp",
+            ReportOpenMillis = reportOpenMillis,
+            ReportCloseMillis = Elapsed(started),
+            Invocations = timings
+        }, JsonSerializerOptions.Web);
+        var lifecycle = Path.Combine(Path.GetDirectoryName(current.Path)!, "lifecycle.json");
+        await using (var file = File.Open(lifecycle, FileMode.CreateNew, FileAccess.Write))
+            await file.WriteAsync(receipt);
         TestContext.AddTestAttachment(current.Path, "Original Java Extent report");
         TestContext.AddTestAttachment(current.AuditPath, "Source-authored browser audit");
-        run = null;
+        TestContext.AddTestAttachment(lifecycle, "NUnit lifecycle measurements");
+    }
+
+    private static double Elapsed(long started) => Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+
+    private sealed record InvocationTiming(string Identity)
+    {
+        public double AcquireMillis { get; set; }
+        public double PrepareMillis { get; set; }
+        public double ReleaseMillis { get; set; }
+        public string ReleaseStatus { get; set; } = "NOT_ACQUIRED";
     }
 }
