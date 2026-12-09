@@ -26,19 +26,21 @@ public static class NativeRunEvidence
         Inspect(engine, reportDirectory, nativeTrx, captureAudit: null);
 
     internal static IReadOnlyList<Finding> Inspect(string engine, string reportDirectory, string nativeTrx,
-        Action<JsonElement>? captureAudit) => Inspect(engine, reportDirectory, nativeTrx, false, captureAudit, out _);
+        Action<JsonElement>? captureAudit) => Inspect(engine, reportDirectory, nativeTrx, false, false, captureAudit, out _);
 
-    public static IReadOnlyList<Finding> InspectSelection(string engine, string reportRoot, string nativeTrx, out string? runId) =>
-        Inspect(engine, reportRoot, nativeTrx, true, null, out runId);
+    public static IReadOnlyList<Finding> InspectSelection(string engine, string reportRoot, string nativeTrx,
+        out string? runId, bool sealing = false) =>
+        Inspect(engine, reportRoot, nativeTrx, true, sealing, null, out runId);
 
     private static IReadOnlyList<Finding> Inspect(string engine, string directory, string nativeTrx,
-        bool resolveSelection, Action<JsonElement>? captureAudit, out string? runId)
+        bool resolveSelection, bool sealing, Action<JsonElement>? captureAudit, out string? runId)
     {
         runId = null;
         if (engine is not ("playwright" or "selenium"))
             return [new("RUN-ENGINE", "audit.json", "Choose a supported engine", "Use playwright or selenium from the original application run")];
 
         var findings = new List<Finding>();
+        bool sourceDeclared = false;
         try
         {
             using var source = Open(nativeTrx, TrxLimit);
@@ -48,7 +50,9 @@ public static class NativeRunEvidence
                 XmlResolver = null,
                 MaxCharactersInDocument = TrxLimit
             });
-            runId = NativeRunId(XDocument.Load(safeXml));
+            var native = XDocument.Load(safeXml);
+            runId = NativeRunId(native);
+            sourceDeclared = ExecutionSource.DeclaresSource(native);
         }
         catch (Exception failure) when (failure is IOException or UnauthorizedAccessException or XmlException or InvalidOperationException or ArgumentException)
         {
@@ -75,6 +79,16 @@ public static class NativeRunEvidence
             AddAudit(findings, "Original report and audit must be present, bounded and well formed");
         }
 
+        if (findings.Count == 0)
+        {
+            try { ExecutionSource.VerifyRetained(engine, reportDirectory, runId!, nativeTrx, sourceDeclared && !sealing); }
+            catch (Exception invalid) when (invalid is IOException or InvalidDataException or XmlException
+                or JsonException or InvalidOperationException)
+            {
+                findings.Add(new("REPORT-SOURCE", "source-inputs.json", invalid.Message,
+                    "Restore the pre-run snapshot and its original NUnit and Extent evidence"));
+            }
+        }
         return findings;
     }
 

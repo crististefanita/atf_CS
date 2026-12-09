@@ -38,6 +38,14 @@ public sealed class NativeRunEvidenceTests
         Assert.That(NativeRunEvidence.InspectSelection("playwright", reportRoot, foreign.NativePath, out _)
             .Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-NATIVE" }));
 
+        foreach (var output in run.Trx.Descendants(Native + "UnitTestResult").Elements(Native + "Output").Elements(Native + "StdOut"))
+            output.Value += "\nATF_SOURCE_INPUTS " + new string('a', 64);
+        run.WriteNative();
+        Assert.That(run.Inspect().Select(finding => finding.Rule), Is.EquivalentTo(new[] { "REPORT-SOURCE" }));
+        Assert.That(NativeRunEvidence.InspectSelection("playwright", reportRoot, run.NativePath, out _, sealing: true), Is.Empty);
+        run.Trx = MakeNative(run.RunId);
+        run.WriteNative();
+
         File.AppendAllText(run.Html, "<!-- entered after publication -->");
         Assert.That(run.Inspect().Select(finding => finding.Rule), Is.EquivalentTo(new[] { "RUN-AUDIT" }));
     }

@@ -17,6 +17,9 @@ public static partial class EngineRunParity
                 audit => selenium = Project(audit))).ToList();
         if (findings.Count != 0) return findings;
 
+        if (!ExecutionSource.Equivalent(playwrightDirectory, seleniumDirectory))
+            findings.Add(new("REPORT-SOURCE", "source-inputs.json", "Provider runs have different execution inputs",
+                "Qualify both providers with the same committed source and materialized runtime"));
         foreach (var method in TestInventoryRules.ShopMethods)
             if (!playwright[method].SequenceEqual(selenium[method], StringComparer.Ordinal))
                 findings.Add(new("RUN-PARITY", "audit.json", $"Providers recorded different ordered evidence for {method}",
