@@ -6,6 +6,70 @@ namespace Atf.Governance;
 
 public static class ArtifactRules
 {
+    public const string ShopCohort = "artifacts/reports/shop-pliers-20261209";
+
+    public static IReadOnlyList<Finding> InspectShopCohort(string root, string? suppliedManifest = null)
+    {
+        var findings = new List<Finding>();
+        void Add(string message) => findings.Add(new("ARTIFACT-SHOP", ShopCohort, message,
+            "Restore both original six-case runs and their native results, audit, HTML and qualification receipts"));
+        try
+        {
+            var directory = Path.Combine(root, ShopCohort);
+            using var manifest = JsonDocument.Parse(suppliedManifest ?? File.ReadAllText(Path.Combine(directory, "manifest.json")));
+            var record = manifest.RootElement;
+            var revision = record.GetProperty("sourceRevision").GetString();
+            var engines = new[] { "playwright", "selenium" };
+            var names = new[] { "Shop.trx", "audit.json", "extent-report.html", "qualification-inputs.json" };
+            var runs = record.GetProperty("engines").EnumerateArray().ToArray();
+            if (record.GetProperty("schemaVersion").GetInt32() != 1
+                || !Regex.IsMatch(revision ?? "", "^[a-f0-9]{40}$")
+                || !runs.Select(run => run.GetProperty("name").GetString()).Order(StringComparer.Ordinal).SequenceEqual(engines))
+            {
+                Add("Invalid cohort version, producing source revision or engine inventory");
+                return findings;
+            }
+            foreach (var run in runs)
+            {
+                var engine = run.GetProperty("name").GetString()!;
+                var folder = Path.Combine(directory, engine);
+                var methods = run.GetProperty("caseMethods").EnumerateArray().Select(row => row.GetString());
+                if (run.GetProperty("passed").GetInt32() != TestInventoryRules.ShopMethods.Count
+                    || !new HashSet<string?>(TestInventoryRules.ShopMethods, StringComparer.OrdinalIgnoreCase).SetEquals(methods)
+                    || run.GetProperty("caseMethods").GetArrayLength() != TestInventoryRules.ShopMethods.Count)
+                    Add(engine + " does not declare the exact six Shop methods");
+                var files = run.GetProperty("files");
+                var paths = Directory.EnumerateFileSystemEntries(folder).Order(StringComparer.Ordinal).ToArray();
+                if (!files.EnumerateObject().Select(file => file.Name).Order(StringComparer.Ordinal).SequenceEqual(names)
+                    || !paths.Select(Path.GetFileName).SequenceEqual(names)
+                    || paths.Any(path => (File.GetAttributes(path) & (FileAttributes.Directory | FileAttributes.ReparsePoint)) != 0))
+                {
+                    Add(engine + " has an invalid retained file inventory");
+                    continue;
+                }
+                foreach (var path in paths)
+                {
+                    using var file = File.OpenRead(path);
+                    if (Convert.ToHexStringLower(SHA256.HashData(file)) != files.GetProperty(Path.GetFileName(path)).GetString())
+                        Add("Recorded bytes differ for " + engine + "/" + Path.GetFileName(path));
+                }
+                using var inputs = JsonDocument.Parse(File.ReadAllText(Path.Combine(folder, "qualification-inputs.json")));
+                if (inputs.RootElement.GetProperty("sourceRevision").GetString() != revision
+                    || inputs.RootElement.GetProperty("engine").GetString() != engine)
+                    Add(engine + " has an input receipt from another source or engine");
+            }
+            if (findings.Count == 0)
+                findings.AddRange(EngineRunParity.Inspect(Path.Combine(directory, "playwright"),
+                    Path.Combine(directory, "playwright", "Shop.trx"), Path.Combine(directory, "selenium"),
+                    Path.Combine(directory, "selenium", "Shop.trx")));
+        }
+        catch (Exception failure) when (failure is IOException or JsonException or InvalidOperationException or KeyNotFoundException or FormatException)
+        {
+            Add("Missing or malformed cohort evidence: " + failure.Message);
+        }
+        return findings;
+    }
+
     public static IReadOnlyList<Finding> Inspect(string root, string? suppliedManifest = null)
     {
         var findings = new List<Finding>();

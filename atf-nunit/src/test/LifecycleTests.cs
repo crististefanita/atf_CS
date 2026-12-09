@@ -23,11 +23,29 @@ public sealed class LifecycleTests
         var stdout = XDocument.Parse(success.Xml).Descendants("test-case").Single().Element("output");
         Assert.That(stdout?.Value, Does.Contain("ATF_REPORT_RUN " + runId),
             "RUN-NATIVE: preserve the report run identity in the original NUnit output.");
+        await CheckTiming(success, "SuccessProbe#Success", "RELEASED");
+        await CheckTiming(skip, "SkipProbe#Skip", "RELEASED");
     }
     [Test] public void FixtureParallelOverrideFailsBeforeAllocation() { var failure = Assert.Throws<InvalidOperationException>(() => BaseUiTest.RequireSequential(typeof(ParallelFixture))); Assert.That(failure!.Message, Does.Contain("sequential")); }
     [Test] public void MethodParallelOverrideCannotBypassSequentialFixtureAdmission() { Assert.Throws<InvalidOperationException>(() => BaseUiTest.RequireSequential(typeof(ParallelMethodFixture))); Assert.DoesNotThrow(() => BaseUiTest.RequireSequential(typeof(SequentialFixture))); }
     [Test] public async Task CleanupOnlyFailureOrEmptyBodyCannotProduceNativeSuccess() { foreach (var name in new[] { "CleanupProbe", "EmptyProbe" }) { var result = await Execute(name); Assert.That(result.Exit, Is.Not.Zero); Assert.That(result.Result, Is.EqualTo("Failed")); Assert.That(result.Closed, Is.EqualTo(1)); } }
-    [Test] public async Task SetupFailureKeepsBodyUnexecutedAndDoesNotPublishSuccess() { var result = await Execute("SetupFailureProbe"); Assert.That(result.Exit, Is.Not.Zero); Assert.That(result.Xml, Does.Contain("Original setup rejection")); Assert.That(result.Xml, Does.Not.Contain("BODY-WAS-EXECUTED")); Assert.That(result.Closed, Is.Zero); }
+    [Test]
+    public async Task SetupFailureKeepsBodyUnexecutedAndDoesNotPublishSuccess()
+    {
+        var failed = await Execute("SetupFailureProbe");
+        var skip = await Execute("SetupSkipProbe");
+        Assert.That(failed.Exit, Is.Not.Zero);
+        Assert.That(failed.Xml, Does.Contain("Original setup rejection"));
+        Assert.That(failed.Xml, Does.Not.Contain("BODY-WAS-EXECUTED"));
+        Assert.That(failed.Closed, Is.Zero);
+        Assert.That(skip.Exit, Is.Not.Zero);
+        Assert.That(skip.Result, Is.EqualTo("Failed"));
+        Assert.That(skip.Xml, Does.Contain("Setup requested an invalid skip"));
+        Assert.That(skip.Xml, Does.Not.Contain("BODY-WAS-EXECUTED"));
+        Assert.That(skip.Closed, Is.EqualTo(1));
+        await CheckTiming(failed, "SetupFailureProbe#NeverExecuted", "NOT_ACQUIRED");
+        await CheckTiming(skip, "SetupSkipProbe#NeverExecuted", "RELEASED");
+    }
     [Test]
     public async Task DiagnosticPublicationFailureStillReleasesBrowserAndKeepsBodyFailure()
     {
@@ -66,6 +84,21 @@ public sealed class LifecycleTests
         Assert.That(failure.GetProperty("screenshotSha256").GetString(), Is.Empty);
         Assert.That(failure.GetProperty("comparisons").EnumerateArray().Single().GetProperty("actual").GetString(),
             Does.Contain("browser release waits for active read"));
+    }
+
+    private static async Task CheckTiming(ProbeResult result, string identity, string release)
+    {
+        var file = Directory.GetFiles(result.Directory, "lifecycle.json", SearchOption.AllDirectories).Single();
+        using var document = JsonDocument.Parse(await File.ReadAllTextAsync(file));
+        var run = document.RootElement;
+        var row = run.GetProperty("invocations").EnumerateArray().Single();
+        Assert.That(run.GetProperty("schemaVersion").GetInt32(), Is.EqualTo(2));
+        Assert.That(run.GetProperty("reportOpenMillis").GetDouble(), Is.GreaterThanOrEqualTo(0));
+        Assert.That(run.GetProperty("reportCloseMillis").GetDouble(), Is.GreaterThanOrEqualTo(0));
+        Assert.That(row.GetProperty("identity").GetString(), Is.EqualTo("Atf.Lifecycle.Probes." + identity));
+        Assert.That(row.GetProperty("releaseStatus").GetString(), Is.EqualTo(release));
+        foreach (var phase in new[] { "acquireMillis", "prepareMillis", "releaseMillis" })
+            Assert.That(row.GetProperty(phase).GetDouble(), Is.GreaterThanOrEqualTo(0));
     }
 
     private sealed record ProbeResult(int Exit, string Result, string Xml, int Closed, string Directory);

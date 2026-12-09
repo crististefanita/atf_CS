@@ -57,6 +57,11 @@ public sealed class ProjectGovernanceTests
     public void CommittedExtentSnapshotsKeepTheirRecordedNativeAndRenderingEvidence()
     {
         Assert.That(ArtifactRules.Inspect(Root), Is.Empty, "ARTIFACT-SNAPSHOT: Repair hint: preserve both qualified reports and their recorded bytes");
+        Assert.That(ArtifactRules.InspectShopCohort(Root), Is.Empty, "ARTIFACT-SHOP: preserve both original six-case runs");
+        var shop = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(Root, ArtifactRules.ShopCohort, "manifest.json")))!;
+        shop["engines"]![0]!["files"]!["Shop.trx"] = new string('0', 64);
+        Assert.That(ArtifactRules.InspectShopCohort(Root, shop.ToJsonString()).Select(finding => finding.Message),
+            Has.Some.Contains("Recorded bytes differ"));
         var manifest = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(Root, "artifacts/reports/accepted/manifest.json")))!;
         manifest["reports"]![0]!["htmlSha256"] = new string('0', 64);
         var rejected = ArtifactRules.Inspect(Root, manifest.ToJsonString());

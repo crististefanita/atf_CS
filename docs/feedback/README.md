@@ -6,11 +6,12 @@ Urmărește lucrările deschise, cu responsabil și criteriu observabil de înch
 
 | ID | Prioritate | Responsabil | Acțiune și criteriu de închidere |
 |---|---|---|---|
-| F-032 | P2 | [NUnit](../../atf-nunit/README.md) | Păstrează duratele măsurate la pornire, pregătire, eliberare și închiderea raportului și verifică prezența etapelor așteptate |
 | F-039 | P2 | [Guvernanță](../Governance.md) | Păstrează refuzul și remedierea native pentru trimiterile matricei și selecțiile NUnit. [Domeniul reviziei](Testing_Selection_Review.md) |
 | F-040 | P2 | [Guvernanță](../Governance.md) | Păstrează refuzul și remedierea native pentru profilul comun al selectorilor RAG. [Domeniul reviziei](Testing_Selection_Review.md#rag-selection-scope) |
 | F-041 | P2 | [RAG](../../atf-rag/README.md) | Citează doar surse din commitul Git și aliniază cititorul nativ cu revizia folosită de pilot. [Acceptanță](#rag-source-admission) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Indică fișierul cu UTF-8 invalid. Un test cu surse mixte trebuie să păstreze citările valide și să respingă sursele invalide selectate explicit |
+
+F-032 închis. [Verificările de componentă NUnit](../../atf-nunit/src/test/LifecycleTests.cs) verifică măsurarea fazelor browserului și a deschiderii și închiderii raportului.
 
 <a id="rag-source-admission"></a>
 

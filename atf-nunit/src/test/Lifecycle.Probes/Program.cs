@@ -22,6 +22,11 @@ namespace Atf.Lifecycle.Probes
         protected override Task<IUiEngine> OpenEngineAsync(RunConfiguration configuration) => throw new InvalidOperationException("Original setup rejection");
         [Test] public void NeverExecuted() => throw new Exception("BODY-WAS-EXECUTED");
     }
+    public sealed class SetupSkipProbe : Probe
+    {
+        protected override Task PrepareScenarioAsync() { Assert.Ignore("Setup requested an invalid skip"); return Task.CompletedTask; }
+        [Test] public void NeverExecuted() => throw new Exception("BODY-WAS-EXECUTED");
+    }
     public sealed class DiagnosticPublicationProbe : Probe
     {
         protected override IReportCase AdaptReportCase(ReportCase candidate) => new PublicationFault(candidate, true);
