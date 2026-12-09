@@ -45,7 +45,7 @@ flowchart LR
 <summary><strong>Legend — relationships and limits</strong></summary>
 
 - WebDriver uses the first CSS match. The wait checks visibility and enablement. Filling also requires an editable input.
-- The adapter owns the driver and releases the session. The UI action timeout is separate from the driver transport.
+- The adapter owns the driver and releases the session. ChromeDriver applies the configured navigation timeout. The command transport allows at least three minutes and leaves five seconds beyond longer browser deadlines.
 - After the action, the scenario waits for application state and makes the comparison.
 
 </details>

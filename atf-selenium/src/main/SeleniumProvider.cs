@@ -26,7 +26,7 @@ public sealed class SeleniumProvider : IUiEngineProvider
         ChromeDriver? driver = null;
         try
         {
-            driver = new ChromeDriver(service, options, configuration.Timeout);
+            driver = new ChromeDriver(service, options, CommandTimeout(configuration.Timeout));
             var timeouts = driver.Manage().Timeouts();
             timeouts.PageLoad = configuration.Timeout;
             timeouts.ImplicitWait = TimeSpan.Zero;
@@ -46,5 +46,13 @@ public sealed class SeleniumProvider : IUiEngineProvider
                 () => { service.Dispose(); return ValueTask.CompletedTask; });
             throw;
         }
+    }
+
+    internal static TimeSpan CommandTimeout(TimeSpan browserTimeout)
+    {
+        // Match Java's default WebDriver read budget and leave time for ChromeDriver to return its timeout.
+        var standardReadBudget = TimeSpan.FromMinutes(3);
+        var browserResponseBudget = browserTimeout + TimeSpan.FromSeconds(5);
+        return standardReadBudget > browserResponseBudget ? standardReadBudget : browserResponseBudget;
     }
 }
