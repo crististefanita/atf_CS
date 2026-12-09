@@ -7,7 +7,6 @@ Track pending work with an owner and an observable closure criterion. Stable rul
 | ID | Priority | Owner | ToDo and closure criterion |
 |---|---|---|---|
 | F-032 | P2 | [NUnit](../../atf-nunit/README.md) | Retain measured acquisition, preparation, release and report shutdown durations per run and verify expected phase coverage |
-| F-034 | P2 | [Reporting](../../atf-reporting/README.md) | Qualify all six existing cases on both engines. Retain the runner-verified TRX, audit and Extent, then compare both selections. Reject a foreign TRX and contradictory product names |
 | F-039 | P2 | [Governance](../Governance.md) | Retain native refusal and repair evidence for the matrix routes and NUnit selections. [Review scope](Testing_Selection_Review.md) |
 | F-040 | P2 | [Governance](../Governance.md) | Retain the native refusal and repair for the shared RAG selector profile. [Review scope](Testing_Selection_Review.md#rag-selection-scope) |
 | F-041 | P2 | [RAG](../../atf-rag/README.md) | Cite only committed Git sources and bind the native reader to the same commit as the pilot. [Acceptance](#rag-source-admission) |
@@ -28,3 +27,7 @@ The native reader can cite an ignored Markdown file under `docs/` while the pilo
 Keep the existing pilot evidence inventory and retained verdict. Apply F-036 to UTF-8 decoding of admitted blobs.
 
 [Native reader](../../atf-rag/src/main/SourceRetrieval.cs) · [Pilot](../../atf-rag/pilot/pilot.mjs) · [Source checks](../../atf-rag/src/test/SourceRetrievalTests.cs)
+
+## F-034 · Full Shop evidence
+
+Closed on December 9, 2026. Each engine passed the six existing NUnit scenarios. The native comparison admitted the same ordered business evidence, and the admission tests cover foreign TRX files and conflicting product names. [Cohort manifest](../../artifacts/reports/shop-pliers-20261209/manifest.json) · [Native admission tests](../../atf-governance/src/test/NativeRunEvidenceTests.cs)
