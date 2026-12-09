@@ -136,4 +136,8 @@ Use `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` and `ATF_SHOP_ACCOUNT_FILE` for isola
 
 To verify an archived run against its source, use the producing commit from the manifest and materialize the runtime inputs declared by its receipt. Keep the archived report under the recorded run ID.
 
+The NUnit governance suite admits the published Shop cohort. It checks the closed file inventory, SHA-256 digests, producing revision, lifecycle and the original TRX against Extent.
+
+An invocation with deferred browser release reports a native failure if its body passed or skipped.
+
 [Test selections](testing/ATF_TestingGuide.md) · [Historical catalog](../artifacts/reports/README.md).

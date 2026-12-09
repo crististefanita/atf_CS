@@ -37,6 +37,27 @@ namespace Atf.Lifecycle.Probes
         protected override IReportCase AdaptReportCase(ReportCase candidate) => new PublicationFault(candidate, false);
         [Test] public Task SuccessfulBody() => UI.ExpectTextAsync("Component value", "#value", "observed");
     }
+    public sealed class DeferredReleaseProbe : BaseUiTest
+    {
+        private readonly TaskCompletionSource<ElementState> pending = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private RecordingPort port = null!;
+        protected override Task<IUiEngine> OpenEngineAsync(RunConfiguration configuration)
+        {
+            port = new RecordingPort(false, () => pending.Task);
+            return Task.FromResult<IUiEngine>(port);
+        }
+        [Test] public async Task LeaveAReadActive()
+        {
+            await UI.ExpectTextAsync("Component value", "#value", "observed");
+            _ = UI.ObserveAsync("#locked");
+        }
+        [OneTimeTearDown] public async Task DrainAsync()
+        {
+            pending.SetResult(ElementState.Absent);
+            await port.Released.Task.WaitAsync(TimeSpan.FromSeconds(10));
+        }
+    }
+
     public sealed class BlockedReadinessProbe : BaseUiTest
     {
         private readonly TaskCompletionSource<ElementState> pending = new(TaskCreationOptions.RunContinuationsAsynchronously);

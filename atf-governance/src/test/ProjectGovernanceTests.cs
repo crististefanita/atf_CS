@@ -11,6 +11,16 @@ public sealed class ProjectGovernanceTests
     private const string StrategyPath = "docs/testing/ATF_TestingStrategy.md";
 
     [Test]
+    public void SourceQualifiedShopCohortOwnsTheOriginalNativeRuns()
+    {
+        var directory = Path.Combine(Root, QualifiedShopCohort.CatalogPath);
+        Assert.That(QualifiedShopCohort.Inspect(directory), Is.Empty);
+        var manifest = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(directory, "manifest.json")))!;
+        manifest["sourceRevision"] = new string('0', 40);
+        Assert.That(QualifiedShopCohort.Inspect(directory, manifest.ToJsonString()), Is.Not.Empty);
+    }
+
+    [Test]
     public async Task ExplicitTestChangeScopeUsesSharedGate()
     {
         Assert.That(Directory.Exists(Path.Combine(Root, TestChangeReview.Feedback)), Is.True,

@@ -67,6 +67,17 @@ public sealed class LifecycleTests
     }
 
     [Test]
+    public async Task DeferredReleaseRejectsAnOtherwisePassingInvocation()
+    {
+        var result = await Execute("DeferredReleaseProbe");
+        Assert.That(result.Exit, Is.Not.Zero);
+        Assert.That(result.Result, Is.EqualTo("Failed"));
+        Assert.That(result.Xml, Does.Contain("Browser release is waiting for an active operation"));
+        Assert.That(result.Closed, Is.EqualTo(1));
+        await CheckTiming(result, "DeferredReleaseProbe#LeaveAReadActive", "DEFERRED");
+    }
+
+    [Test]
     public async Task BlockedReadinessKeepsOneNativeFailureAndReleasesOnlyAfterTheReadEnds()
     {
         var result = await Execute("BlockedReadinessProbe", "2");
