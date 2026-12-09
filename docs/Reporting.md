@@ -132,4 +132,8 @@ Pentru paritatea motoarelor, compară selecțiile admise prin `--compare-runs`.
 
 Adaugă `--current-source` la `--verify-run` sau `--compare-runs` pentru reverificarea inventarului cu GovernanceKit. Comenzile originale verifică și rapoartele istorice.
 
+Pentru Toolshop izolat, setează `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` și `ATF_SHOP_ACCOUNT_FILE`. Folosește câte un fișier `config/*.local.properties` pentru contul fiecărei rulări.
+
+Pentru a verifica sursa unei rulări arhivate, folosește commitul producător din manifest și reconstruiește artefactele de execuție declarate. Păstrează raportul sub identificatorul de rulare consemnat.
+
 [Selecții de testare](testing/ATF_TestingGuide.md) · [Catalog istoric](../artifacts/reports/README.md).
