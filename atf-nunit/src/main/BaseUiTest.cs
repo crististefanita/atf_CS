@@ -46,6 +46,8 @@ public abstract class BaseUiTest
         var test = TestContext.CurrentContext.Test;
         var title = test.Properties.Get("Description")?.ToString();
         TestContext.Out.WriteLine("ATF_REPORT_RUN " + run!.RunId);
+        if (Environment.GetEnvironmentVariable("ATF_SOURCE_INPUT_SHA256") is { Length: 64 } input && input.All(char.IsAsciiHexDigitLower))
+            TestContext.Out.WriteLine("ATF_SOURCE_INPUTS " + input);
         report = AdaptReportCase(await run!.OpenCaseAsync(GetType().Name, GetType().Namespace ?? "Atf",
             string.IsNullOrWhiteSpace(title) ? test.Name : title, test.MethodName ?? test.Name));
         timing = new($"{GetType().FullName}#{test.MethodName ?? test.Name}");

@@ -1,0 +1,127 @@
+{
+  "files": [
+    ".gitattributes",
+    "Atf.slnx",
+    "global.json",
+    "test.ps1",
+    "build.ps1",
+    "config/atf.properties",
+    "config/practice-shop.properties",
+    "atf-reporting/bridge/pom.xml"
+  ],
+  "trees": {
+    "atf-api/src/main": [
+      ".cs",
+      ".csproj",
+      ".json",
+      ".props",
+      ".targets"
+    ],
+    "atf-core/src/main": [
+      ".cs",
+      ".csproj",
+      ".json",
+      ".props",
+      ".targets"
+    ],
+    "atf-nunit/src/main": [
+      ".cs",
+      ".csproj",
+      ".json",
+      ".props",
+      ".targets"
+    ],
+    "atf-playwright/src/main": [
+      ".cs",
+      ".csproj",
+      ".json",
+      ".props",
+      ".targets"
+    ],
+    "atf-reporting/src/main": [
+      ".cs",
+      ".csproj",
+      ".json",
+      ".props",
+      ".targets"
+    ],
+    "atf-selenium/src/main": [
+      ".cs",
+      ".csproj",
+      ".json",
+      ".props",
+      ".targets"
+    ],
+    "atf-shop/src/main": [
+      ".cs",
+      ".csproj",
+      ".json",
+      ".props",
+      ".targets"
+    ],
+    "atf-shop-contracts/src/main": [
+      ".cs",
+      ".csproj",
+      ".json",
+      ".props",
+      ".targets"
+    ],
+    "atf-ui/src/main": [
+      ".cs",
+      ".csproj",
+      ".json",
+      ".props",
+      ".targets"
+    ],
+    "atf-shop/src/test": [
+      ".cs",
+      ".csproj",
+      ".json"
+    ],
+    "atf-reporting/bridge/src": [
+      ".java",
+      ".xml"
+    ],
+    "config/dotnet": [
+      ".props",
+      ".targets",
+      ".json"
+    ],
+    "lib": [
+      ".jar",
+      ".pom",
+      ".json"
+    ]
+  },
+  "selections": {
+    "shop": [
+      "atf-shop/src/test/UI/ShopUiTests.cs"
+    ]
+  },
+  "runtimeFiles": [
+    "atf-shop/src/test/bin/Release/net10.0/Atf.Api.dll",
+    "atf-shop/src/test/bin/Release/net10.0/Atf.Core.dll",
+    "atf-shop/src/test/bin/Release/net10.0/Atf.NUnit.dll",
+    "atf-shop/src/test/bin/Release/net10.0/Atf.Playwright.dll",
+    "atf-shop/src/test/bin/Release/net10.0/Atf.Reporting.dll",
+    "atf-shop/src/test/bin/Release/net10.0/Atf.Selenium.dll",
+    "atf-shop/src/test/bin/Release/net10.0/Atf.Shop.dll",
+    "atf-shop/src/test/bin/Release/net10.0/Atf.ShopContracts.dll",
+    "atf-shop/src/test/bin/Release/net10.0/Atf.UI.dll",
+    "atf-shop/src/test/bin/Release/net10.0/Atf.Shop.Checks.dll",
+    "atf-shop/src/test/bin/Release/net10.0/Atf.Shop.Checks.deps.json",
+    "atf-shop/src/test/bin/Release/net10.0/Atf.Shop.Checks.runtimeconfig.json",
+    "atf-shop/src/test/bin/Release/net10.0/nunit.framework.dll",
+    "atf-shop/src/test/bin/Release/net10.0/Microsoft.Playwright.dll",
+    "atf-shop/src/test/bin/Release/net10.0/Selenium.WebDriver.dll",
+    "atf-shop/src/test/bin/Release/net10.0/NUnit3.TestAdapter.dll"
+  ],
+  "runtimeTrees": {
+    "atf-reporting/bridge/target/classes": [
+      ".class"
+    ],
+    "atf-reporting/bridge/target/lib": [
+      ".jar"
+    ]
+  }
+}

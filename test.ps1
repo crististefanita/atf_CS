@@ -7,10 +7,12 @@ param(
 $ErrorActionPreference = 'Stop'
 $taskPreviousEngine = $env:ATF_UI_ENGINE
 $taskPreviousRoot = $env:ATF_PROJECT_ROOT
+$taskPreviousSource = $env:ATF_SOURCE_INPUT_SHA256
 Push-Location $PSScriptRoot
 try {
     $env:ATF_PROJECT_ROOT = $PSScriptRoot
     $env:ATF_UI_ENGINE = $Engine
+    $env:ATF_SOURCE_INPUT_SHA256 = $null
     $taskStamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmssfff') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
     $taskResultRoot = Join-Path $PSScriptRoot ('artifacts/test-results/' + $Engine + '-' + $taskStamp)
     New-Item -ItemType Directory -Path $taskResultRoot | Out-Null
@@ -43,6 +45,17 @@ try {
             }
             default { @() }
         }
+        if ($taskModule -eq 'Application') {
+            $taskSourcePlan = Join-Path $taskResultRoot 'source-before-build.json'
+            $taskSourceSnapshot = Join-Path $taskResultRoot 'source-before-run.json'
+            & dotnet run --project atf-governance/src/main -c Release --no-build --no-restore -- --capture-source $taskSourcePlan --source-only
+            if ($LASTEXITCODE -ne 0) { throw 'Application source did not match its committed owners' }
+            & dotnet build $taskProject --no-restore --no-incremental -c Release
+            if ($LASTEXITCODE -ne 0) { throw 'Application build failed after capturing the committed inputs' }
+            & dotnet run --project atf-governance/src/main -c Release --no-build --no-restore -- --capture-source $taskSourceSnapshot --after-build $taskSourcePlan
+            if ($LASTEXITCODE -ne 0) { throw 'Application source or compiled inputs could not be admitted' }
+            $env:ATF_SOURCE_INPUT_SHA256 = (Get-FileHash -LiteralPath $taskSourceSnapshot -Algorithm SHA256).Hash.ToLowerInvariant()
+        }
         & dotnet test $taskProject --no-build --no-restore -c Release --results-directory $taskResultRoot --logger ('trx;LogFileName=' + $taskTrxName) @taskFilter
         $taskExit = $LASTEXITCODE
         $taskTrx = Join-Path $taskResultRoot $taskTrxName
@@ -53,7 +66,7 @@ try {
         $taskResults.Add($taskRow)
         if ($taskExit -ne 0 -or $taskRow.total -ne $taskSelection[$taskModule] -or $taskRow.passed -ne $taskRow.total -or $taskRow.failed -ne 0 -or $taskRow.notExecuted -ne 0) { throw "Native acceptance rejected $taskModule; inspect $taskTrx" }
         if ($taskModule -eq 'Application') {
-            $taskReportRunId = & dotnet run --project atf-governance/src/main -c Release --no-build --no-restore -- --verify-selection $Engine $taskTrx
+            $taskReportRunId = & dotnet run --project atf-governance/src/main -c Release --no-build --no-restore -- --verify-selection $Engine $taskTrx --seal-source $taskSourceSnapshot
             if ($LASTEXITCODE -ne 0) { throw "Extent evidence does not reconcile with $taskTrx" }
         }
     }
@@ -63,5 +76,6 @@ try {
 } finally {
     $env:ATF_UI_ENGINE = $taskPreviousEngine
     $env:ATF_PROJECT_ROOT = $taskPreviousRoot
+    $env:ATF_SOURCE_INPUT_SHA256 = $taskPreviousSource
     Pop-Location
 }
