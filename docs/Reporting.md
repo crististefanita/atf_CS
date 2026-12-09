@@ -132,9 +132,13 @@ Pentru paritatea motoarelor, compară selecțiile admise prin `--compare-runs`.
 
 Adaugă `--current-source` la `--verify-run` sau `--compare-runs` pentru reverificarea inventarului cu GovernanceKit. Comenzile originale verifică și rapoartele istorice.
 
+### Toolshop izolat
+
 Pentru Toolshop izolat, setează `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` și `ATF_SHOP_ACCOUNT_FILE`. Folosește câte un fișier `config/*.local.properties` pentru contul fiecărei rulări.
 
 Pentru a verifica sursa unei rulări arhivate, folosește commitul producător din manifest și reconstruiește artefactele de execuție declarate. Păstrează raportul sub identificatorul de rulare consemnat.
+
+### Dovezile Shop publicate
 
 Suita NUnit de guvernanță admite cohorta Shop publicată. Verifică inventarul complet, amprentele SHA-256, revizia producătoare, ciclul de viață și concordanța dintre TRX și Extent.
 
