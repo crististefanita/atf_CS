@@ -6,6 +6,9 @@ using NUnit.Framework;
 using NUnitLite;
 return new AutoRun().Execute(args);
 
+[SetUpFixture, NonParallelizable]
+public sealed class ProbeReportSession : UiReportSession;
+
 namespace Atf.Lifecycle.Probes
 {
     public abstract class Probe : BaseUiTest

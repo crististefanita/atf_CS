@@ -6,11 +6,15 @@
 
 Conectează rezultatele NUnit native la un browser și un caz de raportare deținute de fiecare invocare. Configurarea, corpul și eliberarea păstrează cauzele originale.
 
-Fiecare fixture atașează `lifecycle.json` lângă Extent și audit. Fișierul măsoară achiziția, pregătirea și eliberarea per invocare și timpul pentru deschiderea și închiderea raportului.
+[Sesiunea Shop](../atf-shop/src/test/ShopReportSession.cs) deschide un raport Extent la prima clasă de teste UI. Îl închide după ultima clasă și atașează auditul și măsurătorile.
+
+Alte ansambluri pot folosi [UiReportSession](src/main/UiReportSession.cs) sau pot publica un raport pe clasă.
+
+Măsurătorile consemnează achiziția, pregătirea și eliberarea browserului per invocare și timpul de deschidere și închidere a raportului.
 
 NUnit tratează omiterea cerută în setup ca eșec și păstrează cauza originală.
 
-- **Responsabilitate:** Rapoartele fixture-ului, admiterea secvențială, resursele invocării și reconcilierea verdictului.
+- **Responsabilitate:** Rapoartele sesiunii și ale claselor de test, admiterea secvențială, resursele invocării și reconcilierea verdictului.
 - **Graniță:** Furnizorii oferă mecanica; omiterea intenționată rămâne distinctă de succes și eșec.
 - **Verificare:** [Verificările native](src/test/Atf.NUnit.Checks.csproj) inspectează XML NUnit intern real pentru configurare, eliberare, omitere și erori de raportare.
 

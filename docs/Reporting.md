@@ -88,7 +88,7 @@ față de contractul său publicat. Verifică fiecare scenariu curent prin obser
 | Artefact acceptat | extent-report.html cu PNG-uri inline complete | Rezultat nativ, inspecție de artefact și confirmare a randării |
 
 - Rulările curente păstrează HTML-ul original și un JSON de audit indexat după metodă.
-- Graficul claselor din Extent grupează pe fixture. Ecranul Tests și fișierul TRX arată fiecare scenariu.
+- Shop publică un raport Extent pentru fiecare selecție NUnit și motor. Extent grupează cazurile pe clase de test, iar TRX păstrează verdictul fiecărui caz. [Responsabilitatea sesiunii NUnit](../atf-nunit/README.md#at-a-glance)
 - [Verificările offline](../atf-reporting/src/test/Report.RenderChecks/README.md) inspectează sensul, interacțiunea și geometria.
 - Catalogul istoric păstrează profilul compact și confirmările de execuție și randare.
 
