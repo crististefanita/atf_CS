@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.Runtime.ExceptionServices;
-using System.Text.Json;
 using Atf.Core;
 using Atf.Reporting;
 using Atf.UI;
@@ -12,14 +11,13 @@ namespace Atf.NUnit;
 [NonParallelizable]
 public abstract class BaseUiTest
 {
-    private ReportRun? run;
+    private UiReportPublication? publication;
+    private bool ownsPublication;
     private IReportCase? report;
     private IUiEngine? engine;
     private UiActions? actions;
     private string? browserDescription;
-    private readonly List<InvocationTiming> timings = [];
     private InvocationTiming? timing;
-    private double reportOpenMillis;
     protected RunConfiguration Configuration { get; private set; } = null!;
     protected UiActions UI => actions ?? throw new InvalidOperationException("No active UI invocation; execute through NUnit");
     protected Uri BaseUrl => Configuration.BaseUrl;
@@ -35,23 +33,25 @@ public abstract class BaseUiTest
     [OneTimeSetUp]
     public async Task OpenReportAsync()
     {
-        RequireSequential(GetType()); Configuration = RunConfiguration.Load();
-        var started = Stopwatch.GetTimestamp();
-        run = await ReportRun.OpenAsync(Configuration, GetType().Name);
-        reportOpenMillis = Elapsed(started);
+        RequireSequential(GetType());
+        var shared = UiReportSession.Find(GetType().Assembly);
+        ownsPublication = shared is null;
+        publication = await (shared ?? UiReportPublication.OpenAsync(GetType().Name));
+        Configuration = publication.Configuration;
     }
     [SetUp]
     public async Task AcquireBrowserAsync()
     {
         var test = TestContext.CurrentContext.Test;
+        var run = publication!.Run;
         var title = test.Properties.Get("Description")?.ToString();
-        TestContext.Out.WriteLine("ATF_REPORT_RUN " + run!.RunId);
+        TestContext.Out.WriteLine("ATF_REPORT_RUN " + run.RunId);
         if (Environment.GetEnvironmentVariable("ATF_SOURCE_INPUT_SHA256") is { Length: 64 } input && input.All(char.IsAsciiHexDigitLower))
             TestContext.Out.WriteLine("ATF_SOURCE_INPUTS " + input);
-        report = AdaptReportCase(await run!.OpenCaseAsync(GetType().Name, GetType().Namespace ?? "Atf",
+        report = AdaptReportCase(await run.OpenCaseAsync(GetType().Name, GetType().Namespace ?? "Atf",
             string.IsNullOrWhiteSpace(title) ? test.Name : title, test.MethodName ?? test.Name));
         timing = new($"{GetType().FullName}#{test.MethodName ?? test.Name}");
-        timings.Add(timing);
+        publication.Invocations.Add(timing);
         var preparedBrowser = false;
         var started = Stopwatch.GetTimestamp();
         try
@@ -187,35 +187,10 @@ public abstract class BaseUiTest
     [OneTimeTearDown]
     public async Task CloseReportAsync()
     {
-        if (run == null) return;
-        var current = run;
-        run = null;
-        var started = Stopwatch.GetTimestamp();
-        await current.DisposeAsync();
-        var receipt = JsonSerializer.SerializeToUtf8Bytes(new
-        {
-            SchemaVersion = 2,
-            Engine = Configuration.Engine.ToString().ToLowerInvariant(),
-            Clock = "Stopwatch.GetTimestamp",
-            ReportOpenMillis = reportOpenMillis,
-            ReportCloseMillis = Elapsed(started),
-            Invocations = timings
-        }, JsonSerializerOptions.Web);
-        var lifecycle = Path.Combine(Path.GetDirectoryName(current.Path)!, "lifecycle.json");
-        await using (var file = File.Open(lifecycle, FileMode.CreateNew, FileAccess.Write))
-            await file.WriteAsync(receipt);
-        TestContext.AddTestAttachment(current.Path, "Original Java Extent report");
-        TestContext.AddTestAttachment(current.AuditPath, "Source-authored browser audit");
-        TestContext.AddTestAttachment(lifecycle, "NUnit lifecycle measurements");
+        var current = publication;
+        publication = null;
+        if (ownsPublication && current is not null) await current.CloseAsync();
     }
 
     private static double Elapsed(long started) => Stopwatch.GetElapsedTime(started).TotalMilliseconds;
-
-    private sealed record InvocationTiming(string Identity)
-    {
-        public double AcquireMillis { get; set; }
-        public double PrepareMillis { get; set; }
-        public double ReleaseMillis { get; set; }
-        public string ReleaseStatus { get; set; } = "NOT_ACQUIRED";
-    }
 }

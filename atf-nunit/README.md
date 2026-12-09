@@ -6,11 +6,15 @@
 
 Connect native NUnit outcomes to one owned browser and report case per invocation. Setup, body and cleanup retain their original causes.
 
-Each fixture attaches `lifecycle.json` beside Extent and its audit. It measures acquisition, preparation and release per invocation and the elapsed time to open and close its report.
+The [Shop session](../atf-shop/src/test/ShopReportSession.cs) opens one Extent report when the first UI fixture runs. It closes the report after the last fixture and attaches the audit and lifecycle measurements.
+
+Other assemblies can opt in with [UiReportSession](src/main/UiReportSession.cs) or use fixture reports.
+
+The lifecycle measures browser acquisition, preparation and release per invocation, plus the time to open and close the report.
 
 NUnit treats an ignore requested during setup as a failure and keeps the original cause.
 
-- **Owns:** Fixture reports, sequential admission, invocation resources and verdict reconciliation.
+- **Owns:** Session and fixture reports, sequential admission, invocation resources and verdict reconciliation.
 - **Boundary:** Providers supply mechanics; intentional skip stays distinct from pass and failure.
 - **Verification:** [Native checks](src/test/Atf.NUnit.Checks.csproj) inspect real nested NUnit XML for setup, cleanup, skip and reporting failures.
 

@@ -88,7 +88,7 @@ against its own published contract. Check each current scenario against its name
 | Accepted artifact | extent-report.html with complete inline PNGs | Native result, artifact inspection and render receipt |
 
 - Current runs retain the original HTML and a separate audit JSON keyed by method.
-- The Extent class chart groups by fixture. The Tests view and TRX show individual scenarios.
+- Shop publishes one Extent report for the NUnit selection, per engine. Extent groups the cases by fixture and TRX records each native verdict. [NUnit session ownership](../atf-nunit/README.md#at-a-glance)
 - The [offline checks](../atf-reporting/src/test/Report.RenderChecks/README.md) inspect meaning, interaction and geometry.
 - The historical catalog keeps its compact profile and native and render receipts.
 
