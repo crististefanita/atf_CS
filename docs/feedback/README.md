@@ -2,12 +2,12 @@
 
 ## At a glance
 
-Track pending work with an owner and an observable closure criterion. Stable rules belong in [governance](../Governance.md).
+Track pending work with an owner and an observable closure criterion. Stable rules belong in [governance](../governance/Governance.md).
 
 | ID | Priority | Owner | ToDo and closure criterion |
 |---|---|---|---|
-| F-039 | P2 | [Governance](../Governance.md) | Retain native refusal and repair evidence for the matrix routes and NUnit selections. [Review scope](Testing_Selection_Review.md) |
-| F-040 | P2 | [Governance](../Governance.md) | Retain the native refusal and repair for the shared RAG selector profile. [Review scope](Testing_Selection_Review.md#rag-selection-scope) |
+| F-039 | P2 | [Governance](../governance/Governance.md) | Retain native refusal and repair evidence for the matrix routes and NUnit selections. [Review scope](Testing_Selection_Review.md) |
+| F-040 | P2 | [Governance](../governance/Governance.md) | Retain the native refusal and repair for the shared RAG selector profile. [Review scope](Testing_Selection_Review.md#rag-selection-scope) |
 | F-041 | P2 | [RAG](../../atf-rag/README.md) | Cite only committed Git sources and bind the native reader to the same commit as the pilot. [Acceptance](#rag-source-admission) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
 

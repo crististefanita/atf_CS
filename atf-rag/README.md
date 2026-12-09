@@ -45,14 +45,14 @@ flowchart LR
 
 <details>
 <summary>References</summary>
-- [RAG and evidence review](../docs/RAG.md)
+- [RAG and evidence review](../docs/governance/RAG.md)
 
-- [Governance](../docs/Governance.md)
+- [Governance](../docs/governance/Governance.md)
 - [atf-governance](../atf-governance/README.md)
 
 </details>
 
-[Governance](../docs/Governance.md) defines what outside evidence is needed for a verdict.
+[Governance](../docs/governance/Governance.md) defines what outside evidence is needed for a verdict.
 
 <details>
 <summary><strong>Retrieve citations for a local review</strong></summary>

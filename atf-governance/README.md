@@ -51,7 +51,7 @@ flowchart LR
 <details>
 <summary>References</summary>
 
-- [Governance](../docs/Governance.md)
+- [Governance](../docs/governance/Governance.md)
 - [Documentation policy](../docs/governance/Documentation.md)
 
 </details>

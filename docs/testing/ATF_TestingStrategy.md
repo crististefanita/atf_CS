@@ -21,4 +21,4 @@ Select the smallest check that can detect the failure. Run the application on ea
 - Extent records the case, expected and observed behavior, and original comparisons.
 - Check saved HTML and its audit against the archived source and run identity.
 
-Read the [governance rules](../Governance.md) and [report catalog](../../artifacts/reports/README.md) for admission and retained versions.
+Read the [governance rules](../governance/Governance.md) and [report catalog](../../artifacts/reports/README.md) for admission and retained versions.

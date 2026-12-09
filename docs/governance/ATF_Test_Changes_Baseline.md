@@ -35,7 +35,7 @@ flowchart LR
 <details>
 <summary><strong>References — policy and native entry point</strong></summary>
 
-- [Project policy](../Governance.md)
+- [Project policy](Governance.md)
 - [Native review entry point](../../atf-governance/src/test/ProjectGovernanceTests.cs)
 - [Shared library register](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
 
@@ -235,7 +235,7 @@ testChanges:
 <details>
 <summary><strong>LangGraph pilot and native approval</strong></summary>
 
-- The [RAG guide](../RAG.md) shows how to run the optional pilot.
+- The [RAG guide](RAG.md) shows how to run the optional pilot.
 - The native receipts bind each approved change to the original refusal and repair on its exact Git base.
 - Open the pilot manifest at `pilot/7c19fc6bab6dced1289d24a5c9cd03cb704e16d9af11b1b646cc673b818055f2/manifest.json` in the same external archive. It binds the native receipts to the restarted runs and their file hashes.
 - The replay evidence covers a native pass, a native refusal and refusal of changed evidence before verification.

@@ -27,8 +27,8 @@ flowchart LR
 <details>
 <summary>References</summary>
 
-- [atf-governance](../atf-governance/README.md)
-- [Documentation policy](governance/Documentation.md)
+- [atf-governance](../../atf-governance/README.md)
+- [Documentation policy](Documentation.md)
 
 </details>
 
@@ -36,9 +36,9 @@ flowchart LR
 - Preserve the original failed control and demonstrate the repaired case.
 - Reconcile the criterion in feedback after native and paired-edition checks.
 
-The [documentation standard](governance/Documentation.md) owns readable composition. [README rules](../atf-governance/src/main/ReadmeRules.cs) protect selected inventories; The [CS Markdown profile](../atf-governance/src/main/DocumentationRules.cs) checks orientation and sentence budgets.
+The [documentation standard](Documentation.md) owns readable composition. [README rules](../../atf-governance/src/main/ReadmeRules.cs) protect selected inventories; The [CS Markdown profile](../../atf-governance/src/main/DocumentationRules.cs) checks orientation and sentence budgets.
 
-The [shared bridge](../atf-governance/src/main/SharedMarkdownLinks.cs) applies the library rules for structure, diagrams and links.
+The [shared bridge](../../atf-governance/src/main/SharedMarkdownLinks.cs) applies the library rules for structure, diagrams and links.
 
 | Owner | Scope | Native proof |
 |---|---|---|
@@ -70,7 +70,7 @@ The [shared bridge](../atf-governance/src/main/SharedMarkdownLinks.cs) applies t
 | DOC-LINK | Missing or machine-specific route | Relative maintained owner link |
 | EDITION-STRUCTURE / LANGUAGE / CODE | Missing sections, changed code or untranslated prose | Paired hierarchy, disclosures, links and shared bytes |
 | TEST-INVENTORY | Source, script and visible counts disagree | Reconcile the actual selected lane |
-| TEST-CHANGE / TEST-PROOF | Protected path lacks a current control or original receipt | Follow the [test-change register](governance/ATF_Test_Changes_Baseline.md) |
+| TEST-CHANGE / TEST-PROOF | Protected path lacks a current control or original receipt | Follow the [test-change register](ATF_Test_Changes_Baseline.md) |
 | ARTIFACT-SNAPSHOT / RENDER-READABILITY | Changed snapshot or invalid render receipt | Requalify exact bytes and geometry |
 | REPORT-EVIDENCE | Passing badges contradict observed values/actions | Restore actual comparison and ordering meaning |
 
@@ -90,7 +90,7 @@ The [shared bridge](../atf-governance/src/main/SharedMarkdownLinks.cs) applies t
 - Roslyn distinguishes SDK references from strings in test data.
 - Markdown checks inspect complete paragraphs, both fence styles and each diagram’s immediate legend.
 - The verified Java bridge gives Markdown two minutes and Git test-change review six minutes, with individual Git operations bounded by the kit.
-- The [test-change register](governance/ATF_Test_Changes_Baseline.md) records reviewed Git deltas and their native proof.
+- The [test-change register](ATF_Test_Changes_Baseline.md) records reviewed Git deltas and their native proof.
 
 <details>
 <summary><strong>Audit both actual editions after the locked build</strong></summary>
@@ -112,4 +112,4 @@ dotnet run --project atf-governance/src/main -c Release --no-build -- --compare-
 - The provider check compares ordered audit entries from independently qualified originals.
 - Disclosure interaction and 1440/1100 px geometry belong to a separate render receipt.
 
-The [test change register](governance/ATF_Test_Changes_Baseline.md) links local controls to native evidence.
+The [test change register](ATF_Test_Changes_Baseline.md) links local controls to native evidence.

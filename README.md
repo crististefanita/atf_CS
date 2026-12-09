@@ -115,5 +115,5 @@ The retained catalog snapshots bind their original revision, native outcome and 
 | Selenium | [Extent HTML](artifacts/reports/accepted/selenium/extent-report.html) | Same evidence contract |
 
 - At 1100 px the compact navigator leaves space for evidence; [offline checks](atf-reporting/src/test/Report.RenderChecks/README.md) inspect tables and interaction.
-- [Reporting](docs/Reporting.md) and [semantic governance](docs/Governance.md) retain failure/skip context without invented business success.
+- [Reporting](docs/Reporting.md) and [semantic governance](docs/governance/Governance.md) retain failure/skip context without invented business success.
 - The [documentation standard](docs/governance/Documentation.md) owns visible orientation, closed inventories and verifiable claims.

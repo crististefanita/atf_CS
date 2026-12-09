@@ -24,9 +24,9 @@ flowchart LR
 <details>
 <summary><strong>References — source, review and publication</strong></summary>
 
-- [Source retrieval](../atf-rag/README.md)
+- [Source retrieval](../../atf-rag/README.md)
 - [Evidence governance](Governance.md)
-- [Report catalog](../artifacts/README.md)
+- [Report catalog](../../artifacts/README.md)
 
 </details>
 
@@ -53,20 +53,20 @@ flowchart LR
 
 For a review score, record the verdict, rationale and limits beside its citations. Recheck the file bytes and line ranges before using a citation from an earlier review.
 
-[Active feedback](feedback/README.md)
+[Active feedback](../feedback/README.md)
 
 ## Run the checks you need
 
 Choose the row that owns the changed behavior. Review a protected test change against its exact Git base and original native evidence.
 
-[Test-change register](governance/ATF_Test_Changes_Baseline.md)
+[Test-change register](ATF_Test_Changes_Baseline.md)
 
 | Review need | Native selector | Test source |
 |---|---|---|
-| Change retrieval, scope or citation ranges | `SourceRetrievalTests` | [Source](../atf-rag/src/test/SourceRetrievalTests.cs) |
-| Change TRX admission, engine identity or comparisons | `NativeRunEvidenceTests` | [Source](../atf-governance/src/test/NativeRunEvidenceTests.cs) |
-| Change this guide, its links or diagrams | `ProjectGovernanceTests` | [Source](../atf-governance/src/test/ProjectGovernanceTests.cs) |
-| Change graph routing, checkpoint or native parity | `node --test pilot.test.mjs` | [Source](../atf-rag/pilot/pilot.test.mjs) |
+| Change retrieval, scope or citation ranges | `SourceRetrievalTests` | [Source](../../atf-rag/src/test/SourceRetrievalTests.cs) |
+| Change TRX admission, engine identity or comparisons | `NativeRunEvidenceTests` | [Source](../../atf-governance/src/test/NativeRunEvidenceTests.cs) |
+| Change this guide, its links or diagrams | `ProjectGovernanceTests` | [Source](../../atf-governance/src/test/ProjectGovernanceTests.cs) |
+| Change graph routing, checkpoint or native parity | `node --test pilot.test.mjs` | [Source](../../atf-rag/pilot/pilot.test.mjs) |
 
 <details>
 <summary><strong>Native test selections</strong></summary>
@@ -132,8 +132,8 @@ flowchart LR
 <details>
 <summary><strong>References — implementation and checkpoint pattern</strong></summary>
 
-- [Pilot implementation](../atf-rag/pilot/pilot.mjs)
-- [Component and native replay checks](../atf-rag/pilot/pilot.test.mjs)
+- [Pilot implementation](../../atf-rag/pilot/pilot.mjs)
+- [Component and native replay checks](../../atf-rag/pilot/pilot.test.mjs)
 - [LangGraph](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
 </details>

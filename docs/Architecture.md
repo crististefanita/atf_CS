@@ -2,7 +2,7 @@
 
 NUnit runs each Shop invocation with one browser adapter. The scenario sets the expectation, and UI and API supply the observed values.
 
-[Modules](#architecture-modules) · [Invocation lifecycle](#architecture-lifecycle) · [Comparisons](#architecture-evidence) · [LangGraph review](RAG.md#langgraph-review)
+[Modules](#architecture-modules) · [Invocation lifecycle](#architecture-lifecycle) · [Comparisons](#architecture-evidence) · [LangGraph review](governance/RAG.md#langgraph-review)
 
 <a id="architecture-modules"></a>
 
@@ -126,6 +126,6 @@ The two Java bridges live under their owners in `atf-reporting/bridge` and `atf-
 | Setup and release | [NUnit adapter](../atf-nunit/src/main/BaseUiTest.cs) orchestrates the invocation |
 | Publication | [Reporting bridge](../atf-reporting/bridge/README.md) transports the observations. The JAR owns rendering, assets, redaction and inspection |
 | Documentation governance | The governance bridge loads a separate JAR for shared Markdown checks |
-| Original reports and review | [Reporting](Reporting.md) explains transport and the catalog. [RAG](RAG.md#langgraph-review) reviews an existing result |
+| Original reports and review | [Reporting](Reporting.md) explains transport and the catalog. [RAG](governance/RAG.md#langgraph-review) reviews an existing result |
 
 The historical catalog keeps its original bytes and CSS profile. [Testing](Testing.md) separates the native outcome from rendering verification.

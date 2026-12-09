@@ -41,7 +41,7 @@ flowchart LR
 <summary>References</summary>
 
 - [atf-governance](../../atf-governance/README.md)
-- [Governance](../Governance.md)
+- [Governance](Governance.md)
 
 </details>
 
@@ -89,7 +89,7 @@ and [negative/repaired controls](../../atf-governance/src/test/DocumentationLayo
 name the bounded contract, source position and repair direction.
 
 Fix the owned document first, reconcile [feedback](../feedback/README.md), rerun checks
-and the [paired-edition audit](../Governance.md). Close a criterion only after its intended
+and the [paired-edition audit](Governance.md). Close a criterion only after its intended
 negative control and repaired document have both been observed.
 
 ## Document the UI operations

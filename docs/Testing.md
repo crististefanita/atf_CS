@@ -76,7 +76,7 @@ The [testing guide](testing/ATF_TestingGuide.md) maps each module to its test le
 - The [runner selection](../test.ps1) checks exact case totals and original TRX outcomes.
 - The [reporting contract](Reporting.md) binds evidence to the observed case.
 - The [test-change register](governance/ATF_Test_Changes_Baseline.md) documents exact-base review and native proof for protected paths.
-- [Governance](Governance.md) checks ownership, required evidence modes and parity between provider runs.
+- [Governance](governance/Governance.md) checks ownership, required evidence modes and parity between provider runs.
 
 <details>
 <summary><strong>Build prerequisites and reproducible lane commands</strong></summary>
