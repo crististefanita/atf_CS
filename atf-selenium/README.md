@@ -45,7 +45,7 @@ flowchart LR
 <summary><strong>Legendă — relații și limite</strong></summary>
 
 - WebDriver folosește prima potrivire CSS. Așteptarea verifică vizibilitatea și starea activă. Completarea cere și un câmp editabil.
-- Adaptorul deține driverul și eliberează sesiunea. Limita acțiunii UI este separată de transportul driverului.
+- Adaptorul deține driverul și eliberează sesiunea. ChromeDriver aplică limita configurată pentru navigare. Transportul acordă cel puțin trei minute, cu o rezervă de cinci secunde peste limitele mai mari ale browserului.
 - După acțiune, scenariul așteaptă starea aplicației și face comparația.
 
 </details>
