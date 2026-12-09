@@ -4,6 +4,21 @@
 
 Deschide rapoartele originale pentru cele șase scenarii Shop calificate sau pentru verificarea istorică a identității produsului din catalog.
 
+<a id="shop-pliers-native-evidence"></a>
+
+## Dovezile Shop pe motoare
+
+Toate cele șase scenarii au trecut pe fiecare motor, cu Pliers din stoc și un cont sintetic nou pentru fiecare rulare.
+
+Fiecare selecție Shop păstrează un singur raport Extent, fișierul TRX original din NUnit și măsurătorile de execuție.
+
+Verificarea sursei a confirmat că rezultatul provine din codul și mediul de execuție consemnate. [Manifestul rulărilor](shop-pliers-native-evidence/manifest.json)
+
+| Motor | Extent | Dovezi originale |
+| --- | --- | --- |
+| Playwright | [Extent](shop-pliers-native-evidence/playwright/playwright-20261209-191951968-5353f134/extent-report.html) | [TRX](shop-pliers-native-evidence/playwright/playwright-20261209-191951968-5353f134/Shop.trx) · [Timpi](shop-pliers-native-evidence/playwright/playwright-20261209-191951968-5353f134/lifecycle.json) · [Sursă](shop-pliers-native-evidence/playwright/playwright-20261209-191951968-5353f134/source-receipt.json) |
+| Selenium | [Extent](shop-pliers-native-evidence/selenium/selenium-20261209-195811166-f41ea6ae/extent-report.html) | [TRX](shop-pliers-native-evidence/selenium/selenium-20261209-195811166-f41ea6ae/Shop.trx) · [Timpi](shop-pliers-native-evidence/selenium/selenium-20261209-195811166-f41ea6ae/lifecycle.json) · [Sursă](shop-pliers-native-evidence/selenium/selenium-20261209-195811166-f41ea6ae/source-receipt.json) |
+
 <a id="shop-pliers-current-source-20261209"></a>
 
 ## Pliers cu dovada sursei de execuție
