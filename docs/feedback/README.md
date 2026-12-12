@@ -34,30 +34,3 @@ Păstrează inventarul de dovezi și verdictul reținut de pilot. Aplică F-036 
 Închis după ce cele șase scenarii NUnit au trecut pe ambele motoare cu aceleași dovezi de business, în aceeași ordine. [Manifestul calificării](../../artifacts/reports/shop-pliers-20261209/manifest.json)
 
 Testele de admitere resping fișierele TRX străine și numele de produs contradictorii. [Testele native de admitere](../../atf-governance/src/test/NativeRunEvidenceTests.cs)
-
-<details>
-<summary><strong>Inventarul adaptorului Selenium</strong></summary>
-
-```yaml
-testChanges:
-  - id: SELENIUM-PROVIDER-INVENTORY-EN
-    status: ACTIVE
-    allowDelete: false
-    base: 7d409f719523a1b543c5dc1941752baab82bbca8
-    expires: 2027-01-03
-    reason: Recognize both explicit Selenium cases while preserving the common provider selection.
-    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
-    paths:
-      - atf-governance/src/main/Policy/TestInventoryRules.cs
-  - id: SELENIUM-PROVIDER-INVENTORY-RO
-    status: ACTIVE
-    allowDelete: false
-    base: 56214344ecc7e75c3d16c061fb530abd23a43e70
-    expires: 2027-01-03
-    reason: Recognize both explicit Selenium cases while preserving the common provider selection.
-    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
-    paths:
-      - atf-governance/src/main/Policy/TestInventoryRules.cs
-```
-
-</details>
