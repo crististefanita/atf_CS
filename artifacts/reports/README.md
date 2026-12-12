@@ -2,7 +2,15 @@
 
 ## Pe scurt
 
-Deschide rapoartele originale pentru cele șase scenarii Shop calificate sau pentru verificarea istorică a identității produsului din catalog.
+Deschide rapoartele originale pentru scenariile Shop calificate, proba de componentă Selenium sau verificarea istorică a identității produsului din catalog.
+
+<a id="selenium-stalled-page"></a>
+
+## Probă de componentă Selenium cu o pagină blocată
+
+O pagină locală acceptă conexiunea și nu trimite niciun răspuns. Proba de componentă confirmă că, la expirarea celor 15 secunde pentru încărcarea paginii, ChromeDriver transmite către Selenium eroarea nativă de navigare.
+
+[Testul de componentă](../../atf-selenium/src/test/BrowserComponentTests.cs) · [TRX NUnit pentru main](selenium-stalled-page/main.trx) · [TRX NUnit pentru main_RO](selenium-stalled-page/main-ro.trx) · [Manifestul rulărilor](selenium-stalled-page/manifest.json)
 
 <a id="shop-pliers-native-evidence"></a>
 
