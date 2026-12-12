@@ -34,30 +34,3 @@ Keep the existing pilot evidence inventory and retained verdict. Apply F-036 to 
 Closed after both engines passed the six NUnit scenarios with the same ordered business evidence. [Qualification manifest](../../artifacts/reports/shop-pliers-20261209/manifest.json)
 
 The admission tests reject foreign TRX files and conflicting product names. [Native admission tests](../../atf-governance/src/test/NativeRunEvidenceTests.cs)
-
-<details>
-<summary><strong>Selenium provider inventory</strong></summary>
-
-```yaml
-testChanges:
-  - id: SELENIUM-PROVIDER-INVENTORY-EN
-    status: ACTIVE
-    allowDelete: false
-    base: 7d409f719523a1b543c5dc1941752baab82bbca8
-    expires: 2027-01-03
-    reason: Recognize both explicit Selenium cases while preserving the common provider selection.
-    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
-    paths:
-      - atf-governance/src/main/Policy/TestInventoryRules.cs
-  - id: SELENIUM-PROVIDER-INVENTORY-RO
-    status: ACTIVE
-    allowDelete: false
-    base: 56214344ecc7e75c3d16c061fb530abd23a43e70
-    expires: 2027-01-03
-    reason: Recognize both explicit Selenium cases while preserving the common provider selection.
-    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
-    paths:
-      - atf-governance/src/main/Policy/TestInventoryRules.cs
-```
-
-</details>

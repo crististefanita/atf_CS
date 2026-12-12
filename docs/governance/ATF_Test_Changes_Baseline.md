@@ -521,3 +521,32 @@ testChanges:
       - atf-reporting/src/test/Report.RenderChecks/README.md
       - atf-shop/src/test/ShopReportSession.cs
 ```
+
+<details>
+<summary><strong>Selenium provider inventory</strong></summary>
+
+```yaml
+testChanges:
+  - id: SELENIUM-PROVIDER-INVENTORY-EN
+    status: VERIFIED
+    evidenceSha256: be253e2ea6a6c057d12c76ff46599a2443d0fce60814b282f06c8af174e5c9b6
+    allowDelete: false
+    base: 7d409f719523a1b543c5dc1941752baab82bbca8
+    expires: 2027-01-03
+    reason: Recognize both explicit Selenium cases while preserving the common provider selection.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/src/main/Policy/TestInventoryRules.cs
+  - id: SELENIUM-PROVIDER-INVENTORY-RO
+    status: VERIFIED
+    evidenceSha256: 2246191fe9d4881fbc7d4ada9696005a3ba3ba95c7ae042d5957f2042a7695cb
+    allowDelete: false
+    base: 56214344ecc7e75c3d16c061fb530abd23a43e70
+    expires: 2027-01-03
+    reason: Recognize both explicit Selenium cases while preserving the common provider selection.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/src/main/Policy/TestInventoryRules.cs
+```
+
+</details>
