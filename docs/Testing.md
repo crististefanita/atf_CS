@@ -59,6 +59,8 @@ flowchart LR
 | Browser local | 1 contract pe motor |
 | Aplicație | 6 cazuri |
 
+Selecția locală de browser rulează contractul comun. Diagnosticul Selenium pentru termenul de navigare are o selecție nativă proprie și dovadă păstrată.
+
 ## Ce cazuri Shop rulează?
 
 | Caz | Rezultat așteptat | Dovadă |
