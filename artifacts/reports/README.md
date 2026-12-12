@@ -76,3 +76,16 @@ Both editions retain identical snapshots; a later source change is not automatic
 Current execution files go under the configured `artifacts/runs`; module TRX files go under
 `artifacts/test-results`. [Testing](../../docs/Testing.md) and [reporting](../../docs/Reporting.md)
 define the evidence required before accepting a new release.
+
+<a id="shop-pliers-verified-source"></a>
+
+## Shop on verified source
+
+The existing Shop selection uses in-stock Pliers and a fresh account per engine. The run receipt identifies the producing source and binds the native result to Extent.
+
+[Run manifest](shop-pliers-verified-source/manifest.json)
+
+| Engine | Passed | Original evidence |
+| --- | ---: | --- |
+| Playwright | 6/6 | [Extent](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/extent-report.html) · [Native](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/Shop.trx) |
+| Selenium | 6/6 | [Extent](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/extent-report.html) · [Native](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/Shop.trx) |
