@@ -59,6 +59,8 @@ The [testing guide](testing/ATF_TestingGuide.md) maps each module to its test le
 | Local browser | 1 contract per engine |
 | Application | 6 cases |
 
+The local browser selection runs the common contract. The Selenium timeout diagnostic has its own native selection and retained evidence.
+
 ## Which Shop cases run?
 
 | Case | Expected outcome | Evidence |

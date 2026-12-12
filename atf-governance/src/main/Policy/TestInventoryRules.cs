@@ -31,11 +31,16 @@ public static class TestInventoryRules
             if (module != "Shop" && declarations.Any(test => test.Ui))
                 throw new InvalidOperationException("TEST-INVENTORY: move application UI selections to the Shop owner");
             var providerCases = declarations.Where(test => test.ProviderBrowser).ToArray();
-            var expectedProviderCases = module is "Playwright" or "Selenium" ? 1 : 0;
-            if (providerCases.Length != expectedProviderCases ||
-                providerCases.Any(test => test.Ui || !test.Explicit || test.Count != 1 || test.Name != ProviderBrowserMethod))
+            string[] expectedProviderMethods = module switch
+            {
+                "Playwright" => [ProviderBrowserMethod],
+                "Selenium" => ["AStalledPageReturnsTheNativeNavigationTimeout", ProviderBrowserMethod],
+                _ => []
+            };
+            if (providerCases.Any(test => test.Ui || !test.Explicit || test.Count != 1) ||
+                !providerCases.Select(test => test.Name).Order(StringComparer.Ordinal).SequenceEqual(expectedProviderMethods))
                 throw new InvalidOperationException(
-                    $"TEST-INVENTORY: {module} must own {expectedProviderCases} explicit ProviderBrowser case(s). Use the shared browser contract with the native provider.");
+                    $"TEST-INVENTORY: {module} must own exactly these explicit ProviderBrowser cases: {string.Join(", ", expectedProviderMethods)}.");
             result[module] = declarations.Where(test => !test.Ui && !test.ProviderBrowser).Sum(test => test.Count);
             application += declarations.Where(test => test.Ui).Sum(test => test.Count);
         }
