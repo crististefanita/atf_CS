@@ -76,3 +76,16 @@ Edițiile păstrează snapshot-uri identice; schimbarea ulterioară a sursei nu 
 Fișierele execuției curente ajung în `artifacts/runs`; modulele scriu TRX în `artifacts/test-results`.
 [Testarea](../../docs/Testing.md) și [raportarea](../../docs/Reporting.md) stabilesc
 dovezile necesare înaintea acceptării unei versiuni noi.
+
+<a id="shop-pliers-verified-source"></a>
+
+## Shop pe sursa verificată
+
+Selecția Shop folosește Pliers din stoc și un cont proaspăt pentru fiecare motor. Recipisa identifică sursa care a produs rularea și leagă rezultatul nativ de Extent.
+
+[Manifestul rulărilor](shop-pliers-verified-source/manifest.json)
+
+| Motor | Trecute | Dovezi originale |
+| --- | ---: | --- |
+| Playwright | 6/6 | [Extent](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/extent-report.html) · [Rezultat nativ](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/Shop.trx) |
+| Selenium | 6/6 | [Extent](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/extent-report.html) · [Rezultat nativ](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/Shop.trx) |

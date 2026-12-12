@@ -41,7 +41,7 @@ flowchart LR
 
 - [Politica proiectului](Governance.md)
 - [Punctul de intrare pentru revizie](../../atf-governance/src/test/ProjectGovernanceTests.cs)
-- [Registrul bibliotecii comune](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md)
+- [Registrul bibliotecii comune](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
 
 </details>
 
