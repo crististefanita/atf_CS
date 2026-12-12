@@ -2,7 +2,15 @@
 
 ## At a glance
 
-Open the original reports for the six qualified Shop scenarios or the historical catalog identity check.
+Open the original reports for the qualified Shop scenarios, the Selenium component probe or the historical catalog identity check.
+
+<a id="selenium-stalled-page"></a>
+
+## Selenium component probe with a stalled page
+
+A loopback page accepts the connection and sends no response. The component probe confirms that ChromeDriver returns a native navigation timeout to Selenium after the 15-second page-load deadline.
+
+[Component test](../../atf-selenium/src/test/BrowserComponentTests.cs) · [NUnit TRX for main](selenium-stalled-page/main.trx) · [NUnit TRX for main_RO](selenium-stalled-page/main-ro.trx) · [Run manifest](selenium-stalled-page/manifest.json)
 
 <a id="shop-pliers-native-evidence"></a>
 

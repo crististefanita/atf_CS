@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "scope": "selenium-component",
+  "project": "atf-selenium/src/test/Atf.Selenium.Checks.csproj",
+  "selection": "Atf.Selenium.Checks.BrowserComponentTests.AStalledPageReturnsTheNativeNavigationTimeout",
+  "fixture": "Loopback HTTP connection held open without a response",
+  "dotnetSdk": "10.0.404",
+  "browser": "Chrome 159.0.8154.59",
+  "driver": "ChromeDriver 159.0.8154.59",
+  "pageLoadTimeoutSeconds": 15,
+  "observedException": "OpenQA.Selenium.WebDriverTimeoutException",
+  "runs": [
+    {
+      "branch": "main",
+      "sourceCommit": "533d75daa5c6acc26b9f0a8741683868668ecbcb",
+      "nativeResult": "main.trx",
+      "sha256": "987ea49b271f7b4136e60f9acac8032e82aab7cae2614a123b5b7c889f834807"
+    },
+    {
+      "branch": "main_RO",
+      "sourceCommit": "ec2f1fe038f7f8d92c900fe337bd3fad4cf2ff1e",
+      "nativeResult": "main-ro.trx",
+      "sha256": "5c25d44523ae006d21bf425c93ebeb3ecf7b5b808bd9a430112dc2efe4347ab0"
+    }
+  ]
+}
