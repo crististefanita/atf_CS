@@ -28,7 +28,7 @@ internal sealed class CatalogStage(UiActions ui, ShopEvidence evidence, ShopSett
         var selector = SelectedProduct(settings.Product);
         var selected = await ui.AwaitAsync("Configured product appears", selector, "visible",
             () => ui.ObserveAsync(selector), state => state.Visible);
-        var path = selected.Href;
+        var path = new Uri(baseUrl, selected.Href).AbsolutePath;
         var id = path[(path.LastIndexOf('/') + 1)..];
         var detailFence = await ui.TrafficMarkerAsync();
         await ui.ClickAsync("Open configured product", selector);
@@ -38,10 +38,11 @@ internal sealed class CatalogStage(UiActions ui, ShopEvidence evidence, ShopSett
             ShopControl.Quantity, ShopControl.AddToCart);
         rows.AddRange(await evidence.InteractiveAsync(ShopControl.Quantity, ShopControl.AddToCart));
         rows.Add(Comparison.Text("Configured product name", settings.Product, product.Text));
-        rows.Add(new Comparison("Selected product route", "/product/{id}", path,
-            path.StartsWith("/product/", StringComparison.Ordinal) && id.Length > 0));
+        var actualPath = (await ui.CurrentUrlAsync()).AbsolutePath;
+        var routeMatches = path.StartsWith("/product/", StringComparison.Ordinal) && id.Length > 0 && path == actualPath;
+        rows.Add(new Comparison("Selected product route", path, actualPath, routeMatches));
         IReadOnlyList<NetworkValidation> network = [];
-        if (api)
+        if (api && routeMatches)
         {
             var detail = await browserApi.AwaitAsync(detailFence, row => BrowserApi.Route(row, "GET", "/products/" + id),
                 "selected product detail");

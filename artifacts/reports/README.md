@@ -1,8 +1,29 @@
 # Catalogul rapoartelor
 
-## Pe scurt
+<a id="pe-scurt"></a>
+<a id="read-shop-report"></a>
 
-Deschide rapoartele originale pentru scenariile Shop calificate, proba de componentă Selenium sau verificarea istorică a identității produsului din catalog.
+## Cum citești un raport Shop
+
+Alege un browser din [rezultatele Shop](#shop-pliers-verified-source) și deschide scenariul după titlu.
+
+- **Acțiuni.** Urmărește pașii din browser, de la pregătire la corpul testului. Un clic consemnează o acțiune.
+- **Validări.** Compară valoarea așteptată cu cea observată la fiecare aserțiune. Fluxul exclusiv UI grupează comparațiile într-o singură validare.
+- **Dovadă API.** În scenariile cu verificări API, găsești cererea din browser, răspunsul și comparațiile făcute pe baza lor.
+- **Verdict.** Regăsește scenariul în rezultatul NUnit TRX. Audit JSON păstrează pașii și comparațiile în ordine, pentru o verificare independentă.
+
+<a id="shop-pliers-verified-source"></a>
+
+## Shop pe sursa verificată
+
+Selecția Shop folosește Pliers din stoc și un cont proaspăt pentru fiecare motor. Recipisa identifică sursa care a produs rularea și leagă rezultatul nativ de Extent.
+
+[Manifestul rulărilor](shop-pliers-verified-source/manifest.json)
+
+| Motor | Trecute | Dovezi originale |
+| --- | ---: | --- |
+| Playwright | 6/6 | [Extent](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/extent-report.html) · [Rezultat nativ](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/Shop.trx) · [Audit JSON](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/audit.json) · [Timpi](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/lifecycle.json) |
+| Selenium | 6/6 | [Extent](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/extent-report.html) · [Rezultat nativ](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/Shop.trx) · [Audit JSON](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/audit.json) · [Timpi](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/lifecycle.json) |
 
 <a id="selenium-stalled-page"></a>
 
@@ -76,16 +97,3 @@ Edițiile păstrează snapshot-uri identice; schimbarea ulterioară a sursei nu 
 Fișierele execuției curente ajung în `artifacts/runs`; modulele scriu TRX în `artifacts/test-results`.
 [Testarea](../../docs/Testing.md) și [raportarea](../../docs/Reporting.md) stabilesc
 dovezile necesare înaintea acceptării unei versiuni noi.
-
-<a id="shop-pliers-verified-source"></a>
-
-## Shop pe sursa verificată
-
-Selecția Shop folosește Pliers din stoc și un cont proaspăt pentru fiecare motor. Recipisa identifică sursa care a produs rularea și leagă rezultatul nativ de Extent.
-
-[Manifestul rulărilor](shop-pliers-verified-source/manifest.json)
-
-| Motor | Trecute | Dovezi originale |
-| --- | ---: | --- |
-| Playwright | 6/6 | [Extent](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/extent-report.html) · [Rezultat nativ](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/Shop.trx) |
-| Selenium | 6/6 | [Extent](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/extent-report.html) · [Rezultat nativ](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/Shop.trx) |

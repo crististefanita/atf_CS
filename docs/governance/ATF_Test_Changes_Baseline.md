@@ -550,3 +550,20 @@ testChanges:
 ```
 
 </details>
+
+## Ruta Shop si lizibilitatea dovezii
+
+```yaml
+testChanges:
+  - id: SHOP-REPORT-PARITY-RO
+    status: VERIFIED
+    evidenceSha256: 48302c25bd783b119f855be4e2e4531efbbdbe485b6a53bad5d5cc1b88064ecd
+    base: c44f7e8dd60871a5927584710f37d366989a9457
+    expires: 2027-01-03
+    reason: Verifica ruta produsului selectat si face validarile Shop pastrate lizibile pentru audit.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-shop/src/main/Flows/CatalogStage.cs
+      - atf-shop/src/main/Pages/CatalogPage.cs
+      - atf-shop/src/main/Pages/ProductPage.cs
+```
