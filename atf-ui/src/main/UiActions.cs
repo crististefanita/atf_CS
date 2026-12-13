@@ -169,6 +169,8 @@ public sealed class UiActions
         try { actual = await TrackBrowserOperationAsync(() => engine.TextAsync(css)); } catch (Exception failure) { await FailureAsync(title, css, started, failure); throw; }
         await ValidateAsync(Comparison.Text(title, expected, actual), css, started);
     }
+    public Task<Uri> CurrentUrlAsync() => ReadEngineAsync(engine.CurrentUrlAsync);
+
     public async Task ExpectPathPrefixAsync(string title, string prefix)
     {
         var started = Stopwatch.GetTimestamp();

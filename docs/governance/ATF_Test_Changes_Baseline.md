@@ -550,3 +550,20 @@ testChanges:
 ```
 
 </details>
+
+## Shop route and readable audit
+
+```yaml
+testChanges:
+  - id: SHOP-REPORT-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: bf8849da02e85455862f2260a08efba060d5c919995556482c9da49a1030e3b4
+    base: 6b5f7f880aabab65aecbe94b409429df08d0aa74
+    expires: 2027-01-03
+    reason: Preserve the selected product route and make retained Shop checkpoints independently readable.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-shop/src/main/Flows/CatalogStage.cs
+      - atf-shop/src/main/Pages/CatalogPage.cs
+      - atf-shop/src/main/Pages/ProductPage.cs
+```
