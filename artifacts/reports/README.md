@@ -5,12 +5,25 @@
 
 ## Cum citești un raport Shop
 
-Alege un browser din [rezultatele Shop](#shop-pliers-verified-source) și deschide scenariul după titlu.
+Descarcă raportul Extent din [rezultatele Shop](#shop-pliers-flow-parity) și deschide-l în browser. Caută scenariul după titlu.
 
 - **Acțiuni.** Urmărește pașii din browser, de la pregătire la corpul testului. Un clic consemnează o acțiune.
 - **Validări.** Compară valoarea așteptată cu cea observată la fiecare aserțiune. Fluxul exclusiv UI grupează comparațiile într-o singură validare.
 - **Dovadă API.** În scenariile cu verificări API, găsești cererea din browser, răspunsul și comparațiile făcute pe baza lor.
 - **Verdict.** Regăsește scenariul în rezultatul NUnit TRX. Audit JSON păstrează pașii și comparațiile în ordine, pentru o verificare independentă.
+
+<a id="shop-pliers-flow-parity"></a>
+
+## Calificarea fluxului Shop
+
+Cele șase scenarii au trecut pe fiecare motor. Cumpărările au folosit două bucăți Pliers din stoc, iar scenariile de cont au folosit conturi sintetice proaspete. Sursa fiecărei rulări a fost verificată.
+
+[Manifestul rulărilor](shop-pliers-flow-parity/manifest.json)
+
+| Motor | Extent | Rezultat nativ | Audit și timpi |
+| --- | --- | --- | --- |
+| Playwright | [Extent](shop-pliers-flow-parity/playwright/playwright-20261213-101442803-2a0425ae/extent-report.html) | [NUnit TRX](shop-pliers-flow-parity/playwright/playwright-20261213-101442803-2a0425ae/Shop.trx) | [Audit JSON](shop-pliers-flow-parity/playwright/playwright-20261213-101442803-2a0425ae/audit.json) · [Timpi](shop-pliers-flow-parity/playwright/playwright-20261213-101442803-2a0425ae/lifecycle.json) |
+| Selenium | [Extent](shop-pliers-flow-parity/selenium/selenium-20261213-102822987-d117ac20/extent-report.html) | [NUnit TRX](shop-pliers-flow-parity/selenium/selenium-20261213-102822987-d117ac20/Shop.trx) | [Audit JSON](shop-pliers-flow-parity/selenium/selenium-20261213-102822987-d117ac20/audit.json) · [Timpi](shop-pliers-flow-parity/selenium/selenium-20261213-102822987-d117ac20/lifecycle.json) |
 
 <a id="shop-pliers-verified-source"></a>
 
