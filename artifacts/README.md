@@ -47,3 +47,5 @@ flowchart LR
 
 The [report catalog](reports/README.md), [test strategy](../docs/Testing.md) and
 [reporting semantics](../docs/Reporting.md) identify the producing and accepting owners.
+
+The [shared report storage check](../.github/workflows/report-artifacts.yml) verifies the destinations in the [project profile](../config/atf-report-artifacts.json).
