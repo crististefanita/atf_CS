@@ -1,0 +1,24 @@
+{
+  "project": "atf_CS",
+  "edition": "main",
+  "sourceBase": "1a3c9cb6ea89247e3a432c768c25e7fdec2a8734",
+  "package": {
+    "coordinate": "atf.api:atf-reporting:1.0.0-j34",
+    "jar": "lib/atf-reporting-1.0.0-j34.jar",
+    "jarSha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4",
+    "pom": "lib/atf-reporting-1.0.0-j34.pom",
+    "pomSha256": "da477cc83354d7dbf0e6c7a5f6ce106354e51cafa73081ab58822a22c115f6f0"
+  },
+  "checks": {
+    "scope": "Java bridge build and packaged-JAR probe",
+    "selector": null,
+    "nativeTests": [],
+    "packagedJarProbe": {
+      "codeSourceVerified": true,
+      "plainComparisonPreserved": true,
+      "basicCredentialMasked": true
+    },
+    "runId": "5938c528-ac10-4145-83c2-1b8de016710a",
+    "mavenLogSha256": "bacd2b0589a064bb0c4a4e000f86aa276102f03215a2e2f330d0d5b0d0ea8c60"
+  }
+}
