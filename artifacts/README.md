@@ -47,3 +47,5 @@ flowchart LR
 
 [Catalogul rapoartelor](reports/README.md), [strategia de testare](../docs/Testing.md) și
 [semantica raportării](../docs/Reporting.md) identifică responsabilii producerii și acceptării.
+
+[Controlul comun pentru rapoarte](../.github/workflows/report-artifacts.yml) verifică destinațiile din [profilul proiectului](../config/atf-report-artifacts.json).
