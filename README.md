@@ -24,8 +24,8 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 | Playwright | 1.65.1 | `runtime` — Furnizor Chromium asincron | [Declarație](config/dotnet/Packages.props) |
 | Selenium | 4.54.0 | `runtime` — Furnizor Chromium WebDriver | [Declarație](config/dotnet/Packages.props) |
 | Java | 21 | `reporting / verification` — Găzduiește cele două biblioteci Java publicate | [Declarație](atf-reporting/bridge/pom.xml) |
-| Reporting | 1.0.0-j31 | `reporting` — API publicat pentru dovezi și inspecția HTML | [Declarație](lib/atf-reporting-1.0.0-j31.pom) |
-| ExtentReports | 5.1.2 | `reporting` — HTML în publicația Java originală | [Declarație](lib/atf-reporting-1.0.0-j31.pom) |
+| Reporting | 1.0.0-j34 | `reporting` — API publicat pentru dovezi și inspecția HTML | [Declarație](lib/atf-reporting-1.0.0-j34.pom) |
+| ExtentReports | 5.1.2 | `reporting` — HTML în publicația Java originală | [Declarație](lib/atf-reporting-1.0.0-j34.pom) |
 | Governance Kit | 1.0.0-g19 | `verification` — Legături Markdown și guvernanța modificării testelor | [Declarație](lib/governance-provenance.json) |
 | Mermaid | Markdown | `documentation` — Diagrame de arhitectură și dovezi | [Declarație](docs/Architecture.md) |
 
