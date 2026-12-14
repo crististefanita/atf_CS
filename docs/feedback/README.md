@@ -9,6 +9,7 @@ Track pending work with an owner and an observable closure criterion. Stable rul
 | F-039 | P2 | [Governance](../governance/Governance.md) | Retain native refusal and repair evidence for the matrix routes and NUnit selections. [Review scope](Testing_Selection_Review.md) |
 | F-040 | P2 | [Governance](../governance/Governance.md) | Retain the native refusal and repair for the shared RAG selector profile. [Review scope](Testing_Selection_Review.md#rag-selection-scope) |
 | F-041 | P2 | [RAG](../../atf-rag/README.md) | Cite only committed Git sources and bind the native reader to the same commit as the pilot. [Acceptance](#rag-source-admission) |
+| <a id="shop-order-id-type"></a>F-045 | P2 | [Shop contracts](../../atf-shop-contracts/README.md) | Order ID type. The `JsonValue` conversion admits `id: true` as nonblank text. Adopt the shared J8 criterion in the NUnit contract selection. The same order passes with a valid text ID and fails the ID comparison for a boolean. [Rule](../../atf-shop-contracts/src/main/ShopApiRules.cs#L62) · [Shared fixture](https://github.com/crististefanita/atf_j8/blob/main/atf-governance/contracts/shop/shop-acceptance.json) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
 
 F-032 closed. Reconcile the measured browser phases and report open and close with the native [NUnit component checks](../../atf-nunit/src/test/LifecycleTests.cs).
