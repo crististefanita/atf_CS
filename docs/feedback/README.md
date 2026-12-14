@@ -9,6 +9,7 @@ Urmărește lucrările deschise, cu responsabil și criteriu observabil de înch
 | F-039 | P2 | [Guvernanță](../governance/Governance.md) | Păstrează refuzul și remedierea native pentru trimiterile matricei și selecțiile NUnit. [Domeniul reviziei](Testing_Selection_Review.md) |
 | F-040 | P2 | [Guvernanță](../governance/Governance.md) | Păstrează refuzul și remedierea native pentru profilul comun al selectorilor RAG. [Domeniul reviziei](Testing_Selection_Review.md#rag-selection-scope) |
 | F-041 | P2 | [RAG](../../atf-rag/README.md) | Citează doar surse din commitul Git și aliniază cititorul nativ cu revizia folosită de pilot. [Acceptanță](#rag-source-admission) |
+| <a id="shop-order-id-type"></a>F-045 | P2 | [Contracte Shop](../../atf-shop-contracts/README.md) | Tipul ID-ului comenzii. Conversia `JsonValue` admite `id: true` ca text nevid. Adoptă criteriul comun J8 în selecția NUnit de contract. Aceeași comandă trece cu un ID textual valid și eșuează la comparația pentru ID când valoarea este booleană. [Regulă](../../atf-shop-contracts/src/main/ShopApiRules.cs#L62) · [Fixture comun](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-governance/contracts/shop/shop-acceptance.json) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Indică fișierul cu UTF-8 invalid. Un test cu surse mixte trebuie să păstreze citările valide și să respingă sursele invalide selectate explicit |
 
 F-032 închis. [Verificările de componentă NUnit](../../atf-nunit/src/test/LifecycleTests.cs) verifică măsurarea fazelor browserului și a deschiderii și închiderii raportului.
