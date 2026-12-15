@@ -65,17 +65,18 @@ public sealed class PassiveTraffic(TrafficJournal journal, Func<string, Task<Pas
 
     public async Task FlushAsync()
     {
-        string[] ids;
-        lock (gate) ids = pending.Keys.ToArray();
-        foreach (var id in ids) await ReadCompletedAsync(id, eagerMutation: false);
+        KeyValuePair<string, Capture>[] observation;
+        lock (gate) observation = pending.ToArray();
+        foreach (var (id, capture) in observation)
+            await ReadCompletedAsync(id, eagerMutation: false, expected: capture);
     }
 
     /// <summary>Uses the first stored-body read as soon as the original mutation completes.</summary>
     public Task ObserveCompletedMutationAsync(string requestId) => ReadCompletedAsync(requestId, eagerMutation: true);
 
-    private async Task ReadCompletedAsync(string id, bool eagerMutation)
+    private async Task ReadCompletedAsync(string id, bool eagerMutation, Capture? expected = null)
     {
-        var capture = BeginRead(id, eagerMutation);
+        var capture = BeginRead(id, eagerMutation, expected);
         if (capture is null) return;
 
         string? body = null;
@@ -87,11 +88,12 @@ public sealed class PassiveTraffic(TrafficJournal journal, Func<string, Task<Pas
         finally { FinishRead(id, capture, body); }
     }
 
-    private Capture? BeginRead(string id, bool eagerMutation)
+    private Capture? BeginRead(string id, bool eagerMutation, Capture? expected)
     {
         lock (gate)
         {
             if (!pending.TryGetValue(id, out var capture) || capture.Ended is null || capture.Reading) return null;
+            if (expected is not null && !ReferenceEquals(capture, expected)) return null;
             if (eagerMutation && (!capture.ValidStatus || capture.BodyReads != 0
                 || capture.Request.Method is not ("POST" or "PUT" or "PATCH" or "DELETE")))
                 return null;

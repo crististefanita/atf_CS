@@ -27,7 +27,13 @@ internal sealed class SeleniumTraffic
             ["maxPostDataSize"] = JsonEvidence.MaximumBytes,
             ["enableDurableMessages"] = true
         });
-        readLogs();
+        try { readLogs(); }
+        catch (Exception failure)
+        {
+            try { protocol("Network.disable", new()); }
+            catch (Exception cleanup) { FailurePreservation.Suppress(failure, cleanup); }
+            throw;
+        }
     }
 
     public async Task<long> MarkerAsync()
@@ -42,7 +48,11 @@ internal sealed class SeleniumTraffic
         return journal.Since(marker);
     }
 
-    public IReadOnlyList<TrafficJournal.Diagnostic> DiagnosticsSince(long marker) => journal.DiagnosticsSince(marker);
+    public async Task<IReadOnlyList<TrafficJournal.Diagnostic>> DiagnosticsSinceAsync(long marker)
+    {
+        await DrainAsync();
+        return journal.DiagnosticsSince(marker);
+    }
 
     private async Task DrainAsync()
     {
