@@ -74,7 +74,7 @@ internal sealed class SeleniumEngine(IWebDriver driver, IDisposable service, Tim
     public Task<long> TrafficMarkerAsync() => Traffic.MarkerAsync();
     public Task<IReadOnlyList<NetworkExchange>> TrafficSinceAsync(long marker) => Traffic.SinceAsync(marker);
     public Task<IReadOnlyList<TrafficJournal.Diagnostic>> TrafficDiagnosticsSinceAsync(long marker) =>
-        Task.FromResult(Traffic.DiagnosticsSince(marker));
+        Traffic.DiagnosticsSinceAsync(marker);
 
     private SeleniumTraffic Traffic => traffic ?? throw new InvalidOperationException("Traffic capture is not active.");
 

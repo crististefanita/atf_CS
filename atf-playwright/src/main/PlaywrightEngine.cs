@@ -36,35 +36,47 @@ internal sealed class PlaywrightEngine(IPlaywright runtime, IBrowser browser, IB
         if (traffic is not null) throw new InvalidOperationException("Traffic capture is already active.");
         var journal = new TrafficJournal(origin, 128);
         var session = await context.NewCDPSessionAsync(page).WaitAsync(protocolBudget);
-        traffic = await PlaywrightTraffic.StartAsync(session, journal, protocolBudget);
+        var capture = await PlaywrightTraffic.StartAsync(session, journal, protocolBudget);
+        ICDPSession? pump = null;
+        try
+        {
+            pump = await browser.NewBrowserCDPSessionAsync().WaitAsync(protocolBudget);
+            await PumpEventsAsync(pump);
+        }
+        catch (Exception failure)
+        {
+            await FailurePreservation.SuppressReleaseAsync(failure,
+                () => pump is null ? ValueTask.CompletedTask : new ValueTask(pump.DetachAsync().WaitAsync(protocolBudget)),
+                () => new ValueTask(capture.DetachAsync()));
+            throw;
+        }
+        eventPump = pump;
+        traffic = capture;
     }
 
-    public async Task<long> TrafficMarkerAsync()
+    public async Task<long> TrafficMarkerAsync() => (await ObserveTrafficAsync()).Marker();
+
+    public async Task<IReadOnlyList<NetworkExchange>> TrafficSinceAsync(long marker) =>
+        (await ObserveTrafficAsync()).Since(marker);
+
+    public async Task<IReadOnlyList<TrafficJournal.Diagnostic>> TrafficDiagnosticsSinceAsync(long marker) =>
+        (await ObserveTrafficAsync()).DiagnosticsSince(marker);
+
+    private async Task<TrafficJournal> ObserveTrafficAsync()
     {
         var capture = Traffic;
         await PumpEventsAsync();
         await capture.FlushAsync();
-        return capture.Journal.Marker();
+        return capture.Journal;
     }
-
-    public async Task<IReadOnlyList<NetworkExchange>> TrafficSinceAsync(long marker)
-    {
-        var capture = Traffic;
-        await PumpEventsAsync();
-        await capture.FlushAsync();
-        return capture.Journal.Since(marker);
-    }
-
-    public Task<IReadOnlyList<TrafficJournal.Diagnostic>> TrafficDiagnosticsSinceAsync(long marker) =>
-        Task.FromResult(Traffic.Journal.DiagnosticsSince(marker));
 
     private PlaywrightTraffic Traffic => traffic ?? throw new InvalidOperationException("Traffic capture is not active.");
 
-    private async Task PumpEventsAsync()
-    {
-        eventPump ??= await browser.NewBrowserCDPSessionAsync().WaitAsync(protocolBudget);
-        await eventPump.SendAsync("Browser.getVersion").WaitAsync(protocolBudget);
-    }
+    private Task PumpEventsAsync() =>
+        PumpEventsAsync(eventPump ?? throw new InvalidOperationException("Traffic capture is not active."));
+
+    private Task PumpEventsAsync(ICDPSession pump) =>
+        pump.SendAsync("Browser.getVersion").WaitAsync(protocolBudget);
 
     public async Task<Uri> CurrentUrlAsync()
     {
