@@ -1,5 +1,7 @@
 # Reporting package adoption
 
+## At a glance
+
 The C# bridge loads the qualified JAR from its runtime classpath. The native NUnit checks cover identity, typed exchange and original Extent evidence.
 
 - [Package and producer evidence](producer.json)

@@ -3,7 +3,9 @@
 <a id="at-a-glance"></a>
 <a id="read-shop-report"></a>
 
-## How to read a Shop report
+## At a glance
+
+### How to read a Shop report
 
 Download the Extent report from the [Shop results](#shop-pliers-flow-parity) and open it in your browser. Find the scenario by title.
 
@@ -33,10 +35,10 @@ The existing Shop selection uses in-stock Pliers and a fresh account per engine.
 
 [Run manifest](shop-pliers-verified-source/manifest.json)
 
-| Engine | Passed | Original evidence |
-| --- | ---: | --- |
-| Playwright | 6/6 | [Extent](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/extent-report.html) · [Native](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/Shop.trx) · [Audit JSON](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/audit.json) · [Lifecycle](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/lifecycle.json) |
-| Selenium | 6/6 | [Extent](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/extent-report.html) · [Native](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/Shop.trx) · [Audit JSON](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/audit.json) · [Lifecycle](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/lifecycle.json) |
+| Engine | Extent | Native result | Audit and timing |
+| --- | --- | --- | --- |
+| Playwright · 6/6 | [Extent](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/extent-report.html) | [Native](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/Shop.trx) | [Audit JSON](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/audit.json) · [Lifecycle](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/lifecycle.json) |
+| Selenium · 6/6 | [Extent](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/extent-report.html) | [Native](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/Shop.trx) | [Audit JSON](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/audit.json) · [Lifecycle](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/lifecycle.json) |
 
 <a id="selenium-stalled-page"></a>
 
