@@ -24,8 +24,8 @@ Selections follow project declarations; `source` denotes a local reference. Scop
 | Playwright | 1.65.1 | `runtime` — Asynchronous Chromium provider | [Declaration](config/dotnet/Packages.props) |
 | Selenium | 4.54.0 | `runtime` — WebDriver Chromium provider | [Declaration](config/dotnet/Packages.props) |
 | Java | 21 | `reporting / verification` — Host the two published Java libraries | [Declaration](atf-reporting/bridge/pom.xml) |
-| Reporting | 1.0.0-j34 | `reporting` — Published evidence API and HTML inspection | [Declaration](lib/atf-reporting-1.0.0-j34.pom) |
-| ExtentReports | 5.1.2 | `reporting` — HTML inside the original Java publication | [Declaration](lib/atf-reporting-1.0.0-j34.pom) |
+| Reporting | 1.0.0-j35 | `reporting` — Published evidence API and HTML inspection | [Declaration](lib/atf-reporting-1.0.0-j35.pom) |
+| ExtentReports | 5.1.2 | `reporting` — HTML inside the original Java publication | [Declaration](lib/atf-reporting-1.0.0-j35.pom) |
 | Governance Kit | 1.0.0-g19 | `verification` — Shared Markdown links and test-change governance | [Declaration](lib/governance-provenance.json) |
 | Mermaid | Markdown | `documentation` — Architecture and evidence diagrams | [Declaration](docs/Architecture.md) |
 
