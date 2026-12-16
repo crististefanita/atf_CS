@@ -74,6 +74,7 @@ Folosește `UiActions` în obiectele de pagină. Alege motorul la pornire și p�
 | Așteaptă starea dorită | `AwaitAsync` | Repetă citirea stării într-un singur termen până când condiția este îndeplinită. |
 | Verifică textul exact | `ExpectTextAsync` | Compară textul observat cu valoarea așteptată. |
 | Verifică prezența textului | `ExpectNonBlankAsync` | Cere o valoare completată când textul concret poate varia. |
+| Citește URL-ul curent | `CurrentUrlAsync` | Observă URI-ul browserului pentru o verificare de navigare. |
 | Verifică navigarea | `ExpectPathPrefixAsync` | Compară calea URL curentă cu prefixul așteptat. |
 | Verifică un rezultat de business | `CheckpointAsync` | Evaluează comparațiile pregătite și, unde este cazul, rezultatele API capturate. |
 | Pornește captura pasivă | `CaptureTrafficAsync` | Observă schimburile browserului pentru originea configurată. |

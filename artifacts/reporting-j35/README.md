@@ -1,5 +1,7 @@
 # Adoptarea pachetului Reporting
 
+## Pe scurt
+
 Puntea C# încarcă JAR-ul calificat din classpath. Verificările native NUnit acoperă identitatea, schimbul tipizat și dovezile Extent originale.
 
 - [Pachetul și dovezile producătorului](producer.json)

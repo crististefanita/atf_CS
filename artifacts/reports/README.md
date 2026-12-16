@@ -3,7 +3,9 @@
 <a id="pe-scurt"></a>
 <a id="read-shop-report"></a>
 
-## Cum citești un raport Shop
+## Pe scurt
+
+### Cum citești un raport Shop
 
 Descarcă raportul Extent din [rezultatele Shop](#shop-pliers-flow-parity) și deschide-l în browser. Caută scenariul după titlu.
 
@@ -33,10 +35,10 @@ Selecția Shop folosește Pliers din stoc și un cont proaspăt pentru fiecare m
 
 [Manifestul rulărilor](shop-pliers-verified-source/manifest.json)
 
-| Motor | Trecute | Dovezi originale |
-| --- | ---: | --- |
-| Playwright | 6/6 | [Extent](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/extent-report.html) · [Rezultat nativ](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/Shop.trx) · [Audit JSON](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/audit.json) · [Timpi](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/lifecycle.json) |
-| Selenium | 6/6 | [Extent](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/extent-report.html) · [Rezultat nativ](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/Shop.trx) · [Audit JSON](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/audit.json) · [Timpi](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/lifecycle.json) |
+| Motor | Extent | Rezultat nativ | Audit și timpi |
+| --- | --- | --- | --- |
+| Playwright · 6/6 | [Extent](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/extent-report.html) | [Rezultat nativ](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/Shop.trx) | [Audit JSON](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/audit.json) · [Timpi](shop-pliers-verified-source/playwright/playwright-20261212-205656355-598706e1/lifecycle.json) |
+| Selenium · 6/6 | [Extent](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/extent-report.html) | [Rezultat nativ](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/Shop.trx) | [Audit JSON](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/audit.json) · [Timpi](shop-pliers-verified-source/selenium/selenium-20261212-210813901-7ff56412/lifecycle.json) |
 
 <a id="selenium-stalled-page"></a>
 
