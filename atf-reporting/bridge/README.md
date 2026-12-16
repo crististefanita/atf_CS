@@ -59,4 +59,6 @@ dovezile cazurilor în `audit.json`. Rapoartele istorice de catalog păstrează
 
 Vezi [raportarea](../../docs/Reporting.md) și [declarația de build](pom.xml).
 
+Răspunsul de audit citește previzualizarea comparației. Deschide detaliile valorii în Extent pentru a citi valoarea integrală.
+
 [Modulul de guvernanță](../../atf-governance/README.md) deține puntea Java separată pentru verificările Markdown comune.

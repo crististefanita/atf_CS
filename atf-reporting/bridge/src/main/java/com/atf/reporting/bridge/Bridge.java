@@ -2,6 +2,7 @@ package com.atf.reporting.bridge;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.jsoup.nodes.Element;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -151,7 +152,7 @@ public final class Bridge {
             run.inspectCandidate(candidate);
             var document = org.jsoup.Jsoup.parse(Files.readString(candidate));
             var comparisons = document.select("#test-view table.helm-validation-table tbody > tr").stream()
-                    .map(row -> row.select("td").stream().map(org.jsoup.nodes.Element::text).toList()).toList();
+                    .map(row -> row.select("td").stream().map(Bridge::comparisonPreview).toList()).toList();
             var actions = document.select("#test-view details.atf-ui-action-sequence").stream()
                     .map(owner -> Map.of("collapsed", !owner.hasAttr("open"), "rows", owner.select("table.atf-ui-action-table tbody > tr").stream().map(org.jsoup.nodes.Element::text).toList())).toList();
             return Map.of("inspected", true, "comparisons", comparisons, "actions", actions);
@@ -160,6 +161,11 @@ public final class Bridge {
             if (run == null || active != null) throw new IllegalStateException("Finish every invocation before closing the report"); run.close(); closed = true; return Map.of("path", run.path().toString(), "inspected", true);
         default: throw new IllegalArgumentException("Unknown protocol operation: " + op);
         }
+    }
+
+    private static String comparisonPreview(Element cell) {
+        var summary = cell.selectFirst("details.atf-ui-value > summary");
+        return summary == null ? cell.text() : summary.text();
     }
 
     private static List<Comparison> comparisons(JsonNode rows) {

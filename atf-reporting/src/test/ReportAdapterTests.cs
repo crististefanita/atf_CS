@@ -19,7 +19,13 @@ public sealed class ReportAdapterTests
         using var audit = JsonDocument.Parse(await File.ReadAllTextAsync(run.AuditPath));
         Assert.That(audit.RootElement.GetProperty("htmlSha256").GetString(),
             Is.EqualTo(Convert.ToHexStringLower(SHA256.HashData(await File.ReadAllBytesAsync(run.Path)))));
-        var inspection = await run.InspectCandidateAsync(run.Path); var row = inspection.GetProperty("comparisons")[0]; Assert.That(row[1].GetString()!.Length, Is.EqualTo(240)); Assert.That(row[2].GetString(), Is.EqualTo(row[1].GetString())); Assert.That(row[1].GetString(), Does.EndWith("…"));
+        var inspection = await run.InspectCandidateAsync(run.Path);
+        var row = inspection.GetProperty("comparisons")[0];
+        Assert.That(row[0].GetString(), Is.EqualTo("Caller comparison"));
+        Assert.That(row[1].GetString()!.Length, Is.EqualTo(240));
+        Assert.That(row[2].GetString(), Is.EqualTo(row[1].GetString()));
+        Assert.That(row[1].GetString(), Does.EndWith("…"));
+        Assert.That(html, Does.Contain(value.TrimEnd()));
         var altered = html.Replace("✅", "❌", StringComparison.Ordinal).Replace("&#9989;", "&#10060;", StringComparison.Ordinal); Assert.That(altered, Is.Not.EqualTo(html)); var candidate = run.Path + ".altered.html"; await File.WriteAllTextAsync(candidate, altered); Assert.ThrowsAsync<InvalidOperationException>(async () => await run.InspectCandidateAsync(candidate)); Assert.That((await run.InspectCandidateAsync(run.Path)).GetProperty("inspected").GetBoolean(), Is.True);
         var changedPresentation = html.Replace("</head>", "<style>body{width:222px}</style></head>", StringComparison.Ordinal);
         Assert.That(changedPresentation, Is.Not.EqualTo(html));
