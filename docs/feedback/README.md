@@ -35,3 +35,34 @@ Păstrează inventarul de dovezi și verdictul reținut de pilot. Aplică F-036 
 Închis după ce cele șase scenarii NUnit au trecut pe ambele motoare cu aceleași dovezi de business, în aceeași ordine. [Manifestul calificării](../../artifacts/reports/shop-pliers-20261209/manifest.json)
 
 Testele de admitere resping fișierele TRX străine și numele de produs contradictorii. [Testele native de admitere](../../atf-governance/src/test/NativeRunEvidenceTests.cs)
+
+<details>
+<summary><strong>Control tehnic pentru adoptarea Reporting</strong></summary>
+
+```yaml
+testChanges:
+  - id: CS-REPORTING-J35-EN
+    status: ACTIVE
+    base: 09cd5e810a5be7d7059c2dfdd6743537b4ba0ffa
+    expires: 2027-01-16
+    reason: Select the original producer-qualified Reporting pair and verify the loaded bridge coordinate and exact artifact bytes.
+    proof: dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate
+    paths:
+      - lib/library-provenance.json
+      - atf-reporting/bridge/pom.xml
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/Bridge.java
+      - atf-governance/src/test/ProjectGovernanceTests.cs
+  - id: CS-REPORTING-J35-RO
+    status: ACTIVE
+    base: fcbd648fdcafbf9151592f704e6ed6edb81a017f
+    expires: 2027-01-16
+    reason: Select the original producer-qualified Reporting pair and verify the loaded bridge coordinate and exact artifact bytes.
+    proof: dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate
+    paths:
+      - lib/library-provenance.json
+      - atf-reporting/bridge/pom.xml
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/Bridge.java
+      - atf-governance/src/test/ProjectGovernanceTests.cs
+```
+
+</details>

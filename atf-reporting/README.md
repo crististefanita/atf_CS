@@ -26,8 +26,8 @@ Selecțiile urmează declarațiile proiectului; `source` indică o referință l
 | NUnit3TestAdapter | 6.3.1 | `verification` — Descoperă verificările NUnit în runnerul nativ | [Declarație](src/test/Atf.Reporting.Checks.csproj) |
 | Microsoft.NET.Test.Sdk | 17.13.0 | `verification` — Găzduiește execuția nativă și rezultatele TRX | [Declarație](src/test/Atf.Reporting.Checks.csproj) |
 | Java | 21 | `reporting` — Găzduiește procesul original de raportare | [Declarație](bridge/pom.xml) |
-| Reporting | 1.0.0-j34 | `reporting` — API publicat pentru dovezi și inspecția HTML | [Declarație](../lib/atf-reporting-1.0.0-j34.pom) |
-| ExtentReports | 5.1.2 | `reporting` — HTML în publicația Java originală | [Declarație](../lib/atf-reporting-1.0.0-j34.pom) |
+| Reporting | 1.0.0-j35 | `reporting` — API publicat pentru dovezi și inspecția HTML | [Declarație](../lib/atf-reporting-1.0.0-j35.pom) |
+| ExtentReports | 5.1.2 | `reporting` — HTML în publicația Java originală | [Declarație](../lib/atf-reporting-1.0.0-j35.pom) |
 
 </details>
 

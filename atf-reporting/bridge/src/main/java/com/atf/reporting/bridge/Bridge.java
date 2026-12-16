@@ -8,6 +8,7 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.time.Duration;
 import java.util.*;
+import java.util.jar.JarFile;
 
 /** Versioned local transport only; the pinned publication owns rendering and artifact inspection. */
 public final class Bridge {
@@ -80,7 +81,16 @@ public final class Bridge {
         case "hello": {
             fields(data);
             Path origin = Path.of(atf.reporting.ui.UiExtentReportSession.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-            return Map.of("protocol", 1, "coordinate", "atf.api:atf-reporting:1.0.0-j34", "jarSha256", HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(origin))));
+            var coordinates = new Properties();
+            try (var jar = new JarFile(origin.toFile())) {
+                var entry = jar.getJarEntry("META-INF/maven/atf.api/atf-reporting/pom.properties");
+                if (entry == null) throw new IllegalStateException("Missing Reporting Maven identity in loaded JAR");
+                try (var metadata = jar.getInputStream(entry)) { coordinates.load(metadata); }
+            }
+            var coordinate = String.join(":", coordinates.getProperty("groupId", ""),
+                    coordinates.getProperty("artifactId", ""), coordinates.getProperty("version", ""));
+            var sha256 = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(origin)));
+            return Map.of("protocol", 1, "coordinate", coordinate, "jarSha256", sha256);
         }
         case "open": {
             if (run != null) throw new IllegalStateException("A report is already open");

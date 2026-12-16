@@ -147,7 +147,11 @@ public sealed class ProjectGovernanceTests
     public void PhysicalReportingPairMatchesRecordedProducerProvenance()
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Root, "lib", "library-provenance.json"))); var libraries = json.RootElement.GetProperty("libraries"); Assert.That(libraries.GetArrayLength(), Is.EqualTo(1)); var library = libraries[0];
-        Assert.That(library.GetProperty("coordinate").GetString(), Is.EqualTo("atf.api:atf-reporting:1.0.0-j34"));
+        var bridge = System.Xml.Linq.XDocument.Load(Path.Combine(Root, "atf-reporting", "bridge", "pom.xml")).Root!;
+        var ns = bridge.Name.Namespace;
+        var version = bridge.Element(ns + "properties")?.Element(ns + "atf.reporting.version")?.Value;
+        Assert.That(version, Is.Not.Null.And.Not.Empty, "LIBRARY-ORIGIN: Declare the Reporting version in the bridge POM");
+        Assert.That(library.GetProperty("coordinate").GetString(), Is.EqualTo($"atf.api:atf-reporting:{version}"));
         foreach (var kind in new[] { "jar", "pom" }) Assert.That(Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(Root, library.GetProperty(kind).GetString()!)))), Is.EqualTo(library.GetProperty(kind + "Sha256").GetString()), "LIBRARY-ORIGIN: Repair hint: restore the original publication pair");
         using var jar = ZipFile.OpenRead(Path.Combine(Root, library.GetProperty("jar").GetString()!)); Assert.That(jar.GetEntry("atf/reporting/ui/UiExtentReportSession.class"), Is.Not.Null); Assert.That(jar.Entries.Any(e => e.FullName.StartsWith("com/atf/", StringComparison.Ordinal)), Is.False);
         Assert.That(File.ReadAllText(Path.Combine(Root, "config", "atf.yaml")), Does.Contain("assertionMaxDisplayCharacters: 240"));
