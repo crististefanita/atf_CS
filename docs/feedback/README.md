@@ -52,6 +52,7 @@ testChanges:
       - atf-reporting/bridge/pom.xml
       - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/Bridge.java
       - atf-governance/src/test/ProjectGovernanceTests.cs
+      - atf-reporting/src/test/ReportAdapterTests.cs
   - id: CS-REPORTING-J35-RO
     status: ACTIVE
     base: fcbd648fdcafbf9151592f704e6ed6edb81a017f
@@ -63,6 +64,7 @@ testChanges:
       - atf-reporting/bridge/pom.xml
       - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/Bridge.java
       - atf-governance/src/test/ProjectGovernanceTests.cs
+      - atf-reporting/src/test/ReportAdapterTests.cs
 ```
 
 </details>

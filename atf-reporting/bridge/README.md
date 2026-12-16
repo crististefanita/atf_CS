@@ -59,4 +59,6 @@ the case evidence in `audit.json`. Historical catalog reports retain their origi
 
 See [reporting](../../docs/Reporting.md) and the [build declaration](pom.xml).
 
+The audit response reads the comparison preview. Open the value disclosure in Extent to read the complete value.
+
 The [governance module](../../atf-governance/README.md) owns the separate Java bridge for shared Markdown checks.
