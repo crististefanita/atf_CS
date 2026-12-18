@@ -584,3 +584,24 @@ testChanges:
       - atf-shop-contracts/src/test/shop-acceptance.json
       - atf-shop/src/main/Configuration/ShopSettings.cs
 ```
+
+## CS-SHOP-COMPONENTS-EN
+
+```yaml
+testChanges:
+  - id: CS-SHOP-COMPONENTS-EN
+    status: VERIFIED
+    evidenceSha256: 7af0d37c2de99ff36d7f06745eb34a0b9913839e0aa4a82215d3555d727a80d4
+    base: 96d8fb1a0e18d6bdf0d501d7c50e33c9b8354cd1
+    expires: 2027-01-08
+    reason: Apply the requested Shop change and verify its exact protected paths with the native selection.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/ReportEvidenceReview.java
+      - atf-reporting/src/test/ReportAdapterTests.cs
+      - atf-shop/src/main/Flows/CatalogStage.cs
+      - atf-shop/src/main/Pages/ProductPage.cs
+      - atf-shop/src/test/Fixtures/ShopFlowFixture.cs
+      - atf-shop/src/test/ProductNameTests.cs
+```
