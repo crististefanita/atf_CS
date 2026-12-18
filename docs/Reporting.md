@@ -116,6 +116,8 @@ Controalele native de componentă verifică granițele prin JAR-ul real.
 
 ## Admiterea rulării Shop
 
+Pentru un raport mixt UI/API, puntea confruntă valorile, verdictele și capturile Extent cu auditul sursă, la fiecare checkpoint. [Probele de componentă](../atf-reporting/src/test/ReportAdapterTests.cs)
+
 Auditul păstrează identitatea sesiunii și SHA-256 pentru HTML-ul original. Fiecare caz NUnit scrie aceeași identitate în TRX.
 
 Verificarea refuză un TRX din altă sesiune și un nume de produs contradictoriu chiar dacă verdictul publicat indică trecerea.

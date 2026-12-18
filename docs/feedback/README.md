@@ -9,7 +9,6 @@ Urmărește lucrările deschise, cu responsabil și criteriu observabil de înch
 | F-039 | P2 | [Guvernanță](../governance/Governance.md) | Păstrează refuzul și remedierea native pentru trimiterile matricei și selecțiile NUnit. [Domeniul reviziei](Testing_Selection_Review.md) |
 | F-040 | P2 | [Guvernanță](../governance/Governance.md) | Păstrează refuzul și remedierea native pentru profilul comun al selectorilor RAG. [Domeniul reviziei](Testing_Selection_Review.md#rag-selection-scope) |
 | F-041 | P2 | [RAG](../../atf-rag/README.md) | Citează doar surse din commitul Git și aliniază cititorul nativ cu revizia folosită de pilot. [Acceptanță](#rag-source-admission) |
-| F-046 | P2 | [Raportare](../Reporting.md) | Aplică inventarul dovezilor păstrate la sursă și unui raport Shop cu UI și API. Puntea trece la inspecția generală a artefactului când un caz conține dovezi API imbricate. Păstrează amprenta HTML-ului original și respinge o comparație lipsă sau o captură PNG schimbată într-o probă mixtă de componentă. [Puntea](../../atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java) · [Probele de componentă](../../atf-reporting/src/test/ReportAdapterTests.cs) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Indică fișierul cu UTF-8 invalid. Un test cu surse mixte trebuie să păstreze citările valide și să respingă sursele invalide selectate explicit |
 
 <a id="shop-order-id-type"></a>
@@ -72,3 +71,25 @@ testChanges:
 ```
 
 </details>
+
+F-046 închis. Proba mixtă respinge rândul API lipsă, valoarea schimbată și captura înlocuită. [Proba NUnit](../../atf-reporting/src/test/ReportAdapterTests.cs)
+
+## CS-SHOP-COMPONENTS-RO
+
+```yaml
+testChanges:
+  - id: CS-SHOP-COMPONENTS-RO
+    status: ACTIVE
+    base: 5f0b793ab7b0ca64ce6267cd15a05cd1f2c0b769
+    expires: 2027-01-08
+    reason: Aplică schimbarea Shop cerută și verifică exact căile protejate în selecția nativă.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/ReportEvidenceReview.java
+      - atf-reporting/src/test/ReportAdapterTests.cs
+      - atf-shop/src/main/Flows/CatalogStage.cs
+      - atf-shop/src/main/Pages/ProductPage.cs
+      - atf-shop/src/test/Fixtures/ShopFlowFixture.cs
+      - atf-shop/src/test/ProductNameTests.cs
+```

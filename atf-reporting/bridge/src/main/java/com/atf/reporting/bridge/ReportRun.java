@@ -2,6 +2,7 @@ package com.atf.reporting.bridge;
 
 import com.atf.reporting.bridge.Bridge.Closeables;
 import com.atf.reporting.bridge.Bridge.RunConfiguration;
+import com.atf.reporting.ReportEvidenceReview;
 import atf.reporting.artifact.ReportArtifactInspector;
 import atf.reporting.artifact.ReportArtifactProfile;
 import atf.reporting.configuration.ReportEnvironmentField;
@@ -91,7 +92,19 @@ public final class ReportRun implements AutoCloseable {
                 && nestedApi && cases.stream().filter(ReportCase::hasApi).allMatch(ReportCase::rejectedCaptureGap))).toList();
         if (!violations.isEmpty()) throw new IllegalStateException("Published report contract failed: " + violations
                 + "; Repair hint: compare the source-authored UI inventory with the original HTML. Check phase, step and comparison ownership, then verify the pinned library pair.");
+        if (nestedApi) inspectMixedEvidence(candidate);
         if (!digest(candidate).equals(originalDigest)) throw new IllegalStateException("REPORT-ORIGIN: restore the original publisher bytes");
+    }
+
+    private void inspectMixedEvidence(Path candidate) {
+        List<String> findings;
+        try {
+            findings = ReportEvidenceReview.inspect(candidate,
+                    new ObjectMapper().valueToTree(Map.of("cases", cases.stream().map(ReportCase::audit).toList())));
+        } catch (Exception failure) {
+            throw new IllegalStateException("REPORT-EVIDENCE: restore a parseable original Tests view", failure);
+        }
+        if (!findings.isEmpty()) throw new IllegalStateException(String.join("\n", findings));
     }
 
     private void retainAudit() {

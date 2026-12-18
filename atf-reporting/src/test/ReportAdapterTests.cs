@@ -2,6 +2,7 @@ using Atf.Core;
 using Atf.Reporting;
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 namespace Atf.Reporting.Checks;
 
 [NonParallelizable]
@@ -48,9 +49,33 @@ public sealed class ReportAdapterTests
             [new NetworkValidation(exchange, [Comparison.Text("Independent API invoice", "INV-B", "INV-A")])]));
         await report.BeginCleanupAsync(Outcome.PASS);
         Assert.That(await report.FinishAsync(Outcome.PASS), Is.EqualTo(Outcome.FAIL));
+        var uiOnly = await run.OpenCaseAsync("AuditProbe", "Atf.Component", "UI-only checkpoint");
+        await uiOnly.ReadyAsync("Recording component port");
+        await uiOnly.AcceptAsync(Validation("Independent UI total", "20.00", "20.00"));
+        await uiOnly.BeginCleanupAsync(Outcome.PASS);
+        Assert.That(await uiOnly.FinishAsync(Outcome.PASS), Is.EqualTo(Outcome.PASS));
         await run.FlushAsync();
         var html = await File.ReadAllTextAsync(run.Path);
         Assert.That(html, Does.Contain("Independent API invoice").And.Contain("UI invoice"));
+        Assert.That((await run.InspectCandidateAsync(run.Path)).GetProperty("inspected").GetBoolean(), Is.True);
+
+        var rowPattern = @"<tr\b[^>]*>(?:(?!</tr>)[\s\S])*Independent API invoice(?:(?!</tr>)[\s\S])*</tr>";
+        var changedPng = Convert.ToBase64String(Convert.FromBase64String(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGNgAAIAAAUAAen63NgAAAAASUVORK5CYII="));
+        foreach (var (altered, finding) in new[]
+        {
+            (Regex.Replace(html, rowPattern, ""), "REPORT-ROWS"),
+            (html.Replace("INV-B", "INV-C", StringComparison.Ordinal), "REPORT-VALUES"),
+            (html.Replace(Convert.ToBase64String(Png()), changedPng, StringComparison.Ordinal), "REPORT-PNG"),
+        })
+        {
+            Assert.That(altered, Is.Not.EqualTo(html));
+            var candidate = run.Path + $".{finding}.html";
+            await File.WriteAllTextAsync(candidate, altered);
+            var refusal = Assert.ThrowsAsync<InvalidOperationException>(async () => await run.InspectCandidateAsync(candidate));
+            Assert.That(refusal!.Message, Does.Contain(finding));
+        }
+
         using var source = JsonDocument.Parse(await File.ReadAllTextAsync(run.AuditPath));
         var item = source.RootElement.GetProperty("cases")[0];
         Assert.That(item.GetProperty("method").GetString(), Is.EqualTo("PublishObservation"));
