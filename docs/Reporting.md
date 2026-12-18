@@ -116,6 +116,8 @@ Native component controls exercise these boundaries against the real JAR.
 
 ## Shop run admission
 
+For a mixed UI/API report, the bridge checks Extent values, verdicts and screenshots against the source audit at each checkpoint. [Component probes](../atf-reporting/src/test/ReportAdapterTests.cs)
+
 The audit retains the session identity and SHA-256 of the original HTML. Each NUnit case writes that identity to TRX.
 
 Admission rejects a TRX from another session and contradictory product names even when the reported verdict passes.

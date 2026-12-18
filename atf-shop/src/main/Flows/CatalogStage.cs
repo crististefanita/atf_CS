@@ -33,11 +33,11 @@ internal sealed class CatalogStage(UiActions ui, ShopEvidence evidence, ShopSett
         var detailFence = await ui.TrafficMarkerAsync();
         await ui.ClickAsync("Open configured product", selector);
         var product = await ui.AwaitAsync("Product identity settles", ShopControl.ProductName.Selector, settings.Product,
-            () => ui.ObserveAsync(ShopControl.ProductName.Selector), state => state.Visible && state.Text == settings.Product);
+            new ProductPage(ui).ObserveNameAsync, name => name == settings.Product);
         var rows = await evidence.RenderedAsync(ShopControl.ProductName, ShopControl.Price, ShopControl.Description,
             ShopControl.Quantity, ShopControl.AddToCart);
         rows.AddRange(await evidence.InteractiveAsync(ShopControl.Quantity, ShopControl.AddToCart));
-        rows.Add(Comparison.Text("Configured product name", settings.Product, product.Text));
+        rows.Add(Comparison.Text("Configured product name", settings.Product, product));
         var actualPath = (await ui.CurrentUrlAsync()).AbsolutePath;
         var routeMatches = path.StartsWith("/product/", StringComparison.Ordinal) && id.Length > 0 && path == actualPath;
         rows.Add(new Comparison("Selected product route", path, actualPath, routeMatches));

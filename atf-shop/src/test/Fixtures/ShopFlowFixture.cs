@@ -13,6 +13,7 @@ internal sealed class ShopFlowFixture : IUiEngine, IUiAuditSink
     public List<UiAuditEvent> Events { get; } = [];
     public IReadOnlyList<NetworkExchange> Rows { get; init; } = [];
     public IReadOnlyList<string> AccountHeadings { get; init; } = ["Login"];
+    public IReadOnlyDictionary<string, ElementState> Observations { get; init; } = new Dictionary<string, ElementState>();
     public int CaptureCalls { get; private set; }
     public int Clicks { get; private set; }
     public int AccountHeadingReads { get; private set; }
@@ -27,6 +28,7 @@ internal sealed class ShopFlowFixture : IUiEngine, IUiAuditSink
     public Task<byte[]> ScreenshotAsync() => Task.FromResult<byte[]>([]);
     public Task<ElementState> ObserveAsync(string selector)
     {
+        if (Observations.TryGetValue(selector, out var state)) return Task.FromResult(state);
         if (selector == ShopControl.Confirmation.Selector) OrderConfirmationReads++;
         var text = selector == ShopControl.Account.Selector ? AccountHeadings[Math.Min(AccountHeadingReads++, AccountHeadings.Count - 1)] : "";
         return Task.FromResult(new ElementState(text, "", "", "", "block", "visible", true, true, 1, 100, 20));

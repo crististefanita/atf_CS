@@ -9,7 +9,6 @@ Track pending work with an owner and an observable closure criterion. Stable rul
 | F-039 | P2 | [Governance](../governance/Governance.md) | Retain native refusal and repair evidence for the matrix routes and NUnit selections. [Review scope](Testing_Selection_Review.md) |
 | F-040 | P2 | [Governance](../governance/Governance.md) | Retain the native refusal and repair for the shared RAG selector profile. [Review scope](Testing_Selection_Review.md#rag-selection-scope) |
 | F-041 | P2 | [RAG](../../atf-rag/README.md) | Cite only committed Git sources and bind the native reader to the same commit as the pilot. [Acceptance](#rag-source-admission) |
-| F-046 | P2 | [Reporting](../Reporting.md) | Apply the authored evidence inventory to a mixed UI/API Shop report. The bridge currently falls back to general artifact inspection when any case includes nested API evidence. Preserve the original HTML digest and reject a missing comparison or changed checkpoint PNG in a mixed component capture. [Bridge](../../atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java) · [Component checks](../../atf-reporting/src/test/ReportAdapterTests.cs) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
 
 <a id="shop-order-id-type"></a>
@@ -72,3 +71,25 @@ testChanges:
 ```
 
 </details>
+
+F-046 closed. The mixed probe rejects a missing API row, changed comparison and substituted screenshot. [NUnit probe](../../atf-reporting/src/test/ReportAdapterTests.cs)
+
+## CS-SHOP-COMPONENTS-EN
+
+```yaml
+testChanges:
+  - id: CS-SHOP-COMPONENTS-EN
+    status: ACTIVE
+    base: 96d8fb1a0e18d6bdf0d501d7c50e33c9b8354cd1
+    expires: 2027-01-08
+    reason: Apply the requested Shop change and verify its exact protected paths with the native selection.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/ReportEvidenceReview.java
+      - atf-reporting/src/test/ReportAdapterTests.cs
+      - atf-shop/src/main/Flows/CatalogStage.cs
+      - atf-shop/src/main/Pages/ProductPage.cs
+      - atf-shop/src/test/Fixtures/ShopFlowFixture.cs
+      - atf-shop/src/test/ProductNameTests.cs
+```
