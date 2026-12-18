@@ -26,7 +26,9 @@ public sealed record ShopSettings(Uri Api, string Product, int Quantity, string 
         if (Path.IsPathRooted(account) || account.Split(['/', '\\']).Any(part => part is "." or ".." or ""))
             throw new InvalidDataException("Shop account file must use a relative project path without traversal.");
         var accountPath = Path.GetFullPath(account, root);
-        return new ShopSettings(api, Value("product.name"), quantity, payment,
+        var product = Override("ATF_SHOP_PRODUCT_NAME", "product.name");
+        if (string.IsNullOrWhiteSpace(product)) throw new InvalidDataException("Shop product name must contain text.");
+        return new ShopSettings(api, product, quantity, payment,
             new Guest(Value("guest.email"), Value("guest.firstName"), Value("guest.lastName")),
             new Billing(Value("billing.country"), Value("billing.postalCode"), Value("billing.houseNumber"),
                 Value("billing.street"), Value("billing.city"), Value("billing.state")), accountPath);

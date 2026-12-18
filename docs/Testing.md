@@ -74,6 +74,8 @@ Selecția locală de browser rulează contractul comun. Diagnosticul Selenium pe
 
 Căutarea preia termenul din URL când câmpul JSON lipsește sau este null. Comanda cere un ID textual nevid. [Comparațiile Shop](../atf-shop-contracts/src/main/ShopApiRules.cs)
 
+Setează `ATF_SHOP_PRODUCT_NAME` la numele exact al unui produs în stoc înainte de calificare. Păstrează produsul și cantitatea pe ambele motoare și consemnează identitatea în dovada rulării.
+
 ## Separă nivelurile de dovadă
 
 - Fiecare modul își păstrează verificările de componentă în `src/test`. Probele NUnit imbricate exercită eșecuri așteptate.
