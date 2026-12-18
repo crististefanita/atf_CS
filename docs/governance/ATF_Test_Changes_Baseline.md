@@ -657,4 +657,14 @@ testChanges:
     paths:
       - atf-governance/src/main/Program.cs
       - test.ps1
+  - id: CS-SHOP-CATALOG-RO
+    status: VERIFIED
+    evidenceSha256: fcd54eb63631a286e6a37082cfb3a52529b72465346bb54c61edcb384071f2d1
+    base: 850c6ad27f100b81fecb776ec21266f6024af9fb
+    expires: 2027-01-08
+    reason: Expune verificarea catalogului păstrat și alinează selecția implicită cu inventarul nativ.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/src/main/Program.cs
+      - test.ps1
 ```
