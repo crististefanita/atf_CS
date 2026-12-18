@@ -72,6 +72,8 @@ Selecția locală de browser rulează contractul comun. Diagnosticul Selenium pe
 | Vizitator, exclusiv UI | Fluxul ajunge la confirmarea așteptată | Verificări UI pe etape |
 | Vizitator, flux unic | Parcursul UI continuu ajunge la confirmarea așteptată | Acțiune compusă și comparație UI |
 
+Căutarea preia termenul din URL când câmpul JSON lipsește sau este null. Comanda cere un ID textual nevid. [Comparațiile Shop](../atf-shop-contracts/src/main/ShopApiRules.cs)
+
 ## Separă nivelurile de dovadă
 
 - Fiecare modul își păstrează verificările de componentă în `src/test`. Probele NUnit imbricate exercită eșecuri așteptate.

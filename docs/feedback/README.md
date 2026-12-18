@@ -68,3 +68,21 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Aprobarea alinierii contractului Shop</strong></summary>
+
+```yaml
+testChanges:
+  - id: CS-SHOP-PARITY-RO
+    status: ACTIVE
+    base: ce06864c3b7addb116c138aa1dc589496c06e91c
+    expires: 2027-01-08
+    reason: Aplică remedierea aprobată a contractului Shop și verifică prin poarta nativă căile protejate declarate.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-shop-contracts/src/main/ShopApiRules.cs
+      - atf-shop-contracts/src/test/shop-acceptance.json
+```
+
+</details>
