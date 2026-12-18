@@ -1,0 +1,12 @@
+{
+  "sourceRevision": "c18ce1cc01640dced7bb6fb5d4f4d9805e6c0394",
+  "engine": "playwright",
+  "runId": "playwright-20261218-141121825-9de07508",
+  "application": "https://practicesoftwaretesting.com",
+  "product": "Hammer",
+  "productId": "01MA4Q8A77M04W8M209ZCZ0G2W",
+  "unitPrice": 12.58,
+  "quantity": 2,
+  "independentPurchaseObservations": 5,
+  "accountIdentitySha256": "c1491146c2c4be8770dfa2e539bede40cf16c949ae53c3579a4dd51d02a5db59"
+}

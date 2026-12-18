@@ -14,6 +14,19 @@ Download the Extent report from the [Shop results](#shop-pliers-flow-parity) and
 - **API evidence.** In scenarios with API checks, read the browser request, response and the comparisons made on them.
 - **Verdict.** Match the scenario to its entry in NUnit TRX. Audit JSON preserves the ordered steps and comparisons for independent inspection.
 
+<a id="shop-configured-product"></a>
+
+## Shop with a configured product
+
+The six scenarios passed on each engine. Purchases used two in-stock Hammer units. Each engine used a fresh synthetic account and passed source verification.
+
+[Run manifest](shop-configured-product/manifest.json)
+
+| Engine | Report | Native result | Audit and timing |
+| --- | --- | --- | --- |
+| Playwright · 6/6 | [Extent](shop-configured-product/playwright/playwright-20261218-141121825-9de07508/extent-report.html) | [NUnit TRX](shop-configured-product/playwright/playwright-20261218-141121825-9de07508/Shop.trx) | [Audit JSON](shop-configured-product/playwright/playwright-20261218-141121825-9de07508/audit.json) · [Lifecycle](shop-configured-product/playwright/playwright-20261218-141121825-9de07508/lifecycle.json) |
+| Selenium · 6/6 | [Extent](shop-configured-product/selenium/selenium-20261218-142048869-a3b487e6/extent-report.html) | [NUnit TRX](shop-configured-product/selenium/selenium-20261218-142048869-a3b487e6/Shop.trx) | [Audit JSON](shop-configured-product/selenium/selenium-20261218-142048869-a3b487e6/audit.json) · [Lifecycle](shop-configured-product/selenium/selenium-20261218-142048869-a3b487e6/lifecycle.json) |
+
 <a id="shop-pliers-flow-parity"></a>
 
 ## Shop flow qualification
