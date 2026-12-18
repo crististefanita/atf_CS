@@ -125,3 +125,9 @@ Both editions retain identical snapshots; a later source change is not automatic
 Current execution files go under the configured `artifacts/runs`; module TRX files go under
 `artifacts/test-results`. [Testing](../../docs/Testing.md) and [reporting](../../docs/Reporting.md)
 define the evidence required before accepting a new release.
+
+<a id="shop-shared-pliers"></a>
+
+## Pliers on both engines
+
+One ToolShop instance, one product and a fresh account per engine. The manifest connects all 12 verdicts to the original files and producing source. [Run manifest](shop-shared-pliers/manifest.json)
