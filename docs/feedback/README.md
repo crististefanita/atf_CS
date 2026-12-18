@@ -9,9 +9,12 @@ Urmărește lucrările deschise, cu responsabil și criteriu observabil de înch
 | F-039 | P2 | [Guvernanță](../governance/Governance.md) | Păstrează refuzul și remedierea native pentru trimiterile matricei și selecțiile NUnit. [Domeniul reviziei](Testing_Selection_Review.md) |
 | F-040 | P2 | [Guvernanță](../governance/Governance.md) | Păstrează refuzul și remedierea native pentru profilul comun al selectorilor RAG. [Domeniul reviziei](Testing_Selection_Review.md#rag-selection-scope) |
 | F-041 | P2 | [RAG](../../atf-rag/README.md) | Citează doar surse din commitul Git și aliniază cititorul nativ cu revizia folosită de pilot. [Acceptanță](#rag-source-admission) |
-| <a id="shop-order-id-type"></a>F-045 | P2 | [Contracte Shop](../../atf-shop-contracts/README.md) | Acceptă în NUnit un ID de comandă textual nevid și respinge o valoare booleană. [Regulă](../../atf-shop-contracts/src/main/ShopApiRules.cs#L62) |
 | F-046 | P2 | [Raportare](../Reporting.md) | Aplică inventarul dovezilor păstrate la sursă și unui raport Shop cu UI și API. Puntea trece la inspecția generală a artefactului când un caz conține dovezi API imbricate. Păstrează amprenta HTML-ului original și respinge o comparație lipsă sau o captură PNG schimbată într-o probă mixtă de componentă. [Puntea](../../atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java) · [Probele de componentă](../../atf-reporting/src/test/ReportAdapterTests.cs) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Indică fișierul cu UTF-8 invalid. Un test cu surse mixte trebuie să păstreze citările valide și să respingă sursele invalide selectate explicit |
+
+<a id="shop-order-id-type"></a>
+
+F-045 închis. NUnit acceptă un ID de comandă JSON textual nevid și respinge identificatorii numerici sau booleeni. [Fixture-ul comun](../../atf-shop-contracts/src/test/shop-acceptance.json)
 
 F-032 închis. [Verificările de componentă NUnit](../../atf-nunit/src/test/LifecycleTests.cs) verifică măsurarea fazelor browserului și a deschiderii și închiderii raportului.
 
