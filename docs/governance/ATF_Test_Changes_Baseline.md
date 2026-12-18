@@ -647,6 +647,16 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: CS-SHOP-CATALOG-EN
+    status: VERIFIED
+    evidenceSha256: b32c2221ad5f0669d893b74d0f4d973d4d525fa348ea235ed88ef09eb404894e
+    base: 8c3d2866e107dd88da2d0e3dbe8d9bee5ddb678c
+    expires: 2027-01-08
+    reason: Expose retained catalog verification and align default selection with the native inventory.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/src/main/Program.cs
+      - test.ps1
   - id: CS-SHOP-CATALOG-RO
     status: VERIFIED
     evidenceSha256: fcd54eb63631a286e6a37082cfb3a52529b72465346bb54c61edcb384071f2d1
