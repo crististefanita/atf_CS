@@ -1,0 +1,19 @@
+{
+  "sourceRevision": "28db98fe39a6b264efb898ff8de51d211ae1188c",
+  "engine": "playwright",
+  "application": "http://127.0.0.1:4200",
+  "api": "https://localhost:8446",
+  "browserVersion": "159.0.8154.112",
+  "product": "Pliers",
+  "productId": "01MA4YXNX4WCSTNVDCNH748FB3",
+  "unitPrice": 12.01,
+  "quantity": 2,
+  "accountIdentitySha256": "c6282e98531215c89a7f1d1e2374e7f613ad562ef181b0cd0742c7b3338de09d",
+  "runId": "playwright-20261218-203610661-4a5873f2",
+  "independentPurchaseObservations": 5,
+  "verification": {
+    "currentSource": "PASSED",
+    "mixedUiApiCases": 3,
+    "uiOnlyCases": 3
+  }
+}
