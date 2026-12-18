@@ -14,6 +14,19 @@ Descarcă raportul Extent din [rezultatele Shop](#shop-pliers-flow-parity) și d
 - **Dovadă API.** În scenariile cu verificări API, găsești cererea din browser, răspunsul și comparațiile făcute pe baza lor.
 - **Verdict.** Regăsește scenariul în rezultatul NUnit TRX. Audit JSON păstrează pașii și comparațiile în ordine, pentru o verificare independentă.
 
+<a id="shop-configured-product"></a>
+
+## Shop cu produs configurabil
+
+Cele șase scenarii au trecut pe fiecare motor. Cumpărările au folosit două bucăți Hammer din stoc. Fiecare motor a folosit un cont sintetic proaspăt și a trecut verificarea sursei.
+
+[Manifestul rulărilor](shop-configured-product/manifest.json)
+
+| Motor | Raport | Rezultat nativ | Audit și timpi |
+| --- | --- | --- | --- |
+| Playwright · 6/6 | [Extent](shop-configured-product/playwright/playwright-20261218-141121825-9de07508/extent-report.html) | [NUnit TRX](shop-configured-product/playwright/playwright-20261218-141121825-9de07508/Shop.trx) | [Audit JSON](shop-configured-product/playwright/playwright-20261218-141121825-9de07508/audit.json) · [Lifecycle](shop-configured-product/playwright/playwright-20261218-141121825-9de07508/lifecycle.json) |
+| Selenium · 6/6 | [Extent](shop-configured-product/selenium/selenium-20261218-142048869-a3b487e6/extent-report.html) | [NUnit TRX](shop-configured-product/selenium/selenium-20261218-142048869-a3b487e6/Shop.trx) | [Audit JSON](shop-configured-product/selenium/selenium-20261218-142048869-a3b487e6/audit.json) · [Lifecycle](shop-configured-product/selenium/selenium-20261218-142048869-a3b487e6/lifecycle.json) |
+
 <a id="shop-pliers-flow-parity"></a>
 
 ## Calificarea fluxului Shop

@@ -1,0 +1,12 @@
+{
+  "sourceRevision": "c18ce1cc01640dced7bb6fb5d4f4d9805e6c0394",
+  "engine": "selenium",
+  "runId": "selenium-20261218-142048869-a3b487e6",
+  "application": "https://practicesoftwaretesting.com",
+  "product": "Hammer",
+  "productId": "01MA4Q8A77M04W8M209ZCZ0G2W",
+  "unitPrice": 12.58,
+  "quantity": 2,
+  "independentPurchaseObservations": 5,
+  "accountIdentitySha256": "daa626e2e943dab9dcc36129bf9e68a310101e865781245362bcbecae78242c7"
+}

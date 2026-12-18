@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c1be9576-a102-42b1-801e-67829457bc58" name="Cristi@DESKTOP-BLFSO18 2026-12-18 16:23:43" runUser="DESKTOP-BLFSO18\Cristi" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-18T16:23:43.2636739+02:00" queuing="2026-12-18T16:23:43.2636747+02:00" start="2026-12-18T16:20:46.1056909+02:00" finish="2026-12-18T16:38:38.1844810+02:00" />
+  <TestSettings name="default" id="7a4380e5-744c-47b8-a04a-41e21f454198">
+    <Deployment runDeploymentRoot="Cristi_DESKTOP-BLFSO18_2026-12-18_16_23_43" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="8cd11b8d-56b1-4d91-bbeb-0fe0516c5e1f" testId="2a0ffcda-3995-7bbb-aa32-d0a6f6138d22" testName="NewAccountCanCompletePurchase" computerName="DESKTOP-BLFSO18" duration="00:05:24.2618440" startTime="2026-12-18T16:30:38.6166362+02:00" endTime="2026-12-18T16:36:08.5288673+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8cd11b8d-56b1-4d91-bbeb-0fe0516c5e1f">
+      <Output>
+        <StdOut>ATF_REPORT_RUN selenium-20261218-142048869-a3b487e6&#xD;
+ATF_SOURCE_INPUTS cb0405ca3d72d67760496f3f5241943323f48976922ef7e15f089cf8d1e03da2</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2bde5891-c362-4258-9bb1-e9f757340957" testId="dabb8a40-9a69-e82f-98b6-1a7ad8aaf393" testName="ConfiguredGuestCanCompletePurchase" computerName="DESKTOP-BLFSO18" duration="00:02:50.4543300" startTime="2026-12-18T16:20:49.5297232+02:00" endTime="2026-12-18T16:23:43.1201154+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2bde5891-c362-4258-9bb1-e9f757340957">
+      <Output>
+        <StdOut>ATF_REPORT_RUN selenium-20261218-142048869-a3b487e6&#xD;
+ATF_SOURCE_INPUTS cb0405ca3d72d67760496f3f5241943323f48976922ef7e15f089cf8d1e03da2</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ec760dce-9599-4fa0-89f1-6c03dc72ff2c" testId="10c17070-387d-63cf-2683-011db4f68787" testName="ExistingAccountCanCompletePurchase" computerName="DESKTOP-BLFSO18" duration="00:02:21.3736850" startTime="2026-12-18T16:28:21.9790000+02:00" endTime="2026-12-18T16:30:38.5700844+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec760dce-9599-4fa0-89f1-6c03dc72ff2c">
+      <Output>
+        <StdOut>ATF_REPORT_RUN selenium-20261218-142048869-a3b487e6&#xD;
+ATF_SOURCE_INPUTS cb0405ca3d72d67760496f3f5241943323f48976922ef7e15f089cf8d1e03da2</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="ec4d5e1b-bdc8-437d-950d-53e46d1acb29" testId="df755ac0-d7be-56d1-24e0-bc4d98e46adf" testName="ConfiguredGuestCanCompletePurchaseWithUiEvidenceOnly" computerName="DESKTOP-BLFSO18" duration="00:02:42.0672760" startTime="2026-12-18T16:23:43.1524753+02:00" endTime="2026-12-18T16:26:29.0381254+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec4d5e1b-bdc8-437d-950d-53e46d1acb29">
+      <Output>
+        <StdOut>ATF_REPORT_RUN selenium-20261218-142048869-a3b487e6&#xD;
+ATF_SOURCE_INPUTS cb0405ca3d72d67760496f3f5241943323f48976922ef7e15f089cf8d1e03da2</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="de9bad2e-be1c-4d97-8fff-1ae2b09eb37b" testId="37c0d86a-b0a8-c626-e60c-cab1e603ae06" testName="SelectedProductKeepsItsIdentityOnTheDetailPage" computerName="DESKTOP-BLFSO18" duration="00:01:13.4178910" startTime="2026-12-18T16:36:08.5556528+02:00" endTime="2026-12-18T16:37:12.7407280+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="de9bad2e-be1c-4d97-8fff-1ae2b09eb37b">
+      <Output>
+        <StdOut>ATF_REPORT_RUN selenium-20261218-142048869-a3b487e6&#xD;
+ATF_SOURCE_INPUTS cb0405ca3d72d67760496f3f5241943323f48976922ef7e15f089cf8d1e03da2</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4b22882e-581d-45d8-af7e-1255f53e945d" testId="20423439-363f-b822-0efc-8a990a1361f3" testName="ConfiguredGuestCompletesOneUiOnlyFlow" computerName="DESKTOP-BLFSO18" duration="00:02:04.5495070" startTime="2026-12-18T16:26:29.0795019+02:00" endTime="2026-12-18T16:28:21.7785992+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4b22882e-581d-45d8-af7e-1255f53e945d">
+      <Output>
+        <StdOut>ATF_REPORT_RUN selenium-20261218-142048869-a3b487e6&#xD;
+ATF_SOURCE_INPUTS cb0405ca3d72d67760496f3f5241943323f48976922ef7e15f089cf8d1e03da2</StdOut>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="ConfiguredGuestCompletesOneUiOnlyFlow" storage="c:\work\2\all\atf-j8-parity-b54bdec5\atf_cs\atf-shop\src\test\bin\release\net10.0\atf.shop.checks.dll" id="20423439-363f-b822-0efc-8a990a1361f3">
+      <Execution id="4b22882e-581d-45d8-af7e-1255f53e945d" />
+      <TestMethod codeBase="C:\work\2\all\atf-j8-parity-b54bdec5\atf_CS\atf-shop\src\test\bin\Release\net10.0\Atf.Shop.Checks.dll" adapterTypeName="executor://nunit3testexecutor/" className="Atf.Shop.Checks.UI.ShopUiTests" name="ConfiguredGuestCompletesOneUiOnlyFlow" />
+    </UnitTest>
+    <UnitTest name="ConfiguredGuestCanCompletePurchaseWithUiEvidenceOnly" storage="c:\work\2\all\atf-j8-parity-b54bdec5\atf_cs\atf-shop\src\test\bin\release\net10.0\atf.shop.checks.dll" id="df755ac0-d7be-56d1-24e0-bc4d98e46adf">
+      <Execution id="ec4d5e1b-bdc8-437d-950d-53e46d1acb29" />
+      <TestMethod codeBase="C:\work\2\all\atf-j8-parity-b54bdec5\atf_CS\atf-shop\src\test\bin\Release\net10.0\Atf.Shop.Checks.dll" adapterTypeName="executor://nunit3testexecutor/" className="Atf.Shop.Checks.UI.ShopUiTests" name="ConfiguredGuestCanCompletePurchaseWithUiEvidenceOnly" />
+    </UnitTest>
+    <UnitTest name="NewAccountCanCompletePurchase" storage="c:\work\2\all\atf-j8-parity-b54bdec5\atf_cs\atf-shop\src\test\bin\release\net10.0\atf.shop.checks.dll" id="2a0ffcda-3995-7bbb-aa32-d0a6f6138d22">
+      <Execution id="8cd11b8d-56b1-4d91-bbeb-0fe0516c5e1f" />
+      <TestMethod codeBase="C:\work\2\all\atf-j8-parity-b54bdec5\atf_CS\atf-shop\src\test\bin\Release\net10.0\Atf.Shop.Checks.dll" adapterTypeName="executor://nunit3testexecutor/" className="Atf.Shop.Checks.UI.ShopUiTests" name="NewAccountCanCompletePurchase" />
+    </UnitTest>
+    <UnitTest name="ExistingAccountCanCompletePurchase" storage="c:\work\2\all\atf-j8-parity-b54bdec5\atf_cs\atf-shop\src\test\bin\release\net10.0\atf.shop.checks.dll" id="10c17070-387d-63cf-2683-011db4f68787">
+      <Execution id="ec760dce-9599-4fa0-89f1-6c03dc72ff2c" />
+      <TestMethod codeBase="C:\work\2\all\atf-j8-parity-b54bdec5\atf_CS\atf-shop\src\test\bin\Release\net10.0\Atf.Shop.Checks.dll" adapterTypeName="executor://nunit3testexecutor/" className="Atf.Shop.Checks.UI.ShopUiTests" name="ExistingAccountCanCompletePurchase" />
+    </UnitTest>
+    <UnitTest name="SelectedProductKeepsItsIdentityOnTheDetailPage" storage="c:\work\2\all\atf-j8-parity-b54bdec5\atf_cs\atf-shop\src\test\bin\release\net10.0\atf.shop.checks.dll" id="37c0d86a-b0a8-c626-e60c-cab1e603ae06">
+      <Execution id="de9bad2e-be1c-4d97-8fff-1ae2b09eb37b" />
+      <TestMethod codeBase="C:\work\2\all\atf-j8-parity-b54bdec5\atf_CS\atf-shop\src\test\bin\Release\net10.0\Atf.Shop.Checks.dll" adapterTypeName="executor://nunit3testexecutor/" className="Atf.Shop.Checks.UI.ShopUiTests" name="SelectedProductKeepsItsIdentityOnTheDetailPage" />
+    </UnitTest>
+    <UnitTest name="ConfiguredGuestCanCompletePurchase" storage="c:\work\2\all\atf-j8-parity-b54bdec5\atf_cs\atf-shop\src\test\bin\release\net10.0\atf.shop.checks.dll" id="dabb8a40-9a69-e82f-98b6-1a7ad8aaf393">
+      <Execution id="2bde5891-c362-4258-9bb1-e9f757340957" />
+      <TestMethod codeBase="C:\work\2\all\atf-j8-parity-b54bdec5\atf_CS\atf-shop\src\test\bin\Release\net10.0\Atf.Shop.Checks.dll" adapterTypeName="executor://nunit3testexecutor/" className="Atf.Shop.Checks.UI.ShopUiTests" name="ConfiguredGuestCanCompletePurchase" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2a0ffcda-3995-7bbb-aa32-d0a6f6138d22" executionId="8cd11b8d-56b1-4d91-bbeb-0fe0516c5e1f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dabb8a40-9a69-e82f-98b6-1a7ad8aaf393" executionId="2bde5891-c362-4258-9bb1-e9f757340957" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10c17070-387d-63cf-2683-011db4f68787" executionId="ec760dce-9599-4fa0-89f1-6c03dc72ff2c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="df755ac0-d7be-56d1-24e0-bc4d98e46adf" executionId="ec4d5e1b-bdc8-437d-950d-53e46d1acb29" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="37c0d86a-b0a8-c626-e60c-cab1e603ae06" executionId="de9bad2e-be1c-4d97-8fff-1ae2b09eb37b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="20423439-363f-b822-0efc-8a990a1361f3" executionId="4b22882e-581d-45d8-af7e-1255f53e945d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="6" executed="6" passed="6" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 6.3.1.0: Test execution started&#xD;
+Running selected tests in C:\work\2\all\atf-j8-parity-b54bdec5\atf_CS\atf-shop\src\test\bin\Release\net10.0\Atf.Shop.Checks.dll&#xD;
+   NUnit3TestExecutor discovered 6 of 6 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+ATF_REPORT_RUN selenium-20261218-142048869-a3b487e6&#xD;
+ATF_SOURCE_INPUTS cb0405ca3d72d67760496f3f5241943323f48976922ef7e15f089cf8d1e03da2&#xD;
+&#xD;
+ATF_REPORT_RUN selenium-20261218-142048869-a3b487e6&#xD;
+ATF_SOURCE_INPUTS cb0405ca3d72d67760496f3f5241943323f48976922ef7e15f089cf8d1e03da2&#xD;
+&#xD;
+ATF_REPORT_RUN selenium-20261218-142048869-a3b487e6&#xD;
+ATF_SOURCE_INPUTS cb0405ca3d72d67760496f3f5241943323f48976922ef7e15f089cf8d1e03da2&#xD;
+&#xD;
+ATF_REPORT_RUN selenium-20261218-142048869-a3b487e6&#xD;
+ATF_SOURCE_INPUTS cb0405ca3d72d67760496f3f5241943323f48976922ef7e15f089cf8d1e03da2&#xD;
+&#xD;
+ATF_REPORT_RUN selenium-20261218-142048869-a3b487e6&#xD;
+ATF_SOURCE_INPUTS cb0405ca3d72d67760496f3f5241943323f48976922ef7e15f089cf8d1e03da2&#xD;
+&#xD;
+ATF_REPORT_RUN selenium-20261218-142048869-a3b487e6&#xD;
+ATF_SOURCE_INPUTS cb0405ca3d72d67760496f3f5241943323f48976922ef7e15f089cf8d1e03da2&#xD;
+&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
