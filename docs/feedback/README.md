@@ -83,6 +83,7 @@ testChanges:
     paths:
       - atf-shop-contracts/src/main/ShopApiRules.cs
       - atf-shop-contracts/src/test/shop-acceptance.json
+      - atf-shop/src/main/Configuration/ShopSettings.cs
 ```
 
 </details>

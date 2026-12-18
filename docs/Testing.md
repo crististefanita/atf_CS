@@ -74,6 +74,8 @@ The local browser selection runs the common contract. The Selenium timeout diagn
 
 Search falls back to the URL for a missing or null JSON query. Orders require a nonblank JSON string ID. [Shop comparisons](../atf-shop-contracts/src/main/ShopApiRules.cs)
 
+Set `ATF_SHOP_PRODUCT_NAME` to the exact name of an in-stock purchase product before qualification. Keep that product and quantity for both engines and record the selected identity with the original results.
+
 ## Keep proof levels distinct
 
 - Each module owns its component checks in `src/test`. Nested NUnit probes exercise expected faults.
