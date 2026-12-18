@@ -567,3 +567,20 @@ testChanges:
       - atf-shop/src/main/Pages/CatalogPage.cs
       - atf-shop/src/main/Pages/ProductPage.cs
 ```
+
+## CS-SHOP-PARITY-EN
+
+```yaml
+testChanges:
+  - id: CS-SHOP-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: 49bd1d073aac8c25b4c90afa9549a7fdfd69f330d0951f851369e2de8aa721ef
+    base: b5dc9102c95d5b5811fde2e376a4cbe1219f6c8b
+    expires: 2027-01-08
+    reason: Apply the approved Shop contract repair and run the existing native gate for its exact protected paths.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-shop-contracts/src/main/ShopApiRules.cs
+      - atf-shop-contracts/src/test/shop-acceptance.json
+      - atf-shop/src/main/Configuration/ShopSettings.cs
+```

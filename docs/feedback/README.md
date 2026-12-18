@@ -10,6 +10,7 @@ Track pending work with an owner and an observable closure criterion. Stable rul
 | F-040 | P2 | [Governance](../governance/Governance.md) | Retain the native refusal and repair for the shared RAG selector profile. [Review scope](Testing_Selection_Review.md#rag-selection-scope) |
 | F-041 | P2 | [RAG](../../atf-rag/README.md) | Cite only committed Git sources and bind the native reader to the same commit as the pilot. [Acceptance](#rag-source-admission) |
 | <a id="shop-order-id-type"></a>F-045 | P2 | [Shop contracts](../../atf-shop-contracts/README.md) | Accept a nonblank text order ID and reject a boolean in NUnit. [Rule](../../atf-shop-contracts/src/main/ShopApiRules.cs#L62) |
+| F-046 | P2 | [Reporting](../Reporting.md) | Apply the authored evidence inventory to a mixed UI/API Shop report. The bridge currently falls back to general artifact inspection when any case includes nested API evidence. Preserve the original HTML digest and reject a missing comparison or changed checkpoint PNG in a mixed component capture. [Bridge](../../atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java) · [Component checks](../../atf-reporting/src/test/ReportAdapterTests.cs) |
 | F-036 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
 
 F-032 closed. Reconcile the measured browser phases and report open and close with the native [NUnit component checks](../../atf-nunit/src/test/LifecycleTests.cs).
@@ -65,25 +66,6 @@ testChanges:
       - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/Bridge.java
       - atf-governance/src/test/ProjectGovernanceTests.cs
       - atf-reporting/src/test/ReportAdapterTests.cs
-```
-
-</details>
-
-<details>
-<summary><strong>Shop contract parity approval</strong></summary>
-
-```yaml
-testChanges:
-  - id: CS-SHOP-PARITY-EN
-    status: ACTIVE
-    base: b5dc9102c95d5b5811fde2e376a4cbe1219f6c8b
-    expires: 2027-01-08
-    reason: Apply the approved Shop contract repair and run the existing native gate for its exact protected paths.
-    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
-    paths:
-      - atf-shop-contracts/src/main/ShopApiRules.cs
-      - atf-shop-contracts/src/test/shop-acceptance.json
-      - atf-shop/src/main/Configuration/ShopSettings.cs
 ```
 
 </details>
