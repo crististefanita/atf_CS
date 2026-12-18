@@ -567,3 +567,20 @@ testChanges:
       - atf-shop/src/main/Pages/CatalogPage.cs
       - atf-shop/src/main/Pages/ProductPage.cs
 ```
+
+## CS-SHOP-PARITY-RO
+
+```yaml
+testChanges:
+  - id: CS-SHOP-PARITY-RO
+    status: VERIFIED
+    evidenceSha256: 1cd7d3d2aa6f57b64638f8b9398397457139660a6c6741f9f758ebd7f93c611e
+    base: ce06864c3b7addb116c138aa1dc589496c06e91c
+    expires: 2027-01-08
+    reason: Aplică remedierea aprobată a contractului Shop și verifică prin poarta nativă căile protejate declarate.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-shop-contracts/src/main/ShopApiRules.cs
+      - atf-shop-contracts/src/test/shop-acceptance.json
+      - atf-shop/src/main/Configuration/ShopSettings.cs
+```
