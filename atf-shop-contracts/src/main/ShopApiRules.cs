@@ -64,7 +64,10 @@ public static class ShopApiRules
         var body = Read(exchange.ResponseJson);
         var invoice = Text(body, "invoice_number");
         var total = Field(body, "total") as JsonValue;
-        return Create(exchange, 0, Comparison.NonBlank("API order id", Text(body, "id")),
+        var orderId = Field(body, "id") is JsonValue value && value.GetValueKind() == JsonValueKind.String
+            ? value.GetValue<string>()
+            : "";
+        return Create(exchange, 0, Comparison.NonBlank("API order id", orderId),
             Comparison.NonBlank("API invoice number", invoice),
             Comparison.Text("UI/API invoice correlation", invoice, OrderExpectation.Invoice(confirmation)),
             new Comparison("API order total", OrderExpectation.Amount(expected.Total), Text(body, "total"),
@@ -87,7 +90,12 @@ public static class ShopApiRules
 
     private static JsonNode? Read(string content) => string.IsNullOrWhiteSpace(content) ? null : JsonNode.Parse(content);
     private static JsonNode? Field(JsonNode? node, string key) => (node as JsonObject)?[key];
-    private static string Text(JsonNode? node, string key, string fallback = "") => Field(node, key) is JsonValue value ? value.ToString() : fallback;
+    private static string Text(JsonNode? node, string key, string fallback = "") => Field(node, key) switch
+    {
+        null => fallback,
+        JsonValue value => value.ToString(),
+        _ => ""
+    };
     private static IEnumerable<JsonNode?> Children(JsonNode? node, string key) => Field(node, key) as JsonArray ?? [];
     private static bool Integral(JsonNode? node, string key, int expected) =>
         Field(node, key) is JsonValue value && value.GetValueKind() == JsonValueKind.Number

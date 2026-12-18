@@ -68,3 +68,21 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Shop contract parity approval</strong></summary>
+
+```yaml
+testChanges:
+  - id: CS-SHOP-PARITY-EN
+    status: ACTIVE
+    base: b5dc9102c95d5b5811fde2e376a4cbe1219f6c8b
+    expires: 2027-01-08
+    reason: Apply the approved Shop contract repair and run the existing native gate for its exact protected paths.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-shop-contracts/src/main/ShopApiRules.cs
+      - atf-shop-contracts/src/test/shop-acceptance.json
+```
+
+</details>

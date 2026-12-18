@@ -72,6 +72,8 @@ The local browser selection runs the common contract. The Selenium timeout diagn
 | Configured guest UI only | Checkout reaches the expected confirmation | UI checks by stage |
 | Configured guest single flow | The continuous UI journey reaches the expected confirmation | Compound action and UI comparison |
 
+Search falls back to the URL for a missing or null JSON query. Orders require a nonblank JSON string ID. [Shop comparisons](../atf-shop-contracts/src/main/ShopApiRules.cs)
+
 ## Keep proof levels distinct
 
 - Each module owns its component checks in `src/test`. Nested NUnit probes exercise expected faults.
