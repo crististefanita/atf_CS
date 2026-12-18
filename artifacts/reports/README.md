@@ -131,3 +131,9 @@ dovezile necesare înaintea acceptării unei versiuni noi.
 ## Pliers pe ambele motoare
 
 Aceeași instanță ToolShop, același produs și câte un cont proaspăt pe motor. Manifestul leagă cele 12 verdicte de fișierele originale și de sursa rulării. [Manifestul rulărilor](shop-shared-pliers/manifest.json)
+
+<a id="shop-pliers-driver-trace"></a>
+
+## Pliers și închiderea browserului
+
+[Manifestul rulărilor](shop-pliers-driver-trace/manifest.json)
