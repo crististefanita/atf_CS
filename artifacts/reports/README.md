@@ -125,3 +125,9 @@ Edițiile păstrează snapshot-uri identice; schimbarea ulterioară a sursei nu 
 Fișierele execuției curente ajung în `artifacts/runs`; modulele scriu TRX în `artifacts/test-results`.
 [Testarea](../../docs/Testing.md) și [raportarea](../../docs/Reporting.md) stabilesc
 dovezile necesare înaintea acceptării unei versiuni noi.
+
+<a id="shop-shared-pliers"></a>
+
+## Pliers pe ambele motoare
+
+Aceeași instanță ToolShop, același produs și câte un cont proaspăt pe motor. Manifestul leagă cele 12 verdicte de fișierele originale și de sursa rulării. [Manifestul rulărilor](shop-shared-pliers/manifest.json)
