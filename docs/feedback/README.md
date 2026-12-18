@@ -73,3 +73,18 @@ testChanges:
 </details>
 
 F-046 închis. Proba mixtă respinge rândul API lipsă, valoarea schimbată și captura înlocuită. [Proba NUnit](../../atf-reporting/src/test/ReportAdapterTests.cs)
+
+## CS-SHOP-CATALOG-RO
+
+```yaml
+testChanges:
+  - id: CS-SHOP-CATALOG-RO
+    status: ACTIVE
+    base: 850c6ad27f100b81fecb776ec21266f6024af9fb
+    expires: 2027-01-08
+    reason: Expune verificarea catalogului păstrat și alinează selecția implicită cu inventarul nativ.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/src/main/Program.cs
+      - test.ps1
+```

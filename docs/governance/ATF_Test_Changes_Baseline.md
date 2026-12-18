@@ -555,6 +555,17 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: SHOP-REPORT-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: bf8849da02e85455862f2260a08efba060d5c919995556482c9da49a1030e3b4
+    base: 6b5f7f880aabab65aecbe94b409429df08d0aa74
+    expires: 2027-01-03
+    reason: Preserve the selected product route and make retained Shop checkpoints independently readable.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-shop/src/main/Flows/CatalogStage.cs
+      - atf-shop/src/main/Pages/CatalogPage.cs
+      - atf-shop/src/main/Pages/ProductPage.cs
   - id: SHOP-REPORT-PARITY-RO
     status: VERIFIED
     evidenceSha256: 48302c25bd783b119f855be4e2e4531efbbdbe485b6a53bad5d5cc1b88064ecd
@@ -572,6 +583,17 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: CS-SHOP-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: 49bd1d073aac8c25b4c90afa9549a7fdfd69f330d0951f851369e2de8aa721ef
+    base: b5dc9102c95d5b5811fde2e376a4cbe1219f6c8b
+    expires: 2027-01-08
+    reason: Apply the approved Shop contract repair and run the existing native gate for its exact protected paths.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-shop-contracts/src/main/ShopApiRules.cs
+      - atf-shop-contracts/src/test/shop-acceptance.json
+      - atf-shop/src/main/Configuration/ShopSettings.cs
   - id: CS-SHOP-PARITY-RO
     status: VERIFIED
     evidenceSha256: 1cd7d3d2aa6f57b64638f8b9398397457139660a6c6741f9f758ebd7f93c611e
@@ -589,6 +611,21 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: CS-SHOP-COMPONENTS-EN
+    status: VERIFIED
+    evidenceSha256: 7af0d37c2de99ff36d7f06745eb34a0b9913839e0aa4a82215d3555d727a80d4
+    base: 96d8fb1a0e18d6bdf0d501d7c50e33c9b8354cd1
+    expires: 2027-01-08
+    reason: Apply the requested Shop change and verify its exact protected paths with the native selection.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/ReportEvidenceReview.java
+      - atf-reporting/src/test/ReportAdapterTests.cs
+      - atf-shop/src/main/Flows/CatalogStage.cs
+      - atf-shop/src/main/Pages/ProductPage.cs
+      - atf-shop/src/test/Fixtures/ShopFlowFixture.cs
+      - atf-shop/src/test/ProductNameTests.cs
   - id: CS-SHOP-COMPONENTS-RO
     status: VERIFIED
     evidenceSha256: 62dd051992f1ed92cf450eada2a7fcc9fba5df17bd9161e78091ab66f61ef351

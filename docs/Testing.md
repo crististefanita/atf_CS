@@ -53,7 +53,7 @@ flowchart LR
 | Reporting | 12 verificări |
 | NUnit | 10 verificări |
 | ShopContracts | 8 verificări |
-| Shop | 6 verificări |
+| Shop | 11 verificări |
 | Rag | 4 verificări |
 | Governance | 28 verificări |
 | Browser local | 1 contract pe motor |
@@ -72,11 +72,9 @@ Selecția locală de browser rulează contractul comun. Diagnosticul Selenium pe
 | Vizitator, exclusiv UI | Fluxul ajunge la confirmarea așteptată | Verificări UI pe etape |
 | Vizitator, flux unic | Parcursul UI continuu ajunge la confirmarea așteptată | Acțiune compusă și comparație UI |
 
-Căutarea preia termenul din URL când câmpul JSON lipsește sau este null. Comanda cere un ID textual nevid. [Comparațiile Shop](../atf-shop-contracts/src/main/ShopApiRules.cs)
-
-Setează `ATF_SHOP_PRODUCT_NAME` la numele exact al unui produs în stoc înainte de calificare. Păstrează produsul și cantitatea pe ambele motoare și consemnează identitatea în dovada rulării.
-
-Titlul produsului și eticheta ECO sunt citite separat. Numele rămâne o comparație exactă, iar ruta și identitatea din API se verifică în continuare.
+- **API.** Căutarea preia termenul din URL când câmpul JSON lipsește sau este null. Comanda cere un ID textual nevid. [Comparațiile Shop](../atf-shop-contracts/src/main/ShopApiRules.cs)
+- **Cumpărare.** Setează `ATF_SHOP_PRODUCT_NAME` la numele exact al unui produs în stoc. Folosește același produs și aceeași cantitate pe ambele motoare și păstrează identitatea în dovada rulării.
+- **Catalog.** Citește separat titlul produsului și eticheta ECO. Verifică numele exact, ruta și identitatea din API.
 
 ## Separă nivelurile de dovadă
 

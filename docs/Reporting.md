@@ -134,6 +134,8 @@ Pentru paritatea motoarelor, compară selecțiile admise prin `--compare-runs`.
 
 Adaugă `--current-source` la `--verify-run` sau `--compare-runs` pentru reverificarea inventarului cu GovernanceKit. Comenzile originale verifică și rapoartele istorice.
 
+`--catalog <cohort-directory>` verifică manifestul unui lot Shop păstrat. Controlul leagă TRX-ul, auditul și HTML-ul original de sursa și identitatea rulării pe fiecare motor.
+
 ### Toolshop izolat
 
 Pentru Toolshop izolat, setează `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` și `ATF_SHOP_ACCOUNT_FILE`. Folosește câte un fișier `config/*.local.properties` pentru contul fiecărei rulări.
