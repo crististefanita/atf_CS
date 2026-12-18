@@ -53,7 +53,7 @@ The [testing guide](testing/ATF_TestingGuide.md) maps each module to its test le
 | Reporting | 12 checks |
 | NUnit | 10 checks |
 | ShopContracts | 8 checks |
-| Shop | 6 checks |
+| Shop | 11 checks |
 | Rag | 4 checks |
 | Governance | 28 checks |
 | Local browser | 1 contract per engine |
@@ -72,11 +72,9 @@ The local browser selection runs the common contract. The Selenium timeout diagn
 | Configured guest UI only | Checkout reaches the expected confirmation | UI checks by stage |
 | Configured guest single flow | The continuous UI journey reaches the expected confirmation | Compound action and UI comparison |
 
-Search falls back to the URL for a missing or null JSON query. Orders require a nonblank JSON string ID. [Shop comparisons](../atf-shop-contracts/src/main/ShopApiRules.cs)
-
-Set `ATF_SHOP_PRODUCT_NAME` to the exact name of an in-stock purchase product before qualification. Keep that product and quantity for both engines and record the selected identity with the original results.
-
-The product heading and ECO badge are read separately. The name comparison remains exact and the selected route and API identity are still checked.
+- **API.** Search falls back to the URL for a missing or null JSON query. Orders require a nonblank string ID. [Shop comparisons](../atf-shop-contracts/src/main/ShopApiRules.cs)
+- **Purchase.** Set `ATF_SHOP_PRODUCT_NAME` to the exact name of an in-stock product. Use the same product and quantity on both engines and retain the selected identity with the original results.
+- **Catalog.** Read the product heading and ECO badge separately. Check the exact name, route and API identity.
 
 ## Keep proof levels distinct
 

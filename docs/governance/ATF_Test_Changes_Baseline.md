@@ -566,6 +566,17 @@ testChanges:
       - atf-shop/src/main/Flows/CatalogStage.cs
       - atf-shop/src/main/Pages/CatalogPage.cs
       - atf-shop/src/main/Pages/ProductPage.cs
+  - id: SHOP-REPORT-PARITY-RO
+    status: VERIFIED
+    evidenceSha256: 48302c25bd783b119f855be4e2e4531efbbdbe485b6a53bad5d5cc1b88064ecd
+    base: c44f7e8dd60871a5927584710f37d366989a9457
+    expires: 2027-01-03
+    reason: Verifica ruta produsului selectat si face validarile Shop pastrate lizibile pentru audit.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-shop/src/main/Flows/CatalogStage.cs
+      - atf-shop/src/main/Pages/CatalogPage.cs
+      - atf-shop/src/main/Pages/ProductPage.cs
 ```
 
 ## CS-SHOP-PARITY-EN
@@ -583,6 +594,17 @@ testChanges:
       - atf-shop-contracts/src/main/ShopApiRules.cs
       - atf-shop-contracts/src/test/shop-acceptance.json
       - atf-shop/src/main/Configuration/ShopSettings.cs
+  - id: CS-SHOP-PARITY-RO
+    status: VERIFIED
+    evidenceSha256: 1cd7d3d2aa6f57b64638f8b9398397457139660a6c6741f9f758ebd7f93c611e
+    base: ce06864c3b7addb116c138aa1dc589496c06e91c
+    expires: 2027-01-08
+    reason: Aplică remedierea aprobată a contractului Shop și verifică prin poarta nativă căile protejate declarate.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-shop-contracts/src/main/ShopApiRules.cs
+      - atf-shop-contracts/src/test/shop-acceptance.json
+      - atf-shop/src/main/Configuration/ShopSettings.cs
 ```
 
 ## CS-SHOP-COMPONENTS-EN
@@ -595,6 +617,21 @@ testChanges:
     base: 96d8fb1a0e18d6bdf0d501d7c50e33c9b8354cd1
     expires: 2027-01-08
     reason: Apply the requested Shop change and verify its exact protected paths with the native selection.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/ReportEvidenceReview.java
+      - atf-reporting/src/test/ReportAdapterTests.cs
+      - atf-shop/src/main/Flows/CatalogStage.cs
+      - atf-shop/src/main/Pages/ProductPage.cs
+      - atf-shop/src/test/Fixtures/ShopFlowFixture.cs
+      - atf-shop/src/test/ProductNameTests.cs
+  - id: CS-SHOP-COMPONENTS-RO
+    status: VERIFIED
+    evidenceSha256: 62dd051992f1ed92cf450eada2a7fcc9fba5df17bd9161e78091ab66f61ef351
+    base: 5f0b793ab7b0ca64ce6267cd15a05cd1f2c0b769
+    expires: 2027-01-08
+    reason: Aplică schimbarea Shop cerută și verifică exact căile protejate în selecția nativă.
     proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
     paths:
       - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java

@@ -134,6 +134,8 @@ Compare the admitted selections across engines with `--compare-runs`.
 
 Add `--current-source` to `--verify-run` or `--compare-runs` to recheck the complete inventory with GovernanceKit. The original commands also verify historical reports.
 
+`--catalog <cohort-directory>` verifies the manifest of a retained Shop cohort. The check matches the original TRX, audit and HTML to the recorded source and run identity on each engine.
+
 ### Isolated Toolshop
 
 Use `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` and `ATF_SHOP_ACCOUNT_FILE` for isolated Toolshop. Give each run its own `config/*.local.properties` account file.

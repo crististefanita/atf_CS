@@ -73,3 +73,18 @@ testChanges:
 </details>
 
 F-046 closed. The mixed probe rejects a missing API row, changed comparison and substituted screenshot. [NUnit probe](../../atf-reporting/src/test/ReportAdapterTests.cs)
+
+## CS-SHOP-CATALOG-EN
+
+```yaml
+testChanges:
+  - id: CS-SHOP-CATALOG-EN
+    status: ACTIVE
+    base: 8c3d2866e107dd88da2d0e3dbe8d9bee5ddb678c
+    expires: 2027-01-08
+    reason: Expose retained catalog verification and align default selection with the native inventory.
+    proof: 'dotnet test atf-governance/src/test/Atf.Governance.Checks.csproj -c Release --no-build --filter FullyQualifiedName=Atf.Governance.Checks.ProjectGovernanceTests.ExplicitTestChangeScopeUsesSharedGate'
+    paths:
+      - atf-governance/src/main/Program.cs
+      - test.ps1
+```
