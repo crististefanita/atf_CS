@@ -137,3 +137,9 @@ Aceeași instanță ToolShop, același produs și câte un cont proaspăt pe mot
 ## Pliers și închiderea browserului
 
 [Manifestul rulărilor](shop-pliers-driver-trace/manifest.json)
+
+<a id="shop-checkpoint-parity"></a>
+
+## Paritatea checkpointurilor Shop
+
+Ambele motoare trec cele șase cazuri Shop cu același contract pentru checkpointuri și API. [Recipise native](shop-checkpoint-parity/manifest.json)
