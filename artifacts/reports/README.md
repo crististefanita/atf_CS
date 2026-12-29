@@ -137,3 +137,9 @@ One ToolShop instance, one product and a fresh account per engine. The manifest 
 ## Pliers and browser shutdown
 
 [Run manifest](shop-pliers-driver-trace/manifest.json)
+
+<a id="shop-checkpoint-parity"></a>
+
+## Shop checkpoint parity
+
+Both engines pass the six Shop cases against the same checkpoint and API contract. [Native receipts](shop-checkpoint-parity/manifest.json)
