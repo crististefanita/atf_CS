@@ -32,14 +32,14 @@ flowchart LR
 <details>
 <summary>References</summary>
 
-- [Module and test levels](testing/ATF_TestingGuide.md)
+- [Module and test levels](testing/ATF_TestingStrategy.md#module-test-matrix)
 - [Evidence catalog](../artifacts/reports/README.md)
 
 </details>
 
 ## Verification map
 
-The [testing guide](testing/ATF_TestingGuide.md) maps each module to its test levels, selection and verification boundary.
+The [module matrix](testing/ATF_TestingStrategy.md#module-test-matrix) maps each module to its test levels, selection and verification boundary.
 
 ## Native selections
 
@@ -53,7 +53,7 @@ The [testing guide](testing/ATF_TestingGuide.md) maps each module to its test le
 | Reporting | 12 checks |
 | NUnit | 10 checks |
 | ShopContracts | 8 checks |
-| Shop | 11 checks |
+| Shop | 12 checks |
 | Rag | 4 checks |
 | Governance | 28 checks |
 | Local browser | 1 contract per engine |

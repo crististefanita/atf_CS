@@ -16,6 +16,7 @@ internal sealed class ShopFlowFixture : IUiEngine, IUiAuditSink
     public IReadOnlyDictionary<string, ElementState> Observations { get; init; } = new Dictionary<string, ElementState>();
     public int CaptureCalls { get; private set; }
     public int Clicks { get; private set; }
+    public Uri? ClickDestination { get; init; }
     public int AccountHeadingReads { get; private set; }
     public int OrderConfirmationReads { get; private set; }
 
@@ -24,7 +25,8 @@ internal sealed class ShopFlowFixture : IUiEngine, IUiAuditSink
     public Task ClickAsync(string selector) { Clicks++; return Task.CompletedTask; }
     public Task FillAsync(string selector, string value) => Task.CompletedTask;
     public Task<string> TextAsync(string selector) => Task.FromResult("Login");
-    public Task<Uri> CurrentUrlAsync() => Task.FromResult(new Uri(UiOrigin, "/auth/login"));
+    public Task<Uri> CurrentUrlAsync() => Task.FromResult(Clicks > 0 && ClickDestination is { } destination
+        ? destination : new Uri(UiOrigin, "/auth/login"));
     public Task<byte[]> ScreenshotAsync() => Task.FromResult<byte[]>([]);
     public Task<ElementState> ObserveAsync(string selector)
     {

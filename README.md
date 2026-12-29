@@ -8,7 +8,7 @@ ATF runs one Shop suite through either Playwright or Selenium. UI and HTTP obser
 
 - **Owns:** Eleven .NET modules cover configuration, UI, API, lifecycle, Shop, reporting, retrieval and governance.
 - **Boundary:** A provider owns browser mechanics. The Java Reporting JAR owns Extent rendering through a local process.
-- **Verification:** [Testing strategy](docs/Testing.md) covers component contracts, the six opt-in Shop cases and historical report audits.
+- **Verification:** [Testing](docs/Testing.md) specifies how to admit the six Shop cases and reconcile the native result with its original report.
 
 <a id="technology-stack"></a>
 
@@ -98,7 +98,7 @@ The account and checkout cases use their own test data and verify the resulting 
 </details>
 
 Read [architecture](docs/Architecture.md), [configuration](docs/Configuration.md),
-[testing strategy](docs/Testing.md) and the [reporting contract](docs/Reporting.md).
+[testing strategy](docs/testing/ATF_TestingStrategy.md) and the [reporting contract](docs/Reporting.md).
 [Active feedback](docs/feedback/README.md) records work with an owner and an observable closure criterion.
 
 ## Failure ownership

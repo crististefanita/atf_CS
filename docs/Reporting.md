@@ -126,6 +126,8 @@ With `-IncludeUi`, the runner resolves the report from the TRX and checks its au
 
 Compare the admitted selections across engines with `--compare-runs`.
 
+Run both Shop providers on the same committed source and compiled runtime. Capture the build inputs once and use the same snapshot to admit each original TRX and report.
+
 | Stage | Source proof |
 |---|---|
 | Before and after the build | `test.ps1 -IncludeUi` verifies committed owners and records the DLLs, dependency manifest and reporting bridge. [Owner profile](../config/execution-owners.json) |
@@ -148,4 +150,4 @@ The NUnit governance suite admits the published Shop cohort. It checks the close
 
 An invocation with deferred browser release reports a native failure if its body passed or skipped.
 
-[Test selections](testing/ATF_TestingGuide.md) · [Historical catalog](../artifacts/reports/README.md).
+[Test selections](testing/ATF_TestingStrategy.md#module-test-matrix) · [Historical catalog](../artifacts/reports/README.md).

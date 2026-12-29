@@ -46,6 +46,7 @@ flowchart LR
 
 - The selected case declares its own entry point, observations and expected result.
 - Checkout scenarios distinguish UI-only observations from those with API evidence.
+- [Checkout](src/main/Flows/CheckoutStage.cs#L121-L181) records the positive rendered area beside each message. The consolidated flow keeps both checks in one checkpoint.
 
 </details>
 

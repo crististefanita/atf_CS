@@ -197,20 +197,20 @@ public sealed class ProjectGovernanceTests
         Assert.That(docs, Does.Contain(StrategyPath), "DOC-STRATEGY: include the canonical Markdown document in the governed inventory");
         AssertTestingStrategyRoute(Root);
         AssertMissingStrategyIsRejected();
-        const string guide = "docs/testing/ATF_TestingGuide.md";
-        Assert.That(docs, Does.Contain(guide), "Repair hint: publish the module matrix in the maintained Markdown guide");
-        var guideSource = File.ReadAllText(Path.Combine(Root, guide));
+        Assert.That(File.Exists(Path.Combine(Root, "docs/testing/ATF_TestingGuide.md")), Is.False,
+            "DOC-STRATEGY: keep one Markdown owner for test-level decisions and selections.");
+        var strategySource = File.ReadAllText(Path.Combine(Root, StrategyPath));
         var runner = File.ReadAllText(Path.Combine(Root, "test.ps1"));
-        Assert.That(TestInventoryRules.InspectGuide(guideSource, runner), Is.Empty);
-        var drift = guideSource.Replace("[Shop](#native-selections)", "Shop", StringComparison.Ordinal);
-        Assert.That(TestInventoryRules.InspectGuide(drift, runner), Has.Some.Matches<Finding>(finding =>
+        Assert.That(TestInventoryRules.InspectStrategy(strategySource, runner), Is.Empty);
+        var drift = strategySource.Replace("[Shop](#native-selections)", "Shop", StringComparison.Ordinal);
+        Assert.That(TestInventoryRules.InspectStrategy(drift, runner), Has.Some.Matches<Finding>(finding =>
             finding.Rule == "TEST-GUIDE-SELECTION" && finding.Message.Contains("atf-shop", StringComparison.Ordinal)));
-        var inventory = File.ReadLines(Path.Combine(Root, guide)).Where(line => line.StartsWith("| [atf-", StringComparison.Ordinal))
+        var inventory = File.ReadLines(Path.Combine(Root, StrategyPath)).Where(line => line.StartsWith("| [atf-", StringComparison.Ordinal))
             .Select(line => line[3..line.IndexOf(']')]).ToArray();
         Assert.That(inventory, Is.EquivalentTo(BoundaryRules.Modules.Select(BoundaryRules.ModuleDirectory)),
             "DOC-TEST-MATRIX: list each solution module once with its declared verification levels.");
         Assert.That(File.Exists(Path.Combine(Root, "docs/testing/ATF_TestingGuide.html")), Is.False,
-            "Repair hint: publish the testing guide in Markdown and keep HTML for Extent evidence");
+            "Repair hint: publish the test strategy in Markdown and keep HTML for Extent evidence");
         var findings = docs.SelectMany(f => DocumentationRules.Inspect(f, File.ReadAllText(Path.Combine(Root, f))))
             .Concat(await SharedMarkdownLinks.InspectAsync(Root, Root, docs, cohesionSources: sources)).ToArray();
         Assert.That(findings, Is.Empty, string.Join("\n", findings.Select(f => f.ToString())));
@@ -325,7 +325,7 @@ public sealed class ProjectGovernanceTests
 
                 ## Contract
                 """;
-            var valid = "# Governed diagram\n\n```mermaid\n" + profile + "\n" + flow;
+            var valid = "# Governed diagram\n\n```mermaid\n" + profile + "\n" + flow.ReplaceLineEndings("\n");
             var invalid = valid.Replace(profile, "%% Missing profile").Replace("-->|feeds|", "-->")
                 .Replace("- The rule guides the repair.\n", "");
             await File.WriteAllTextAsync(Path.Combine(fixture.FullName, invalidPath), invalid);
