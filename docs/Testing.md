@@ -32,14 +32,14 @@ flowchart LR
 <details>
 <summary>Referințe</summary>
 
-- [Module și niveluri de testare](testing/ATF_TestingGuide.md)
+- [Module și niveluri de testare](testing/ATF_TestingStrategy.md#module-test-matrix)
 - [Catalogul dovezilor](../artifacts/reports/README.md)
 
 </details>
 
 ## Harta verificărilor
 
-[Ghidul de testare](testing/ATF_TestingGuide.md) arată nivelurile, selecția și granița verificată pentru fiecare modul.
+[Matricea modulelor](testing/ATF_TestingStrategy.md#module-test-matrix) arată nivelurile, selecția și granița verificată pentru fiecare modul.
 
 ## Selecții native
 
@@ -53,7 +53,7 @@ flowchart LR
 | Reporting | 12 verificări |
 | NUnit | 10 verificări |
 | ShopContracts | 8 verificări |
-| Shop | 11 verificări |
+| Shop | 12 verificări |
 | Rag | 4 verificări |
 | Governance | 28 verificări |
 | Browser local | 1 contract pe motor |

@@ -46,6 +46,7 @@ flowchart LR
 
 - Cazul selectat declară punctul de intrare, observațiile și rezultatul așteptat.
 - Scenariile de comandă disting observațiile din UI de cele susținute și prin API.
+- [Checkout](src/main/Flows/CheckoutStage.cs#L121-L181) păstrează aria pozitivă lângă fiecare mesaj. Fluxul consolidat grupează verificările în același checkpoint.
 
 </details>
 

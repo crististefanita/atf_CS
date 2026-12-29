@@ -54,6 +54,10 @@ internal sealed class CheckoutStage(UiActions ui, ShopSettings settings, ShopEvi
     {
         if (policy.Authenticated)
         {
+            // The address form is already mounted. Let it hydrate before step entry can start a second load.
+            var postalCode = ShopControl.PostalCode.Selector;
+            await ui.AwaitAsync("Saved billing address is populated", postalCode, "nonempty saved postal code",
+                () => ui.ObserveAsync(postalCode), field => !string.IsNullOrWhiteSpace(field.Value));
             var authenticated = await evidence.RenderedAsync(ShopControl.AuthenticatedProceed);
             authenticated.AddRange(await evidence.InteractiveAsync(ShopControl.AuthenticatedProceed));
             await evidence.CheckpointAsync("Authenticated checkout is ready", authenticated);

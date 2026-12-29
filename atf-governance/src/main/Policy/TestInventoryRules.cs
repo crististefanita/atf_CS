@@ -96,20 +96,20 @@ public static class TestInventoryRules
     public static IReadOnlyList<Finding> Inspect(string root) => Inspect(File.ReadAllText(Path.Combine(root, "test.ps1")),
         File.ReadAllText(Path.Combine(root, "docs", "Testing.md")), Selected(root));
 
-    public static IReadOnlyList<Finding> InspectGuide(string guide, string script)
+    public static IReadOnlyList<Finding> InspectStrategy(string strategy, string script)
     {
-        const string file = "docs/testing/ATF_TestingGuide.md";
+        const string file = "docs/testing/ATF_TestingStrategy.md";
         const string laneAnchor = "(#native-selections)";
-        var rows = MarkdownContent.VisibleLines(guide).Where(line => line.Depth == 0 && line.Text.StartsWith('|'))
+        var rows = MarkdownContent.VisibleLines(strategy).Where(line => line.Depth == 0 && line.Text.StartsWith('|'))
             .Select(line => line.Text.Split('|', StringSplitOptions.TrimEntries)).ToArray();
         var findings = new List<Finding>();
         void Add(string issue) => findings.Add(new("TEST-GUIDE-SELECTION", file, issue,
             "Route the matrix to the native selection table and link the runner and provider sources"));
-        foreach (var (module, column, label) in new[] {
-                     ("atf-playwright", 4, "Local"), ("atf-selenium", 4, "Local"), ("atf-shop", 5, "Shop") })
+        foreach (var (module, label) in new[] {
+                     ("atf-playwright", "Local"), ("atf-selenium", "Local"), ("atf-shop", "Shop") })
         {
-            var owner = rows.Where(cells => cells.Length == 8 && cells[1].StartsWith("[" + module + "]", StringComparison.Ordinal)).ToArray();
-            if (owner.Length != 1 || owner[0][column] != "[" + label + "]" + laneAnchor)
+            var owner = rows.Where(cells => cells.Length == 6 && cells[1].StartsWith("[" + module + "]", StringComparison.Ordinal)).ToArray();
+            if (owner.Length != 1 || owner[0][3] != "[" + label + "]" + laneAnchor)
                 Add($"Link {module} {label} to the native selections");
         }
         foreach (var (selection, declared) in new[] {

@@ -1,8 +1,8 @@
-# Ghiduri de testare
+# Testare
 
 ## Pe scurt
 
 - [Strategia de testare](ATF_TestingStrategy.md) descrie nivelurile de verificare și dovezile.
-- [Ghidul de testare](ATF_TestingGuide.md) leagă modulele de selecțiile native.
+- [Matricea modulelor](ATF_TestingStrategy.md#module-test-matrix) leagă modulele de selecțiile native.
 
 [Indexul documentației](../README.md)

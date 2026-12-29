@@ -8,7 +8,7 @@ ATF rulează aceeași suită Shop prin Playwright sau Selenium. Observațiile UI
 
 - **Responsabilitate:** Unsprezece module .NET acoperă configurația, UI, API, ciclul de viață, Shop, raportarea, regăsirea și guvernanța.
 - **Graniță:** Furnizorul controlează browserul. JAR-ul Java Reporting randează Extent printr-un proces local.
-- **Verificare:** [Strategia de testare](docs/Testing.md) acoperă contractele de componentă, cele șase cazuri Shop opționale și auditul rapoartelor istorice.
+- **Verificare:** [Testare](docs/Testing.md) arată cum se admit cele șase cazuri Shop și cum se confruntă rezultatul nativ cu raportul său original.
 
 <a id="technology-stack"></a>
 
@@ -98,7 +98,7 @@ Cazurile de cont și comandă folosesc datele proprii de test și verifică star
 </details>
 
 Citește [arhitectura](docs/Architecture.md), [configurația](docs/Configuration.md),
-[strategia de testare](docs/Testing.md) și [contractul de raportare](docs/Reporting.md).
+[strategia de testare](docs/testing/ATF_TestingStrategy.md) și [contractul de raportare](docs/Reporting.md).
 [Feedbackul activ](docs/feedback/README.md) consemnează lucrările cu responsabil și criteriu observabil de închidere.
 
 ## Responsabilități la eșec

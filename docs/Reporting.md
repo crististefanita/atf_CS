@@ -126,6 +126,8 @@ Cu `-IncludeUi`, runnerul identifică raportul direct din TRX și verifică audi
 
 Pentru paritatea motoarelor, compară selecțiile admise prin `--compare-runs`.
 
+Rulează ambii furnizori Shop pe aceeași sursă din commit și același runtime compilat. Capturează intrările buildului o singură dată și folosește același inventar la admiterea fiecărui TRX și raport original.
+
 | Etapă | Dovada sursei |
 |---|---|
 | Înainte și după build | `test.ps1 -IncludeUi` verifică sursele din commit și consemnează DLL-urile, manifestul dependențelor și puntea de raportare. [Profilul de sursă](../config/execution-owners.json) |
@@ -148,4 +150,4 @@ Suita NUnit de guvernanță admite cohorta Shop publicată. Verifică inventarul
 
 O invocare cu eliberare amânată a browserului produce un eșec nativ dacă testul a trecut sau a fost omis.
 
-[Selecții de testare](testing/ATF_TestingGuide.md) · [Catalog istoric](../artifacts/reports/README.md).
+[Selecții de testare](testing/ATF_TestingStrategy.md#module-test-matrix) · [Catalog istoric](../artifacts/reports/README.md).
